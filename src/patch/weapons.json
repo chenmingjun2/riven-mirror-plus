@@ -1,213 +1,207 @@
 {
-  "Ambassador": {
-    "disposition": 1.05
-  },
-  "Shedu": {
-    "tags": ["Primary", "Rifle", "Assault Rifle"]
-  },
-  "Mutalist Quanta": {
-    "modes": [{}, { "procChance": 0.39 }]
-  },
-  "Kuva Quartakk": {
-    "modes": [{}, { "procChance": 0.27 }]
-  },
-  "Acceltra": {
-    "modes": [
-      {
-        "name": null,
-        "damage": { "Impact": 26, "Puncture": 35.2, "Slash": 8.8 }
-      },
-      null
-    ]
-  },
-  "Akarius": {
-    "modes": [
-      {
-        "name": null,
-        "damage": { "Impact": 68, "Blast": 419 }
-      },
-      null
-    ]
-  },
-  "Balefire Charger": {
-    "reload": 0,
-    "magazine": 1,
-    "modes": [{ "type": "charge" }]
-  },
-  "Exergis": {
-    "polarities": "d"
-  },
-  "Knell": {
-    "reload": 0,
-    "zoom": [{ "ratio": 2, "props": { "1": 150, "2": 60 } }]
-  },
-  "Zhuge Prime": {
-    "modes": [
-      {
-        "prjSpeed": 85,
-        "silent": true
-      }
-    ]
-  },
-  "Laser Rifle": {
-    "modes": [
-      {
-        "critMul": 1.25
-      }
-    ]
-  },
-  "Multron": {
-    "modes": [
-      {
-        "critMul": 1.75
-      }
-    ]
-  },
-  "Burst Laser": {
-    "modes": [
-      {
-        "critMul": 1.25
-      }
-    ]
-  },
-  "Fulmin": {
-    "reloadStyle": 1,
-    "reload": 1,
-    "modes": [
-      {
-        "ammoCost": 10
-      }
-    ]
-  },
-  "Astilla": {
-    "modes": [
-      {
-        "name": null,
-        "damage": { "Impact": 70, "Puncture": 42, "Slash": 78 },
-        "fireRate": 260,
-        "critChance": 0.17,
-        "critMul": 1.9,
-        "procChance": 0.33,
-        "accuracy": 25,
-        "trigger": "Auto",
-        "prjSpeed": 75,
-        "falloff": [30, 60, 0.5]
-      },
-      null
-    ]
-  },
-  "Shattered Lash": {
-    "name": "Shattered Lash",
-    "tags": ["Melee", "Exalted", "Virtual"],
-    "traits": ["Tenno"],
-    "disposition": 0,
-    "stancePolarity": "o",
-    "modes": [
-      {
-        "damage": { "Puncture": 800 },
-        "fireRate": 60,
-        "critChance": 0,
-        "critMul": 2,
-        "procChance": 0
-      },
-      {
-        "name": "Tap",
-        "damage": { "Slash": 800 },
-        "fireRate": 60,
-        "critChance": 0,
-        "critMul": 2,
-        "procChance": 0
-      }
-    ]
-  },
-  "Landslide": {
-    "name": "Landslide",
-    "tags": ["Melee", "Exalted", "Virtual"],
-    "traits": ["Tenno"],
-    "disposition": 0,
-    "stancePolarity": "o",
-    "modes": [
-      {
-        "damage": { "Impact": 350 },
-        "fireRate": 60,
-        "critChance": 0.05,
-        "critMul": 2,
-        "procChance": 0.05
-      }
-    ]
-  },
-  "Whipclaw": {
-    "name": "Whipclaw",
-    "tags": ["Melee", "Exalted", "Virtual"],
-    "traits": ["Tenno"],
-    "disposition": 0,
-    "stancePolarity": "o",
-    "modes": [
-      {
-        "damage": { "Puncture": 90, "Slash": 120, "Impact": 90 },
-        "fireRate": 60,
-        "critChance": 0.25,
-        "critMul": 2,
-        "procChance": 0.2
-      }
-    ]
-  },
-  "Iron Staff": {
-    "tags": ["Melee", "Exalted", "Staff"]
-  },
-  "Garuda's Talons": {
-    "tags": ["Melee", "Claws"]
-  },
-  "Regulators": {
-    "reload": 0
-  },
-  "Regulators Prime": {
-    "reload": 0
-  },
-  "Redeemer": {
-    "disposition": 1.1
-  },
-  "Arquebex": {
-    "name": "Arquebex",
-    "tags": ["Arch-Gun"],
-    "traits": ["Entrati"],
-    "disposition": 0,
-    "polarities": "r",
-    "reload": 3,
-    "modes": [
-      {
-        "name": "Normal",
-        "damage": { "Impact": 10 },
-        "fireRate": 200,
-        "critChance": 0.5,
-        "critMul": 3,
-        "procChance": 0.5,
-        "accuracy": 16.7,
-        "trigger": "Auto"
-      },
-      {
-        "type": "area",
-        "name": "Radial Attack",
-        "damage": { "Heat": 3000, "Blast": 9000 },
-        "radius": 6,
-        "falloff": [0, 6, 0]
-      }
-    ]
-  },
-  "Impossible": {
-    "name": "Impossible",
-    "tags": ["Melee", "Exalted", "Virtual"],
-    "traits": ["Tenno"],
-    "disposition": 0,
-    "stancePolarity": "o",
-    "modes": [
-      {
-        "damage": { "Puncture": 180, "Slash": 240, "Impact": 180 },
-        "fireRate": 600,
-        "critChance": 1,
-        "critMul": 3,
-        "procChance": 1
-      }
-    ]
-  }
+	"Shedu": {
+		"tags": ["Primary", "Rifle", "Assault Rifle"]
+	},
+	"Mutalist Quanta": {
+		"modes": [{}, { "procChance": 0.39 }]
+	},
+	"Kuva Quartakk": {
+		"modes": [{}, { "procChance": 0.27 }]
+	},
+	"Acceltra": {
+		"modes": [
+			{
+				"name": null,
+				"damage": { "Impact": 26, "Puncture": 35.2, "Slash": 8.8 }
+			},
+			null
+		]
+	},
+	"Akarius": {
+		"modes": [
+			{
+				"name": null,
+				"damage": { "Impact": 68, "Blast": 419 }
+			},
+			null
+		]
+	},
+	"Balefire Charger": {
+		"reload": 0,
+		"magazine": 1,
+		"modes": [{ "type": "charge" }]
+	},
+	"Exergis": {
+		"polarities": "d"
+	},
+	"Knell": {
+		"reload": 0,
+		"zoom": [{ "ratio": 2, "props": { "1": 150, "2": 60 } }]
+	},
+	"Zhuge Prime": {
+		"modes": [
+			{
+				"prjSpeed": 85,
+				"silent": true
+			}
+		]
+	},
+	"Laser Rifle": {
+		"modes": [
+			{
+				"critMul": 1.25
+			}
+		]
+	},
+	"Multron": {
+		"modes": [
+			{
+				"critMul": 1.75
+			}
+		]
+	},
+	"Burst Laser": {
+		"modes": [
+			{
+				"critMul": 1.25
+			}
+		]
+	},
+	"Fulmin": {
+		"reloadStyle": 1,
+		"reload": 1,
+		"modes": [
+			{
+				"ammoCost": 10
+			}
+		]
+	},
+	"Astilla": {
+		"modes": [
+			{
+				"name": null,
+				"damage": { "Impact": 70, "Puncture": 42, "Slash": 78 },
+				"fireRate": 260,
+				"critChance": 0.17,
+				"critMul": 1.9,
+				"procChance": 0.33,
+				"accuracy": 25,
+				"trigger": "Auto",
+				"prjSpeed": 75,
+				"falloff": [30, 60, 0.5]
+			},
+			null
+		]
+	},
+	"Shattered Lash": {
+		"name": "Shattered Lash",
+		"tags": ["Melee", "Exalted", "Virtual"],
+		"traits": ["Tenno"],
+		"disposition": 0,
+		"stancePolarity": "o",
+		"modes": [
+			{
+				"damage": { "Puncture": 800 },
+				"fireRate": 60,
+				"critChance": 0,
+				"critMul": 2,
+				"procChance": 0
+			},
+			{
+				"name": "Tap",
+				"damage": { "Slash": 800 },
+				"fireRate": 60,
+				"critChance": 0,
+				"critMul": 2,
+				"procChance": 0
+			}
+		]
+	},
+	"Landslide": {
+		"name": "Landslide",
+		"tags": ["Melee", "Exalted", "Virtual"],
+		"traits": ["Tenno"],
+		"disposition": 0,
+		"stancePolarity": "o",
+		"modes": [
+			{
+				"damage": { "Impact": 350 },
+				"fireRate": 60,
+				"critChance": 0.05,
+				"critMul": 2,
+				"procChance": 0.05
+			}
+		]
+	},
+	"Whipclaw": {
+		"name": "Whipclaw",
+		"tags": ["Melee", "Exalted", "Virtual"],
+		"traits": ["Tenno"],
+		"disposition": 0,
+		"stancePolarity": "o",
+		"modes": [
+			{
+				"damage": { "Puncture": 90, "Slash": 120, "Impact": 90 },
+				"fireRate": 60,
+				"critChance": 0.25,
+				"critMul": 2,
+				"procChance": 0.2
+			}
+		]
+	},
+	"Iron Staff": {
+		"tags": ["Melee", "Exalted", "Staff"]
+	},
+	"Garuda's Talons": {
+		"tags": ["Melee", "Claws"]
+	},
+	"Regulators": {
+		"reload": 0
+	},
+	"Regulators Prime": {
+		"reload": 0
+	},
+	"Arquebex": {
+		"name": "Arquebex",
+		"tags": ["Arch-Gun"],
+		"traits": ["Entrati"],
+		"disposition": 0,
+		"polarities": "r",
+		"reload": 3,
+		"modes": [
+			{
+				"name": "Normal",
+				"damage": { "Impact": 10 },
+				"fireRate": 200,
+				"critChance": 0.5,
+				"critMul": 3,
+				"procChance": 0.5,
+				"accuracy": 16.7,
+				"trigger": "Auto"
+			},
+			{
+				"type": "area",
+				"name": "Radial Attack",
+				"damage": { "Heat": 3000, "Blast": 9000 },
+				"radius": 6,
+				"falloff": [0, 6, 0]
+			}
+		]
+	},
+	"Impossible": {
+		"name": "Impossible",
+		"tags": ["Melee", "Exalted", "Virtual"],
+		"traits": ["Tenno"],
+		"disposition": 0,
+		"stancePolarity": "o",
+		"modes": [
+			{
+				"damage": { "Puncture": 180, "Slash": 240, "Impact": 180 },
+				"fireRate": 600,
+				"critChance": 1,
+				"critMul": 3,
+				"procChance": 1
+			}
+		]
+	}
 }

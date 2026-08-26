@@ -396,6 +396,25 @@ Vicious Approach`.split("\n")
             console.error("i18n zh-Hans.json", e);
           }
 
+          // i18n weaponmode.json：武器模式翻译表
+          // 英文名直接取自武器数据里的原始 mode 名；中文来自 patch 映射（按 lodash camelCase key 匹配），
+          // 缺失回退英文原名。应用侧语言文件据此合并（weaponmode 全部 key 由此导出）。
+          {
+            const wmPatch = JSON.parse(await fs.readFile(PATCH_PREFIX + "weaponmode.json", "utf-8"));
+            const wm: Record<string, { en: string; cn: string }> = {};
+            const collectMode = (m: any) => {
+              if (!m) return;
+              const raw = m.name || m.type || "";
+              const key = _.camelCase(m.name || m.type || "default");
+              if (!(key in wm)) wm[key] = { en: raw || key, cn: wmPatch[key] || raw || key };
+            };
+            for (const w of result) {
+              (w.modes || []).forEach(collectMode);
+              (w.variants || []).forEach((v: any) => (v.modes || []).forEach(collectMode));
+            }
+            await fs.outputFile(TARGET_PREFIX + "weaponmode.json", await formatJSON(wm));
+          }
+
           return;
         }
         case "huiji-CYDict.json": {

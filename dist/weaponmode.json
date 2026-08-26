@@ -1,0 +1,343 @@
+{
+  "default": { "en": "default", "cn": "默认" },
+  "rocketImpact": { "en": "Rocket Impact", "cn": "火箭命中" },
+  "rocketExplosion": { "en": "Rocket Explosion", "cn": "火箭爆炸" },
+  "directHit": { "en": "Direct Hit", "cn": "直接命中" },
+  "detonation": { "en": "Detonation", "cn": "引爆" },
+  "altFire": { "en": "Alt-Fire", "cn": "次要开火" },
+  "altFireExplosion": { "en": "Alt-Fire Explosion", "cn": "次要开火爆炸" },
+  "semi": { "en": "Semi", "cn": "半自动" },
+  "radialAttack": { "en": "Radial Attack", "cn": "径向攻击" },
+  "spearThrow": { "en": "Spear Throw", "cn": "投掷长矛" },
+  "rocketDetonation": { "en": "Rocket Detonation", "cn": "火箭引爆" },
+  "fullySpooled": { "en": "Fully Spooled", "cn": "完全预热" },
+  "altFireContact": { "en": "Alt-Fire Contact", "cn": "次要开火接触" },
+  "altFireDamageOverTime": {
+    "en": "Alt-Fire Damage over Time",
+    "cn": "次要开火持续伤害"
+  },
+  "auto": { "en": "Auto", "cn": "全自动" },
+  "charge": { "en": "Charge", "cn": "蓄力" },
+  "chargedAoE": { "en": "Charged AoE", "cn": "蓄力范围伤害" },
+  "singleRocketImpact": { "en": "Single Rocket Impact", "cn": "单发火箭命中" },
+  "singleRocketExplosion": {
+    "en": "Single Rocket Explosion",
+    "cn": "单发火箭爆炸"
+  },
+  "incarnonForm": { "en": "Incarnon Form", "cn": "灵化形态" },
+  "heavyAttackGlaive": { "en": "Heavy Attack Glaive", "cn": "重击·战刃" },
+  "heavyAttackGlaiveAoE": {
+    "en": "Heavy Attack Glaive AoE",
+    "cn": "重击·战刃范围伤害"
+  },
+  "semiAutoMode": { "en": "Semi-Auto Mode", "cn": "半自动模式" },
+  "fullAutoMode": { "en": "Full Auto Mode", "cn": "全自动模式" },
+  "normal": { "en": "Normal", "cn": "普通" },
+  "baseUnchargedShot": { "en": "Base Uncharged Shot", "cn": "基础未蓄力射击" },
+  "baseChargedShot": { "en": "Base Charged Shot", "cn": "基础蓄力射击" },
+  "concentratedArrowShot": {
+    "en": "Concentrated Arrow Shot",
+    "cn": "聚能箭矢"
+  },
+  "concentratedArrowHeadshotExplosion": {
+    "en": "Concentrated Arrow Headshot Explosion",
+    "cn": "聚能箭矢爆头爆炸"
+  },
+  "firstHeavyAttackToxicSpines": {
+    "en": "First Heavy Attack - Toxic Spines",
+    "cn": "首次重击·剧毒尖刺"
+  },
+  "secondHeavyAttackToxicSpines": {
+    "en": "Second Heavy Attack - Toxic Spines",
+    "cn": "二次重击·剧毒尖刺"
+  },
+  "slugImpact": { "en": "Slug Impact", "cn": "独头弹命中" },
+  "glassExplosion": { "en": "Glass Explosion", "cn": "玻璃爆炸" },
+  "incarnonFormRadialAttack": {
+    "en": "Incarnon Form Radial Attack",
+    "cn": "灵化形态径向攻击"
+  },
+  "turretExpiry": { "en": "Turret Expiry", "cn": "炮台消散" },
+  "burstShot": { "en": "Burst Shot", "cn": "点射" },
+  "normalShot": { "en": "Normal Shot", "cn": "普通射击" },
+  "held": { "en": "Held", "cn": "按住" },
+  "secondaryFire": { "en": "Secondary Fire", "cn": "次要开火" },
+  "secondaryFireAoE": { "en": "Secondary Fire AoE", "cn": "次要开火范围伤害" },
+  "stormpathSlideAttack": {
+    "en": "Stormpath Slide Attack",
+    "cn": "风暴之路滑铲攻击"
+  },
+  "incarnonFormAoE": { "en": "Incarnon Form AoE", "cn": "灵化形态范围伤害" },
+  "burst": { "en": "Burst", "cn": "点射" },
+  "beacon": { "en": "Beacon", "cn": "信标" },
+  "midFlightDetonation": { "en": "Mid-Flight Detonation", "cn": "空中引爆" },
+  "embeddedDetonation": { "en": "Embedded Detonation", "cn": "嵌入引爆" },
+  "primary": { "en": "Primary", "cn": "主模式" },
+  "partialReloadImpact": {
+    "en": "Partial Reload Impact",
+    "cn": "部分换弹命中"
+  },
+  "partialReloadExplosion": {
+    "en": "Partial Reload Explosion",
+    "cn": "部分换弹爆炸"
+  },
+  "reloadFromEmptyImpact": {
+    "en": "Reload From Empty Impact",
+    "cn": "空仓换弹命中"
+  },
+  "reloadFromEmptyExplosion": {
+    "en": "Reload From Empty Explosion",
+    "cn": "空仓换弹爆炸"
+  },
+  "corrosiveWave": { "en": "Corrosive Wave", "cn": "腐蚀波" },
+  "corrosivePool": { "en": "Corrosive Pool", "cn": "腐蚀池" },
+  "altFireGlaive": { "en": "Alt-Fire Glaive", "cn": "次要开火·战刃" },
+  "glaiveRadialAttack": { "en": "Glaive Radial Attack", "cn": "战刃径向攻击" },
+  "throw": { "en": "Throw", "cn": "投掷" },
+  "throwBounceExplosion": {
+    "en": "Throw Bounce Explosion",
+    "cn": "投掷弹跳爆炸"
+  },
+  "throwRecallExplosion": {
+    "en": "Throw Recall Explosion",
+    "cn": "投掷召回爆炸"
+  },
+  "chargedThrow": { "en": "Charged Throw", "cn": "蓄力投掷" },
+  "chargedThrowBounceExplosion": {
+    "en": "Charged Throw Bounce Explosion",
+    "cn": "蓄力投掷弹跳爆炸"
+  },
+  "chargedThrowRecallExplosion": {
+    "en": "Charged Throw Recall Explosion",
+    "cn": "蓄力投掷召回爆炸"
+  },
+  "unchargedHorizontalVerticalShot": {
+    "en": "Uncharged Horizontal/Vertical Shot",
+    "cn": "未蓄力横/纵射击"
+  },
+  "chargedHorizontalVerticalShot": {
+    "en": "Charged Horizontal/Vertical Shot",
+    "cn": "蓄力横/纵射击"
+  },
+  "quickShot": { "en": "Quick Shot", "cn": "快速射击" },
+  "perfectShot": { "en": "Perfect Shot", "cn": "完美射击" },
+  "airBurstProjectile": { "en": "Air Burst Projectile", "cn": "空中爆破弹" },
+  "airBurstExplosion": { "en": "Air Burst Explosion", "cn": "空中爆破爆炸" },
+  "grenadeImpact": { "en": "Grenade Impact", "cn": "手雷命中" },
+  "chargedProjectile": { "en": "Charged Projectile", "cn": "蓄力弹" },
+  "projectileImpact": { "en": "Projectile Impact", "cn": "弹体命中" },
+  "projectileExplosion": { "en": "Projectile Explosion", "cn": "弹体爆炸" },
+  "burstMode": { "en": "Burst Mode", "cn": "点射模式" },
+  "firstAttack": { "en": "First Attack", "cn": "第一段攻击" },
+  "secondAttack": { "en": "Second Attack", "cn": "第二段攻击" },
+  "thirdAttack": { "en": "Third Attack", "cn": "第三段攻击" },
+  "incarnonFormChargedShot": {
+    "en": "Incarnon Form Charged Shot",
+    "cn": "灵化形态蓄力射击"
+  },
+  "unchargedDirectHit": {
+    "en": "Uncharged Direct Hit",
+    "cn": "未蓄力直接命中"
+  },
+  "unchargedAoE": { "en": "Uncharged AoE", "cn": "未蓄力范围伤害" },
+  "slug": { "en": "Slug", "cn": "独头弹" },
+  "chargedRadialAttack": {
+    "en": "Charged Radial Attack",
+    "cn": "蓄力径向攻击"
+  },
+  "attractionField": { "en": "Attraction Field", "cn": "引力场" },
+  "areaOfEffect": { "en": "Area of Effect", "cn": "范围伤害" },
+  "alternateFire": { "en": "Alternate Fire", "cn": "交替开火" },
+  "explosion": { "en": "Explosion", "cn": "爆炸" },
+  "normalRadialAttack": { "en": "Normal Radial Attack", "cn": "普通径向攻击" },
+  "activeAttack": { "en": "Active Attack", "cn": "主动攻击" },
+  "activeRadialAttack": { "en": "Active Radial Attack", "cn": "主动径向攻击" },
+  "harpoon": { "en": "Harpoon", "cn": "鱼叉" },
+  "semiAuto": { "en": "Semi-Auto", "cn": "半自动" },
+  "poisonQuill": { "en": "Poison Quill", "cn": "剧毒翎羽" },
+  "fireQuill": { "en": "Fire Quill", "cn": "火焰翎羽" },
+  "electricQuill": { "en": "Electric Quill", "cn": "电击翎羽" },
+  "iceQuill": { "en": "Ice Quill", "cn": "寒冰翎羽" },
+  "spearThrowImpact": { "en": "Spear Throw Impact", "cn": "投掷长矛命中" },
+  "spearThrowExplosion": {
+    "en": "Spear Throw Explosion",
+    "cn": "投掷长矛爆炸"
+  },
+  "singlePellet": { "en": "Single Pellet", "cn": "单粒弹丸" },
+  "unzoomed": { "en": "Unzoomed", "cn": "未缩放" },
+  "2XZoom": { "en": "2x Zoom", "cn": "2倍瞄准" },
+  "35XZoomMode": { "en": "3.5x Zoom Mode", "cn": "3.5倍瞄准模式" },
+  "35XZoomRadialAttack": {
+    "en": "3.5x Zoom Radial Attack",
+    "cn": "3.5倍瞄准径向攻击"
+  },
+  "clusterBombs": { "en": "Cluster Bombs", "cn": "集束炸弹" },
+  "clusterBombExplosion": {
+    "en": "Cluster Bomb Explosion",
+    "cn": "集束炸弹爆炸"
+  },
+  "clusterBombContact": { "en": "Cluster Bomb Contact", "cn": "集束炸弹接触" },
+  "autoRadialAttack": { "en": "Auto Radial Attack", "cn": "全自动径向攻击" },
+  "partiallyChargedShot": {
+    "en": "Partially Charged Shot",
+    "cn": "部分蓄力射击"
+  },
+  "altFireProjectileImpact": {
+    "en": "Alt-Fire Projectile Impact",
+    "cn": "次要开火弹体命中"
+  },
+  "initialBlast": { "en": "Initial Blast", "cn": "初始爆炸" },
+  "bubbleCollapse": { "en": "Bubble Collapse", "cn": "气泡坍缩" },
+  "horizontalSpread": { "en": "Horizontal Spread", "cn": "水平散布" },
+  "chargedShotLaser": { "en": "Charged Shot Laser", "cn": "蓄力射击激光" },
+  "chargedShotExplosion": {
+    "en": "Charged Shot Explosion",
+    "cn": "蓄力射击爆炸"
+  },
+  "autoBurst": { "en": "Auto-Burst", "cn": "自动点射" },
+  "autoBurstExplosion": { "en": "Auto Burst Explosion", "cn": "自动点射爆炸" },
+  "toxinCloud": { "en": "Toxin Cloud", "cn": "毒素云" },
+  "infestedOrb": { "en": "Infested Orb", "cn": "感染者球体" },
+  "orbExplosion": { "en": "Orb Explosion", "cn": "球体爆炸" },
+  "fireballs": { "en": "Fireballs", "cn": "火球" },
+  "cryoGrenade": { "en": "Cryo Grenade", "cn": "冰冻手雷" },
+  "incarnonModeChargeAttack": {
+    "en": "Incarnon Mode Charge Attack",
+    "cn": "灵化模式蓄力攻击"
+  },
+  "incarnonModeChargeRadialAttack": {
+    "en": "Incarnon Mode Charge Radial Attack",
+    "cn": "灵化模式蓄力径向攻击"
+  },
+  "chargedShotAoE": { "en": "Charged Shot AoE", "cn": "蓄力射击范围伤害" },
+  "quickShotAoE": { "en": "Quick Shot AoE", "cn": "快速射击范围伤害" },
+  "hoverAttack": { "en": "Hover Attack", "cn": "悬停攻击" },
+  "infestedHarpoon": { "en": "Infested Harpoon", "cn": "感染者鱼叉" },
+  "infestedHarpoonContact": {
+    "en": "Infested Harpoon Contact",
+    "cn": "感染者鱼叉接触"
+  },
+  "mercyFinisher": { "en": "Mercy Finisher", "cn": "怜悯处决" },
+  "grenadeDetonation": { "en": "Grenade Detonation", "cn": "手雷引爆" },
+  "beam": { "en": "Beam", "cn": "光束" },
+  "plasmaBombImpact": { "en": "Plasma Bomb Impact", "cn": "等离子炸弹命中" },
+  "plasmaBombExplosion": {
+    "en": "Plasma Bomb Explosion",
+    "cn": "等离子炸弹爆炸"
+  },
+  "clusterBombsImpact": { "en": "Cluster Bombs Impact", "cn": "集束炸弹命中" },
+  "clusterBombsExplosion": {
+    "en": "Cluster Bombs Explosion",
+    "cn": "集束炸弹爆炸"
+  },
+  "sporeImpact": { "en": "Spore Impact", "cn": "孢子命中" },
+  "poisonCloud": { "en": "Poison Cloud", "cn": "毒云" },
+  "appendages": { "en": "Appendages", "cn": "附肢攻击" },
+  "cubeDirectHit": { "en": "Cube (direct hit)", "cn": "立方体（直接命中）" },
+  "cubeExplosion": { "en": "Cube Explosion", "cn": "立方体爆炸" },
+  "cubeShotByPlayer": {
+    "en": "Cube (shot by player)",
+    "cn": "立方体（玩家射击）"
+  },
+  "burstFire": { "en": "Burst-Fire", "cn": "点射" },
+  "fullAuto": { "en": "Full-Auto", "cn": "全自动" },
+  "burstFireWhileAiming": {
+    "en": "Burst-Fire While Aiming",
+    "cn": "瞄准时点射"
+  },
+  "firstHeavyAttackEtherealDaggers": {
+    "en": "First Heavy Attack - Ethereal Daggers",
+    "cn": "首次重击·以太匕首"
+  },
+  "secondHeavyAttackEtherealDaggers": {
+    "en": "Second Heavy Attack - Ethereal Daggers",
+    "cn": "二次重击·以太匕首"
+  },
+  "rangedAttack": { "en": "Ranged Attack", "cn": "远程攻击" },
+  "spearExplosion": { "en": "Spear Explosion", "cn": "长矛爆炸" },
+  "primaryFire": { "en": "Primary-Fire", "cn": "主开火" },
+  "lockOnMode": { "en": "Lock-On Mode", "cn": "锁定模式" },
+  "lockOnRadialAttack": { "en": "Lock-On Radial Attack", "cn": "锁定径向攻击" },
+  "tap": { "en": "Tap", "cn": "点击" },
+  "orbLaunch": { "en": "Orb Launch", "cn": "球体发射" },
+  "orbMergingDamage": { "en": "Orb Merging Damage", "cn": "球体合并伤害" },
+  "singularity": { "en": "Singularity", "cn": "奇点" },
+  "25XZoom": { "en": "2.5x Zoom", "cn": "2.5倍瞄准" },
+  "6XZoom": { "en": "6x Zoom", "cn": "6倍瞄准" },
+  "bombletImpact": { "en": "Bomblet Impact", "cn": "小炸弹命中" },
+  "bombletExplosion": { "en": "Bomblet Explosion", "cn": "小炸弹爆炸" },
+  "27XZoom": { "en": "2.7x Zoom", "cn": "2.7倍瞄准" },
+  "aoE": { "en": "AoE", "cn": "范围伤害" },
+  "altFireAoE": { "en": "Alt-Fire AoE", "cn": "次要开火范围伤害" },
+  "unchargedProjectile": { "en": "Uncharged Projectile", "cn": "未蓄力弹" },
+  "unchargedExplosion": { "en": "Uncharged Explosion", "cn": "未蓄力爆炸" },
+  "fullyChargedProjectile": {
+    "en": "Fully Charged Projectile",
+    "cn": "完全蓄力弹"
+  },
+  "fullyChargedExplosion": {
+    "en": "Fully Charged Explosion",
+    "cn": "完全蓄力爆炸"
+  },
+  "blobImpact": { "en": "Blob Impact", "cn": "团块命中" },
+  "blobExplosion": { "en": "Blob Explosion", "cn": "团块爆炸" },
+  "soulSwarmProjectile": { "en": "Soul Swarm Projectile", "cn": "灵魂蜂群弹" },
+  "energyDisk": { "en": "Energy Disk", "cn": "能量圆盘" },
+  "normalShockwave": { "en": "Normal Shockwave", "cn": "普通震波" },
+  "heavyShockwave": { "en": "Heavy Shockwave", "cn": "强力震波" },
+  "grenadeAoE": { "en": "Grenade AoE", "cn": "手雷范围伤害" },
+  "chargedAttack": { "en": "Charged Attack", "cn": "蓄力攻击" },
+  "quickShotExplosion": { "en": "Quick Shot Explosion", "cn": "快速射击爆炸" },
+  "grenadeExplosion": { "en": "Grenade Explosion", "cn": "手雷爆炸" },
+  "autoAoE": { "en": "Auto AoE", "cn": "全自动范围伤害" },
+  "grenadeBounceAoE": { "en": "Grenade Bounce AoE", "cn": "手雷弹跳范围伤害" },
+  "corrosiveDoT": { "en": "Corrosive DoT", "cn": "腐蚀持续伤害" },
+  "3XZoom": { "en": "3x Zoom", "cn": "3倍瞄准" },
+  "45XZoom": { "en": "4.5x Zoom", "cn": "4.5倍瞄准" },
+  "35XZoom": { "en": "3.5x Zoom", "cn": "3.5倍瞄准" },
+  "energyWave": { "en": "Energy Wave", "cn": "能量波" },
+  "energyWaveExplosion": { "en": "Energy Wave Explosion", "cn": "能量波爆炸" },
+  "tendril": { "en": "Tendril", "cn": "触须" },
+  "impact": { "en": "Impact", "cn": "命中" },
+  "4XZoom": { "en": "4x Zoom", "cn": "4倍瞄准" },
+  "8XZoom": { "en": "8x Zoom", "cn": "8倍瞄准" },
+  "dartImpact": { "en": "Dart Impact", "cn": "箭矢命中" },
+  "gasCloud": { "en": "Gas Cloud", "cn": "毒气云" },
+  "cannonModeProjectile": {
+    "en": "Cannon Mode Projectile",
+    "cn": "加农炮模式弹"
+  },
+  "cannonModeExplosion": {
+    "en": "Cannon Mode Explosion",
+    "cn": "加农炮模式爆炸"
+  },
+  "cannonModeClusterBombs": {
+    "en": "Cannon Mode Cluster Bombs",
+    "cn": "加农炮模式集束炸弹"
+  },
+  "barrageMode": { "en": "Barrage Mode", "cn": "弹幕模式" },
+  "cannonModeClusterBombContact": {
+    "en": "Cannon Mode Cluster Bomb Contact",
+    "cn": "加农炮模式集束炸弹接触"
+  },
+  "cannonModeClusterBombExplosion": {
+    "en": "Cannon Mode Cluster Bomb Explosion",
+    "cn": "加农炮模式集束炸弹爆炸"
+  },
+  "attacksWhileDiscDeployed": {
+    "en": "Attacks While Disc Deployed",
+    "cn": "圆盘部署期间攻击"
+  },
+  "discImpact": { "en": "Disc Impact", "cn": "圆盘命中" },
+  "discExplosion": { "en": "Disc Explosion", "cn": "圆盘爆炸" },
+  "discAura": { "en": "Disc Aura", "cn": "圆盘光环" },
+  "autoMode": { "en": "Auto Mode", "cn": "全自动模式" },
+  "arrowImpact": { "en": "Arrow Impact", "cn": "箭矢命中" },
+  "arrowExplosion": { "en": "Arrow Explosion", "cn": "箭矢爆炸" },
+  "headshotExplosion": { "en": "Headshot Explosion", "cn": "爆头爆炸" },
+  "homingSporeContact": { "en": "Homing Spore Contact", "cn": "追踪孢子接触" },
+  "homingSporeExplosion": {
+    "en": "Homing Spore Explosion",
+    "cn": "追踪孢子爆炸"
+  }
+}
