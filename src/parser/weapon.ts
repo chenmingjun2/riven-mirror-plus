@@ -1,5 +1,5 @@
-import * as _ from "lodash";
-import * as chalk from "chalk";
+import _ from "lodash";
+import chalk from "chalk";
 import { WikiWeapons } from "@/wiki";
 import { DEWeapons } from "@/de";
 import { ProtoWeapon, WeaponMode, Zoom, Weapon } from "./weapon.i";
@@ -298,7 +298,7 @@ const toWeaponDE = (raw: DEWeapons.ExportWeapon) =>
         procChance: +raw.procChance.toFixed(3),
       } as WeaponMode,
     ],
-  } as Weapon);
+  }) as Weapon;
 
 const diffKeys = "mastery,disposition,fireRate,critChance,critMul,procChance".split(",");
 const diff = (name: string, a, b) => {

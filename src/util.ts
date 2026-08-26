@@ -1,5 +1,5 @@
-import * as prettier from "prettier";
-import * as _ from "lodash";
+import prettier from "prettier";
+import _ from "lodash";
 
 export const toLuaObject = (obj: any, padding = 0, tab = "    ", trailingComma = true) => {
   const pad = tab.repeat(padding),
@@ -13,11 +13,11 @@ export const toLuaObject = (obj: any, padding = 0, tab = "    ", trailingComma =
         const raw = isComplex
           ? obj.map(v => toLuaObject(v, padding + 1)).join(`,\n${pad}`)
           : // 简单对象长数组使用每10个换一行
-          _.chunk(obj, 10)
-            .map(sub => {
-              return sub.map(v => toLuaObject(v, padding + 1)).join(`, `);
-            })
-            .join(`,\n${pad}`);
+            _.chunk(obj, 10)
+              .map(sub => {
+                return sub.map(v => toLuaObject(v, padding + 1)).join(`, `);
+              })
+              .join(`,\n${pad}`);
         return `{\n${pad}${raw}${trailingComma ? "," : ""}\n${padn1}}`;
       } else {
         // single-line array
@@ -27,7 +27,7 @@ export const toLuaObject = (obj: any, padding = 0, tab = "    ", trailingComma =
     } else {
       const arr = _.filter(obj, v => v !== null);
       const isComplex = arr.length > 2 || arr.some(v => typeof v === "object");
-      const content = _.map(obj, (v, k) => {
+      const content = _.map(obj as any, (v: any, k: string) => {
         if (v === null) return null;
         if (k.match(/^\w[\d\w]*$/)) return `${k} = ${toLuaObject(v, padding + 1)}`;
         else return `["${k}"] = ${toLuaObject(v)}`;
@@ -44,7 +44,11 @@ export const toLuaObject = (obj: any, padding = 0, tab = "    ", trailingComma =
   return JSON.stringify(obj);
 };
 
-export const convertObjectToLua = (arr: { name: string }[] | { [x: string]: any }, name: string, dataname = (name.endsWith("ies") ? name.substr(0, name.length - 3) + "y" : name.endsWith("s") ? name.substr(0, name.length - 1) : name) + "Data") => {
+export const convertObjectToLua = (
+  arr: { name: string }[] | { [x: string]: any },
+  name: string,
+  dataname = (name.endsWith("ies") ? name.substr(0, name.length - 3) + "y" : name.endsWith("s") ? name.substr(0, name.length - 1) : name) + "Data"
+) => {
   const list = Array.isArray(arr) ? arr.map(c => `["${c.name}"] = ${toLuaObject(c, 2)}`) : _.map(arr, (v, k) => `["${k}"] = ${toLuaObject(v, 2)}`);
   const tmpl = `-- DATA
 
@@ -58,7 +62,11 @@ return ${dataname}`;
 };
 
 // MAP+索引形式
-export const convertObjectToLuaV2 = (arr: { name: string }[], name: string, dataname = (name.endsWith("ies") ? name.substr(0, name.length - 3) + "y" : name.endsWith("s") ? name.substr(0, name.length - 1) : name) + "Data") => {
+export const convertObjectToLuaV2 = (
+  arr: { name: string }[],
+  name: string,
+  dataname = (name.endsWith("ies") ? name.substr(0, name.length - 3) + "y" : name.endsWith("s") ? name.substr(0, name.length - 1) : name) + "Data"
+) => {
   const index = arr.map(c => `${toLuaObject(c.name, 3)}`);
   const list = arr.map(c => `["${c.name}"] = ${toLuaObject(c, 3)}`);
   const tmpl = `-- AUTOMATIC GENERATED, DO NOT EDIT
@@ -136,8 +144,8 @@ export const forEachLimit = <T>(itor: T[], limit = 5, func: (t: T) => Promise<vo
   });
 };
 
-import { promisify } from "util";
-export const imgSizeOf: (file: string) => Promise<{ width: number; height: number }> = promisify(require("image-size"));
+const imageSizeFromFile = require("image-size/fromFile").imageSizeFromFile as (file: string) => Promise<{ width: number; height: number }>;
+export const imgSizeOf: (file: string) => Promise<{ width: number; height: number }> = imageSizeFromFile;
 
 export const removeNull = (obj: any) => {
   if (typeof obj === "object") {

@@ -1,8 +1,8 @@
 import axios, { AxiosInstance } from "axios";
-import * as querystring from "querystring";
-import * as FormData from "form-data";
-import * as fs from "fs-extra";
-import * as path from "path";
+import querystring from "querystring";
+import FormData from "form-data";
+import fs from "fs-extra";
+import path from "path";
 
 interface AskResult {
   printouts: string[];

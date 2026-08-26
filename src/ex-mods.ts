@@ -1,7 +1,7 @@
-import * as chalk from "chalk";
+import chalk from "chalk";
 import { TMP_PREFIX, TARGET_PREFIX, PROTO_PREFIX, PATCH_PREFIX } from "./var";
-import * as _ from "lodash";
-import * as fs from "fs-extra";
+import _ from "lodash";
+import fs from "fs-extra";
 import { convertObjectToLua } from "./util";
 
 const pvps = `Afterburn

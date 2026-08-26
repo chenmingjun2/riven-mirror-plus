@@ -1,13 +1,13 @@
-import * as fs from "fs-extra";
+import fs from "fs-extra";
 import { TMP_PREFIX, TARGET_PREFIX, PROTO_PREFIX, PATCH_PREFIX } from "./var";
 import { convertMods } from "./parser/mod";
 import { LuaFileConverter } from "./lib/lua2json";
 import { convertWeapons, MainTag, TYPES } from "./parser/weapon";
-import * as prettier from "prettier";
-import * as protobuf from "protobufjs";
+import prettier from "prettier";
+import protobuf from "protobufjs";
 import { convertCN } from "./parser/cn";
-import * as _ from "lodash";
-import * as chalk from "chalk";
+import _ from "lodash";
+import chalk from "chalk";
 
 const formatJSON = (src: any) => {
   return prettier.format(typeof src === "string" ? src : JSON.stringify(src), { parser: "json" });
@@ -22,19 +22,33 @@ const convertLuaToJSON = async () => {
       fl
         .filter(f => f.endsWith(".lua"))
         .map(async fn => {
-          const src = await fs.readFile(TMP_PREFIX + fn, "utf-8");
-          const result = lc.toJSON(src);
-          console.log("converted lua format to json: ", fn);
-          await fs.outputFile(TMP_PREFIX + fn.replace(".lua", ".json"), formatJSON(result));
+          try {
+            const src = await fs.readFile(TMP_PREFIX + fn, "utf-8");
+            if (!src.trim()) {
+              // fetch 未抓到该目标时的空占位符，跳过即可（不产出 json）
+              console.log(chalk.yellow("[build] skip empty"), fn);
+              return;
+            }
+            const result = lc.toJSON(src);
+            console.log("converted lua format to json: ", fn);
+            await fs.outputFile(TMP_PREFIX + fn.replace(".lua", ".json"), await formatJSON(result));
+          } catch (e) {
+            // 单个文件转换失败不影响其它文件
+            console.log(chalk.yellow("[build] convert failed"), fn, (e as Error).message);
+          }
         })
     );
   } catch (e) {
-    console.log("no download data, please run `yarn fetch`");
+    console.log(chalk.yellow("[build]"), "no download data, please run `bun run fetch`");
   }
 };
 
 // 修复DE API导出的\n被转义以及迷之字符的问题
 const fixDEJSONError = async () => {
+  if (!fs.existsSync(TMP_PREFIX)) {
+    console.log(chalk.yellow("[build]"), "no download data, skip STEP2");
+    return;
+  }
   const fl = await fs.readdir(TMP_PREFIX);
   return await Promise.all(
     fl
@@ -49,12 +63,15 @@ const fixDEJSONError = async () => {
 const mergeRivenPatch = (str: string, table: [string, number, number][]) => {
   const lines = str.split(/\r?\n/);
   const reg = /(.+): (\d+(?:\.\d+)?)->(\d+(?:\.\d+)?)/;
-  const rivenMap = lines.reduce((r, v) => {
-    if (!v || v.startsWith("#")) return r;
-    const [m, name, old, newv] = v.match(reg);
-    r[name] = [+old, +newv];
-    return r;
-  }, {} as { [key: string]: [number, number] });
+  const rivenMap = lines.reduce(
+    (r, v) => {
+      if (!v || v.startsWith("#")) return r;
+      const [m, name, old, newv] = v.match(reg);
+      r[name] = [+old, +newv];
+      return r;
+    },
+    {} as { [key: string]: [number, number] }
+  );
   return table
     .map(([name, typ, val]) => {
       const imp = rivenMap[name];
@@ -109,8 +126,15 @@ export function debase62(src: string): number {
 
 // 转换格式
 const customJSONFormat = async () => {
+  if (!fs.existsSync(TMP_PREFIX)) {
+    console.log(chalk.yellow("[build]"), "no download data, skip STEP3");
+    return;
+  }
   // TODO
   const fl = await fs.readdir(TMP_PREFIX);
+
+  // 武器重生成：以「任一武器文件存在」为触发，避免分发器 wikia-Weapons.lua 没抓到时漏生成
+  let weaponsHandled = false;
 
   return await Promise.all(
     fl.map(async fn => {
@@ -119,8 +143,8 @@ const customJSONFormat = async () => {
           const rawmods = JSON.parse(await fs.readFile(TMP_PREFIX + fn, "utf-8"));
           const rawwfs = JSON.parse(await fs.readFile(TMP_PREFIX + "de-Warframes.json", "utf-8"));
           const [result, props] = convertMods(rawmods, rawwfs);
-          await fs.outputFile(TARGET_PREFIX + "mods.json", formatJSON(result));
-          await fs.outputFile(TMP_PREFIX + "collectedProps.json", formatJSON(props));
+          await fs.outputFile(TARGET_PREFIX + "mods.json", await formatJSON(result));
+          await fs.outputFile(TMP_PREFIX + "collectedProps.json", await formatJSON(props));
           const allmods = (await import("../../src/warframe/codex/mod.data")).default;
           const names = new Set(allmods.map(v => v[1]));
 
@@ -311,8 +335,30 @@ Vicious Approach`.split("\n")
           await fs.outputFile(TMP_PREFIX + "missMods.json", JSON.stringify(missMods));
           return;
         }
-        case "wikia-Weapons.json": {
-          const wikiWeapons = JSON.parse((await fs.readFile(TMP_PREFIX + "wikia-Weapons.json", "utf-8")).replace(/\bInfinity\b/g, "9999"));
+        case "wikia-Weapons.json":
+        case "wikia-Weapons-primary.json":
+        case "wikia-Weapons-secondary.json":
+        case "wikia-Weapons-melee.json":
+        case "wikia-Weapons-archwing.json":
+        case "wikia-Weapons-companion.json":
+        case "wikia-Weapons-railjack.json":
+        case "wikia-Weapons-modular.json":
+        case "wikia-Weapons-misc.json": {
+          if (weaponsHandled) return;
+          weaponsHandled = true;
+          // Module:Weapons/data 是分发器，raw 直下拿不到数据；
+          // 真实数据在 wikia-Weapons-<slot>.json 分区里（fetch.ts 按分区拉取）。
+          // 有分区文件时合并它们，否则回退旧版整表（早期 scribunto 输出）。
+          const partitionFiles = fl.filter(f => f.startsWith("wikia-Weapons-") && f.endsWith(".json") && f !== "wikia-Weapons.json");
+          let wikiWeapons: any;
+          if (partitionFiles.length) {
+            wikiWeapons = Object.assign(
+              {},
+              ...(await Promise.all(partitionFiles.map(async f => JSON.parse((await fs.readFile(TMP_PREFIX + f, "utf-8")).replace(/\bInfinity\b/g, "9999")))))
+            );
+          } else {
+            wikiWeapons = JSON.parse((await fs.readFile(TMP_PREFIX + "wikia-Weapons.json", "utf-8")).replace(/\bInfinity\b/g, "9999"));
+          }
           const patch = JSON.parse(await fs.readFile(PATCH_PREFIX + "weapons.json", "utf-8"));
           const patchWiki = JSON.parse(await fs.readFile(PATCH_PREFIX + "weapons.wiki.json", "utf-8"));
           const patchRiven = await fs.readFile(PATCH_PREFIX + "riven-disposition-updates.txt", "utf-8");
@@ -331,16 +377,21 @@ Vicious Approach`.split("\n")
               });
             return v;
           });
-          await fs.outputFile(TARGET_PREFIX + "weapons.unpatch.json", formatJSON(unpatch));
-          await fs.outputFile(TARGET_PREFIX + "weapons.json", formatJSON(result));
-          await fs.outputFile(TARGET_PREFIX + "disposition.json", formatJSON(riven));
+          await fs.outputFile(TARGET_PREFIX + "weapons.unpatch.json", await formatJSON(unpatch));
+          await fs.outputFile(TARGET_PREFIX + "weapons.json", await formatJSON(result));
+          await fs.outputFile(TARGET_PREFIX + "disposition.json", await formatJSON(riven));
 
-          // i18n zh-Hans.json
+          // i18n zh-Hans.json（huiji-UserDict.json 可能是 fetch 失败留下的空占位符，跳过即可）
           try {
-            const cn = JSON.parse(await fs.readFile(TMP_PREFIX + "huiji-UserDict.json", "utf-8"));
-            const oldcn = JSON.parse(await fs.readFile("../src/i18n/lang/zh-Hans.json", "utf-8"));
-            const cnNames = riven.reduce((r, [name]) => ({ ...r, [_.camelCase(name)]: cn.Text[name] }), {});
-            await fs.outputFile(TARGET_PREFIX + "zh-Hans.json", formatJSON(_.merge(oldcn.messages, cnNames)));
+            const huijiRaw = await fs.readFile(TMP_PREFIX + "huiji-UserDict.json", "utf-8");
+            if (!huijiRaw.trim()) {
+              console.log(chalk.yellow("[build]"), "skip zh-Hans.json (huiji-UserDict.json is empty placeholder)");
+            } else {
+              const cn = JSON.parse(huijiRaw);
+              const oldcn = JSON.parse(await fs.readFile("../src/i18n/lang/zh-Hans.json", "utf-8"));
+              const cnNames = riven.reduce((r, [name]) => ({ ...r, [_.camelCase(name)]: cn.Text[name] }), {});
+              await fs.outputFile(TARGET_PREFIX + "zh-Hans.json", await formatJSON(_.merge(oldcn.messages, cnNames)));
+            }
           } catch (e) {
             console.error("i18n zh-Hans.json", e);
           }
@@ -348,10 +399,20 @@ Vicious Approach`.split("\n")
           return;
         }
         case "huiji-CYDict.json": {
-          const cn = JSON.parse(await fs.readFile(TMP_PREFIX + "huiji-UserDict.json", "utf-8"));
-          const cy = JSON.parse(await fs.readFile(TMP_PREFIX + "huiji-CYDict.json", "utf-8"));
-          const result = convertCN(cn, cy);
-          await fs.outputFile(TARGET_PREFIX + "zh-CY.json", formatJSON(result));
+          try {
+            const cnRaw = await fs.readFile(TMP_PREFIX + "huiji-UserDict.json", "utf-8");
+            const cyRaw = await fs.readFile(TMP_PREFIX + "huiji-CYDict.json", "utf-8");
+            if (!cnRaw.trim() || !cyRaw.trim()) {
+              console.log(chalk.yellow("[build]"), "skip zh-CY.json (placeholder file)");
+              return;
+            }
+            const cn = JSON.parse(cnRaw);
+            const cy = JSON.parse(cyRaw);
+            const result = convertCN(cn, cy);
+            await fs.outputFile(TARGET_PREFIX + "zh-CY.json", await formatJSON(result));
+          } catch (e) {
+            console.error("i18n zh-CY.json", e);
+          }
           return;
         }
       }
@@ -372,7 +433,7 @@ const formatTS = async () => {
         const source = await fs.readFile(target, "utf-8");
         const pre = "export default ";
         const tsTarget = TARGET_PREFIX + file.replace(".json", ".ts");
-        const tsFormated = prettier.format(pre + source, { parser: "babel" });
+        const tsFormated = await prettier.format(pre + source, { parser: "babel" });
         await fs.outputFile(tsTarget, tsFormated);
       }
     });
@@ -392,7 +453,7 @@ const convertProtoBuff = async () => {
     const message = Weapons.create({ weapons: payload });
     const buffer = Weapons.encode(message).finish();
     await fs.outputFile(TARGET_PREFIX + "weapons.min.json", JSON.stringify(Weapons.toObject(message).weapons));
-    await fs.outputFile(TARGET_PREFIX + "weapons.json", formatJSON(Weapons.toObject(message).weapons));
+    await fs.outputFile(TARGET_PREFIX + "weapons.json", await formatJSON(Weapons.toObject(message).weapons));
     await fs.writeFile(TARGET_PREFIX + "weapons.data", buffer);
   });
 };

@@ -1,5 +1,5 @@
-import * as fs from "fs-extra";
-import * as _ from "lodash";
+import fs from "fs-extra";
+import _ from "lodash";
 import { TMP_PREFIX } from "../var";
 import { propMap, extPropMap, extRexProp } from "./mod.props";
 
@@ -66,7 +66,7 @@ const parseDescription = (desc: string[]) => {
         return [dd];
       })
       .filter(Boolean)
-      .map(([key, value]) => ({ key, value } as ModProp))
+      .map(([key, value]) => ({ key, value }) as ModProp)
   );
 };
 

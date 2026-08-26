@@ -1,5 +1,5 @@
-import * as fs from "fs-extra";
-import * as _ from "lodash";
+import fs from "fs-extra";
+import _ from "lodash";
 import { TMP_PREFIX } from "../var";
 
 interface CNDict {

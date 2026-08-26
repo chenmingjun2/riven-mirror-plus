@@ -1,9 +1,9 @@
-import * as fs from "fs-extra";
+import fs from "fs-extra";
 const {
   lua: { lua_setglobal, lua_pushliteral },
   lauxlib: { luaL_dostring, luaL_newstate, luaL_requiref },
   lualib: { luaL_openlibs },
-  to_luastring
+  to_luastring,
 } = require("fengari");
 
 const { luaopen_js, tojs } = require("fengari-interop");

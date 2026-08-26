@@ -1,4 +1,4 @@
-import * as _ from "lodash";
+import _ from "lodash";
 import { WarframeData } from "./warframe.i";
 import { purge } from "@/util";
 
@@ -44,15 +44,12 @@ export const convertWarframe = (deWarframes: DEWarframe, wikiWarframes: WikiWarf
         rst.variants = [translateWIKIWarframe(wikiWarframes.Warframes[v.Name + " (Atmosphere)"], true)];
       }
       return purge(rst);
-    }).reduce(
-      (rst, warframe) => {
-        if (!warframe) return rst;
-        if (warframe.tags.includes("Gear")) return rst;
-        rst[warframe.id] = { ...warframe };
-        return rst;
-      },
-      {} as Dict<WarframeData>
-    ),
+    }).reduce((rst, warframe) => {
+      if (!warframe) return rst;
+      if (warframe.tags.includes("Gear")) return rst;
+      rst[warframe.id] = { ...warframe };
+      return rst;
+    }, {} as Dict<WarframeData>),
     patch
   );
   const warframeNames = Object.keys(warframeMapWIKI).sort();
