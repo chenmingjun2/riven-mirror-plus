@@ -203,6 +203,10 @@ export const CommonPropertyDataBase: { [key: string]: CommonProperty } = [
   // abs-extra 绝对加法
   { id: "erd", dmg: true }, // 辐射伤害
   { id: "ecd", dmg: true }, // 腐蚀伤害
+  { id: "emg", dmg: true }, // 磁力伤害
+  { id: "evr", dmg: true }, // 病毒伤害
+  { id: "egs", dmg: true }, // 毒气伤害
+  { id: "ebl", dmg: true }, // 爆炸伤害
   { id: "eed", dmg: true }, // 电击伤害
   { id: "efd", dmg: true }, // 火焰伤害
   { id: "etd", dmg: true }, // 毒素伤害

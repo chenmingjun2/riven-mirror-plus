@@ -52,7 +52,7 @@ export class SearchEngine {
   engine: Fuse<SearchResult>;
 
   config = {
-    mod: false,
+    mod: true,
     weapon: true,
     wf: true,
     comp: true,
@@ -71,12 +71,15 @@ export class SearchEngine {
         WeaponDatabase.weapons.map(weapon => {
           const entity = {
             id: weapon.name,
-            name: i18n.t(weapon.id),
+            // 用 locName 兜底：新抓到的武器可能还没有 messages 词条，
+            // 直接 i18n.t(weapon.id) 会返回 "messages.xxx" 导致搜索/拼音失效
+            name: weapon.locName,
             type: "search.weapon",
             // decs:"",
             tags: weapon.tags.toArray().map(v => {
               tagSet.add(v);
-              return i18n.t(`tags.${camelCase(v)}`);
+              const key = `tags.${camelCase(v)}`;
+              return i18n.te(key) ? i18n.t(key) : v;
             }),
           } as SearchResult;
           // 中文优化

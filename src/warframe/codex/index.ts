@@ -43,3 +43,5 @@ export * from "./amp";
 export * from "./prop";
 export * from "./warframe";
 export * from "./warframe.i";
+export * from "./arcane";
+export * from "./incarnon";

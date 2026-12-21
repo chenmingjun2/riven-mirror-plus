@@ -87,7 +87,7 @@ export class MeleeModBuild extends ModBuild {
   }
   /** 每个状态额外伤害(异况量化) */
   get damagePerStatus() {
-    return this._damagePerStatus / 100;
+    return (this._damagePerStatus + this._incarnonConditionOverload) / 100;
   }
 
   // 额外参数
@@ -105,7 +105,7 @@ export class MeleeModBuild extends ModBuild {
     if ((this.weapon = weapon)) {
       this._mode = this.weapon.defaultMode;
       this.avaliableMods = NormalModDatabase.filter(
-        v => this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) && !v.props[0][0].startsWith("on")
+        v => this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) && !v.props[0]?.[0]?.startsWith("on")
       );
     }
     // 自动配卡优化
@@ -160,7 +160,7 @@ export class MeleeModBuild extends ModBuild {
 
   /** 范围 */
   get range() {
-    return this.weapon.meleeRange + this.rangeAdd;
+    return (this.weapon.meleeRange || 0) + this.rangeAdd + this._incarnonRangeAdd;
   }
 
   /** 原范围 */
@@ -211,7 +211,9 @@ export class MeleeModBuild extends ModBuild {
       0,
       this.critChanceLock != -1
         ? this.critChanceLock // Locked
-        : (this.mode.critChance * (this.critChanceMul + this.comboCritChance) + this.critChanceAdd) * this.finalCritChanceMul
+        : (Math.max(0, this.mode.critChance + this._incarnonBaseCritChanceAdd) * (this.critChanceMul + this.comboCritChance) + this.critChanceAdd) *
+            this.finalCritChanceMul +
+            this._incarnonCritChanceAfterMods
     );
   }
   /** 滑行暴击率 */
@@ -220,7 +222,10 @@ export class MeleeModBuild extends ModBuild {
       0,
       this.critChanceLock != -1
         ? this.critChanceLock // Locked
-        : (this.mode.critChance * (this.critChanceMul + this.slideCritChanceMul + this.comboCritChance) + this.critChanceAdd) * this.finalCritChanceMul
+        : (Math.max(0, this.mode.critChance + this._incarnonBaseCritChanceAdd) * (this.critChanceMul + this.slideCritChanceMul + this.comboCritChance) +
+            this.critChanceAdd) *
+            this.finalCritChanceMul +
+            this._incarnonCritChanceAfterMods
     );
   }
   /** 重击暴击率 */
@@ -229,7 +234,9 @@ export class MeleeModBuild extends ModBuild {
       0,
       this.critChanceLock != -1
         ? this.critChanceLock // Locked
-        : this.mode.critChance * ((this.critChanceMul - 1) * 2 + 1 + this.comboCritChance) + this.critChanceAdd
+        : (this.mode.critChance + this._incarnonBaseCritChanceAdd) * ((this.critChanceMul - 1) * 2 + 1 + this.comboCritChance) +
+            this.critChanceAdd +
+            this._incarnonCritChanceAfterMods
     );
   }
 
@@ -242,7 +249,7 @@ export class MeleeModBuild extends ModBuild {
 
   /** [overwrite] 真实触发几率 */
   get realProcChance() {
-    let s = this.oriRealProcChance * (this.procChanceMul + this.comboProcChance);
+    let s = this.oriRealProcChance * (this.procChanceMul + this.comboProcChance) + this._incarnonStatusAfterMods;
 
     if (this.procChanceAdd) {
       const nc = 1 - (1 - s) ** this.pellets + this.procChanceAdd;
@@ -463,6 +470,9 @@ export class MeleeModBuild extends ModBuild {
     switch (pName) {
       case "T":
         /* 攻击范围 range */ this._rangeAdd += pValue;
+        break;
+      case "ar":
+        /* 固定米数范围（新版合并元素/范围卡） */ this._rangeAdd += pValue;
         break;
       case "J":
         /* 攻击速度 attackSpeed */ this._fireRateMul += pValue;

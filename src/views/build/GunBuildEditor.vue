@@ -90,6 +90,10 @@
                   class="select-cpmode" :class="{active: build.compareMode === 2}" @click="changeMode(2)"></PropDiff>
             </div>
           </el-card>
+          <template v-if="currentTab">
+            <IncarnonPanel :weapon="weapon" :selection="currentTab.incarnon" @update:selection="incarnonChange" />
+            <ArcanePanel :weapon="weapon" :arcane="currentTab.arcane" :stacks="currentTab.arcaneStacks" @update:arcane="arcaneChange" @update:stacks="arcaneStacksChange" />
+          </template>
           <!-- 选项区域 -->
           <el-card class="build-tools">
             <el-button-group class="build-tools-action">
@@ -128,11 +132,15 @@
           <el-tab-pane :key="index" v-for="(item, index) in tabs" :label="item.title" :name="item.name">
             <!-- MOD区域 -->
             <el-row type="flex" class="mod-slot-container autozoom" :gutter="12" v-if="!weapon.isAmp">
-              <draggable class="block" v-model="item.mods" @end="refleshMods()" :animation="250" handle=".mod-title">
-                <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6" v-for="(mod, index) in item.mods" :key="index">
-                  <component :is="levelSetting ? 'LeveledModSlot' : 'ModSlot'"  @level="refleshMods()" @change="slotClick(index)" @remove="slotRemove(index)" :mod="mod" :build="item.build" :polarization="item.build.polarizations[index]"/>
-                </el-col>
-              </draggable>
+              <ModSlotList
+                :mods="item.mods"
+                :build="item.build"
+                :level-setting="levelSetting"
+                @update:mods="setTabMods(item, $event)"
+                @level="refleshMods()"
+                @change="slotClick($event)"
+                @remove="slotRemove($event)"
+              />
             </el-row>
             <div class="buff-head">{{$t('build.buff')}}</div>
             <!-- Buff区域 -->
@@ -218,6 +226,9 @@ import BuildMinimap from "@/components/BuildMinimap.vue";
 import ShareQR from "@/components/ShareQR.vue";
 import ModSlot from "@/components/ModSlot.vue";
 import LeveledModSlot from "@/components/LeveledModSlot.vue";
+import ModSlotList from "@/components/ModSlotList.vue";
+import IncarnonPanel from "@/components/IncarnonPanel.vue";
+import ArcanePanel from "@/components/ArcanePanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
 import { Weapon, EnemyData, Codex, Enemy, WeaponBuildMode } from "@/warframe/codex";
 import { GunModBuild, GunCompareMode } from "@/warframe/gunmodbuild";
@@ -232,10 +243,13 @@ import "@/less/builder.less";
     StatusInfoDisplay,
     ModSlot,
     LeveledModSlot,
+    ModSlotList,
     ProbabilityVisualization,
     OtherInfoDisplay,
     ShareQR,
-    BuildMinimap
+    BuildMinimap,
+    IncarnonPanel,
+    ArcanePanel,
   }
 })
 class GunBuildEditor extends BaseBuildEditor  {

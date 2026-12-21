@@ -198,7 +198,7 @@ export class Kitgun extends Weapon {
   static loadGrip(chamber: KitgunChamber, grip: KitgunGrip) {
     const data = { ...grip.chambersData[chamber.index], type: grip.type };
     if (grip.type === "Primary") {
-      data.type = (chamber.name === "Catchmoon" || chamber.name === "Sporelacer") ? "Shotgun" : "Rifle";
+      data.type = chamber.name === "Catchmoon" || chamber.name === "Sporelacer" ? "Shotgun" : "Rifle";
     }
     return data;
   }
@@ -237,7 +237,8 @@ export class Kitgun extends Weapon {
     const loader = Kitgun.loadLoader(this.chamber, this.loader);
 
     this.name = this.chamber.name;
-    this.disposition = this.chamber.disposition[this.grip.type === "Primary" ? 1 : 0];
+    // 2026 年 10 月起官方移除了裂罅倾向差异
+    this.disposition = 1.2;
     const mode = {} as CoreWeaponMode;
     const dmgs = this.grip.type === "Primary" ? this.chamber.pdmgs : this.chamber.sdmgs;
     mode.damage = dmgs

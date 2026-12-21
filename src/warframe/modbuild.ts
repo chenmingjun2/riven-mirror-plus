@@ -21,6 +21,8 @@ import {
   WeaponBuildMode,
   MainTag,
   FleshType,
+  IncarnonDatabase,
+  WeaponArcaneData,
 } from "./codex";
 import { RivenMod, toUpLevel, toNegaUpLevel, ValuedRivenProperty } from "./rivenmod";
 import { HH } from "@/var";
@@ -103,6 +105,12 @@ export abstract class ModBuild implements CommonBuild {
     this._buffs = cloneDeep(value);
     this.calcMods();
   }
+  /** 已装备的武器赋能 */
+  arcane: WeaponArcaneData = null;
+  /** 赋能叠层数（0 = 未触发叠层条件；不叠层的赋能为 0/1） */
+  arcaneStacks = 0;
+  /** 灵化词条选择：tier -> evolution id */
+  incarnon: Record<number, string> = {};
 
   // ### 属性 ###
   protected _baseDamageMul = 100;
@@ -133,6 +141,19 @@ export abstract class ModBuild implements CommonBuild {
   protected _statusInfo: StatusInfo = null;
   /** 快速模式 */
   fastMode = false;
+
+  // ### 灵化词条的「基础面板」修正 ###
+  protected _incarnonBaseDamageAdd = 0;
+  protected _incarnonBaseCritChanceAdd = 0;
+  protected _incarnonBaseCritMulAdd = 0;
+  protected _incarnonBaseStatusAdd = 0;
+  protected _incarnonBaseMagazineAdd = 0;
+  protected _incarnonBaseMultishotAdd = 0;
+  protected _incarnonReloadSpeedMul = 0;
+  protected _incarnonRangeAdd = 0;
+  protected _incarnonConditionOverload = 0;
+  protected _incarnonCritChanceAfterMods = 0;
+  protected _incarnonStatusAfterMods = 0;
 
   /** 总攻速(狂战士) */
   get finalSpeedMul() {
@@ -281,11 +302,18 @@ export abstract class ModBuild implements CommonBuild {
 
   /** 武器原本伤害 */
   get initialDamage() {
-    if (this.initialDamageMul === 1 && !this._absExtra.length && !this._relExtra.length) {
+    if (this.initialDamageMul === 1 && !this._absExtra.length && !this._relExtra.length && !this._incarnonBaseDamageAdd) {
       this._originalDamage = 0;
       return this.mode.damage;
     }
     let dmg = map(this.mode.damage, ([n, v]) => [n, v * this.initialDamageMul] as [string, number]);
+    if (this._incarnonBaseDamageAdd) {
+      const total = this.mode.damage.reduce((a, b) => a + b[1], 0);
+      if (total > 0) {
+        const k = (total + this._incarnonBaseDamageAdd) / total;
+        dmg = dmg.map(([n, v]) => [n, v * k] as [string, number]);
+      }
+    }
     const base = dmg.reduce((r, v) => ((r += v[1]), r), 0);
     if (this._relExtra.length) dmg = dmg.concat(this._relExtra.map(([n, v]) => [n, (v * base) / 100]));
     if (this._absExtra.length) dmg = dmg.concat(this._absExtra);
@@ -368,12 +396,16 @@ export abstract class ModBuild implements CommonBuild {
     if (this.critChanceLock != -1) return this.critChanceLock;
     return Math.max(
       0,
-      (this.mode.critChance * this.critChanceMul + this.critChanceAdd + this.headShotChance * this.critWhenHeadshotAdd) * this.finalCritChanceMul
+      (Math.max(0, this.mode.critChance + this._incarnonBaseCritChanceAdd) * this.critChanceMul +
+        this.critChanceAdd +
+        this.headShotChance * this.critWhenHeadshotAdd) *
+        this.finalCritChanceMul +
+        this._incarnonCritChanceAfterMods
     );
   }
   /** 暴击倍率 */
   get critMul() {
-    return this.mode.critMul * this.critMulMul * this.finalCritMulMul;
+    return (this.mode.critMul + this._incarnonBaseCritMulAdd) * this.critMulMul * this.finalCritMulMul;
   }
   /** 平均暴击区增幅倍率 */
   get critDamageMul() {
@@ -731,7 +763,7 @@ export abstract class ModBuild implements CommonBuild {
   }
   /** 真实触发几率 */
   get realProcChance() {
-    let s = this.oriRealProcChance * this.procChanceMul;
+    let s = this.oriRealProcChance * this.procChanceMul + this._incarnonStatusAfterMods;
 
     if (this.procChanceAdd) {
       const nc = 1 - (1 - s) ** this.pellets + this.procChanceAdd;
@@ -745,7 +777,7 @@ export abstract class ModBuild implements CommonBuild {
     // const s = this.mode.procChance / this.mode.pellets;
     // const hasMulti = this.weapon.modes.some(v => v.pellets > 1);
     // return hasMulti ? s * 3 : s;
-    return this.mode.procChance;
+    return this.mode.procChance + this._incarnonBaseStatusAdd;
   }
 
   /** 触发权重 */
@@ -999,9 +1031,186 @@ export abstract class ModBuild implements CommonBuild {
     return this;
   }
 
+  /** 把已选的灵化词条效果并入配卡（在 mod/buff 之前结算） */
+  protected applyIncarnon() {
+    const data = IncarnonDatabase.get(this.weapon?.name);
+    if (!data) return;
+    for (const tier of data.tiers) {
+      const id = this.incarnon?.[tier.tier];
+      if (!id) continue;
+      const option = tier.options.find(v => v.id === id);
+      if (!option) continue;
+      for (const effect of option.effects || []) this.applyIncarnonEffect(effect);
+    }
+  }
+
+  protected applyIncarnonEffect(e: any) {
+    switch (e.kind) {
+      case "flat_base_damage":
+        this._incarnonBaseDamageAdd += e.value || 0;
+        break;
+      case "flat_base_crit_chance":
+        this._incarnonBaseCritChanceAdd += e.value || 0;
+        break;
+      case "flat_base_crit_multiplier":
+        this._incarnonBaseCritMulAdd += e.value || 0;
+        break;
+      case "flat_base_status_chance":
+        this._incarnonBaseStatusAdd += e.value || 0;
+        break;
+      case "flat_base_magazine":
+        this._incarnonBaseMagazineAdd += e.value || 0;
+        break;
+      case "flat_base_multishot":
+        this._incarnonBaseMultishotAdd += e.value || 0;
+        break;
+      case "fire_rate_bonus":
+        this._fireRateMul += (e.value || 0) * 100;
+        break;
+      case "reload_speed_bonus":
+        this._incarnonReloadSpeedMul += (e.value || 0) * 100;
+        break;
+      case "base_damage_bonus":
+        this._baseDamageMul += (e.value || 0) * 100;
+        break;
+      case "melee_range_bonus_m":
+        this._incarnonRangeAdd += e.value || 0;
+        break;
+      case "headshot_damage":
+        this._headShotMulMul += (e.value || 0) * 100;
+        break;
+      case "condition_overload":
+        this._incarnonConditionOverload += (e.value || 0) * 100;
+        break;
+      case "flat_crit_chance_after_mods":
+        this._incarnonCritChanceAfterMods += e.value || 0;
+        break;
+      case "flat_status_chance_after_mods":
+        this._incarnonStatusAfterMods += e.value || 0;
+        break;
+      case "chance_damage_on_noncrit":
+        // 期望值：每次伤害实例按概率获得独立最终乘区增伤
+        this._overallMul *= 1 + (e.chance || 0) * (e.value || 0);
+        break;
+      case "stacking_buff": {
+        const total = (e.per_stack || 0) * (e.max_stacks || 1);
+        if (e.grants === "flat_base_damage") this._incarnonBaseDamageAdd += total;
+        else this.applyGrant(e.grants, total);
+        break;
+      }
+      case "added_element": {
+        const stack = e.max_stacks ? e.max_stacks : 1;
+        this.applyStandaloneElement(`${e.element || ""}`.charAt(0).toUpperCase() + `${e.element || ""}`.slice(1), (e.value || 0) * stack);
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  /** 应用已装备的武器赋能（在 mod/buff 之前结算） */
+  protected applyArcane() {
+    const data = this.arcane;
+    if (!data) return;
+    const stacks = Math.max(0, this.arcaneStacks || 0);
+    for (const e of data.effects || []) this.applyArcaneEffect(e, stacks);
+  }
+
+  protected applyArcaneEffect(e: any, stacks: number) {
+    const conditionalOk = !e.condition || stacks > 0;
+    switch (e.kind) {
+      case "buff": {
+        const active = e.max_stacks ? Math.min(stacks, e.max_stacks) : stacks > 0 ? 1 : 0;
+        if (!active) break;
+        const value = (typeof e.rankMax === "number" ? e.rankMax : e.rank0 || 0) * active;
+        this.applyGrant(e.grants, value);
+        break;
+      }
+      case "reload_speed_bonus":
+        if (conditionalOk) this._incarnonReloadSpeedMul += (e.rankMax ?? e.value ?? 0) * 100;
+        break;
+      case "headshot_multiplier_bonus":
+        if (conditionalOk) this._headShotMulMul += (e.rankMax ?? e.value ?? 0) * 100;
+        break;
+      case "crit_chance_bonus":
+        if (conditionalOk) this._critChanceMul += (e.rankMax ?? e.value ?? 0) * 100;
+        break;
+      case "added_element": {
+        const active = e.max_stacks ? Math.min(stacks, e.max_stacks) : 1;
+        if (!active) break;
+        const el = `${e.element || ""}`;
+        this.applyStandaloneElement(el.charAt(0).toUpperCase() + el.slice(1), (e.rankMax ?? e.rank0 ?? 0) * active);
+        break;
+      }
+      case "per_status_damage_bonus": {
+        if (!stacks) break;
+        this._overallMul = (this._overallMul * (100 + (e.rankMax ?? e.value ?? 0) * stacks * 100)) / 100;
+        break;
+      }
+      case "heavy_crit_per_input": {
+        if (!stacks) break;
+        this._critChanceMul += (e.rankMax ?? e.value ?? 0) * stacks * 100;
+        break;
+      }
+      default:
+        break;
+    }
+  }
+
+  /** 把 wfsim 的 grants 名称映射到现有配卡加成体系 */
+  protected applyGrant(grant: string, value: number) {
+    switch (grant) {
+      case "base_damage":
+      case "melee_damage":
+        this._baseDamageMul += value * 100;
+        break;
+      case "final_damage":
+        this._overallMul = (this._overallMul * (100 + value * 100)) / 100;
+        break;
+      case "multishot":
+        this._multishotMul += value * 100;
+        break;
+      case "crit_damage":
+      case "base_crit_damage":
+        this._critMulMul += value * 100;
+        break;
+      case "crit_chance":
+        this._critChanceMul += value * 100;
+        break;
+      case "status_chance":
+        this._procChanceMul += value * 100;
+        break;
+      case "reload_speed":
+        this._incarnonReloadSpeedMul += value * 100;
+        break;
+      case "fire_rate":
+        this._fireRateMul += value * 100;
+        break;
+      case "headshot_damage":
+        this._headShotMulMul += value * 100;
+        break;
+      case "status_damage":
+        this._procDamageMul += value * 100;
+        break;
+      case "weakpoint_crit_chance":
+        this._critWhenHeadshotAdd += value * 100;
+        break;
+      case "flat_base_damage":
+        this._incarnonBaseDamageAdd += value;
+        break;
+      case "melee_range":
+        this._incarnonRangeAdd += value;
+        break;
+      default:
+        break;
+    }
+  }
+
   /** 将Mod属性写入到增幅上 */
   calcMods() {
     this.reset();
+    this.applyIncarnon();
+    this.applyArcane();
     // 加载Mod
     this._mods.forEach(mod => {
       // 后者优先 主要用于紫卡有多个元素词条时
@@ -1057,6 +1266,17 @@ export abstract class ModBuild implements CommonBuild {
     this._absExtra = [];
     this._relExtra = [];
     this._physicalConv = [];
+    this._incarnonBaseDamageAdd = 0;
+    this._incarnonBaseCritChanceAdd = 0;
+    this._incarnonBaseCritMulAdd = 0;
+    this._incarnonBaseStatusAdd = 0;
+    this._incarnonBaseMagazineAdd = 0;
+    this._incarnonBaseMultishotAdd = 0;
+    this._incarnonReloadSpeedMul = 0;
+    this._incarnonRangeAdd = 0;
+    this._incarnonConditionOverload = 0;
+    this._incarnonCritChanceAfterMods = 0;
+    this._incarnonStatusAfterMods = 0;
     if (this.baseId === "Knell") this._procChanceAdd = 60;
   }
 
@@ -1564,6 +1784,18 @@ export abstract class ModBuild implements CommonBuild {
         break;
       case "ecd":
         /* 腐蚀伤害 */ this.applyStandaloneElement("Corrosive", pValue / 100);
+        break;
+      case "emg":
+        /* 磁力伤害 */ this.applyStandaloneElement("Magnetic", pValue / 100);
+        break;
+      case "evr":
+        /* 病毒伤害 */ this.applyStandaloneElement("Viral", pValue / 100);
+        break;
+      case "egs":
+        /* 毒气伤害 */ this.applyStandaloneElement("Gas", pValue / 100);
+        break;
+      case "ebl":
+        /* 爆炸伤害 */ this.applyStandaloneElement("Blast", pValue / 100);
         break;
       case "eed":
         /* 电击伤害 */ this.electricityMul = this._electricityMul + pValue;

@@ -1,7 +1,19 @@
-import { map, compact } from "lodash-es";
+import { map, compact, cloneDeep } from "lodash-es";
 import { Vue, Watch, Prop, ComponentBase } from "vue-facing-decorator";
 import { ModBuild } from "@/warframe/modbuild";
-import { NormalMod, Buff, Weapon, BuffData, DamageModelList, SimpleDamageModel, BuffList } from "@/warframe/codex";
+import {
+  NormalMod,
+  Buff,
+  Weapon,
+  BuffData,
+  DamageModelList,
+  SimpleDamageModel,
+  BuffList,
+  WeaponArcaneData,
+  IncarnonDatabase,
+  getWeaponArcane,
+  getArcaneMaxStacks,
+} from "@/warframe/codex";
 import { RivenMod } from "@/warframe/rivenmod";
 import localStorage from "universal-localstorage";
 
@@ -11,6 +23,9 @@ declare interface BuildSelectorTab {
   build: ModBuild;
   mods: NormalMod[];
   buffs: Buff[];
+  arcane?: WeaponArcaneData;
+  arcaneStacks?: number;
+  incarnon?: Record<number, string>;
 }
 // 抽象基类需要带括号形式（@ComponentBase 的类型只收非抽象构造器，运行时等价）
 @ComponentBase()
@@ -101,13 +116,19 @@ export abstract class BaseBuildEditor extends Vue {
         }
       }
       buffs.push(null);
+      const incarnonData = IncarnonDatabase.get(this.weapon.name);
+      const incarnon = incarnonData ? IncarnonDatabase.getDefaultSelection(incarnonData) : {};
       this.tabs = "ABC".split("").map(v => ({
         title: this.$t("zh") ? `配置${v}` : `SET ${v}`,
         name: `SET ${v}`,
         build: this.newBuild(this.weapon),
         mods: Array(8),
-        buffs
+        buffs: cloneDeep(buffs),
+        arcane: null,
+        arcaneStacks: 0,
+        incarnon: { ...incarnon },
       }));
+      this.tabs.forEach(tab => this.applyTabEnhancements(tab));
       this.tabValue = "SET A";
       if (this.code) {
         this.onCodeChange();
@@ -120,6 +141,37 @@ export abstract class BaseBuildEditor extends Vue {
 
   get currentTab() {
     return this.tabs.find(v => v.name === this.tabValue);
+  }
+  /** 把当前配置页的赋能/灵化选择写入 build */
+  applyTabEnhancements(tab: BuildSelectorTab) {
+    if (!tab?.build) return;
+    tab.build.arcane = tab.arcane || null;
+    tab.build.arcaneStacks = tab.arcaneStacks || 0;
+    tab.build.incarnon = { ...(tab.incarnon || {}) };
+    tab.build.calcMods();
+  }
+  incarnonChange(selection: Record<number, string>) {
+    if (!this.currentTab) return;
+    this.currentTab.incarnon = { ...selection };
+    this.applyTabEnhancements(this.currentTab);
+    this.replaceState();
+  }
+  setTabMods(tab: BuildSelectorTab, mods: NormalMod[]) {
+    tab.mods = mods;
+    if (tab === this.currentTab) this.refleshMods();
+  }
+  arcaneChange(id: string) {
+    if (!this.currentTab) return;
+    const data = id ? getWeaponArcane(id) : null;
+    this.currentTab.arcane = data || null;
+    this.currentTab.arcaneStacks = data ? getArcaneMaxStacks(data) : 0;
+    this.applyTabEnhancements(this.currentTab);
+    this.replaceState();
+  }
+  arcaneStacksChange(value: number) {
+    if (!this.currentTab) return;
+    this.currentTab.arcaneStacks = Math.max(0, value || 0);
+    this.applyTabEnhancements(this.currentTab);
   }
   get mergedDmg() {
     let lD = this.build.mode.damage;
@@ -201,12 +253,13 @@ export abstract class BaseBuildEditor extends Vue {
   @Watch("tabValue")
   refleshMods() {
     let damageModel = this.build.damageModel;
+    this.applyTabEnhancements(this.currentTab);
     this.build.clear();
     let mods = this.currentTab.mods;
     let buffs = compact(this.currentTab.buffs);
     this.build.mods = mods;
     this.build.buffs = buffs;
-    this.selectDamageModel = damageModel ? damageModel.id : '';
+    this.selectDamageModel = damageModel ? damageModel.id : "";
     this.build.damageModel = damageModel;
     this.currentTab.mods = this.build.mods;
     this.replaceState();
@@ -268,7 +321,10 @@ export abstract class BaseBuildEditor extends Vue {
         name: newTabName,
         build: this.newBuild(this.weapon),
         mods: this.currentTab.mods,
-        buffs: this.currentTab.buffs
+        buffs: this.currentTab.buffs,
+        arcane: this.currentTab.arcane || null,
+        arcaneStacks: this.currentTab.arcaneStacks || 0,
+        incarnon: { ...(this.currentTab.incarnon || {}) },
       });
       this.tabValue = newTabName;
     }
@@ -302,8 +358,8 @@ export abstract class BaseBuildEditor extends Vue {
         target: '[data-v-step="' + (i + 1) + '"]',
         content: data[i],
         params: {
-          placement: "top"
-        }
+          placement: "top",
+        },
       }));
   }
   onTourStop() {

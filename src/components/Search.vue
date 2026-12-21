@@ -5,17 +5,20 @@
       popper-class="search-complete"
       v-model="data"
       :fetch-suggestions="querySearch"
-      :placeholder="'Riven.IM '+version"
-      @select="handleSelect">
-      <template #suffix><i
-        class="el-icon-search el-input__icon"
-       
-        @click="handleIconClick">
-      </i></template>
+      :placeholder="'Riven.IM ' + version"
+      @select="handleSelect"
+    >
+      <template #suffix><i class="el-icon-search el-input__icon" @click="handleIconClick"> </i></template>
       <template v-slot="{ item }">
-        <HighlightedSearchResult :data="item"/>
+        <HighlightedSearchResult :data="item" />
       </template>
     </el-autocomplete>
+    <el-dialog v-model="modDialogVisible" :title="selectedMod?.name || ''" width="480px">
+      <div v-if="selectedMod" class="mod-search-detail">
+        <div class="mod-search-type">{{ selectedMod.type }}</div>
+        <div class="mod-search-prop" v-for="prop in selectedMod.vProps" :key="prop.id">{{ prop.fullName }}</div>
+      </div>
+    </el-dialog>
   </div>
 </template>
 <script lang="ts">
@@ -23,12 +26,14 @@ import { Vue, Component, toNative } from "vue-facing-decorator";
 
 import { SearchEngine, SearchResult, IndexedSearchResult } from "@/search";
 import { version } from "@/version";
-import { WeaponDatabase } from "@/warframe/codex";
+import { Codex, NormalMod, WeaponDatabase } from "@/warframe/codex";
 import HighlightedSearchResult from "./HighlightedSearchResult";
 
 @Component({ components: { HighlightedSearchResult } })
-class Search extends Vue  {
+class Search extends Vue {
   data = "";
+  modDialogVisible = false;
+  selectedMod: NormalMod = null;
   engine = new SearchEngine();
   querySearch(query: string, cb: (rs: any) => void) {
     const results = this.engine.search(query);
@@ -49,6 +54,14 @@ class Search extends Vue  {
         break;
       case "search.wf":
         this.$router.push("/warframe/" + item.item.id);
+        break;
+      case "search.mod": {
+        const mod = Codex.getNormalMod(item.item.id);
+        if (mod) {
+          this.selectedMod = mod;
+          this.modDialogVisible = true;
+        }
+      }
     }
   }
   handleIconClick() {}
@@ -120,6 +133,15 @@ export default toNative(Search);
     border-radius: 2px;
     width: 240px;
     max-width: calc(100vw - 106px);
+  }
+}
+.mod-search-detail {
+  .mod-search-type {
+    color: var(--el-text-color-secondary);
+    margin-bottom: 8px;
+  }
+  .mod-search-prop {
+    padding: 4px 0;
   }
 }
 </style>

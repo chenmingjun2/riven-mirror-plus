@@ -1,0 +1,75 @@
+import raw from "../../../data/dist/arcanes.json";
+import type { Weapon } from "./weapon";
+
+export type ArcaneSlot = "primary" | "secondary" | "melee";
+
+export interface ArcaneEffect {
+  kind: string;
+  grants?: string;
+  value?: number;
+  per_stack?: number;
+  max_stacks?: number;
+  rank0?: number;
+  rankMax?: number;
+  status?: string;
+  element?: string;
+  condition?: string;
+  [key: string]: any;
+}
+
+export interface WeaponArcaneData {
+  id: string;
+  name: string;
+  nameZh?: string;
+  slot: ArcaneSlot;
+  rarity: string;
+  maxRank: number;
+  internalName?: string;
+  equipClasses?: string[];
+  description: string;
+  effects: ArcaneEffect[];
+}
+
+export const WeaponArcaneDatabase = raw as WeaponArcaneData[];
+const arcaneMap = new Map(WeaponArcaneDatabase.map(v => [v.id, v]));
+
+export const getWeaponArcane = (id: string) => arcaneMap.get(id);
+/** 赋能的最大叠层（不叠层的赋能为 1） */
+export const getArcaneMaxStacks = (data: WeaponArcaneData) => Math.max(1, ...(data?.effects || []).map(e => Number(e.max_stacks) || 0));
+
+/** 某把武器可以装备的武器赋能（按槽位；Exalted 武器使用对应主/副/近战槽） */
+export const getArcanesForWeapon = (weapon: Weapon) => {
+  const slot = weapon?.arcaneSlot;
+  if (!slot) return [] as WeaponArcaneData[];
+  return WeaponArcaneDatabase.filter(a => {
+    if (a.slot !== slot) return false;
+    if (!a.equipClasses?.length) return true;
+    return a.equipClasses.some(c => {
+      if (c === "bow") return weapon.tags.has("Bow") && !weapon.tags.has("Crossbow");
+      return weapon.tags.has(c[0].toUpperCase() + c.slice(1));
+    });
+  });
+};
+
+/** 一个已装备的赋能（含当前叠层） */
+export class WeaponArcane {
+  data: WeaponArcaneData;
+  stacks: number;
+  constructor(data: WeaponArcaneData, stacks?: number) {
+    this.data = data;
+    this.stacks = Math.max(0, Math.min(stacks ?? this.maxStacks, this.maxStacks));
+  }
+  get id() {
+    return this.data.id;
+  }
+  get name() {
+    return this.data.name;
+  }
+  get maxStacks() {
+    return Math.max(1, ...this.data.effects.map(e => Number(e.max_stacks) || 0));
+  }
+  /** 是否有可调叠层（多于一层的叠层类赋能） */
+  get hasStacks() {
+    return this.maxStacks > 1;
+  }
+}

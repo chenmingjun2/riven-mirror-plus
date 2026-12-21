@@ -221,7 +221,8 @@ export class Zaw extends Weapon {
   }
   recalc() {
     this.name = this.strike.name;
-    this.disposition = this.strike.disposition;
+    // 2026 年 10 月起官方移除了裂罅倾向差异
+    this.disposition = 1.2;
     this.slideAttack = (this.grip.twoHand ? this.strike.twoHand : this.strike.oneHand).slide;
     this.tags = new WeaponTag(["Melee", "ZAW", this.stance]);
 

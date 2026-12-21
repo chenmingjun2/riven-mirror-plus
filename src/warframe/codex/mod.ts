@@ -42,6 +42,12 @@ const elems = {
   8: "Impact",
   9: "Puncture",
   A: "Slash",
+  ecd: "Corrosive",
+  erd: "Radiation",
+  emg: "Magnetic",
+  evr: "Viral",
+  egs: "Gas",
+  ebl: "Blast",
 };
 
 /**
@@ -178,11 +184,10 @@ export class NormalMod implements NormalModData {
       },
       level
     );
-
   }
 
   toString() {
-    return this.name || '';
+    return this.name || "";
   }
 
   constructor(data: NormalModData, userLevel?: number) {
@@ -203,6 +208,8 @@ export class NormalMod implements NormalModData {
 }
 
 import _normalModSource from "./mod.data";
+// 由 riven-mirror-data 从 DE Public Export 生成：静态 mod.data.ts 未收录的新 MOD
+import _extraModSource from "../../../data/dist/mods-extra.json";
 
 const linkedMods = [
   ["Sacrificial Pressure", "Primed Pressure Point"], // 压迫点 (TODO: 好像会导致压迫点和牺牲一起装备)
@@ -220,14 +227,36 @@ const linkedMods = [
 /**
  * 普通MOD信息
  */
-export const NormalModDatabase = _normalModSource.map(v => {
+const _allModSource = [..._normalModSource, ...((_extraModSource as any[]) || [])];
+const combinedElementProps: { [key: string]: string } = {
+  Corrosive: "ecd",
+  Radiation: "erd",
+  Magnetic: "emg",
+  Viral: "evr",
+  Gas: "egs",
+  Blast: "ebl",
+};
+/** 旧静态表里合并元素卡仍存成 "+60% Magnetic" 字符串，统一转成可参与计算的属性码 */
+const normalizeModProps = (props: any[], maxLevel: number) =>
+  (props || []).map(prop => {
+    if (typeof prop?.[0] === "string" && prop[1] == null) {
+      const m = prop[0].match(/^([+-]?\d+(?:\.\d+)?)%\s*(Corrosive|Radiation|Magnetic|Viral|Gas|Blast)$/i);
+      if (m) {
+        // 旧静态表存的是满级面板文案（如 "+60% Magnetic"），转成每级基础值
+        const key = combinedElementProps[m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase()];
+        return [key, +m[1] / (maxLevel + 1)];
+      }
+    }
+    return prop;
+  });
+export const NormalModDatabase = _allModSource.map(v => {
   const prefixs = ["Primed ", "Galvanized ", "Amalgam "];
   let linked = linkedMods.find(k => v[1] === k[0]);
   let pr = _normalModSource.find(k => (linked ? k[1] === linked[1] : prefixs.some(p => p + k[1] === v[1])));
   return new NormalMod({
     key: v[0],
     id: v[1],
-    props: v[2],
+    props: normalizeModProps(v[2], v[7] || 5),
     type: v[3],
     cost: v[6] || 0,
     level: v[7] || 5,

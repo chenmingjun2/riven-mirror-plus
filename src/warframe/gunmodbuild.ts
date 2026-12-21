@@ -68,7 +68,7 @@ export class GunModBuild extends ModBuild {
   }
   /** 换弹增幅倍率 */
   get reloadSpeedMul() {
-    return Math.max(0, this._reloadSpeedMul / 100);
+    return Math.max(0, (this._reloadSpeedMul + this._incarnonReloadSpeedMul) / 100);
   }
   /** 最大弹匣增幅倍率 */
   get maxAmmoMul() {
@@ -114,7 +114,7 @@ export class GunModBuild extends ModBuild {
   }
   /** 每个状态额外伤害(异况量化) */
   get damagePerStatus() {
-    return this._damagePerStatus / 100;
+    return (this._damagePerStatus + this._incarnonConditionOverload) / 100;
   }
 
   // 额外参数
@@ -139,7 +139,7 @@ export class GunModBuild extends ModBuild {
     if ((this.weapon = weapon)) {
       this._mode = this.weapon.defaultMode;
       this.avaliableMods = NormalModDatabase.filter(
-        v => this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) && !v.props[0][0].startsWith("on")
+        v => this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) && !v.props[0]?.[0]?.startsWith("on")
       );
     }
     const chargemodeindex = weapon.modes.findIndex(v => v.type === "charge");
@@ -243,7 +243,8 @@ export class GunModBuild extends ModBuild {
   }
   /** [overwrite] 弹片数 */
   get pellets() {
-    return this.isLaser ? this.mode.pellets : hAccMul(this.mode.pellets, this.multishotMul);
+    const base = (this.mode.pellets || 1) + this._incarnonBaseMultishotAdd;
+    return this.isLaser ? base : hAccMul(base, this.multishotMul);
   }
   /** 换弹时间 */
   get reloadTime() {
@@ -256,7 +257,7 @@ export class GunModBuild extends ModBuild {
   }
   /** 弹夹容量 */
   get magazineSize() {
-    let s = Math.round(this.weapon.magazine * this.magazineMul);
+    let s = Math.round((this.weapon.magazine + this._incarnonBaseMagazineAdd) * this.magazineMul);
     return s <= 1 ? 1 : s;
   }
   /** 最大弹药 */

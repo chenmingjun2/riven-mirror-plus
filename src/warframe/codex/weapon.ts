@@ -8,6 +8,7 @@ import data from "../../../data/dist/weapons.data";
 import proto from "../../../data/src/proto/weapon.proto";
 import { strSimilarity } from "../util";
 import { RivenDatabase, KitgunChamberData, ZawStrikeData } from ".";
+import type { ArcaneSlot } from "./arcane";
 
 export enum MainTag {
   Rifle,
@@ -60,7 +61,7 @@ export class Weapon {
   /** 极性 */
   polarities?: string;
   /** 裂罅倾向 */
-  disposition: number = 0;
+  disposition: number = 1.2;
   /** 主Tag Rifle/Melee 等 */
   mod: MainTag;
   get modText() {
@@ -112,6 +113,8 @@ export class Weapon {
       // 国服切换回老版本
       const { variants, modes, tags, ...weapon } = data;
       Object.assign(this, fixBuf(weapon));
+      // 2026 年 10 月起官方移除了裂罅倾向差异：统一为等价旧系统 1.2 的数值范围
+      this.disposition = 1.2;
 
       if (tags) {
         this.tags = new WeaponTag(tags);
@@ -247,6 +250,22 @@ export class Weapon {
   /** 是否是Exalted */
   get isExalted() {
     return this.tags.has("Exalted");
+  }
+  /** 可装备的武器赋能槽（Exalted 武器跟随其主/副/近战分类） */
+  get arcaneSlot(): ArcaneSlot | null {
+    switch (this.mod) {
+      case MainTag.Rifle:
+      case MainTag.Shotgun:
+        return "primary";
+      case MainTag.Secondary:
+      case MainTag.Kitgun:
+        return "secondary";
+      case MainTag.Melee:
+      case MainTag.Zaw:
+        return "melee";
+      default:
+        return null;
+    }
   }
 
   /** 获取武器对应紫卡属性范围 */
@@ -465,11 +484,11 @@ export class WeaponDatabase {
   static load(weapons: ProtoWeapon[]) {
     const extraDispositionTable = [
       // kitguns
-      ...KitgunChamberData.map(v => [v.name, "Kitgun", v.disposition[0]]),
+      ...KitgunChamberData.map(v => [v.name, "Kitgun", 1.2]),
       // zaw
-      ...ZawStrikeData.map(v => [v.name, "Zaw", v.disposition]),
+      ...ZawStrikeData.map(v => [v.name, "Zaw", 1.2]),
       // Amp
-      ["Amp", "Amp", 0],
+      ["Amp", "Amp", 1.2],
     ] as [string, string, number][];
 
     let rst: Weapon[] = [];
