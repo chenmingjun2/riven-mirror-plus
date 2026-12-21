@@ -54,15 +54,39 @@ export interface Mod {
 
 const filterProps = [/^\D+$/];
 
+const normalizePropText = (s: string) =>
+  String(s || "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** propMap 的 key 里混有旧的 <DT_*> 标记；匹配前统一去掉标记与多余空白 */
+const normalizedPropMap = new Map<string, string>(Object.entries(propMap).map(([k, v]) => [normalizePropText(k), v as string]));
+// 新版导出新增的组合元素（独立元素）描述
+normalizedPropMap.set("% Corrosive", "ecd");
+normalizedPropMap.set("% Radiation", "erd");
+normalizedPropMap.set("% Magnetic", "emg");
+normalizedPropMap.set("% Viral", "evr");
+normalizedPropMap.set("% Gas", "egs");
+normalizedPropMap.set("% Blast", "ebl");
+
 const parseDescription = (desc: string[]) => {
   return (
     desc &&
     desc
+      .flatMap(dd => String(dd).split(/\r?\n/))
+      .map(dd => normalizePropText(dd))
+      .filter(Boolean)
       .map(dd => {
-        let m = dd.match(/^([\+\-]\d+(?:\.\d+)?)(.* .+)/);
-        if (m && propMap[m[2]]) return [propMap[m[2]], +m[1]];
+        let m = dd.match(/^([\+\-]\d+(?:\.\d+)?)(.* .+)$/);
+        if (m) {
+          const key = normalizedPropMap.get(normalizePropText(m[2]));
+          if (key) return [key, +m[1]];
+        }
         if (extPropMap[dd]) return [extPropMap[dd]];
         if (extRexProp[dd]) return extRexProp[dd];
+        // 触发条件行（"On Kill:" 等），保留下来用作“非自动填充”标记
+        if (dd.endsWith(":")) return ["on" + _.upperFirst(_.camelCase(dd.slice(0, -1)))];
         return [dd];
       })
       .filter(Boolean)
@@ -71,8 +95,15 @@ const parseDescription = (desc: string[]) => {
 };
 
 export const convertMods = (rawmods: any, rawwfs: any) => {
-  const mods = (rawmods as DEUpgrade).ExportUpgrades.filter(mod => !mod.uniqueName.includes("/Randomized/")) // filter riven mods
-    .map(mod => ({ ...mod, description: [].concat(...mod.description.map(k => k.split("\r\n"))) as string[] })); // split description by \r\n
+  const mods = (rawmods as DEUpgrade).ExportUpgrades.filter(mod => !mod.uniqueName?.includes("/Randomized/")) // filter riven mods
+    .map(mod => {
+      // 新版 Public Export 用按等级排列的 levelStats 取代了旧的 description；
+      // 配卡系统存的是每级基础值，取 rank 0 的 stats 即可，NormalMod 会再乘 (level + 1)。
+      const description = (mod.description?.length ? mod.description : (mod as any).levelStats?.[0]?.stats || []).flatMap((k: string) =>
+        String(k).split(/\r?\n/)
+      );
+      return { ...mod, description };
+    });
   const warframes = (rawwfs as DEWarframe).ExportWarframes;
 
   const baseToWarframe = new Map(
@@ -100,11 +131,13 @@ export const convertMods = (rawmods: any, rawwfs: any) => {
     }, {});
 
   const converted = mods
-    .map(({ name, polarity, rarity, type, subtype, baseDrain, fusionLimit, description }) => {
+    .map(({ name, polarity, rarity, type, subtype, baseDrain, fusionLimit, description, compatName, uniqueName }) => {
       const props = parseDescription(description);
       return {
         name,
         type: [type, baseToWarframe.get(subtype)].filter(Boolean).join(","),
+        compatName: compatName || null,
+        internalName: uniqueName,
         props,
         polarity: polarityMap[polarity],
         rarity: rarityMap[rarity],

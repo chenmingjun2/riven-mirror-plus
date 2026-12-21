@@ -213,7 +213,8 @@ const toWeaponWiki = (raw: WikiWeapons.Weapon, noproto = false): ProtoWeapon => 
     tags,
     traits: raw.Traits && raw.Traits.filter(v => v !== "Self Interrupt"),
     mastery: raw.Mastery,
-    disposition: tags.includes("Arch-Melee") ? 1 : raw.Disposition,
+    // 2026 年 10 月起官方移除了裂罅倾向差异：统一为等价旧系统 1.2 的数值范围
+    disposition: 1.2,
     // fireRate: raw.FireRate && +(raw.FireRate * 60).toFixed(0),
     polarities: (raw.Polarities && raw.Polarities.map(v => polarityMap[v]).join("")) || undefined,
     reload: reloadStyle === ReloadStyle.Regenerate ? raw.Magazine / raw.Reload : raw.Reload,

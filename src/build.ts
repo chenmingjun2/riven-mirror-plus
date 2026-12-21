@@ -6,6 +6,7 @@ import { convertWeapons, MainTag, TYPES } from "./parser/weapon";
 import prettier from "prettier";
 import protobuf from "protobufjs";
 import { convertCN } from "./parser/cn";
+import { convertArcanes, convertCompanions, convertIncarnon, convertRivenAdvanced, convertWarframes } from "./parser/community";
 import _ from "lodash";
 import chalk from "chalk";
 
@@ -147,6 +148,7 @@ const customJSONFormat = async () => {
           await fs.outputFile(TMP_PREFIX + "collectedProps.json", await formatJSON(props));
           const allmods = (await import("../../src/warframe/codex/mod.data")).default;
           const names = new Set(allmods.map(v => v[1]));
+          const usedKeys = new Set(allmods.map(v => v[0]));
 
           const pvpmods = new Set(
             `Naramon Transmute Core
@@ -316,6 +318,58 @@ Tainted Hydra
 Vicious Approach`.split("\n")
           );
 
+          // 新版 DE 导出新增、但应用静态 mod.data.ts 尚未收录的 MOD，输出给应用追加
+          const compatTypeMap: { [key: string]: string } = {
+            Pistol: "Secondary",
+            WARFRAME: "Warframe",
+            Archgun: "Arch-Gun",
+            Archmelee: "Arch-Melee",
+            COMPANION: "Companion",
+            AURA: "Aura",
+            BEAST: "Beast",
+            ROBOTIC: "Robotic",
+            Moa: "MOA",
+            "Thrown Melee": "Glaive",
+            PRIMARY: "Primary",
+          };
+          const toAppModType = (v: any): string => {
+            const c = String(v.compatName || "").trim();
+            if (!c) return "";
+            if (compatTypeMap[c]) return compatTypeMap[c];
+            if (c === "PARAZON" || c === "Parazon") return "";
+            return c;
+          };
+          let nextKey = debase62("10");
+          const allocKey = () => {
+            while (usedKeys.has(base62(nextKey))) nextKey++;
+            const key = base62(nextKey++);
+            usedKeys.add(key);
+            return key;
+          };
+          const extraNames = new Set<string>();
+          const extraMods: any[] = [];
+          for (const v of _.orderBy(result, ["name"])) {
+            if (!v.name || names.has(v.name) || extraNames.has(v.name) || pvpmods.has(v.name)) continue;
+            if (v.type === "STANCE" || !v.props.length) continue;
+            const type = toAppModType(v);
+            if (!type) continue;
+            extraNames.add(v.name);
+            extraMods.push(
+              [
+                allocKey(),
+                v.name,
+                v.props.map(p => [p.key, p.value].filter(x => x != null)),
+                type,
+                v.polarity,
+                v.rarity,
+                v.baseDrain,
+                v.fusionLimit === 5 ? null : v.fusionLimit,
+              ].filter(x => x != null)
+            );
+          }
+          await fs.outputFile(TARGET_PREFIX + "mods-extra.json", await formatJSON(extraMods));
+          console.log(chalk.green("[build] mods-extra"), extraMods.length);
+
           const missMods = _.orderBy(
             result.filter(v => !names.has(v.name) && !pvpmods.has(v.name) && v.type != "---" && v.type != "STANCE"),
             ["type"]
@@ -363,16 +417,17 @@ Vicious Approach`.split("\n")
           const patchWiki = JSON.parse(await fs.readFile(PATCH_PREFIX + "weapons.wiki.json", "utf-8"));
           const patchRiven = await fs.readFile(PATCH_PREFIX + "riven-disposition-updates.txt", "utf-8");
           const [unpatch, result, disposition] = convertWeapons({ ExportWeapons: [] }, _.merge(wikiWeapons, patchWiki), patch);
-          const riven = mergeRivenPatch(patchRiven, disposition);
+          // 2026 年 10 月起官方移除了裂罅倾向差异：所有武器的倾向统一为 1.2
+          const riven = disposition.map(([name, type]) => [name, type, 1.2] as [string, number, number]);
           const rm = riven.reduce((r, v) => {
             r[v[0]] = v[2];
             return r;
           }, {});
           const weapons = result.map(v => {
-            if (v.name in rm) v.disposition = rm[v.name];
+            v.disposition = 1.2;
             if (v.variants)
               v.variants = v.variants.map(v => {
-                if (v.name in rm) v.disposition = rm[v.name];
+                v.disposition = 1.2;
                 return v;
               });
             return v;
@@ -441,6 +496,161 @@ Vicious Approach`.split("\n")
 
 const outputTSFormat = false;
 
+const normName = (s: string) =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\u4e00-\u9fff]+/g, "");
+
+/**
+ * 用 DE 官方中文导出补全应用 messages（武器/战甲/MOD/赋能/同伴名）。
+ * 旧灰机词典被 Cloudflare 拦截后 zh-Hans 一直不更新，这里改用官方中文导出作为来源。
+ */
+const buildZhHansMessages = async () => {
+  const readJson = async (p: string) => {
+    try {
+      return JSON.parse(await fs.readFile(p, "utf-8"));
+    } catch {
+      return null;
+    }
+  };
+  const out: { [key: string]: string } = {};
+  const base = (await readJson("../src/i18n/lang/zh-Hans.json"))?.messages || {};
+  // 灰机 Wiki 的 Data:UserDict.json；fetch 失败时用 src/patch 里的上一次快照
+  const huijiText: { [key: string]: string } = (() => {
+    for (const p of [TMP_PREFIX + "huiji-UserDict.json", PATCH_PREFIX + "huiji-UserDict.json"]) {
+      try {
+        const j = JSON.parse(fs.readFileSync(p, "utf-8"));
+        if (j?.Text && Object.keys(j.Text).length > 100) return j.Text;
+      } catch {}
+    }
+    return {};
+  })();
+  const add = (en: string, zh: string) => {
+    if (!en || !zh || en === zh) return;
+    if (!/[\u4e00-\u9fff]/.test(zh)) return;
+    out[_.camelCase(en)] = zh;
+  };
+  const normMap = new Map<string, string>();
+  const collectExport = async (enFile: string, zhFile: string, listKey: string) => {
+    const en = await readJson(TMP_PREFIX + enFile);
+    const zh = await readJson(TMP_PREFIX + zhFile);
+    const enList = en?.[listKey] || en?.ExportUpgrades || [];
+    const zhList = zh?.[listKey] || zh?.ExportUpgrades || [];
+    if (!Array.isArray(enList) || !Array.isArray(zhList) || !enList.length) return;
+    const zhByUnique = new Map<string, any>();
+    for (const z of zhList) if (z?.uniqueName) zhByUnique.set(z.uniqueName, z);
+    for (const e of enList) {
+      const z = zhByUnique.get(e.uniqueName);
+      if (!z?.name) continue;
+      add(e.name, z.name);
+      normMap.set(normName(e.name), z.name);
+    }
+  };
+  await collectExport("de-Weapons.json", "de-Weapons-zh.json", "ExportWeapons");
+  await collectExport("de-Warframes.json", "de-Warframes-zh.json", "ExportWarframes");
+  await collectExport("de-Mods.json", "de-Mods-zh.json", "ExportUpgrades");
+  await collectExport("de-Arcanes.json", "de-Arcanes-zh.json", "ExportRelicArcane");
+  await collectExport("de-Sentinels.json", "de-Sentinels-zh.json", "ExportSentinels");
+
+  // 维基武器名与 DE 名可能只在大小写/连字符上不同，用归一化名兜底
+  const weapons = await readJson(TARGET_PREFIX + "weapons.json");
+  if (Array.isArray(weapons)) {
+    const each = (w: any) => {
+      if (!w?.name) return;
+      const zh = normMap.get(normName(w.name));
+      if (zh) add(w.name, zh);
+      for (const v of w.variants || []) {
+        const vzh = normMap.get(normName(v.name));
+        if (vzh) add(v.name, vzh);
+      }
+    };
+    weapons.forEach(each);
+  }
+  await fs.outputFile(TARGET_PREFIX + "zh-Hans.json", await formatJSON({ ...base, ...out }));
+
+  // MOD 中文名以灰机 Wiki 为准（官方导出的命名/空格与中文维基不一致），
+  // 灰机缺失的极少数 MOD 才回退到官方中文导出。
+  const modNames = new Set<string>();
+  try {
+    const staticMods = (await import("../../src/warframe/codex/mod.data")).default;
+    for (const m of staticMods) if (m?.[1]) modNames.add(m[1]);
+  } catch {}
+  const deMods = await readJson(TMP_PREFIX + "de-Mods.json");
+  for (const m of deMods?.ExportUpgrades || []) if (m?.name) modNames.add(m.name);
+  const modOverride: { [key: string]: string } = {};
+  for (const name of modNames) {
+    const key = _.camelCase(name);
+    const huijiName = huijiText[name];
+    if (huijiName) {
+      out[key] = huijiName;
+      modOverride[key] = huijiName;
+    } else if (out[key]) {
+      modOverride[key] = out[key];
+    } else if (base[key]) {
+      modOverride[key] = base[key];
+    }
+  }
+  await fs.outputFile(TARGET_PREFIX + "zh-Hans-mods.json", await formatJSON(modOverride));
+  await fs.outputFile(TARGET_PREFIX + "zh-Hans.json", await formatJSON({ ...base, ...out }));
+  console.log(
+    chalk.green("[build] zh-Hans messages"),
+    Object.keys(out).length,
+    "from DE zh exports;",
+    Object.keys(modOverride).length,
+    "MOD names (huiji preferred)"
+  );
+};
+
+/** 社区补充数据 / 新增分类：优先用本轮 fetch 的结果，缺失时回退到 src/patch 快照 */
+const convertCommunityData = async () => {
+  const write = async (name: string, data: any) => {
+    if (data == null) return;
+    await fs.outputFile(TARGET_PREFIX + name, await formatJSON(data));
+  };
+  const readPatch = async (name: string) => {
+    try {
+      return JSON.parse(await fs.readFile(PATCH_PREFIX + name, "utf-8"));
+    } catch {
+      return null;
+    }
+  };
+  try {
+    const arcanes = (await convertArcanes()) || (await readPatch("arcanes.json"));
+    await write("arcanes.json", arcanes);
+  } catch (e) {
+    console.warn("[build] arcanes failed", (e as Error).message);
+    await write("arcanes.json", await readPatch("arcanes.json"));
+  }
+  try {
+    const incarnon = (await convertIncarnon()) || (await readPatch("incarnon.json"));
+    await write("incarnon.json", incarnon);
+  } catch (e) {
+    console.warn("[build] incarnon failed", (e as Error).message);
+    await write("incarnon.json", await readPatch("incarnon.json"));
+  }
+  try {
+    const companions = (await convertCompanions()) || (await readPatch("companions.json"));
+    await write("companions.json", companions);
+  } catch (e) {
+    console.warn("[build] companions failed", (e as Error).message);
+    await write("companions.json", await readPatch("companions.json"));
+  }
+  try {
+    const warframes = (await convertWarframes()) || (await readPatch("warframes.json"));
+    await write("warframes.json", warframes);
+  } catch (e) {
+    console.warn("[build] warframes failed", (e as Error).message);
+    await write("warframes.json", await readPatch("warframes.json"));
+  }
+  try {
+    const riven = (await convertRivenAdvanced()) || (await readPatch("riven-advanced.json"));
+    await write("riven-advanced.json", riven);
+  } catch (e) {
+    console.warn("[build] riven-advanced failed", (e as Error).message);
+    await write("riven-advanced.json", await readPatch("riven-advanced.json"));
+  }
+};
+
 const formatTS = async () => {
   const files = await fs.readdir(TARGET_PREFIX);
   console.log(files);
@@ -459,23 +669,30 @@ const formatTS = async () => {
   await Promise.all(works);
 };
 
-const convertProtoBuff = async () => {
-  protobuf.load(PROTO_PREFIX + "weapon.proto", async (err, root) => {
-    if (err) {
-      console.error(err);
-      return;
-    }
-    const Weapons = root.lookupType("Weapons");
-    const target = TARGET_PREFIX + "weapons.json";
-    const source = await fs.readFile(target, "utf-8");
-    const payload = JSON.parse(source).map((v: any) => Weapons.lookupType("Weapon").create(v));
-    const message = Weapons.create({ weapons: payload });
-    const buffer = Weapons.encode(message).finish();
-    await fs.outputFile(TARGET_PREFIX + "weapons.min.json", JSON.stringify(Weapons.toObject(message).weapons));
-    await fs.outputFile(TARGET_PREFIX + "weapons.json", await formatJSON(Weapons.toObject(message).weapons));
-    await fs.writeFile(TARGET_PREFIX + "weapons.data", buffer);
+const convertProtoBuff = async () =>
+  new Promise<void>((resolve, reject) => {
+    protobuf.load(PROTO_PREFIX + "weapon.proto", async (err, root) => {
+      if (err) {
+        console.error(err);
+        reject(err);
+        return;
+      }
+      try {
+        const Weapons = root.lookupType("Weapons");
+        const target = TARGET_PREFIX + "weapons.json";
+        const source = await fs.readFile(target, "utf-8");
+        const payload = JSON.parse(source).map((v: any) => Weapons.lookupType("Weapon").create(v));
+        const message = Weapons.create({ weapons: payload });
+        const buffer = Weapons.encode(message).finish();
+        await fs.outputFile(TARGET_PREFIX + "weapons.min.json", JSON.stringify(Weapons.toObject(message).weapons));
+        await fs.outputFile(TARGET_PREFIX + "weapons.json", await formatJSON(Weapons.toObject(message).weapons));
+        await fs.writeFile(TARGET_PREFIX + "weapons.data", buffer);
+        resolve();
+      } catch (e) {
+        reject(e);
+      }
+    });
   });
-};
 
 export default async (fast = true) => {
   if (fast && ["wikia-Warframes.json", "wikia-Weapons.json"].every(v => fs.existsSync(TMP_PREFIX + v))) {
@@ -488,6 +705,9 @@ export default async (fast = true) => {
   await fixDEJSONError();
   console.log(chalk.green("[build]"), "STEP3: customJSONFormat Start");
   await customJSONFormat();
+  await buildZhHansMessages();
+  console.log(chalk.green("[build]"), "STEP3.5: community data Start");
+  await convertCommunityData();
   console.log(chalk.green("[build]"), "STEP4: convertProtoBuff Start");
   await convertProtoBuff();
   console.log(chalk.green("[build]"), "All Finished");

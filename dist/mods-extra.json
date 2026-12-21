@@ -1,0 +1,1374 @@
+[
+  [
+    "2u",
+    "Air Martial",
+    [
+      ["With Melee equipped, lock onto targets within +1.3m while Airborne"],
+      ["B", -25]
+    ],
+    "Melee",
+    "r",
+    "r",
+    10,
+    3
+  ],
+  [
+    "2v",
+    "Air Time",
+    [["-5% Gravity while Falling Down"]],
+    "K-Drive",
+    "-",
+    "n",
+    2,
+    3
+  ],
+  [
+    "2w",
+    "Blazing Glory",
+    [
+      [
+        "Glory On High Augment: Glory on High kills add 5% Melee Heat Damage for 10s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory's Fire Rate by 5%."
+      ]
+    ],
+    "Jade",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "2x",
+    "Bomb The Landin'",
+    [
+      [
+        "Tap and hold Grind in the air to execute a 5m radius Slam Shockwave that deals 150 damage."
+      ]
+    ],
+    "K-Drive",
+    "r",
+    "r",
+    6,
+    3
+  ],
+  [
+    "2y",
+    "Brood's Oversurge",
+    [
+      [
+        "Widow's Brood Augment: Scuttlers are galvanized with Electricity. Hold to direct all active Scuttlers at the aimed target, inflicting 1250 Electricity Damage and Status Effect in a radius."
+      ]
+    ],
+    "Oraxia",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "2z",
+    "Cataclysmic Gate",
+    [
+      [
+        "Sol Gate Augment : Wisp and 2 spectral images cast a single blast of Sol Gate, leaving an area with 500 Heat Damage / Second with guaranteed Heat and Radiation Status Effects for 5s."
+      ]
+    ],
+    "Wisp",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "33",
+    "Caustic Barillet",
+    [
+      ["ecd", 15],
+      ["M", 10]
+    ],
+    "Arch-Gun",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "34",
+    "Caustic Bloodlust",
+    [
+      ["ecd", 15],
+      ["J", 2.5]
+    ],
+    "Claws",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "35",
+    "Caustic Fortuity",
+    [
+      ["ecd", 15],
+      ["0", 10]
+    ],
+    "Secondary",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "36",
+    "Caustic Induction",
+    [
+      ["ecd", 15],
+      ["R", 10]
+    ],
+    "Rifle",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "37",
+    "Caustic Ruinate",
+    [
+      ["ecd", 15],
+      ["1", 10]
+    ],
+    "Shotgun",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "38",
+    "Caustic Severity",
+    [
+      ["ecd", 15],
+      ["K", 10]
+    ],
+    "Arch-Melee",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "39",
+    "Caustic Span",
+    [
+      ["ecd", 15],
+      ["ar", 0.3]
+    ],
+    "Melee",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "3D",
+    "Cold Arrival",
+    [["Dismounting deals 100 Cold Damage to enemies within 1m."]],
+    "K-Drive",
+    "r",
+    "c",
+    4,
+    3
+  ],
+  [
+    "3E",
+    "Cold Front",
+    [
+      [
+        "Snow Globe Augment: Snow Globe is now attached to Frost with a smaller radius while increasing your mobility. Kills on frozen enemies increase the Globe health by 1% per kill."
+      ]
+    ],
+    "Frost",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3F",
+    "Conductive Sphere",
+    [
+      [
+        "Arcsphere Augment: Projectiles that pass through Arcsphere have guaranteed Electricity Status Effect and +15% Electricity Damage."
+      ]
+    ],
+    "Gyre",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3G",
+    "Crack Shot",
+    [["+30% Weak Point Damage"], ["5", 10]],
+    "Secondary",
+    "-",
+    "r",
+    6
+  ],
+  [
+    "3H",
+    "Death Sender",
+    [["+150% Weakpoint Damage to enemies open to Mercy Kills"]],
+    "Shotgun",
+    "-",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3I",
+    "Dreadful Killshot",
+    [
+      [
+        "Increased Damage and Status Chance by +10% for every 75 Warframe Health. Capped at 360%"
+      ]
+    ],
+    "Basmu",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "3J",
+    "Elemental Focus",
+    [["Squad Receives +2% Status Chance"]],
+    "Aura",
+    "r",
+    "c",
+    -2
+  ],
+  [
+    "3K",
+    "Enduring Bastille",
+    [
+      [
+        "Bastille Augment: Killing an enemy in Bastille extends the duration by 2s. Vortex's duration is increased by 50% of its Maximum Duration for each additional Vortex thrown into it."
+      ]
+    ],
+    "Vauban",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3L",
+    "Evasive Recovery",
+    [["+75 Armor and +5 Health Regen for 5s after parkour move"]],
+    "Warframe",
+    "d",
+    "c",
+    2
+  ],
+  [
+    "3M",
+    "Exploitation",
+    [["+150% Weakpoint Damage to enemies open to Mercy Kills"]],
+    "Rifle",
+    "-",
+    "r",
+    6,
+    3
+  ],
+  ["3N", "Extreme Velocity", [["+5% K-Drive Speed"]], "K-Drive", "d", "r", 4],
+  [
+    "3O",
+    "Fass Canticle",
+    [
+      [
+        "Killing enemies grants Allies in Affinity Range 25% Shield Recharge Rate and -7% Shield Recharge Delay for 15s."
+      ]
+    ],
+    "Tome",
+    "-",
+    "r",
+    4,
+    3
+  ],
+  [
+    "3P",
+    "Final Mercy",
+    [["+150% Weakpoint Damage to enemies open to Mercy Kills"]],
+    "Secondary",
+    "-",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3Q",
+    "Fizzbang Flourish",
+    [["Fireworks trigger when completing a trick over 500 points."]],
+    "K-Drive",
+    "d",
+    "n",
+    4,
+    3
+  ],
+  [
+    "3R",
+    "Focus Fire",
+    [["+30% Weak Point Damage"], ["7", 10]],
+    "Rifle",
+    "-",
+    "r",
+    6
+  ],
+  [
+    "3S",
+    "Fused Crucible",
+    [
+      [
+        "Crucible Blast Augment: Becomes a channeled ability consuming 35 Energy/s that ramps up. While active Chyrinka Pillars trigger chain reactions and their duration is frozen. Mobility is greatly reduced."
+      ]
+    ],
+    "Qorvex",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3T",
+    "Gaseous Quake",
+    [
+      [
+        "Sound Quake Augment: Channel Gas Damage and Status Effect leaks with a 2x Damage Multiplier that increases every second on enemies in your sight."
+      ]
+    ],
+    "Banshee",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3U",
+    "Gastroparesis",
+    [
+      [
+        "Passive Augment: Each enemy consumed adds 6% Extra Gas Damage to Primary and Secondary Weapons."
+      ]
+    ],
+    "Grendel",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3V",
+    "Harrowed Hook",
+    [
+      [
+        "With Melee Weapon equipped, unchanneled hits slow target and disable jump for +0.5s."
+      ]
+    ],
+    "Melee",
+    "-",
+    "r",
+    10,
+    3
+  ],
+  [
+    "3W",
+    "Helminth Ferocity",
+    [["Allows the Kubrow to use Finisher attacks on an enemy."]],
+    "Helminth Charger",
+    "y",
+    "r",
+    0
+  ],
+  [
+    "3X",
+    "Inertia Dampeners",
+    [["+1 Point Multiplier to Trick Score"]],
+    "K-Drive",
+    "-",
+    "c",
+    6,
+    3
+  ],
+  [
+    "3Y",
+    "Infernum",
+    [
+      [
+        "Infernalis Augment: Release Fireballs for 1000 Heat Damage with larger volleys when grabbing Vythelas' Runes during flight. Hits from Fireballs slowly charge Brimstone."
+      ]
+    ],
+    "Uriel",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3Z",
+    "Jade's Judgment",
+    [
+      [
+        "Light's Judgment Augment: Enemies damaged by the well have a 2% chance per hit to spawn a Jade Light above them, damaging them for 1.5s."
+      ]
+    ],
+    "Jade",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3a",
+    "Jahu Canticle",
+    [
+      [
+        "Killing enemies reduces the Armor and Shields of other enemies within Affinity Range by 2%."
+      ]
+    ],
+    "Tome",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "3b",
+    "Juice",
+    [["Executing tricks charges Energy: 5 Energy per 100 Trick Points."]],
+    "K-Drive",
+    "d",
+    "n",
+    4,
+    10
+  ],
+  [
+    "3c",
+    "Khra Canticle",
+    [["Enemies have a 3% chance to drop a Universal Orb on death."]],
+    "Tome",
+    "-",
+    "r",
+    4,
+    3
+  ],
+  [
+    "3d",
+    "Kinbound Gunslinger",
+    [["R", 12], ["x1.03 Damage to Sentients"]],
+    "Secondary",
+    "w",
+    "l",
+    6,
+    10
+  ],
+  [
+    "3e",
+    "Kinbound Hornet Strike",
+    [["D", 20], ["x1.03 Damage to Sentients"]],
+    "Secondary",
+    "w",
+    "l",
+    6,
+    10
+  ],
+  [
+    "3f",
+    "Kinetic Friction",
+    [
+      [
+        "Grinding builds up a charge that is released when landing the trick, dealing 50 Electricity Damage to enemies within 1m."
+      ]
+    ],
+    "K-Drive",
+    "r",
+    "c",
+    4,
+    3
+  ],
+  [
+    "3g",
+    "Kumihimo Loading",
+    [
+      [
+        "Kumihimo Augment: 12 kills with weapons affected by Koumei's Passive give a loaded die that always rolls 6. Hold to cast empowered Kumihimo and consume all dice."
+      ]
+    ],
+    "Koumei",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3h",
+    "Leaded Gas",
+    [["onOnWeakPointHit"], ["+50% Gas Damage and Status Chance for 1s"]],
+    "Vesper 77",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "3i",
+    "Lingering Transmutation",
+    [
+      [
+        "Transmutation Probe Augment: Probe returns to cast position after reaching max range, and remains nearby for 6s. Recall Probe by recasting. Recast again to end."
+      ]
+    ],
+    "Lavos",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "3j",
+    "Lohk Canticle",
+    [
+      [
+        "Killing enemies grants Allies within Affinity Range +7.5% Fire Rate for 15s."
+      ]
+    ],
+    "Tome",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  ["3k", "Mad Stack", [["+20% Velocity when falling"]], "K-Drive", "r", "c", 4],
+  [
+    "3l",
+    "Mag Locks",
+    [["+5% K-Drive Grind Magnetism"]],
+    "K-Drive",
+    "-",
+    "n",
+    4
+  ],
+  [
+    "3m",
+    "Manifold Bond",
+    [
+      [
+        "Companion Precept Mods apply Status Effects from Companion weapons. Killing enemies with 6 or more unique Status Effects reduces Companion Ability cooldowns by 0.5s."
+      ]
+    ],
+    "Robotic",
+    "d",
+    "r",
+    4
+  ],
+  [
+    "3n",
+    "Necramech Augur",
+    [["40% Energy spent on abilities is converted to Shields."]],
+    "Necramech",
+    "r",
+    "c",
+    4
+  ],
+  [
+    "3o",
+    "Necramech Aviator",
+    [["Reduced damage by 10% while airborne"]],
+    "Necramech",
+    "d",
+    "n",
+    4,
+    3
+  ],
+  [
+    "3p",
+    "Necramech Blitz",
+    [["+20% Slide Attack Damage"]],
+    "Necramech",
+    "r",
+    "n",
+    6,
+    3
+  ],
+  ["3q", "Necramech Continuity", [["u", 5]], "Necramech", "r", "c", 4],
+  [
+    "3r",
+    "Necramech Deflection",
+    [["r", 15], ["-7.5% Shield Recharge Delay"]],
+    "Necramech",
+    "d",
+    "n",
+    4
+  ],
+  [
+    "3s",
+    "Necramech Drift",
+    [["+10% Hover Efficiency"]],
+    "Necramech",
+    "d",
+    "c",
+    6
+  ],
+  [
+    "3t",
+    "Necramech Efficiency",
+    [["+5% Engine Efficiency"]],
+    "Necramech",
+    "d",
+    "c",
+    4
+  ],
+  [
+    "3u",
+    "Necramech Enemy Sense",
+    [["+5m Enemy Radar"]],
+    "Necramech",
+    "-",
+    "n",
+    4
+  ],
+  ["3v", "Necramech Flow", [["e", 17]], "Necramech", "-", "r", 4],
+  [
+    "3w",
+    "Necramech Friction",
+    [["+10% Slide Efficiency"]],
+    "Necramech",
+    "d",
+    "c",
+    6
+  ],
+  [
+    "3x",
+    "Necramech Fury",
+    [["+10% Melee Attack Speed"]],
+    "Necramech",
+    "r",
+    "n",
+    4,
+    3
+  ],
+  [
+    "3y",
+    "Necramech Hydraulics",
+    [["+30% Jump Height"]],
+    "Necramech",
+    "-",
+    "c",
+    6,
+    3
+  ],
+  ["3z", "Necramech Intensify", [["t", 5]], "Necramech", "r", "r", 6],
+  ["40", "Necramech Pressure Point", [["K", 10]], "Necramech", "r", "r", 4],
+  [
+    "41",
+    "Necramech Rage",
+    [
+      [
+        "Convert +2.5% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ]
+    ],
+    "Necramech",
+    "r",
+    "c",
+    6
+  ],
+  [
+    "42",
+    "Necramech Reach",
+    [["+0.25 Melee Range"]],
+    "Necramech",
+    "r",
+    "n",
+    4,
+    3
+  ],
+  [
+    "43",
+    "Necramech Rebuke",
+    [
+      [
+        "Electrifies enemies within 5m for 3s and dealing 75 Electricity Damage when shields are depleted."
+      ],
+      ["10s cooldown."]
+    ],
+    "Necramech",
+    "r",
+    "c",
+    6,
+    3
+  ],
+  ["44", "Necramech Redirection", [["s", 9]], "Necramech", "d", "n", 4, 10],
+  [
+    "45",
+    "Necramech Refuel",
+    [["+5% Engine Replenish"]],
+    "Necramech",
+    "d",
+    "n",
+    6,
+    3
+  ],
+  [
+    "46",
+    "Necramech Repair",
+    [
+      [
+        "Restore 2.5% Health/s over 3s when Health drops below 5%. 60s Cooldown."
+      ]
+    ],
+    "Necramech",
+    "d",
+    "c",
+    10,
+    3
+  ],
+  [
+    "47",
+    "Necramech Seismic Wave",
+    [["+7.5% Slam Attack Damage"]],
+    "Necramech",
+    "r",
+    "r",
+    6
+  ],
+  ["48", "Necramech Slipstream", [["l", 10]], "Necramech", "-", "n", 6],
+  [
+    "49",
+    "Necramech Stamina",
+    [["-10% Sprint Efficiency"]],
+    "Necramech",
+    "d",
+    "c",
+    6
+  ],
+  ["4A", "Necramech Steel Fiber", [["a", 17]], "Necramech", "d", "c", 6],
+  ["4B", "Necramech Streamline", [["x", 5]], "Necramech", "-", "r", 4],
+  ["4C", "Necramech Stretch", [["g", 7.5]], "Necramech", "-", "c", 4],
+  [
+    "4D",
+    "Necramech Thrusters",
+    [["+25% Engine Max"]],
+    "Necramech",
+    "d",
+    "r",
+    6,
+    3
+  ],
+  ["4E", "Necramech Vitality", [["h", 17]], "Necramech", "d", "n", 6],
+  [
+    "4F",
+    "Necrophagic Vigor",
+    [
+      [
+        "Reloading drains up to half your Health based on ammo created, increasing Critical Chance and Critical Damage by +10% for every 20 Health drained. Capped at 360%."
+      ]
+    ],
+    "Hema",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "4G",
+    "Netra Invocation",
+    [
+      [
+        "Alternate Fire increases Ability Efficiency by 1% for 20s for each enemy hit. Stacks up to 15 times."
+      ]
+    ],
+    "Tome",
+    "r",
+    "r",
+    10,
+    3
+  ],
+  ["4H", "Nitro Boost", [["+5% K-Drive Boost Speed"]], "K-Drive", "-", "r", 4],
+  [
+    "4I",
+    "Noctua Swarm",
+    [
+      [
+        "Noctua Augment: Alternate Fire releases Paragrimms that swarm 8m around the point of aim for 6s, silencing enemies and stealing their Energy for allies."
+      ]
+    ],
+    "Dante",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4J",
+    "Omikuji's Fortune",
+    [
+      [
+        "Omikuji Augment: Reduce Omikuji's Cooldown by 1s when you kill an enemy with the weapon affected by Koumei's Passive."
+      ]
+    ],
+    "Koumei",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4K",
+    "Overkill",
+    [["+30% Weak Point Damage"], ["6", 10]],
+    "Shotgun",
+    "-",
+    "r",
+    6
+  ],
+  [
+    "4L",
+    "Overpressured Rounds",
+    [
+      [
+        "Rifle kills add 20% Falloff Distance and decrease Spread for next attack with Buckshot. Buckshot kills restore 25% of the current Magazine."
+      ]
+    ],
+    "EFV-5 Jupiter",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "4M",
+    "Pain Points",
+    [
+      ["onOnWeakPointHitsWithPrimaryFire"],
+      ["+10% Weak Point Damage for 5s. Stacks up to 10x."]
+    ],
+    "Athodai",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "4N",
+    "Peculiar End",
+    [["Finisher kills have a 50% chance to dissolve enemies in dread."]],
+    "Warframe",
+    "-",
+    "n",
+    2
+  ],
+  [
+    "4O",
+    "Perfect Balance",
+    [["+6% Chance to Resist Falls"]],
+    "K-Drive",
+    "r",
+    "c",
+    4,
+    10
+  ],
+  [
+    "4P",
+    "Point Attraction",
+    [["Weak Point hits apply Void Status effect with a duration of 0.5 sec."]],
+    "Shotgun",
+    "-",
+    "r",
+    6,
+    3
+  ],
+  ["4Q", "Pop Top", [["-10% Jump Charge Time"]], "K-Drive", "r", "c", 4],
+  [
+    "4R",
+    "Poppin' Vert",
+    [["+20% K-Drive Double Jump Height"]],
+    "K-Drive",
+    "-",
+    "r",
+    4,
+    3
+  ],
+  ["4S", "Primed Ammo Chain", [["M", 15]], "Arch-Gun", "-", "l", 0, 10],
+  [
+    "4T",
+    "Primed Bane of The Murmur",
+    [["x1.05 Damage to Murmur"]],
+    "Rifle",
+    "r",
+    "l",
+    4,
+    10
+  ],
+  ["4U", "Primed Blunderbuss", [["0", 15]], "Shotgun", "r", "l", 6, 10],
+  [
+    "4V",
+    "Primed Cleanse The Murmur",
+    [["x1.05 Damage to Murmur"]],
+    "Shotgun",
+    "r",
+    "l",
+    4,
+    10
+  ],
+  ["4W", "Primed Counterbalance", [["Z", -7.7]], "Shotgun", "-", "l", 2, 10],
+  ["4X", "Primed Electrified Barrel", [["7", 17]], "Arch-Gun", "-", "l", 4, 10],
+  [
+    "4Y",
+    "Primed Expel The Murmur",
+    [["x1.05 Damage to Murmur"]],
+    "Secondary",
+    "r",
+    "l",
+    4,
+    10
+  ],
+  [
+    "4Z",
+    "Primed Fast Deflection",
+    [["r", 15], ["-5% Shield Recharge Delay"]],
+    "Warframe",
+    "d",
+    "l",
+    6,
+    10
+  ],
+  [
+    "4a",
+    "Primed Smite The Murmur",
+    [["x1.05 Damage to Murmur"]],
+    "Melee",
+    "r",
+    "l",
+    4,
+    10
+  ],
+  ["4b", "Primed Stabilizer", [["Z", -7.7]], "Rifle", "-", "l", 2, 10],
+  ["4c", "Primed Steady Hands", [["Z", -7.7]], "Secondary", "-", "l", 2, 10],
+  ["4d", "Primed Streamline", [["x", 5]], "Warframe", "-", "l", 4, 10],
+  [
+    "4e",
+    "Primo Flair",
+    [["Increase Maximum Trick Combo to 3500"]],
+    "K-Drive",
+    "-",
+    "r",
+    4
+  ],
+  [
+    "4f",
+    "Prismatic Companion",
+    [
+      [
+        "Prismatic Gem Augment: The gem now attaches to your free-moving companion."
+      ],
+      ["Passive : +20% Prismatic Gem Duration."]
+    ],
+    "Citrine",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4g",
+    "Prototype Shock Coils",
+    [
+      [
+        "Adds +15% Electric damage, and shots have a 20% base chance to apply extra Electric status independent of modded damage types."
+      ]
+    ],
+    "EFV-8 Mars",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "4h",
+    "Quick Escape",
+    [
+      [
+        "Gain invulnerability for 1.5s mounting a K-drive, but will expire early upon dismounting."
+      ]
+    ],
+    "K-Drive",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  ["4i", "Rail Guards", [["+5% K-Drive Grind Speed"]], "K-Drive", "-", "n", 4],
+  [
+    "4j",
+    "Rakhali's Charge",
+    [
+      [
+        "Rakhali's Cavalry Augment: Dagath mounts her warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 10% and add 0.2% Life Steal for Dagath and her allies for 30s."
+      ]
+    ],
+    "Dagath",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4k",
+    "Razor Mortar",
+    [
+      [
+        "Razor Gyre Augment: Groups enemies together, while Lethal Progeny's Ortholysts focus fire on those enemies with +40% Electricity Damage and Fire Rate for 3s."
+      ]
+    ],
+    "Caliban",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4l",
+    "Redline Barrage",
+    [
+      [
+        "Redline Augment: Accumulate up to 20 energy bolts, 1/s and 2 per enemy run over. TAP to launch a quarter of bolts at enemies. HOLD to launch them all, ending Redline."
+      ]
+    ],
+    "Gauss",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4m",
+    "Regenerating Vitality",
+    [["h", 7], ["+2.3 Health Regen/s"]],
+    "Warframe",
+    "d",
+    "c",
+    2,
+    10
+  ],
+  [
+    "4n",
+    "Reroot Rampage",
+    [
+      [
+        "Reroot Augment: Collecting Reroot orbs summons additional Sprodlings inflicting 175 Toxin Damage with increased Critical Chance each hit."
+      ]
+    ],
+    "Nokko",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4o",
+    "Reverse Rotorswell",
+    [
+      [
+        "Rotorswell Augment: 20% of damage received is redirected toward the instigator as Electricity Damage."
+      ]
+    ],
+    "Gyre",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4p",
+    "Rhythm Guard",
+    [
+      [
+        "Passive Augment: Gain 25 Overguard when using an Ability on the Backbeat. Amount doubles up to 400 per Beat, but resets if the Beat is missed."
+      ]
+    ],
+    "Temple",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "4q",
+    "Ris Invocation",
+    [
+      [
+        "Alternate Fire increases Ability Duration by 1% for 20s for each enemy hit. Stacks up to 15 times."
+      ]
+    ],
+    "Tome",
+    "r",
+    "r",
+    10,
+    3
+  ],
+  ["4r", "Sensate Barrel", [["+20% Tau Damage"]], "Arch-Gun", "-", "c", 4],
+  ["4s", "Sensate Claws", [["+15% Tau Damage"]], "Claws", "-", "r", 4],
+  ["4t", "Sensate Edge", [["+20% Tau Damage"]], "Arch-Melee", "-", "c", 4],
+  ["4u", "Sensate Rounds", [["+15% Tau Damage"]], "Rifle", "-", "c", 6],
+  ["4v", "Sensate Shell", [["+15% Tau Damage"]], "Shotgun", "-", "c", 6],
+  ["4w", "Sensate Shot", [["+15% Tau Damage"]], "Secondary", "-", "c", 6],
+  ["4x", "Sensate Strike", [["+15% Tau Damage"]], "Melee", "-", "c", 6],
+  [
+    "4y",
+    "Sentient Incision",
+    [
+      [
+        "+20% additional damage matching the target's weakness. Does not combine with other damage types."
+      ]
+    ],
+    "Venato",
+    "-",
+    "r",
+    2
+  ],
+  [
+    "4z",
+    "Sentient Training",
+    [["Squad Receives +10% Overshield Capacity"]],
+    "Aura",
+    "d",
+    "c",
+    -2
+  ],
+  [
+    "6I",
+    "Slay Board",
+    [["onOnDirectionalDismount"]],
+    "K-Drive",
+    "r",
+    "c",
+    4,
+    3
+  ],
+  [
+    "6J",
+    "Soaring Truth",
+    [
+      ["0", 50],
+      ["vp", 0.3]
+    ],
+    "Ballistica",
+    "d",
+    "r",
+    4,
+    3
+  ],
+  [
+    "6K",
+    "Sonic Boost",
+    [["Every 40s, boosting will release a shockwave, stunning enemies in 1m."]],
+    "K-Drive",
+    "r",
+    "r",
+    4,
+    3
+  ],
+  [
+    "6L",
+    "Sonic Siphon",
+    [
+      [
+        "Sonic Boom Augment: Gain Armor for each enemy hit by Sonic Boom for 12s."
+      ]
+    ],
+    "Banshee",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6M",
+    "Spontaneous Singularity",
+    [
+      [
+        "Orbs that strike targets will explode immediately with 15% Bonus Damage and a 3% chance of Singularity that pulls in more targets. Orbs do not bounce or combine."
+      ]
+    ],
+    "Simulor",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "6N",
+    "Teleport Rush",
+    [
+      [
+        "Teleport Augment: Using Teleport increases Parkour Velocity by 15% for 12s. Executing a target with Teleport extends Smoke Screen's duration by 5s. Teleport Mercy Kills fully refresh the duration."
+      ]
+    ],
+    "Ash",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6O",
+    "Tharros Lethality",
+    [
+      [
+        "Tharros Strike Augment: Increases Critical Damage by 25% on enemies you hit. Critical Damage bonus is doubled for Spearguns."
+      ]
+    ],
+    "Styanax",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6P",
+    "Thrash Landing",
+    [
+      [
+        "Landing a trick releases an explosion dealing 10% Trick Score Blast Damage to enemies within 1m."
+      ]
+    ],
+    "K-Drive",
+    "r",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6Q",
+    "Trail Blazer",
+    [["Tricks leave a trail inflicting 10 Heat Damage to enemies."]],
+    "K-Drive",
+    "d",
+    "n",
+    4,
+    3
+  ],
+  [
+    "6R",
+    "Truth's Flame",
+    [
+      ["Enables Tennokai."],
+      [
+        "Tennokai kills grant an additional 4s Tennokai opportunity and increase Tennokai damage by 30%."
+      ],
+      ["CURSE: Suffer 25 Heat Damage/s for 6s."],
+      ["vt", 0.3]
+    ],
+    "Melee",
+    "r",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6S",
+    "Undying Rampage",
+    [
+      [
+        "Passive Augment: on Melee Kill, Inaros sacrifices 2% Max Health to gain 10% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed."
+      ]
+    ],
+    "Inaros",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6T",
+    "Untime Rift",
+    [
+      [
+        "The Vast Untime Augment: Creates a Rift that connects to enemies suffering from Void Status Effect within 9m, doubling debuffs applied by The Vast Untime and maintaining Void Status."
+      ]
+    ],
+    "Xaku",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6U",
+    "Vapor Trail",
+    [["Add 1 Boost Speed. Consumes 10 Energy/s"]],
+    "K-Drive",
+    "-",
+    "n",
+    4,
+    10
+  ],
+  [
+    "6V",
+    "Velox Conclusion",
+    [
+      [
+        "On hit, gain +0.1% Ability Strength up to 10% maximum. Consumed on your next Ability cast."
+      ]
+    ],
+    "Velox",
+    "r",
+    "r",
+    2
+  ],
+  [
+    "6W",
+    "Venerdo Hoverdrive",
+    [["+5% K-Drive Jump Height"]],
+    "K-Drive",
+    "r",
+    "c",
+    4
+  ],
+  [
+    "6X",
+    "Volatile Recompense",
+    [
+      [
+        "Recompense Augment: Daggers whirl in a ring around Kullervo for 10s, slashing nearby foes and dealing Blast Damage and Status Effect before returning to the ring."
+      ]
+    ],
+    "Kullervo",
+    "=",
+    "r",
+    6,
+    3
+  ],
+  [
+    "6Y",
+    "Vome Invocation",
+    [
+      [
+        "Alternate Fire increases Ability Strength by 1% for 20s for each enemy hit. Stacks up to 15 times."
+      ]
+    ],
+    "Tome",
+    "r",
+    "r",
+    10,
+    3
+  ],
+  [
+    "6Z",
+    "Xata Invocation",
+    [
+      [
+        "Alternate Fire grants 0.25 Energy Regen/s for 20s for each enemy hit. Stacks up to 10 times."
+      ]
+    ],
+    "Tome",
+    "-",
+    "r",
+    10,
+    3
+  ]
+]

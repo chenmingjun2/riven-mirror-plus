@@ -1,0 +1,800 @@
+[
+  {
+    "name": "Adarza Kavat",
+    "type": "Kavat",
+    "category": "Pets",
+    "description": "Piercing eyes reflect deadly instincts.",
+    "health": 310,
+    "shield": 230,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga"],
+    "introduced": "Specters of the Rail",
+    "internalName": "/Lotus/Types/Game/CatbrowPet/MirrorCatbrowPetPowerSuit",
+    "image": "AdarzaKavat.png",
+    "icon": "IconAdarza.png",
+    "attacks": [
+      {
+        "AttackName": "Adarza Claws",
+        "CritChance": 0.3,
+        "CritMultiplier": 2.5,
+        "Damage": { "Puncture": 45, "Slash": 45 },
+        "StatusChance": 0.05,
+        "TotalDamage": 90
+      }
+    ]
+  },
+  {
+    "name": "Bhaira Hound",
+    "type": "Hound",
+    "category": "Pets",
+    "description": "Hounds are powerful robotic comanions optimized for combat. They are programmed to excel at battlefield control and can be configured for countless scenarios.",
+    "introduced": "30.5",
+    "internalName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadB",
+    "image": "BhairaHound.png"
+  },
+  {
+    "name": "Carrier",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Assault Mode' and 'Ammo Case' as default Precepts, Carrier is a seeker Sentinel. Carrier also comes with a shotgun weapon.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "10",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/CarrierPowerSuit",
+    "image": "Carrier.png"
+  },
+  {
+    "name": "Carrier Prime",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "This ornate sentinel is an excellent example of late Orokin craftsmanship and styling.",
+    "health": 650,
+    "shield": 300,
+    "armor": 150,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": [
+      "Penjaga",
+      "Penjaga",
+      "Madurai",
+      "Penjaga",
+      "Vazarin",
+      "Penjaga"
+    ],
+    "introduced": "16.11",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeCarrierPowerSuit",
+    "image": "CarrierPrime.png"
+  },
+  {
+    "name": "Chesa Kubrow",
+    "type": "Kubrow",
+    "category": "Pets",
+    "description": "This Kubrow will disarm adversaries and retrieve the spoils of battle.",
+    "health": 940,
+    "shield": 290,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "17",
+    "internalName": "/Lotus/Types/Game/KubrowPet/RetrieverKubrowPetPowerSuit",
+    "image": "ChesaKubrow.png",
+    "icon": "IconChesa.png",
+    "attacks": [
+      {
+        "AttackName": "Chesa Claws",
+        "CritChance": 0.15,
+        "CritMultiplier": 1.5,
+        "Damage": { "Impact": 275 },
+        "StatusChance": 0.15,
+        "TotalDamage": 275
+      }
+    ]
+  },
+  {
+    "name": "Crescent Vulpaphyla",
+    "type": "Vulpaphyla",
+    "category": "Pets",
+    "description": "Fast and foxy, Vulpaphyla are agile allies to bring along on your next adventure.",
+    "health": 680,
+    "shield": 370,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga"],
+    "introduced": "29",
+    "internalName": "/Lotus/Types/Friendly/Pets/CreaturePets/HornedInfestedCatbrowPetPowerSuit",
+    "image": "CrescentVulpaphyla.png",
+    "icon": "IconCrescent.png",
+    "attacks": [
+      {
+        "AttackName": "Crescent Claws",
+        "CritChance": 0.225,
+        "CritMultiplier": 2,
+        "Damage": { "Puncture": 50, "Electricity": 50 },
+        "StatusChance": 0.175,
+        "TotalDamage": 100
+      }
+    ]
+  },
+  {
+    "name": "Dethcube",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Assault Mode' and 'Vaporize' as default precepts, Dethcube acts exactly as advertised, as a badass cube of 'deth'. Comes loaded with Deth Machine Rifle weapon.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "8",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/DethCubePowerSuit",
+    "image": "Dethcube.png"
+  },
+  {
+    "name": "Dethcube Prime",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Assault Mode' and 'Vaporize' as default precepts, Dethcube Prime is the apex of lethal support. Comes loaded with Deth Machine Rifle Prime weapon.\r\n\r\nNote: This item requires two open slots.",
+    "health": 600,
+    "shield": 300,
+    "armor": 150,
+    "energy": 125,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "25.8",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeDethCubePowerSuit",
+    "image": "DethcubePrime.png"
+  },
+  {
+    "name": "Diriga",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "Diriga shocks nearby enemies, and picks off distant threats, utilizing the Vulklok sniper rifle and the 'Calculated Shot', 'Arc Coil' and 'Electro Pulse' precepts.\r\n\r\nNote: This item requires two open slots.",
+    "health": 700,
+    "shield": 150,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "17.3",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/ArcDronePowerSuit",
+    "image": "Diriga.png"
+  },
+  {
+    "name": "Djinn",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Thumper' and 'Fatal Attraction' as default Precepts, Djinn is a combat Sentinel. Djinn also comes with a poison dart weapon.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Naramon", "Penjaga"],
+    "introduced": "10",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/GubberPowerSuit",
+    "image": "Djinn.png"
+  },
+  {
+    "name": "Dorma Hound",
+    "type": "Hound",
+    "category": "Pets",
+    "description": "Hounds are powerful robotic comanions optimized for combat. They are programmed to excel at battlefield control and can be configured for countless scenarios.",
+    "introduced": "30.5",
+    "internalName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadA",
+    "image": "DormaHound.png"
+  },
+  {
+    "name": "Hec Hound",
+    "type": "Hound",
+    "category": "Pets",
+    "description": "Hounds are powerful robotic comanions optimized for combat. They are programmed to excel at battlefield control and can be configured for countless scenarios.",
+    "introduced": "30.5",
+    "internalName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadC",
+    "image": "HecHound.png"
+  },
+  {
+    "name": "Helios",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Investigator' as its unique Precept and 'Deconstructor' as its weapon, the versatile Helios Sentinel acts as both a lethal guardian and an automatic codex scanner. Scans require an equipped Codex Scanner and an available charge.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "12.5",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/MeleePetPowerSuit",
+    "image": "Helios.png"
+  },
+  {
+    "name": "Helios Prime",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "This knowledge hungry protector defends its master with Deconstructor Prime.",
+    "health": 700,
+    "shield": 300,
+    "armor": 100,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "19.11.5",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeHeliosPowerSuit",
+    "image": "HeliosPrime.png"
+  },
+  {
+    "name": "Helminth Charger",
+    "type": "Kubrow",
+    "category": "Pets",
+    "description": "An Infested pet bred from the Helminth Cyst",
+    "health": 710,
+    "shield": 330,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Madurai", "Penjaga"],
+    "introduced": "19.5",
+    "internalName": "/Lotus/Types/Game/KubrowPet/ChargerKubrowPetPowerSuit",
+    "image": "HelminthCharger.png",
+    "icon": "IconInfested.png",
+    "attacks": [
+      {
+        "AttackName": "Helminth Claws",
+        "CritChance": 0.075,
+        "CritMultiplier": 2.5,
+        "Damage": { "Slash": 200, "Toxin": 50 },
+        "StatusChance": 0.25,
+        "TotalDamage": 250
+      }
+    ]
+  },
+  {
+    "name": "Huras Kubrow",
+    "type": "Kubrow",
+    "category": "Pets",
+    "description": "Prized for its ability to sneak up on unsuspecting prey, the Huras Kubrow were first used as hunting companions by the Orokin elite. Orokin Era Tenno soon adapted the strain for use in covert missions and assassinations.",
+    "health": 560,
+    "shield": 490,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Madurai", "Penjaga"],
+    "introduced": "14",
+    "internalName": "/Lotus/Types/Game/KubrowPet/FurtiveKubrowPetPowerSuit",
+    "image": "HurasKubrow.png",
+    "icon": "IconHuras.png",
+    "attacks": [
+      {
+        "AttackName": "Huras Claws",
+        "CritChance": 0.2,
+        "CritMultiplier": 3.5,
+        "Damage": { "Slash": 350 },
+        "StatusChance": 0.05,
+        "TotalDamage": 350
+      }
+    ]
+  },
+  {
+    "name": "Laika",
+    "type": "Hound",
+    "category": "Pets",
+    "description": "Brysko rescued her from the trash heap where Entrati had consigned her; a fellow experiment, discarded and left for dead. Laika knows who saved her, and her Stena-Zix claws will tear through anything to protect him.",
+    "health": 750,
+    "shield": 275,
+    "armor": 500,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Omni", "Penjaga"],
+    "introduced": "45",
+    "internalName": "/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit",
+    "image": "Laika.png",
+    "attacks": [
+      {
+        "AttackName": "Stena-Zix",
+        "CritChance": 0.3,
+        "CritMultiplier": 3,
+        "Damage": { "Impact": 75, "Puncture": 75, "Slash": 225 },
+        "StatusChance": 0.25,
+        "TotalDamage": 375
+      }
+    ]
+  },
+  {
+    "name": "Lambeo Moa",
+    "type": "MOA",
+    "category": "Pets",
+    "description": "MOAs are versatile robotic allies that specialize in indirect support both in and outside of combat.",
+    "introduced": "24",
+    "internalName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadLambeo",
+    "image": "LambeoMOA.png"
+  },
+  {
+    "name": "Medjay Predasite",
+    "type": "Predasite",
+    "category": "Pets",
+    "description": "These hard-charging, four-legged predators make formidable companions when in the field.",
+    "health": 710,
+    "shield": 350,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga"],
+    "introduced": "29",
+    "internalName": "/Lotus/Types/Friendly/Pets/CreaturePets/MedjayPredatorKubrowPetPowerSuit",
+    "image": "MedjayPredasite.png",
+    "icon": "IconMedjay.png",
+    "attacks": [
+      {
+        "AttackName": "Medjay Claws",
+        "CritChance": 0.1,
+        "CritMultiplier": 3,
+        "Damage": { "Slash": 175, "Viral": 175 },
+        "StatusChance": 0.2,
+        "TotalDamage": 350
+      }
+    ]
+  },
+  {
+    "name": "Nautilus",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Auto Omni' and 'Cordon' as default Precepts, this Sentinel is the ideal companion for long voyages aboard a Railjack.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "29.10",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/EmpyreanSentinelPowerSuit",
+    "image": "Nautilus.png"
+  },
+  {
+    "name": "Nautilus Prime",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "This brave deckhand defends his crew with Verglas Prime.",
+    "health": 560,
+    "shield": 350,
+    "armor": 175,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Vazarin", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "36.1",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/NautilusPrimeSentinelPowerSuit",
+    "image": "NautilusPrime.png"
+  },
+  {
+    "name": "Nychus Moa",
+    "type": "MOA",
+    "category": "Pets",
+    "description": "MOAs are versatile robotic allies that specialize in indirect support both in and outside of combat.",
+    "introduced": "28",
+    "internalName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadMelee",
+    "image": "NychusMOA.png"
+  },
+  {
+    "name": "Oloro Moa",
+    "type": "MOA",
+    "category": "Pets",
+    "description": "MOAs are versatile robotic allies that specialize in indirect support both in and outside of combat.",
+    "introduced": "24",
+    "internalName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadOloro",
+    "image": "OloroMOA.png"
+  },
+  {
+    "name": "Oxylus",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Scan Aquatic Lifeforms' and 'Scan Matter' as default Precepts, Oxylus was designed to assist in Search-and-Rescue operations through the harsh landscape around The Orb Vallis. Oxylus also comes with a Multron rifle.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "24",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/RadarPowerSuit",
+    "image": "Oxylus.png"
+  },
+  {
+    "name": "Panzer Vulpaphyla",
+    "type": "Vulpaphyla",
+    "category": "Pets",
+    "description": "Fast and foxy, Vulpaphyla are agile allies to bring along on your next adventure.",
+    "health": 680,
+    "shield": 370,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga"],
+    "introduced": "29",
+    "internalName": "/Lotus/Types/Friendly/Pets/CreaturePets/ArmoredInfestedCatbrowPetPowerSuit",
+    "image": "PanzerVulpaphyla.png",
+    "icon": "IconPanzer.png",
+    "attacks": [
+      {
+        "AttackName": "Panzer Claws",
+        "CritChance": 0.25,
+        "CritMultiplier": 2,
+        "Damage": { "Slash": 45, "Toxin": 45 },
+        "StatusChance": 0.125,
+        "TotalDamage": 90
+      }
+    ]
+  },
+  {
+    "name": "Para Moa",
+    "type": "MOA",
+    "category": "Pets",
+    "description": "MOAs are versatile robotic allies that specialize in indirect support both in and outside of combat.",
+    "introduced": "24",
+    "internalName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadPara",
+    "image": "ParaMOA.png"
+  },
+  {
+    "name": "Pharaoh Predasite",
+    "type": "Predasite",
+    "category": "Pets",
+    "description": "These hard-charging, four-legged predators make formidable companions when in the field.",
+    "health": 710,
+    "shield": 350,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga"],
+    "introduced": "29",
+    "internalName": "/Lotus/Types/Friendly/Pets/CreaturePets/PharaohPredatorKubrowPetPowerSuit",
+    "image": "PharaohPredasite.png",
+    "icon": "IconPharaoh.png",
+    "attacks": [
+      {
+        "AttackName": "Pharaoh Claws",
+        "CritChance": 0.075,
+        "CritMultiplier": 2.5,
+        "Damage": { "Puncture": 162, "Gas": 162 },
+        "StatusChance": 0.25,
+        "TotalDamage": 324
+      }
+    ]
+  },
+  {
+    "name": "Prisma Shade",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "A rare jewel of the void. How could anything so beautiful be crafted for stealth?",
+    "health": 700,
+    "shield": 300,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Naramon", "Penjaga"],
+    "introduced": "17.2.2",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrismaShadePowerSuit",
+    "image": "PrismaShade.png"
+  },
+  {
+    "name": "Raksa Kubrow",
+    "type": "Kubrow",
+    "category": "Pets",
+    "description": "Designed by the Orokin to be the perfect companion, a Kubrow was never far from its master's side. Loyal and obedient, these creatures made ideal bodyguards. Equipped with shield generators for added protection, their fierce growl could paralyze any attacker with fear.",
+    "health": 750,
+    "shield": 390,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "14",
+    "internalName": "/Lotus/Types/Game/KubrowPet/GuardKubrowPetPowerSuit",
+    "image": "RaksaKubrow.png",
+    "icon": "IconRaksa.png",
+    "attacks": [
+      {
+        "AttackName": "Raksa Claws",
+        "CritChance": 0.075,
+        "CritMultiplier": 2.5,
+        "Damage": { "Puncture": 250 },
+        "StatusChance": 0.2,
+        "TotalDamage": 250
+      }
+    ]
+  },
+  {
+    "name": "Sahasa Kubrow",
+    "type": "Kubrow",
+    "category": "Pets",
+    "description": "Enterprising Orokin genetic designers recognized that the Kubrow's affinity for games of fetch could be used for more serious endeavors. They soon developed a strain adept at reconnaissance and contraband recovery. Tenno often used the creatures to help resupply while in the field.",
+    "health": 940,
+    "shield": 290,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "14",
+    "internalName": "/Lotus/Types/Game/KubrowPet/AdventurerKubrowPetPowerSuit",
+    "image": "SahasaKubrow.png",
+    "icon": "IconSahasa.png",
+    "attacks": [
+      {
+        "AttackName": "Sahasa Claws",
+        "CritChance": 0.1,
+        "CritMultiplier": 3,
+        "Damage": { "Impact": 300 },
+        "StatusChance": 0.05,
+        "TotalDamage": 300
+      }
+    ]
+  },
+  {
+    "name": "Shade",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Revenge' and 'Ghost' as default Precepts, Shade is well suited for stealth gameplay. Shade also comes with a burst laser pistol.\r\n\r\nNote: This item requires two open slots.",
+    "health": 600,
+    "shield": 130,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "7",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/ShadePowerSuit",
+    "image": "Shade.png"
+  },
+  {
+    "name": "Shade Prime",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "Shade Prime specializes in stealth and comes locked and loaded with the Burst Laser Prime.\r\n\r\nTogether, you can dominate the shadows.",
+    "health": 700,
+    "shield": 300,
+    "armor": 100,
+    "energy": 100,
+    "polarities": [
+      "Penjaga",
+      "Penjaga",
+      "Penjaga",
+      "Penjaga",
+      "Naramon",
+      "Penjaga"
+    ],
+    "introduced": "32.3.6",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeShadePowerSuit",
+    "image": "ShadePrime.png"
+  },
+  {
+    "name": "Sly Vulpaphyla",
+    "type": "Vulpaphyla",
+    "category": "Pets",
+    "description": "Fast and foxy, Vulpaphyla are agile allies to bring along on your next adventure.",
+    "health": 680,
+    "shield": 370,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga"],
+    "introduced": "29",
+    "internalName": "/Lotus/Types/Friendly/Pets/CreaturePets/VulpineInfestedCatbrowPetPowerSuit",
+    "image": "SlyVulpaphyla.png",
+    "icon": "IconSly.png",
+    "attacks": [
+      {
+        "AttackName": "Sly Claws",
+        "CritChance": 0.2,
+        "CritMultiplier": 2,
+        "Damage": { "Impact": 40, "Magnetic": 40 },
+        "StatusChance": 0.2,
+        "TotalDamage": 80
+      }
+    ]
+  },
+  {
+    "name": "Smeeta Kavat",
+    "type": "Kavat",
+    "category": "Pets",
+    "description": "This sly feline is playful yet devious.",
+    "health": 390,
+    "shield": 230,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga"],
+    "introduced": "Specters of the Rail",
+    "internalName": "/Lotus/Types/Game/CatbrowPet/CheshireCatbrowPetPowerSuit",
+    "image": "SmeetaKavat.png",
+    "icon": "IconSmeeta.png",
+    "attacks": [
+      {
+        "AttackName": "Smeeta Claws",
+        "CritChance": 0.2,
+        "CritMultiplier": 2,
+        "Damage": { "Slash": 80 },
+        "StatusChance": 0.075,
+        "TotalDamage": 80
+      }
+    ]
+  },
+  {
+    "name": "Sunika Kubrow",
+    "type": "Kubrow",
+    "category": "Pets",
+    "description": "Once the value of Orokin guard-pets had been realized, Orokin scientists began experimenting with strains designed for combat. These were no longer household pets but superior war animals bred for ferocity and aggression.",
+    "health": 830,
+    "shield": 350,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Vazarin", "Penjaga"],
+    "introduced": "14",
+    "internalName": "/Lotus/Types/Game/KubrowPet/HunterKubrowPetPowerSuit",
+    "image": "SunikaKubrow.png",
+    "icon": "IconSunika.png",
+    "attacks": [
+      {
+        "AttackName": "Sunika Claws",
+        "CritChance": 0.075,
+        "CritMultiplier": 3.5,
+        "Damage": { "Slash": 550 },
+        "StatusChance": 0.075,
+        "TotalDamage": 550
+      }
+    ]
+  },
+  {
+    "name": "Taxon",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Assault Mode' and 'Molecular Conversion' as default Precepts, Taxon protects its owner with shield restoration. Equipped with the Artax ice-beam.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "19.10",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/TnSentinelCrossPowerSuit",
+    "image": "Taxon.png"
+  },
+  {
+    "name": "Vasca Kavat",
+    "type": "Kavat",
+    "category": "Pets",
+    "description": "A true child of the night, and a drinker of life.",
+    "health": 310,
+    "shield": 270,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga"],
+    "introduced": "26",
+    "internalName": "/Lotus/Types/Game/CatbrowPet/VampireCatbrowPetPowerSuit",
+    "image": "VascaKavat.png",
+    "icon": "IconVasca.png",
+    "attacks": [
+      {
+        "AttackName": "Vasca Claws",
+        "CritChance": 0.15,
+        "CritMultiplier": 2,
+        "Damage": { "Slash": 110 },
+        "StatusChance": 0.25,
+        "TotalDamage": 110
+      }
+    ]
+  },
+  {
+    "name": "Venari",
+    "type": "Kavat",
+    "category": "Pets",
+    "description": "Khora's loyal Kavat. Her constant companion and protector.",
+    "health": 900,
+    "shield": 0,
+    "armor": 350,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Madurai", "Vazarin", "Naramon"],
+    "introduced": "22.18",
+    "internalName": "/Lotus/Powersuits/Khora/Kavat/KhoraKavatPowerSuit",
+    "image": "Venari.png",
+    "icon": "Venari130xWhite.png",
+    "attacks": [
+      {
+        "AttackName": "Venari Claws",
+        "CritChance": 0.2,
+        "CritMultiplier": 2,
+        "Damage": { "Slash": 40 },
+        "StatusChance": 0.2,
+        "TotalDamage": 40
+      }
+    ]
+  },
+  {
+    "name": "Venari Prime",
+    "type": "Kavat",
+    "category": "Pets",
+    "description": "Khora's will, Venari's fangs and claws.",
+    "health": 1050,
+    "shield": 0,
+    "armor": 450,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Madurai", "Vazarin", "Naramon"],
+    "introduced": "31.7",
+    "internalName": "/Lotus/Powersuits/Khora/Kavat/KhoraPrimeKavatPowerSuit",
+    "image": "VenariPrime.png",
+    "icon": "Venari130xWhite.png",
+    "attacks": [
+      {
+        "AttackName": "Venari Prime Claws",
+        "CritChance": 0.2,
+        "CritMultiplier": 2,
+        "Damage": { "Slash": 55 },
+        "StatusChance": 0.2,
+        "TotalDamage": 55
+      }
+    ]
+  },
+  {
+    "name": "Vizier Predasite",
+    "type": "Predasite",
+    "category": "Pets",
+    "description": "These hard-charging, four-legged predators make formidable companions when in the field.",
+    "health": 710,
+    "shield": 350,
+    "armor": 300,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga"],
+    "introduced": "29",
+    "internalName": "/Lotus/Types/Friendly/Pets/CreaturePets/VizierPredatorKubrowPetPowerSuit",
+    "image": "VizierPredasite.png",
+    "icon": "IconVizier.png",
+    "attacks": [
+      {
+        "AttackName": "Vizier Claws",
+        "CritChance": 0.05,
+        "CritMultiplier": 3,
+        "Damage": { "Impact": 150, "Corrosive": 150 },
+        "StatusChance": 0.3,
+        "TotalDamage": 300
+      }
+    ]
+  },
+  {
+    "name": "Wyrm",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "With 'Assault Mode' and 'Crowd Dispersion' as default Precepts, Wyrm is a highly offensive Sentinel. Wyrm also comes with a laser rifle.\r\n\r\nNote: This item requires two open slots.",
+    "health": 560,
+    "shield": 250,
+    "armor": 80,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "7",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/WyrmPowerSuit",
+    "image": "Wyrm.png"
+  },
+  {
+    "name": "Wyrm Prime",
+    "type": "Sentinel",
+    "category": "Sentinels",
+    "description": "Both bodyguard and status symbol, the Wyrm Prime Sentinel was the last line of defense for high ranking Tenno in the Orokin Era.",
+    "health": 450,
+    "shield": 600,
+    "armor": 150,
+    "energy": 100,
+    "stamina": 8,
+    "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
+    "introduced": "13.7",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/WyrmPowerSuit",
+    "image": "WyrmPrime.png"
+  }
+]

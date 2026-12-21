@@ -22,6 +22,7 @@
 		"fs-extra": "^11.3.0",
 		"image-size": "^2.0.2",
 		"lodash": "^4.17.21",
+		"lzma": "^2.3.2",
 		"prettier": "^3.6.0",
 		"protobufjs": "^8.7.2"
 	},

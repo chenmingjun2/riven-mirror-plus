@@ -1,0 +1,2726 @@
+[
+ {
+  "name": "Archgun Riven Mod",
+  "internalName": "/Lotus/Upgrades/Mods/Randomized/LotusArchgunRandomModRare",
+  "traits": [
+   {
+    "tag": "WeaponArmorPiercingDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.0111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritDamageMod",
+    "advanced": false,
+    "values": [
+     0.0089
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponElectricityDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireRateMod",
+    "advanced": false,
+    "values": [
+     0.00667
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFreezeDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponImpactDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProcTimeMod",
+    "advanced": false,
+    "values": [
+     0.01111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponSlashDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponStunChanceMod",
+    "advanced": false,
+    "values": [
+     0.0067
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponToxinDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponAmmoMaxMod",
+    "advanced": false,
+    "values": [
+     0.0111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponClipMaxMod",
+    "advanced": false,
+    "values": [
+     0.0067
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponDamageAmountMod",
+    "advanced": false,
+    "values": [
+     0.0111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireIterationsMod",
+    "advanced": false,
+    "values": [
+     0.0067
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponPunctureDepthMod",
+    "advanced": false,
+    "values": [
+     0.03
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponRecoilReductionMod",
+    "advanced": false,
+    "values": [
+     -0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponReloadSpeedMod",
+    "advanced": false,
+    "values": [
+     0.0111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageCorpus",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageGrineer",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageInfested",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponZoomFovMod",
+    "advanced": false,
+    "values": [
+     0.006666
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponWeakpointDamage",
+    "advanced": true,
+    "values": [
+     0.025
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponWeakpointCriticalChance",
+    "advanced": true,
+    "values": [
+     0.0275
+    ],
+    "merges": [
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponAmmoEfficiency",
+    "advanced": true,
+    "values": [
+     -0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponClipMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponRecoilReductionMod",
+      "secondary": "WeaponAmmoMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponStatusDamage",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponStunChanceMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponGasDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFireDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponCorrosiveDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponViralDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponRadiationDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponBlastDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagneticDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponElectricityDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageOrokin",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageGrineer",
+      "secondary": "WeaponFactionDamageCorpus"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageTechrot",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageCorpus",
+      "secondary": "WeaponFactionDamageInfested"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageScaldra",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageInfested",
+      "secondary": "WeaponFactionDamageGrineer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Zaw Riven Mod",
+  "internalName": "/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+  "traits": [
+   {
+    "tag": "WeaponMeleeDamageMod",
+    "advanced": false,
+    "values": [
+     0.0183
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponArmorPiercingDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponImpactDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponSlashDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.02,
+     0.02
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponElectricityDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFreezeDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponToxinDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProcTimeMod",
+    "advanced": false,
+    "values": [
+     0.01111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFactionDamageCorpus",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFactionDamageGrineer",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFactionDamageInfested",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireRateMod",
+    "advanced": false,
+    "values": [
+     0.0061
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponStunChanceMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "ComboDurationMod",
+    "advanced": false,
+    "values": [
+     0.09
+    ],
+    "merges": []
+   },
+   {
+    "tag": "SlideAttackCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.013334,
+     0.013334
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeRangeIncMod",
+    "advanced": false,
+    "values": [
+     0.02158
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFinisherDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboEfficiencyMod",
+    "advanced": false,
+    "values": [
+     0.00816
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboInitialBonusMod",
+    "advanced": false,
+    "values": [
+     0.27224
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboPointsOnHitMod",
+    "advanced": false,
+    "values": [
+     -0.01165
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboBonusOnHitMod",
+    "advanced": false,
+    "values": [
+     0.00653
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeHeavyAttackDamageMod",
+    "advanced": true,
+    "values": [
+     0.0133
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeComboEfficiencyMod",
+      "secondary": "WeaponMeleeComboBonusOnHitMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMeleeHeavyAttackChargeMod",
+    "advanced": true,
+    "values": [
+     0.0133
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeComboEfficiencyMod",
+      "secondary": "ComboDurationMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMeleeParryAngleMod",
+    "advanced": true,
+    "values": [
+     0.009
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireRateMod",
+      "secondary": "WeaponMeleeRangeIncMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMeleeSlamDamageMod",
+    "advanced": true,
+    "values": [
+     0.0133
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeDamageMod",
+      "secondary": "WeaponFireRateMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponGasDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFireDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponCorrosiveDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponViralDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponRadiationDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponBlastDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagneticDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponElectricityDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageOrokin",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeFactionDamageGrineer",
+      "secondary": "WeaponMeleeFactionDamageCorpus"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageTechrot",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeFactionDamageCorpus",
+      "secondary": "WeaponMeleeFactionDamageInfested"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageScaldra",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeFactionDamageInfested",
+      "secondary": "WeaponMeleeFactionDamageGrineer"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponStatusDamage",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeDamageMod",
+      "secondary": "WeaponStunChanceMod"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Kitgun Riven Mod",
+  "internalName": "/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+  "traits": [
+   {
+    "tag": "WeaponArmorPiercingDamageMod",
+    "advanced": false,
+    "values": [
+     0.01333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.016666
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponElectricityDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireRateMod",
+    "advanced": false,
+    "values": [
+     0.0083
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFreezeDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponImpactDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProcTimeMod",
+    "advanced": false,
+    "values": [
+     0.01111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponSlashDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponStunChanceMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponToxinDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponAmmoMaxMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponClipMaxMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponDamageAmountMod",
+    "advanced": false,
+    "values": [
+     0.0244
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireIterationsMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProjectileSpeedMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponPunctureDepthMod",
+    "advanced": false,
+    "values": [
+     0.03
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponRecoilReductionMod",
+    "advanced": false,
+    "values": [
+     -0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponReloadSpeedMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageCorpus",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageGrineer",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageInfested",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponZoomFovMod",
+    "advanced": false,
+    "values": [
+     0.0089
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponWeakpointDamage",
+    "advanced": true,
+    "values": [
+     0.025
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponWeakpointCriticalChance",
+    "advanced": true,
+    "values": [
+     0.0275
+    ],
+    "merges": [
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponAmmoEfficiency",
+    "advanced": true,
+    "values": [
+     -0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponClipMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponRecoilReductionMod",
+      "secondary": "WeaponAmmoMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagazineReloadHolstered",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponClipMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponStatusDamage",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponStunChanceMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponGasDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFireDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponCorrosiveDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponViralDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponRadiationDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponBlastDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagneticDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponElectricityDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageOrokin",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageGrineer",
+      "secondary": "WeaponFactionDamageCorpus"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageTechrot",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageCorpus",
+      "secondary": "WeaponFactionDamageInfested"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageScaldra",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageInfested",
+      "secondary": "WeaponFactionDamageGrineer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Pistol Riven Mod",
+  "internalName": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+  "traits": [
+   {
+    "tag": "WeaponArmorPiercingDamageMod",
+    "advanced": false,
+    "values": [
+     0.01333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.016666
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponElectricityDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireRateMod",
+    "advanced": false,
+    "values": [
+     0.0083
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFreezeDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponImpactDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProcTimeMod",
+    "advanced": false,
+    "values": [
+     0.01111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponSlashDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponStunChanceMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponToxinDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponAmmoMaxMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponClipMaxMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponDamageAmountMod",
+    "advanced": false,
+    "values": [
+     0.0244
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireIterationsMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProjectileSpeedMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponPunctureDepthMod",
+    "advanced": false,
+    "values": [
+     0.03
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponRecoilReductionMod",
+    "advanced": false,
+    "values": [
+     -0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponReloadSpeedMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageCorpus",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageGrineer",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageInfested",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponZoomFovMod",
+    "advanced": false,
+    "values": [
+     0.0089
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponWeakpointDamage",
+    "advanced": true,
+    "values": [
+     0.025
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponWeakpointCriticalChance",
+    "advanced": true,
+    "values": [
+     0.0275
+    ],
+    "merges": [
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponAmmoEfficiency",
+    "advanced": true,
+    "values": [
+     -0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponClipMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponRecoilReductionMod",
+      "secondary": "WeaponAmmoMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagazineReloadHolstered",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponClipMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponStatusDamage",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponStunChanceMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponGasDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFireDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponCorrosiveDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponViralDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponRadiationDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponBlastDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagneticDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponElectricityDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageOrokin",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageGrineer",
+      "secondary": "WeaponFactionDamageCorpus"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageTechrot",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageCorpus",
+      "secondary": "WeaponFactionDamageInfested"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageScaldra",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageInfested",
+      "secondary": "WeaponFactionDamageGrineer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Rifle Riven Mod",
+  "internalName": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+  "traits": [
+   {
+    "tag": "WeaponArmorPiercingDamageMod",
+    "advanced": false,
+    "values": [
+     0.01333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.016666
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponElectricityDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireRateMod",
+    "advanced": false,
+    "values": [
+     0.00667,
+     0.00667
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFreezeDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponImpactDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProcTimeMod",
+    "advanced": false,
+    "values": [
+     0.01111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponSlashDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponStunChanceMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponToxinDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponAmmoMaxMod",
+    "advanced": false,
+    "values": [
+     0.00555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponClipMaxMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponDamageAmountMod",
+    "advanced": false,
+    "values": [
+     0.018333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireIterationsMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProjectileSpeedMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponPunctureDepthMod",
+    "advanced": false,
+    "values": [
+     0.03
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponRecoilReductionMod",
+    "advanced": false,
+    "values": [
+     -0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponReloadSpeedMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageCorpus",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageGrineer",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageInfested",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponZoomFovMod",
+    "advanced": false,
+    "values": [
+     0.006666
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponWeakpointDamage",
+    "advanced": true,
+    "values": [
+     0.025
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponWeakpointCriticalChance",
+    "advanced": true,
+    "values": [
+     0.0275
+    ],
+    "merges": [
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponAmmoEfficiency",
+    "advanced": true,
+    "values": [
+     -0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponClipMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponRecoilReductionMod",
+      "secondary": "WeaponAmmoMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagazineReloadHolstered",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponClipMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponStatusDamage",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponStunChanceMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponGasDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFireDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponCorrosiveDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponViralDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponRadiationDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponBlastDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagneticDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponElectricityDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageOrokin",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageGrineer",
+      "secondary": "WeaponFactionDamageCorpus"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageTechrot",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageCorpus",
+      "secondary": "WeaponFactionDamageInfested"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageScaldra",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageInfested",
+      "secondary": "WeaponFactionDamageGrineer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shotgun Riven Mod",
+  "internalName": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+  "traits": [
+   {
+    "tag": "WeaponArmorPiercingDamageMod",
+    "advanced": false,
+    "values": [
+     0.01333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponElectricityDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireRateMod",
+    "advanced": false,
+    "values": [
+     0.01,
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFreezeDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponImpactDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProcTimeMod",
+    "advanced": false,
+    "values": [
+     0.01111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponSlashDamageMod",
+    "advanced": false,
+    "values": [
+     0.013333
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponStunChanceMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponToxinDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponAmmoMaxMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponClipMaxMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponDamageAmountMod",
+    "advanced": false,
+    "values": [
+     0.0183
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireIterationsMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProjectileSpeedMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponPunctureDepthMod",
+    "advanced": false,
+    "values": [
+     0.03
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponRecoilReductionMod",
+    "advanced": false,
+    "values": [
+     -0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponReloadSpeedMod",
+    "advanced": false,
+    "values": [
+     0.005555
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageCorpus",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageGrineer",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFactionDamageInfested",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponWeakpointDamage",
+    "advanced": true,
+    "values": [
+     0.025
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponWeakpointCriticalChance",
+    "advanced": true,
+    "values": [
+     0.0275
+    ],
+    "merges": [
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponZoomFovMod"
+     },
+     {
+      "primary": "WeaponCritChanceMod",
+      "secondary": "WeaponFireIterationsMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponAmmoEfficiency",
+    "advanced": true,
+    "values": [
+     -0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponClipMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponRecoilReductionMod",
+      "secondary": "WeaponAmmoMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagazineReloadHolstered",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponReloadSpeedMod"
+     },
+     {
+      "primary": "WeaponAmmoMaxMod",
+      "secondary": "WeaponClipMaxMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponStatusDamage",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponDamageAmountMod",
+      "secondary": "WeaponStunChanceMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponGasDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFireDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponCorrosiveDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponViralDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponRadiationDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponBlastDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagneticDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponElectricityDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageOrokin",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageGrineer",
+      "secondary": "WeaponFactionDamageCorpus"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageTechrot",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageCorpus",
+      "secondary": "WeaponFactionDamageInfested"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageScaldra",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFactionDamageInfested",
+      "secondary": "WeaponFactionDamageGrineer"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponZoomFovMod",
+    "advanced": false,
+    "values": [
+     0.004666
+    ],
+    "merges": []
+   }
+  ]
+ },
+ {
+  "name": "Melee Riven Mod",
+  "internalName": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+  "traits": [
+   {
+    "tag": "WeaponMeleeDamageMod",
+    "advanced": false,
+    "values": [
+     0.0183
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponArmorPiercingDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133,
+     0.0665
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponImpactDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133,
+     0.0665
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponSlashDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133,
+     0.0665
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.02,
+     0.02
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponCritDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponElectricityDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFreezeDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponToxinDamageMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponProcTimeMod",
+    "advanced": false,
+    "values": [
+     0.01111
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFactionDamageCorpus",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFactionDamageGrineer",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFactionDamageInfested",
+    "advanced": false,
+    "values": [
+     0.005
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponFireRateMod",
+    "advanced": false,
+    "values": [
+     0.0061
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponStunChanceMod",
+    "advanced": false,
+    "values": [
+     0.01
+    ],
+    "merges": []
+   },
+   {
+    "tag": "ComboDurationMod",
+    "advanced": false,
+    "values": [
+     0.09
+    ],
+    "merges": []
+   },
+   {
+    "tag": "SlideAttackCritChanceMod",
+    "advanced": false,
+    "values": [
+     0.013334,
+     0.013334
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeRangeIncMod",
+    "advanced": false,
+    "values": [
+     0.02158
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeFinisherDamageMod",
+    "advanced": false,
+    "values": [
+     0.0133
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboEfficiencyMod",
+    "advanced": false,
+    "values": [
+     0.00816
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboInitialBonusMod",
+    "advanced": false,
+    "values": [
+     0.27224
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboPointsOnHitMod",
+    "advanced": false,
+    "values": [
+     -0.01165
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeComboBonusOnHitMod",
+    "advanced": false,
+    "values": [
+     0.00653
+    ],
+    "merges": []
+   },
+   {
+    "tag": "WeaponMeleeHeavyAttackDamageMod",
+    "advanced": true,
+    "values": [
+     0.0133
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeComboEfficiencyMod",
+      "secondary": "WeaponMeleeComboBonusOnHitMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMeleeHeavyAttackChargeMod",
+    "advanced": true,
+    "values": [
+     0.0133
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeComboEfficiencyMod",
+      "secondary": "ComboDurationMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMeleeParryAngleMod",
+    "advanced": true,
+    "values": [
+     0.009
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireRateMod",
+      "secondary": "WeaponMeleeRangeIncMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMeleeSlamDamageMod",
+    "advanced": true,
+    "values": [
+     0.0133
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeDamageMod",
+      "secondary": "WeaponFireRateMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponGasDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFireDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponCorrosiveDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponViralDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponToxinDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponRadiationDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponElectricityDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponBlastDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponFireDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponMagneticDamageMod",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponElectricityDamageMod",
+      "secondary": "WeaponFreezeDamageMod"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageOrokin",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeFactionDamageGrineer",
+      "secondary": "WeaponMeleeFactionDamageCorpus"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageTechrot",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeFactionDamageCorpus",
+      "secondary": "WeaponMeleeFactionDamageInfested"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponFactionDamageScaldra",
+    "advanced": true,
+    "values": [
+     0.005
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeFactionDamageInfested",
+      "secondary": "WeaponMeleeFactionDamageGrineer"
+     }
+    ]
+   },
+   {
+    "tag": "WeaponStatusDamage",
+    "advanced": true,
+    "values": [
+     0.01
+    ],
+    "merges": [
+     {
+      "primary": "WeaponMeleeDamageMod",
+      "secondary": "WeaponStunChanceMod"
+     }
+    ]
+   }
+  ]
+ }
+]

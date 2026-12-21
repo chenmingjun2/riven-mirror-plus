@@ -80,3 +80,44 @@ http://content.warframe.com/MobileExport/Manifest/ExportRegions.json
 ### Huiji Resource (中文 WIKI 资源)
 
 - 翻译 https://warframe.huijiwiki.com/index.php?title=UserDict&action=raw
+
+## Current pipeline (2026-12)
+
+`bun run fetch` now pulls from three sources:
+
+1. **Official WARFRAME Wiki Lua modules** (`wiki.warframe.com`): weapons (8 slot
+   partitions), warframes, abilities, mods, companions and arcanes. The legacy
+   `warframe.fandom.com` host is no longer used. Cloudflare challenges are
+   handled by an external headless Chromium/Edge (with `Bun.WebView` as a last
+   resort). On Linux/macOS the browser must be on `PATH`; or set
+   `CHROME_PATH` / `BUN_CHROME_PATH`.
+2. **DE Public Export** (`content.warframe.com`, indexed by the LZMA-compressed
+   `index_en.txt.lzma` / `index_zh.txt.lzma`): `ExportWeapons`, `ExportWarframes`,
+   `ExportUpgrades`, `ExportSentinels` and `ExportRelicArcane` in both English
+   and Chinese. The Chinese exports refresh the app's `messages` localisation;
+   `levelStats` is parsed into per-rank MOD props (the old `description` field is
+   gone from the current export).
+3. **Community supplements**:
+   - `magenie33/wfsim` (`data/arcanes`, `data/evolutions`, `data/weapons`) —
+     machine-readable weapon arcane effects and Incarnon evolution tiers.
+     Fetched with a git blob-less sparse clone into `tmp/wfsim`.
+   - `calamity-inc/warframe-public-export-plus` `ExportUpgrades.json` —
+     the `isAdvancedTrait` / `mergeOptions` fields for Riven advanced
+     (“spliced”) traits, which the official export does not carry.
+
+Build outputs added for these categories:
+
+| File | Contents |
+| --- | --- |
+| `dist/arcanes.json` | weapon arcanes (primary / secondary / melee, with normalized effects) |
+| `dist/incarnon.json` | Incarnon tiers and perks per compatible weapon (innate vs Genesis) |
+| `dist/companions.json` | companions from `Module:Companions/data` |
+| `dist/warframes.json` | warframes / archwings / necramechs from `Module:Warframes/data` |
+| `dist/riven-advanced.json` | advanced Riven traits and their merge ingredients |
+| `dist/mods-extra.json` | MODs present in the current DE export but absent from the static app table |
+| `dist/zh-Hans.json` | official Chinese names for weapons / warframes / MODs / arcanes |
+
+Every weapon's Riven disposition is emitted as `1.2` (the post-disposition-removal
+unified value). Snapshots used when a
+fetch target is unavailable live in `src/patch/` (`arcanes.json`,
+`incarnon.json`, `companions.json`, `warframes.json`, `riven-advanced.json`).

@@ -1,0 +1,1101 @@
+[
+  {
+    "id": "melee_afflictions",
+    "name": "Melee Afflictions",
+    "nameZh": "近战·苦痛",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock",
+    "description": "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks.",
+    "effects": [
+      { "kind": "duplicate_status_on_displacement", "rank0": 1, "rankMax": 6 }
+    ]
+  },
+  {
+    "id": "melee_animosity",
+    "name": "Melee Animosity",
+    "nameZh": "近战·憎恶",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
+    "description": "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%",
+    "effects": [
+      {
+        "kind": "heavy_crit_per_input",
+        "rank0": 0.07,
+        "rankMax": 0.42,
+        "max_stacks": 10
+      }
+    ]
+  },
+  {
+    "id": "melee_assimilation",
+    "name": "Melee Assimilation",
+    "nameZh": "近战·同化",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
+    "description": "On Shield Break: +150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s.",
+    "effects": [{ "kind": "out_of_scope" }]
+  },
+  {
+    "id": "melee_careen",
+    "name": "Melee Careen",
+    "nameZh": "近战·疾驰",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
+    "description": "x2.50 Melee Damage against Frozen enemies. On Roll: <DT_FREEZE_COLOR> Freeze enemies in a 5.5m radius with a 2s Cooldown.",
+    "effects": [
+      { "kind": "damage_vs_frozen", "rank0": 1.25, "rankMax": 2.5 },
+      { "kind": "out_of_scope" }
+    ]
+  },
+  {
+    "id": "melee_crescendo",
+    "name": "Melee Crescendo",
+    "nameZh": "近战·渐强",
+    "slot": "melee",
+    "rarity": "legendary",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
+    "description": "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission",
+    "effects": [{ "kind": "out_of_scope" }]
+  },
+  {
+    "id": "melee_doughty",
+    "name": "Melee Doughty",
+    "nameZh": "近战·无畏",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
+    "description": "Gain 1.0x Critical Damage for every 10% <DT_PUNCTURE_COLOR>Puncture Status chance on your Melee Weapon.",
+    "effects": [
+      { "kind": "crit_damage_per_puncture_chance", "rank0": 0.5, "rankMax": 1 }
+    ]
+  },
+  {
+    "id": "melee_duplicate",
+    "name": "Melee Duplicate",
+    "nameZh": "近战·刃影",
+    "slot": "melee",
+    "rarity": "legendary",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
+    "description": "On Base Critical Hits: 100% chance for your attack to strike a second time",
+    "effects": [
+      { "kind": "duplicate_on_base_crit", "rank0": 0.25, "rankMax": 1 }
+    ]
+  },
+  {
+    "id": "melee_exposure",
+    "name": "Melee Exposure",
+    "nameZh": "近战·暴露",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
+    "description": "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%.",
+    "effects": [
+      {
+        "kind": "added_element",
+        "element": "corrosive",
+        "rank0": 0.1,
+        "rankMax": 0.6,
+        "max_stacks": 4
+      }
+    ]
+  },
+  {
+    "id": "melee_fortification",
+    "name": "Melee Fortification",
+    "nameZh": "近战·坚壁",
+    "slot": "melee",
+    "rarity": "common",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnMeleeKill",
+    "description": "On Melee Kill: +210 Armor for 10s",
+    "effects": [{ "kind": "out_of_scope" }]
+  },
+  {
+    "id": "melee_influence",
+    "name": "Melee Influence",
+    "nameZh": "近战·侵染",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
+    "description": "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active.",
+    "effects": [
+      {
+        "kind": "status_spread",
+        "rank0": 0.2,
+        "rankMax": 0.2,
+        "radius_rank0": 10,
+        "radius_rankMax": 20,
+        "duration_rank0": 3,
+        "duration_rankMax": 18
+      }
+    ]
+  },
+  {
+    "id": "melee_retaliation",
+    "name": "Melee Retaliation",
+    "nameZh": "近战·报复",
+    "slot": "melee",
+    "rarity": "common",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
+    "description": "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields.",
+    "effects": [
+      {
+        "kind": "shield_step_damage",
+        "rank0": 0.05,
+        "rankMax": 0.3,
+        "shield_step": 200,
+        "overshield_factor": 0.5,
+        "cap": 4.2
+      }
+    ]
+  },
+  {
+    "id": "melee_scourge",
+    "name": "Melee Scourge",
+    "nameZh": "近战·灾祸",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+    "description": "While below 5x Combo Multiplier, Melee hits have a 15% chance to inflict 7 random Status Effects.",
+    "effects": [
+      { "kind": "melee_scourge", "chance": 0.15, "ranks": [2, 3, 4, 5, 6, 7] }
+    ]
+  },
+  {
+    "id": "melee_vortex",
+    "name": "Melee Vortex",
+    "nameZh": "近战·漩涡",
+    "slot": "melee",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PullEnemiesOnMeleeKill",
+    "description": "Kill an enemy affected by <DT_MAGNETIC_COLOR>Magnetic Status for a 45% chance to pull in enemies within 18m radius",
+    "effects": [
+      {
+        "kind": "melee_vortex",
+        "rank0": 0.2,
+        "rankMax": 0.45,
+        "radius_m": 18,
+        "duration": 1.5
+      }
+    ]
+  },
+  {
+    "id": "fractalized_reset",
+    "name": "Fractalized Reset",
+    "nameZh": "分形·重置",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed",
+    "description": "On Ability Cast:\n+X% Reload Speed for 5s",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "ability_cast",
+        "grants": "reload_speed",
+        "rank0": 0.4,
+        "rankMax": 2.4,
+        "duration": 5
+      }
+    ]
+  },
+  {
+    "id": "longbow_sharpshot",
+    "name": "Longbow Sharpshot",
+    "nameZh": "弓箭·利矢",
+    "slot": "primary",
+    "rarity": "legendary",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
+    "equipClasses": ["bow"],
+    "description": "On Weak Point Hit: Gain +X% damage on your next shot.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "weakpoint_hit",
+        "grants": "final_damage",
+        "rank0": 0.5,
+        "rankMax": 3
+      }
+    ]
+  },
+  {
+    "id": "primary_blight",
+    "name": "Primary Blight",
+    "nameZh": "主要·毒侵",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
+    "description": "On Toxin Status Effect:\n+X% Critical Damage and +X% Multishot for 12s. Stacks up to 40x.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "toxin_status",
+        "grants": "crit_damage",
+        "rank0": 0.006,
+        "rankMax": 0.036,
+        "max_stacks": 40,
+        "duration": 12,
+        "decay": "all_at_once"
+      },
+      {
+        "kind": "buff",
+        "trigger": "toxin_status",
+        "grants": "multishot",
+        "rank0": 0.003,
+        "rankMax": 0.018,
+        "max_stacks": 40,
+        "duration": 12,
+        "decay": "all_at_once"
+      }
+    ]
+  },
+  {
+    "id": "primary_bulwark",
+    "name": "Primary Bulwark",
+    "nameZh": "主要·堡垒",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour",
+    "description": "Gain +1% damage for each unit of armor past 1,000, up to a max of +X%.",
+    "effects": [
+      {
+        "kind": "tenno_scaled",
+        "stat": "armor",
+        "above": 1000,
+        "per_unit": 0.01,
+        "grants": "base_damage",
+        "rank0": 2.5,
+        "rankMax": 5
+      }
+    ]
+  },
+  {
+    "id": "primary_compression",
+    "name": "Primary Compression",
+    "nameZh": "主要·压缩",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvergeRadialAttackOnAim",
+    "description": "On aim: x0.2 explosion radius, +X% damage and +X% ammo efficiency for every 1m radius lost.",
+    "effects": [
+      { "kind": "compression_damage", "rank0": 0.5, "rankMax": 1 },
+      { "kind": "compression_ammo_efficiency", "rank0": 0.03, "rankMax": 0.055 }
+    ]
+  },
+  {
+    "id": "primary_crux",
+    "name": "Primary Crux",
+    "nameZh": "主要·准星",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
+    "description": "On Weak Point Hit: Gain +X% Status Chance and +X% Ammo Efficiency for 10s. Stacks up to 10x.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "weakpoint_hit",
+        "grants": "status_chance",
+        "rank0": 0.05,
+        "rankMax": 0.3,
+        "max_stacks": 10,
+        "duration": 10,
+        "decay": "all_at_once"
+      },
+      {
+        "kind": "buff",
+        "trigger": "weakpoint_hit",
+        "grants": "ammo_efficiency",
+        "rank0": 0.01,
+        "rankMax": 0.06,
+        "max_stacks": 10,
+        "duration": 10,
+        "decay": "all_at_once"
+      }
+    ]
+  },
+  {
+    "id": "primary_darkshot",
+    "name": "Primary Darkshot",
+    "nameZh": "主要·影击",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+    "description": "Damaging Overguard while invisible increases Primary Critical Chance by +300% for 24s.",
+    "effects": [
+      { "kind": "darkshot", "ranks": [0.5, 1, 1.5, 2, 2.5, 3], "duration": 4 }
+    ]
+  },
+  {
+    "id": "primary_deadhead",
+    "name": "Primary Deadhead",
+    "nameZh": "主要·死首",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",
+    "description": "On Weak Point Kill:\n+X% Damage for 24s. Stacks up to 3x.\n+30% to Headshot Multiplier\n-50% Weapon Recoil",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "headshot_kill",
+        "grants": "base_damage",
+        "rank0": 0.2,
+        "rankMax": 1.2,
+        "max_stacks": 3,
+        "duration": 24,
+        "decay": "lose_one_and_reset"
+      },
+      {
+        "kind": "headshot_multiplier_bonus",
+        "rankMax": 0.3,
+        "unlocks_at_rank": 5
+      },
+      { "kind": "recoil_reduction", "rankMax": -0.5, "unlocks_at_rank": 5 }
+    ]
+  },
+  {
+    "id": "primary_debilitate",
+    "name": "Primary Debilitate",
+    "nameZh": "主要·衰变",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
+    "description": "If an enemy has 10 stacks of a combined Status Effect, inflicting the same Status Effect again has a X% chance to inflict one of the base Status Effects it is composed of.",
+    "effects": [
+      {
+        "kind": "debilitate",
+        "UpgradeChance": 0.5,
+        "UpgradeChanceScalePerRank": 0.1,
+        "ChanceScalesWithRank": true
+      }
+    ]
+  },
+  {
+    "id": "primary_dexterity",
+    "name": "Primary Dexterity",
+    "nameZh": "主要·熟练",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnMeleeKill",
+    "description": "On Melee Kill:\n+X% Damage for 20s. Stacks up to 6x.\n+7.5s Combo Duration",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "melee_kill",
+        "grants": "base_damage",
+        "rank0": 0.1,
+        "rankMax": 0.6,
+        "max_stacks": 6,
+        "duration": 20,
+        "decay": "lose_one_and_reset"
+      },
+      { "kind": "combo_duration_bonus", "rankMax": 7.5, "unlocks_at_rank": 5 }
+    ]
+  },
+  {
+    "id": "primary_exhilarate",
+    "name": "Primary Exhilarate",
+    "nameZh": "主要·激昂",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryEnergyRegenOnImpactProc",
+    "description": "On Weapon Impact Status Effect:\n+X Energy Regen/s for 10s. Stacks up to 3x.",
+    "effects": [{ "kind": "out_of_scope", "rank0": 0.2, "rankMax": 1.2 }]
+  },
+  {
+    "id": "primary_frostbite",
+    "name": "Primary Frostbite",
+    "nameZh": "主要·霜冻",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc",
+    "description": "On Cold Status Effect:\n+X% Critical Damage and +X% Multishot for 12s. Stacks up to 40x.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "cold_status",
+        "grants": "crit_damage",
+        "rank0": 0.005,
+        "rankMax": 0.03,
+        "max_stacks": 40,
+        "duration": 12,
+        "decay": "all_at_once"
+      },
+      {
+        "kind": "buff",
+        "trigger": "cold_status",
+        "grants": "multishot",
+        "rank0": 0.00375,
+        "rankMax": 0.0225,
+        "max_stacks": 40,
+        "duration": 12,
+        "decay": "all_at_once"
+      }
+    ]
+  },
+  {
+    "id": "primary_merciless",
+    "name": "Primary Merciless",
+    "nameZh": "主要·无情",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
+    "description": "On Kill:\n+X% Damage for 4s. Stacks up to 12x.\n+30% Reload Speed",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "kill",
+        "grants": "base_damage",
+        "rank0": 0.05,
+        "rankMax": 0.3,
+        "max_stacks": 12,
+        "duration": 4,
+        "decay": "lose_one_and_reset"
+      },
+      { "kind": "reload_speed_bonus", "rankMax": 0.3, "unlocks_at_rank": 5 }
+    ]
+  },
+  {
+    "id": "primary_obstruct",
+    "name": "Primary Obstruct",
+    "nameZh": "主要·滞阻",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryJamEnemyWeaponsOnMagneticProc",
+    "description": "On Weapon Magnetic Status Effect: Enemy weapons jam within 15m of target. Cooldown Xs.",
+    "effects": [{ "kind": "out_of_scope", "rank0": 60, "rankMax": 10 }]
+  },
+  {
+    "id": "primary_overcharge",
+    "name": "Primary Overcharge",
+    "nameZh": "主要·过载",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForMaxEnergy",
+    "description": "While at or above 90% Energy: Gain 35% of Max Energy as Multishot, capped at X%.",
+    "effects": [
+      {
+        "kind": "tenno_scaled",
+        "stat": "max_energy",
+        "per_unit": 0.0035,
+        "min_energy_pct": 0.9,
+        "grants": "multishot",
+        "rank0": 1,
+        "rankMax": 3.5
+      }
+    ]
+  },
+  {
+    "id": "primary_plated_round",
+    "name": "Primary Plated Round",
+    "nameZh": "主要·镀金弹头",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamagePerAmmoOnReload",
+    "description": "On Reload: Deal increased damage per round loaded based on max magazine size. Lasts for Xs.",
+    "effects": [
+      {
+        "kind": "plated_round",
+        "damage_per_stack": 0.15,
+        "baseline_clip": 5,
+        "power_attenuation": 2,
+        "ranks": [3, 4, 5, 6, 8, 10]
+      }
+    ]
+  },
+  {
+    "id": "shotgun_chipflip",
+    "name": "Shotgun Chipflip",
+    "nameZh": "霰弹·逆转",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+    "equipClasses": ["shotgun"],
+    "description": "X weak-point pellets grant +X% Critical Chance for Xs. X non-weak-point pellets grant +X% Critical Damage for Xs.",
+    "effects": [
+      {
+        "kind": "shotgun_chipflip",
+        "ranks": [8, 7, 6, 5, 4, 3],
+        "bonus": 1.5,
+        "duration": 5
+      }
+    ]
+  },
+  {
+    "id": "shotgun_vendetta",
+    "name": "Shotgun Vendetta",
+    "nameZh": "霰弹·仇杀",
+    "slot": "primary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
+    "equipClasses": ["shotgun"],
+    "description": "On shotgun kill within 5m of target:\n+X% Multishot and +X% Reload Speed for 15s.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "kill",
+        "grants": "multishot",
+        "max_distance_m": 5,
+        "rank0": 0.3,
+        "rankMax": 1.8,
+        "max_stacks": 1,
+        "duration": 15
+      },
+      {
+        "kind": "buff",
+        "trigger": "kill",
+        "grants": "reload_speed",
+        "max_distance_m": 5,
+        "rank0": 0.125,
+        "rankMax": 0.75,
+        "max_stacks": 1,
+        "duration": 15
+      }
+    ]
+  },
+  {
+    "id": "akimbo_slip_shot",
+    "name": "Akimbo Slip Shot",
+    "nameZh": "双枪·滑射",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding",
+    "description": "While sliding or aim gliding: Gain X% ammo efficiency with Dual Pistols.",
+    "effects": [
+      {
+        "kind": "ammo_efficiency",
+        "condition": "sliding_or_aim_gliding",
+        "rank0": 0.15,
+        "rankMax": 0.65
+      }
+    ]
+  },
+  {
+    "id": "cascadia_accuracy",
+    "name": "Cascadia Accuracy",
+    "nameZh": "瀑流·精准",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnRollCritChanceOnHeadshot",
+    "description": "On Roll:\n+X% Critical Chance on Weakpoint Hits for 4s",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "roll",
+        "grants": "weakpoint_crit_chance",
+        "rank0": 0.5,
+        "rankMax": 3,
+        "max_stacks": 1,
+        "duration": 4
+      }
+    ]
+  },
+  {
+    "id": "cascadia_empowered",
+    "name": "Cascadia Empowered",
+    "nameZh": "瀑流·强化",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnStatusProcBonusDamage",
+    "description": "On Status Effect:\nDeals +X Damage matching the Damage Type of the Status Effect",
+    "effects": [
+      { "kind": "flat_damage_on_status", "rank0": 250, "rankMax": 750 }
+    ]
+  },
+  {
+    "id": "cascadia_flare",
+    "name": "Cascadia Flare",
+    "nameZh": "瀑流·耀炎",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnHeatProc",
+    "description": "On Heat Status Effect:\n+X% Damage for 10s. Stacks up to X%.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "heat_status",
+        "grants": "base_damage",
+        "rank0": 0.02,
+        "rankMax": 0.12,
+        "max_stacks": 40,
+        "duration": 10,
+        "decay": "all_at_once",
+        "one_stack_per_instance": true
+      }
+    ]
+  },
+  {
+    "id": "cascadia_overcharge",
+    "name": "Cascadia Overcharge",
+    "nameZh": "瀑流·溢能",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnOvershieldCritChance",
+    "description": "While Overshields Active: +X% Critical Chance",
+    "effects": [
+      {
+        "kind": "crit_chance_bonus",
+        "condition": "overshields",
+        "rank0": 0.5,
+        "rankMax": 3
+      }
+    ]
+  },
+  {
+    "id": "conjunction_voltage",
+    "name": "Conjunction Voltage",
+    "nameZh": "联结·电压",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryReloadSpeedAndMultishotOnElectricProc",
+    "description": "On Electricity Status Effect:\n+X% Reload Speed and +X% Multishot for 12s. Stacks up to 40x.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "electricity_status",
+        "grants": "reload_speed",
+        "rank0": 0.0025,
+        "rankMax": 0.015,
+        "max_stacks": 40,
+        "duration": 12,
+        "decay": "all_at_once"
+      },
+      {
+        "kind": "buff",
+        "trigger": "electricity_status",
+        "grants": "multishot",
+        "rank0": 0.005,
+        "rankMax": 0.03,
+        "max_stacks": 40,
+        "duration": 12,
+        "decay": "all_at_once"
+      }
+    ]
+  },
+  {
+    "id": "pax_bolt",
+    "name": "Pax Bolt",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "On Headshot Kill: X% Increased Ability Strength and Efficiency on next ability.",
+    "effects": [{ "kind": "out_of_scope", "rank0": 0.075, "rankMax": 0.3 }]
+  },
+  {
+    "id": "pax_charge",
+    "name": "Pax Charge",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "Makes magazine rechargeable with X% Reduced Recharge Delay.",
+    "effects": [
+      { "kind": "rechargeable_magazine", "rank0": 0.125, "rankMax": 0.5 }
+    ]
+  },
+  {
+    "id": "pax_seeker",
+    "name": "Pax Seeker",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "On Headshot Kill: Releases X Homing projectiles.",
+    "effects": [{ "kind": "unmodelled", "rank0": 1, "rankMax": 4 }]
+  },
+  {
+    "id": "pax_soar",
+    "name": "Pax Soar",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "While Airborne: X% Accuracy and Recoil, and increased Aim Glide / Wall Latch duration.",
+    "effects": [
+      {
+        "kind": "accuracy_bonus",
+        "condition": "airborne",
+        "rank0": 0.125,
+        "rankMax": 0.5
+      },
+      {
+        "kind": "recoil_reduction",
+        "condition": "airborne",
+        "rank0": -0.125,
+        "rankMax": -0.5
+      }
+    ]
+  },
+  {
+    "id": "residual_boils",
+    "name": "Residual Boils",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "On Kill: 20% chance to spawn volatile hives that explode when enemies approach, dealing 80 Heat Damage.",
+    "effects": [
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+    ]
+  },
+  {
+    "id": "residual_malodor",
+    "name": "Residual Malodor",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "On Kill: 20% chance to create a frigid mist, dealing 40 Cold Damage.",
+    "effects": [
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+    ]
+  },
+  {
+    "id": "residual_shock",
+    "name": "Residual Shock",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "On Kill: 20% chance to spawn an electrified spike, dealing 200 Electricity Damage.",
+    "effects": [
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+    ]
+  },
+  {
+    "id": "residual_viremia",
+    "name": "Residual Viremia",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 3,
+    "description": "On Kill: 20% chance to create a pool of toxic blood, dealing 40 Toxin Damage.",
+    "effects": [
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+    ]
+  },
+  {
+    "id": "secondary_cryogenic",
+    "name": "Secondary Cryogenic",
+    "nameZh": "次要·低温",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture",
+    "description": "On Puncture: Apply X Cold stacks on targets within Xm.",
+    "effects": [
+      {
+        "kind": "proc_burst",
+        "trigger": "puncture_status",
+        "applies": "cold",
+        "rank0": 1,
+        "rankMax": 3,
+        "ranks": [1, 1, 2, 2, 3, 3],
+        "radius_rank0": 10,
+        "radius_rankMax": 15
+      }
+    ]
+  },
+  {
+    "id": "secondary_dauntless",
+    "name": "Secondary Dauntless",
+    "nameZh": "次要·英勇",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
+    "description": "While you have 18 or more Overguard, gain +36 Secondary Base Damage and consume 18 Overguard per hit.",
+    "effects": [
+      {
+        "kind": "dauntless",
+        "ranks": [3, 6, 9, 12, 15, 18],
+        "flat_per_cost": 2
+      }
+    ]
+  },
+  {
+    "id": "secondary_deadhead",
+    "name": "Secondary Deadhead",
+    "nameZh": "次要·死首",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee",
+    "description": "On Weak Point Kill:\n+X% Damage for 24s. Stacks up to 3x.\n+30% to Headshot Multiplier\n-50% Weapon Recoil",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "headshot_kill",
+        "grants": "base_damage",
+        "rank0": 0.2,
+        "rankMax": 1.2,
+        "max_stacks": 3,
+        "duration": 24,
+        "decay": "lose_one_and_reset"
+      },
+      {
+        "kind": "headshot_multiplier_bonus",
+        "rankMax": 0.3,
+        "unlocks_at_rank": 5
+      },
+      { "kind": "recoil_reduction", "rankMax": -0.5, "unlocks_at_rank": 5 }
+    ]
+  },
+  {
+    "id": "secondary_dexterity",
+    "name": "Secondary Dexterity",
+    "nameZh": "次要·熟练",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnMeleeKill",
+    "description": "On Melee Kill:\n+X% Damage for 20s. Stacks up to 6x.\n+7.5s Combo Duration",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "melee_kill",
+        "grants": "base_damage",
+        "rank0": 0.1,
+        "rankMax": 0.6,
+        "max_stacks": 6,
+        "duration": 20,
+        "decay": "lose_one_and_reset"
+      },
+      { "kind": "combo_duration_bonus", "rankMax": 7.5, "unlocks_at_rank": 5 }
+    ]
+  },
+  {
+    "id": "secondary_encumber",
+    "name": "Secondary Encumber",
+    "nameZh": "次要·妨害",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc",
+    "description": "On Status Effect: +X% chance to trigger a second random Status Effect.",
+    "effects": [
+      {
+        "kind": "proc_conversion",
+        "UpgradeType": 373,
+        "OperationType": "ADD",
+        "Value": 0.04,
+        "FusionPowerStep": 0,
+        "FusionPowerCurve": "QC_LINEAR",
+        "CanReproc": false,
+        "ReprocTime": 0,
+        "UpgradeDuration": 0
+      }
+    ]
+  },
+  {
+    "id": "secondary_enervate",
+    "name": "Secondary Enervate",
+    "nameZh": "次要·失活",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit",
+    "description": "On Hit: Increase Critical Chance by 10%. Resets after X Big Critical Hit.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "hit",
+        "grants": "crit_chance",
+        "rank0": 0.1,
+        "rankMax": 0.1,
+        "reset_after_big_crits_rank0": 1,
+        "reset_after_big_crits_rankMax": 6,
+        "rate_limit_hz": 30
+      }
+    ]
+  },
+  {
+    "id": "secondary_fortifier",
+    "name": "Secondary Fortifier",
+    "nameZh": "次要·筑垒",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
+    "description": "Gain 1 Overguard for every 100 Damage dealt to an enemy's Overguard.\nDeals xX Extra Damage to Overguard.",
+    "effects": [
+      { "kind": "overguard_damage_bonus", "rank0": 2, "rankMax": 7 },
+      { "kind": "overguard_on_damage", "rankMax": 0.01 }
+    ]
+  },
+  {
+    "id": "secondary_irradiate",
+    "name": "Secondary Irradiate",
+    "nameZh": "次要·照射",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
+    "description": "On hitting enemies afflicted by 10 stacks of Radiation: Deal X% of the hit damage to enemies within Xm.",
+    "effects": [
+      {
+        "kind": "aoe_echo",
+        "condition": "target_has_10_radiation_stacks",
+        "rank0": 0.8,
+        "rankMax": 1.8,
+        "radius_rank0": 4.5,
+        "radius_rankMax": 7
+      }
+    ]
+  },
+  {
+    "id": "secondary_kinship",
+    "name": "Secondary Kinship",
+    "nameZh": "次要·手足",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritChancePerBuff",
+    "description": "While Buffing Ally Warframes: +X% Critical Chance per buff",
+    "effects": [
+      {
+        "kind": "crit_chance_bonus",
+        "condition": "buffing_ally_warframes",
+        "per": "ally_buff",
+        "rank0": 0.0334,
+        "rankMax": 0.2004,
+        "ranks": [0.0334, 0.0667, 0.1002, 0.1336, 0.167, 0.2004]
+      }
+    ]
+  },
+  {
+    "id": "secondary_merciless",
+    "name": "Secondary Merciless",
+    "nameZh": "次要·无情",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnKill",
+    "description": "On Kill:\n+X% Damage for 4s. Stacks up to 12x.\n+30% Reload Speed",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "kill",
+        "grants": "base_damage",
+        "rank0": 0.05,
+        "rankMax": 0.3,
+        "max_stacks": 12,
+        "duration": 4,
+        "decay": "lose_one_and_reset"
+      },
+      { "kind": "reload_speed_bonus", "rankMax": 0.3, "unlocks_at_rank": 5 }
+    ]
+  },
+  {
+    "id": "secondary_outburst",
+    "name": "Secondary Outburst",
+    "nameZh": "次要·爆发",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo",
+    "description": "On swapping to Secondary Weapon, consume all Combo Multipliers to increase Secondary Weapon Critical Chance and Critical Damage by X% per Combo consumed for 30s.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "swap_consume_combo",
+        "grants": "crit_chance",
+        "rank0": 0.05,
+        "rankMax": 0.2,
+        "ranks": [0.05, 0.07, 0.09, 0.12, 0.16, 0.2],
+        "max_stacks": 13
+      },
+      {
+        "kind": "buff",
+        "trigger": "swap_consume_combo",
+        "grants": "crit_damage",
+        "rank0": 0.05,
+        "rankMax": 0.2,
+        "ranks": [0.05, 0.07, 0.09, 0.12, 0.16, 0.2],
+        "max_stacks": 13
+      }
+    ]
+  },
+  {
+    "id": "secondary_shiver",
+    "name": "Secondary Shiver",
+    "nameZh": "次要·冷颤",
+    "slot": "secondary",
+    "rarity": "legendary",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryExtraDamagePerFreezeStack",
+    "description": "Enemies take +X% damage per Cold Status",
+    "effects": [
+      {
+        "kind": "per_status_damage_bonus",
+        "status": "cold",
+        "rank0": 0.075,
+        "rankMax": 0.45,
+        "max_stacks": 10
+      }
+    ]
+  },
+  {
+    "id": "secondary_surge",
+    "name": "Secondary Surge",
+    "nameZh": "次要·激涌",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
+    "description": "On Ability Cast: Next shot gains a Damage Multiplier for every 200 current Energy, up to xX.",
+    "effects": [
+      {
+        "kind": "buff",
+        "trigger": "ability_cast",
+        "grants": "final_damage",
+        "rank0": 2,
+        "rankMax": 7,
+        "per_energy_bonus": 0.005,
+        "consumed_on_shot": true
+      }
+    ]
+  },
+  {
+    "id": "secondary_targe",
+    "name": "Secondary Targe",
+    "nameZh": "次要·圆盾",
+    "slot": "secondary",
+    "rarity": "rare",
+    "maxRank": 5,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+    "description": "On Shield Break:\nFor 3s, Weak Point kills restore +X% of max Shields.",
+    "effects": [{ "kind": "out_of_scope", "rank0": 0.08, "rankMax": 0.48 }]
+  }
+]
