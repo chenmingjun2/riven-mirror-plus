@@ -210,22 +210,16 @@
   [
     "3G",
     "Crack Shot",
-    [["+30% Weak Point Damage"], ["5", 10]],
+    [
+      ["Y", 30],
+      ["5", 10]
+    ],
     "Secondary",
     "-",
     "r",
     6
   ],
-  [
-    "3H",
-    "Death Sender",
-    [["+150% Weakpoint Damage to enemies open to Mercy Kills"]],
-    "Shotgun",
-    "-",
-    "r",
-    6,
-    3
-  ],
+  ["3H", "Death Sender", [["Y", 75]], "Shotgun", "-", "r", 6, 3],
   [
     "3I",
     "Dreadful Killshot",
@@ -271,16 +265,7 @@
     "c",
     2
   ],
-  [
-    "3M",
-    "Exploitation",
-    [["+150% Weakpoint Damage to enemies open to Mercy Kills"]],
-    "Rifle",
-    "-",
-    "r",
-    6,
-    3
-  ],
+  ["3M", "Exploitation", [["Y", 75]], "Rifle", "-", "r", 6, 3],
   ["3N", "Extreme Velocity", [["+5% K-Drive Speed"]], "K-Drive", "d", "r", 4],
   [
     "3O",
@@ -296,16 +281,7 @@
     4,
     3
   ],
-  [
-    "3P",
-    "Final Mercy",
-    [["+150% Weakpoint Damage to enemies open to Mercy Kills"]],
-    "Secondary",
-    "-",
-    "r",
-    6,
-    3
-  ],
+  ["3P", "Final Mercy", [["Y", 75]], "Secondary", "-", "r", 6, 3],
   [
     "3Q",
     "Fizzbang Flourish",
@@ -319,7 +295,10 @@
   [
     "3R",
     "Focus Fire",
-    [["+30% Weak Point Damage"], ["7", 10]],
+    [
+      ["Y", 30],
+      ["7", 10]
+    ],
     "Rifle",
     "-",
     "r",
@@ -465,7 +444,10 @@
   [
     "3d",
     "Kinbound Gunslinger",
-    [["R", 12], ["x1.03 Damage to Sentients"]],
+    [
+      ["R", 12],
+      ["smd", 3]
+    ],
     "Secondary",
     "w",
     "l",
@@ -475,7 +457,10 @@
   [
     "3e",
     "Kinbound Hornet Strike",
-    [["D", 20], ["x1.03 Damage to Sentients"]],
+    [
+      ["D", 20],
+      ["smd", 3]
+    ],
     "Secondary",
     "w",
     "l",
@@ -823,7 +808,10 @@
   [
     "4K",
     "Overkill",
-    [["+30% Weak Point Damage"], ["6", 10]],
+    [
+      ["Y", 30],
+      ["6", 10]
+    ],
     "Shotgun",
     "-",
     "r",
@@ -845,10 +833,7 @@
   [
     "4M",
     "Pain Points",
-    [
-      ["onOnWeakPointHitsWithPrimaryFire"],
-      ["+10% Weak Point Damage for 5s. Stacks up to 10x."]
-    ],
+    [["onOnWeakPointHitsWithPrimaryFire"], ["Y", 100]],
     "Athodai",
     "r",
     "r",
@@ -1111,13 +1096,13 @@
     10,
     3
   ],
-  ["4r", "Sensate Barrel", [["+20% Tau Damage"]], "Arch-Gun", "-", "c", 4],
-  ["4s", "Sensate Claws", [["+15% Tau Damage"]], "Claws", "-", "r", 4],
-  ["4t", "Sensate Edge", [["+20% Tau Damage"]], "Arch-Melee", "-", "c", 4],
-  ["4u", "Sensate Rounds", [["+15% Tau Damage"]], "Rifle", "-", "c", 6],
-  ["4v", "Sensate Shell", [["+15% Tau Damage"]], "Shotgun", "-", "c", 6],
-  ["4w", "Sensate Shot", [["+15% Tau Damage"]], "Secondary", "-", "c", 6],
-  ["4x", "Sensate Strike", [["+15% Tau Damage"]], "Melee", "-", "c", 6],
+  ["4r", "Sensate Barrel", [["etau", 20]], "Arch-Gun", "-", "c", 4],
+  ["4s", "Sensate Claws", [["etau", 15]], "Claws", "-", "r", 4],
+  ["4t", "Sensate Edge", [["etau", 20]], "Arch-Melee", "-", "c", 4],
+  ["4u", "Sensate Rounds", [["etau", 15]], "Rifle", "-", "c", 6],
+  ["4v", "Sensate Shell", [["etau", 15]], "Shotgun", "-", "c", 6],
+  ["4w", "Sensate Shot", [["etau", 15]], "Secondary", "-", "c", 6],
+  ["4x", "Sensate Strike", [["etau", 15]], "Melee", "-", "c", 6],
   [
     "4y",
     "Sentient Incision",
@@ -1370,5 +1355,53 @@
     "r",
     10,
     3
-  ]
+  ],
+  ["6a", "Flawed Antitoxin", [["pr", 5]], "Warframe", "d", "c", 2, 3],
+  ["6b", "Flawed Continuity", [["u", 3]], "Warframe", "r", "r", 2, 3],
+  ["6c", "Flawed Diamond Skin", [["rr", 5]], "Warframe", "d", "c", 2, 3],
+  ["6d", "Flawed Enemy Sense", [["er", 3]], "Exilus", "-", "r", 2, 3],
+  ["6e", "Flawed Equilibrium", [["eq", 8]], "Warframe", "-", "c", 4, 3],
+  ["6f", "Flawed Fast Deflection", [["r", 10]], "Warframe", "d", "c", 2, 3],
+  ["6g", "Flawed Flame Repellent", [["fr", 5]], "Warframe", "d", "n", 2, 3],
+  ["6h", "Flawed Flow", [["e", 12.5]], "Warframe", "-", "r", 2, 3],
+  [
+    "6i",
+    "Flawed Heavy Impact",
+    [
+      [
+        "Create 2m seismic shockwaves from heavy landings, dealing 200 Damage and knocking foes off their feet."
+      ]
+    ],
+    "Exilus",
+    "-",
+    "c",
+    2,
+    3
+  ],
+  ["6j", "Flawed Insulation", [["cr", 5]], "Warframe", "d", "n", 2, 3],
+  ["6k", "Flawed Intensify", [["t", 3]], "Warframe", "r", "r", 4, 3],
+  ["6l", "Flawed Lightning Rod", [["ir", 5]], "Warframe", "d", "n", 2, 3],
+  [
+    "6m",
+    "Flawed Maglev",
+    [
+      ["l", 5],
+      ["i", -5]
+    ],
+    "Exilus",
+    "-",
+    "c",
+    6,
+    3
+  ],
+  ["6n", "Flawed Provoked", [["ddb", 5]], "Warframe", "r", "c", 2, 3],
+  ["6o", "Flawed Quick Thinking", [["z", 20]], "Warframe", "d", "r", 4, 3],
+  ["6p", "Flawed Redirection", [["s", 6.25]], "Warframe", "d", "n", 2, 3],
+  ["6q", "Flawed Reflection", [["ref", 12]], "Warframe", "d", "c", 2, 3],
+  ["6r", "Flawed Rush", [["f", 2.5]], "Exilus", "-", "c", 4, 3],
+  ["6s", "Flawed Steel Fiber", [["a", 8]], "Warframe", "d", "n", 2, 3],
+  ["6t", "Flawed Streamline", [["x", 3]], "Warframe", "-", "r", 2, 3],
+  ["6u", "Flawed Stretch", [["g", 5]], "Warframe", "-", "c", 2, 3],
+  ["6v", "Flawed Thief's Wit", [["lr", 5]], "Exilus", "-", "n", 2, 3],
+  ["6w", "Flawed Vitality", [["h", 6.25]], "Warframe", "d", "n", 2, 3]
 ]

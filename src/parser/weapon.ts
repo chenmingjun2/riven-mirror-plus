@@ -85,6 +85,7 @@ const toAttackWiki = (attack: WikiWeapons.Attack): WeaponMode => {
     Trigger,
     BurstCount,
     ShotSpeed,
+    IncarnonCharges,
   } = attack;
   const damage = !PelletCount ? Damage : _.reduce(Damage, (r, v, i) => (v && (r[i] = +(v * PelletCount).toFixed(3)), r), {}); //_.reduce(Damage, (r, v, i) => (v && (r[i] = v), r), {}); //_.map(Damage, (v, i) => [i, v] as [string, number]);
 
@@ -101,6 +102,7 @@ const toAttackWiki = (attack: WikiWeapons.Attack): WeaponMode => {
     radius: Radius,
     range: Range,
     ammoCost: Trigger === "Burst" ? undefined : AmmoCost,
+    magazine: IncarnonCharges || undefined,
     chargeTime: ChargeTime,
     trigger: Trigger,
     burstCount: BurstCount,
@@ -134,8 +136,14 @@ const toTags = (type: string, clas: string): string[] => {
   if (clas === "Exalted Weapon" && type === "Secondary") return [type, "Dual Pistols", "Exalted"];
   if (clas === "Pistol" && type === "Robotic Weapon") return ["Secondary", type, clas];
   if (type === "Gear") return ["Secondary", type, clas];
-  if (type.toLowerCase() === "arch-gun") return ["Arch-Gun"];
-  if (type.toLowerCase() === "arch-gun (atmosphere)") return ["Arch-Gun", "Atmosphere"];
+  const lowerType = type.toLowerCase();
+  if (lowerType === "arch-gun") return ["Arch-Gun"];
+  if (lowerType === "arch-gun (atmosphere)") return ["Arch-Gun", "Atmosphere"];
+  // 维基 Archwing 分区使用 Archgun / Archmelee（无连字符），与 DE 的 Arch-Gun / Arch-Melee 不一致
+  if (lowerType === "archgun") return ["Arch-Gun"];
+  if (lowerType === "archmelee") return ["Arch-Melee"];
+  if (lowerType === "archgun (atmosphere)") return ["Arch-Gun", "Atmosphere", ...(tagsMap[clas] || [clas])];
+  if (lowerType === "archmelee (atmosphere)") return ["Arch-Melee", "Atmosphere", ...(tagsMap[clas] || [clas])];
   return clas ? _.uniq([type, ...(tagsMap[clas] || [clas])]) : [type];
 };
 
@@ -206,6 +214,12 @@ const toWeaponWiki = (raw: WikiWeapons.Weapon, noproto = false): ProtoWeapon => 
     tags.push(alterNamePrefix + " Weapon");
   }
   const modes = raw.Attacks.map(toAttackWiki).filter(v => Boolean(v) && Object.keys(v).length);
+  // 部分灵化攻击（AoE / 径向 / 嵌入）在 Wiki 数据中不重复携带 IncarnonCharges，
+  // 继承同武器主灵化形态的独立弹匣，避免子攻击退回到普通弹匣吃 MOD。
+  const incarnonMagazine = modes.find(v => /incarnon/i.test(v.name || "") && v.magazine)?.magazine;
+  if (incarnonMagazine) {
+    for (const mode of modes) if (/incarnon/i.test(mode.name || "") && !mode.magazine) mode.magazine = incarnonMagazine;
+  }
   if (modes.some(v => v.trigger === "Held")) tags.push("Continuous");
   const reloadStyle = ReloadStyle[raw.ReloadStyle];
   return {

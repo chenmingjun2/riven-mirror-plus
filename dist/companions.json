@@ -5,7 +5,7 @@
     "category": "Pets",
     "description": "Piercing eyes reflect deadly instincts.",
     "health": 310,
-    "shield": 230,
+    "shield": 270,
     "armor": 300,
     "energy": 100,
     "stamina": 8,
@@ -794,7 +794,7 @@
     "stamina": 8,
     "polarities": ["Penjaga", "Penjaga", "Penjaga", "Penjaga"],
     "introduced": "13.7",
-    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/WyrmPowerSuit",
+    "internalName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeWyrmPowerSuit",
     "image": "WyrmPrime.png"
   }
 ]

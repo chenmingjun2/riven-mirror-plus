@@ -1,4 +1,10 @@
 {
+	"Miter": {
+		"modes": [{}, {}, { "magazine": 20 }, { "magazine": 20 }]
+	},
+	"Stug": {
+		"modes": [{}, {}, { "magazine": 120 }, { "magazine": 120 }, { "magazine": 120 }]
+	},
 	"Shedu": {
 		"tags": ["Primary", "Rifle", "Assault Rifle"]
 	},
@@ -27,6 +33,11 @@
 		]
 	},
 	"Balefire Charger": {
+		"reload": 0,
+		"magazine": 1,
+		"modes": [{ "type": "charge" }]
+	},
+	"Balefire Charger Prime": {
 		"reload": 0,
 		"magazine": 1,
 		"modes": [{ "type": "charge" }]

@@ -16,6 +16,11 @@ export interface Damage {
   Viral?: number;
   Corrosive?: number;
   Void?: number;
+  True?: number;
+  Tau?: number;
+  Bind?: number;
+  Marrow?: number;
+  Rend?: number;
 }
 
 /** 模式 */
@@ -43,6 +48,8 @@ export interface WeaponMode {
   range?: number;
   /** 子弹消耗 */
   ammoCost?: number;
+  /** 当前形态独立弹匣（如灵化形态，不受MOD影响） */
+  magazine?: number;
   /** 蓄力时间 */
   chargeTime?: number;
   /** 扳机 Semi-Auto/Held/Auto/Charge*/

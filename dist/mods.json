@@ -2067,9 +2067,7 @@
     "type": "PRIMARY",
     "compatName": "Shotgun",
     "internalName": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod",
-    "props": [
-      { "key": "+150% Weakpoint Damage to enemies open to Mercy Kills" }
-    ],
+    "props": [{ "key": "Y", "value": 75 }],
     "polarity": "-",
     "rarity": "r",
     "baseDrain": 6,
@@ -2091,7 +2089,7 @@
     "type": "PRIMARY",
     "compatName": "Shotgun",
     "internalName": "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod",
-    "props": [{ "key": "+15% Tau Damage" }],
+    "props": [{ "key": "etau", "value": 15 }],
     "polarity": "-",
     "rarity": "c",
     "baseDrain": 6,
@@ -2141,7 +2139,10 @@
     "type": "PRIMARY",
     "compatName": "Shotgun",
     "internalName": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod",
-    "props": [{ "key": "+30% Weak Point Damage" }, { "key": "6", "value": 10 }],
+    "props": [
+      { "key": "Y", "value": 30 },
+      { "key": "6", "value": 10 }
+    ],
     "polarity": "-",
     "rarity": "r",
     "baseDrain": 6,
@@ -3313,7 +3314,7 @@
     "internalName": "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModB",
     "props": [
       { "key": "+20% Critical Chance (x2 for Heavy Attacks)" },
-      { "key": "x1.03 Damage to Sentients" }
+      { "key": "smd", "value": 3 }
     ],
     "polarity": "w",
     "rarity": "l",
@@ -3327,7 +3328,7 @@
     "internalName": "/Lotus/Upgrades/Mods/Sets/Sacrifice/MeleeSacrificeModA",
     "props": [
       { "key": "K", "value": 10 },
-      { "key": "x1.03 Damage to Sentients" }
+      { "key": "smd", "value": 3 }
     ],
     "polarity": "w",
     "rarity": "l",
@@ -4059,7 +4060,7 @@
     "type": "MELEE",
     "compatName": "Claws",
     "internalName": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod",
-    "props": [{ "key": "+15% Tau Damage" }],
+    "props": [{ "key": "etau", "value": 15 }],
     "polarity": "-",
     "rarity": "r",
     "baseDrain": 4,
@@ -4512,9 +4513,7 @@
     "type": "PRIMARY",
     "compatName": "Rifle",
     "internalName": "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointMercyKillRifleMod",
-    "props": [
-      { "key": "+150% Weakpoint Damage to enemies open to Mercy Kills" }
-    ],
+    "props": [{ "key": "Y", "value": 75 }],
     "polarity": "-",
     "rarity": "r",
     "baseDrain": 6,
@@ -4526,10 +4525,8 @@
     "compatName": "Rifle",
     "internalName": "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointCriticalChanceMod",
     "props": [
-      { "key": "+32% Weak Point Damage" },
-      {
-        "key": "+32% Weak Point Critical Chance. Multishot cannot be modified."
-      }
+      { "key": "Y", "value": 32 },
+      { "key": "#", "value": 32 }
     ],
     "polarity": "-",
     "rarity": "r",
@@ -4552,7 +4549,7 @@
     "type": "PRIMARY",
     "compatName": "Rifle",
     "internalName": "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod",
-    "props": [{ "key": "+15% Tau Damage" }],
+    "props": [{ "key": "etau", "value": 15 }],
     "polarity": "-",
     "rarity": "c",
     "baseDrain": 6,
@@ -4630,7 +4627,10 @@
     "type": "PRIMARY",
     "compatName": "Rifle",
     "internalName": "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod",
-    "props": [{ "key": "+30% Weak Point Damage" }, { "key": "7", "value": 10 }],
+    "props": [
+      { "key": "Y", "value": 30 },
+      { "key": "7", "value": 10 }
+    ],
     "polarity": "-",
     "rarity": "r",
     "baseDrain": 6,
@@ -7543,9 +7543,7 @@
     "type": "SECONDARY",
     "compatName": "Pistol",
     "internalName": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointMercyKillPistolMod",
-    "props": [
-      { "key": "+150% Weakpoint Damage to enemies open to Mercy Kills" }
-    ],
+    "props": [{ "key": "Y", "value": 75 }],
     "polarity": "-",
     "rarity": "r",
     "baseDrain": 6,
@@ -7557,10 +7555,8 @@
     "compatName": "Pistol",
     "internalName": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointCriticalChanceMod",
     "props": [
-      { "key": "+32% Weak Point Damage" },
-      {
-        "key": "+32% Weak Point Critical Chance. Multishot cannot be modified."
-      }
+      { "key": "Y", "value": 32 },
+      { "key": "#", "value": 32 }
     ],
     "polarity": "-",
     "rarity": "r",
@@ -7583,7 +7579,7 @@
     "type": "SECONDARY",
     "compatName": "Pistol",
     "internalName": "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod",
-    "props": [{ "key": "+15% Tau Damage" }],
+    "props": [{ "key": "etau", "value": 15 }],
     "polarity": "-",
     "rarity": "c",
     "baseDrain": 6,
@@ -7699,7 +7695,10 @@
     "type": "SECONDARY",
     "compatName": "Pistol",
     "internalName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
-    "props": [{ "key": "+30% Weak Point Damage" }, { "key": "5", "value": 10 }],
+    "props": [
+      { "key": "Y", "value": 30 },
+      { "key": "5", "value": 10 }
+    ],
     "polarity": "-",
     "rarity": "r",
     "baseDrain": 6,
@@ -8730,7 +8729,7 @@
     "internalName": "/Lotus/Upgrades/Mods/Nightwave/NightwaveTnJetTurbinePistolAugmentMod",
     "props": [
       { "key": "onOnWeakPointHitsWithPrimaryFire" },
-      { "key": "+10% Weak Point Damage for 5s. Stacks up to 10x." }
+      { "key": "Y", "value": 100 }
     ],
     "polarity": "r",
     "rarity": "r",
@@ -9158,7 +9157,7 @@
     "type": "MELEE",
     "compatName": "Melee",
     "internalName": "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod",
-    "props": [{ "key": "+15% Tau Damage" }],
+    "props": [{ "key": "etau", "value": 15 }],
     "polarity": "-",
     "rarity": "c",
     "baseDrain": 6,
@@ -10732,7 +10731,7 @@
     "type": "AURA",
     "compatName": "AURA",
     "internalName": "/Lotus/Upgrades/Mods/Aura/PlayerWeakpointCriticalChanceAuraMod",
-    "props": [{ "key": "Squad receives +12.5% Weak Point Critical Chance" }],
+    "props": [{ "key": "#", "value": 12.5 }],
     "polarity": "r",
     "rarity": "c",
     "baseDrain": -2,
@@ -11237,7 +11236,7 @@
     "type": "ARCH-GUN",
     "compatName": "Archgun",
     "internalName": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponTauDamageMod",
-    "props": [{ "key": "+20% Tau Damage" }],
+    "props": [{ "key": "etau", "value": 20 }],
     "polarity": "-",
     "rarity": "c",
     "baseDrain": 4,
@@ -11653,7 +11652,7 @@
     "type": "ARCH-MELEE",
     "compatName": "Archmelee",
     "internalName": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod",
-    "props": [{ "key": "+20% Tau Damage" }],
+    "props": [{ "key": "etau", "value": 20 }],
     "polarity": "-",
     "rarity": "c",
     "baseDrain": 4,
@@ -18780,7 +18779,7 @@
     "internalName": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA",
     "props": [
       { "key": "D", "value": 20 },
-      { "key": "x1.03 Damage to Sentients" }
+      { "key": "smd", "value": 3 }
     ],
     "polarity": "w",
     "rarity": "l",
@@ -18794,7 +18793,7 @@
     "internalName": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
     "props": [
       { "key": "R", "value": 12 },
-      { "key": "x1.03 Damage to Sentients" }
+      { "key": "smd", "value": 3 }
     ],
     "polarity": "w",
     "rarity": "l",

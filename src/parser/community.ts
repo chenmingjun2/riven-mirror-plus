@@ -1,6 +1,6 @@
 import fs from "fs-extra";
 import path from "node:path";
-import { TMP_PREFIX } from "../var";
+import { PATCH_PREFIX, TMP_PREFIX } from "../var";
 
 /**
  * 社区维护的补充数据（wfsim 数据仓库）：
@@ -11,6 +11,24 @@ import { TMP_PREFIX } from "../var";
  * 抓取失败时 build 会回退到 src/patch/ 下的上一版快照。
  */
 const WFSIM_PREFIX = TMP_PREFIX + "wfsim/";
+
+const cleanGameText = (s: string) =>
+  String(s || "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\r\n/g, "\n")
+    .trim();
+
+/** DE 中文导出缺失的 8 个 Kitgun 赋能中文描述（灰机/游戏文本） */
+const ARCANE_ZH_FALLBACK: { [key: string]: string } = {
+  pax_bolt: "爆头击杀时：下一次技能获得 X% 技能强度与技能效率提升。",
+  pax_charge: "使弹匣可自动充能，充能延迟降低 X%。",
+  pax_seeker: "爆头击杀时：释放 X 枚追踪弹。",
+  pax_soar: "空中时：精准度与后坐力提升 X%，并增加飞身瞄准 / 壁面攀附持续时间。",
+  residual_boils: "击杀时：20% 几率生成易爆蜂巢，敌人靠近时爆炸，造成 80 火焰伤害。",
+  residual_malodor: "击杀时：20% 几率生成冰冷薄雾，造成 40 冰冻伤害。",
+  residual_shock: "击杀时：20% 几率生成带电尖刺，造成 200 电击伤害。",
+  residual_viremia: "击杀时：20% 几率生成毒血池，造成 40 毒素伤害。",
+};
 
 const parseYaml = (src: string) => {
   const BunYaml = (globalThis as any).Bun?.YAML;
@@ -57,11 +75,85 @@ const readZhNames = async () => {
   }
 };
 
+const readHuijiText = async (): Promise<Record<string, string>> => {
+  for (const p of [TMP_PREFIX + "huiji-UserDict.json", PATCH_PREFIX + "huiji-UserDict.json"]) {
+    try {
+      const j = JSON.parse(await fs.readFile(p, "utf-8"));
+      if (j?.Text && Object.keys(j.Text).length > 100) return j.Text;
+    } catch {}
+  }
+  return {};
+};
+
+/**
+ * wfsim 的中文灵化翻译是两个手写 YAML 段（evolutions / evolution_descriptions），
+ * 其中跨行双引号值和块标量不符合严格 YAML，逐行解析。
+ */
+const readEvolutionZh = async () => {
+  const out = { names: {} as Record<string, string>, descriptions: {} as Record<string, string> };
+  const file = WFSIM_PREFIX + "data/i18n/zh/evolutions.yaml";
+  if (!(await fs.pathExists(file))) return out;
+  const lines = (await fs.readFile(file, "utf-8")).split(/\r?\n/);
+  let section: "names" | "descriptions" | null = null;
+  let key = "";
+  let buf: string[] = [];
+  const flush = () => {
+    if (!section || !key) return;
+    let value = buf.join("\n").trim();
+    if (/^[|>][-+]?$/.test((buf[0] || "").trim()))
+      value = buf
+        .slice(1)
+        .map(l => l.replace(/^    /, ""))
+        .join("\n")
+        .trim();
+    else if (value.startsWith('"')) value = value.replace(/^"/, "").replace(/"$/, "").replace(/\\n/g, "\n").replace(/\\"/g, '"');
+    else if (value.startsWith("'")) value = value.slice(1, -1).replace(/''/g, "'");
+    value = value.replace(/\s*\|-\s*$/, "").trim();
+    if (section === "names") out.names[key] = value.trim();
+    else out.descriptions[key] = value.trim();
+    key = "";
+    buf = [];
+  };
+  for (const line of lines) {
+    if (/^evolutions:\s*$/.test(line)) {
+      flush();
+      section = "names";
+      continue;
+    }
+    if (/^evolution_descriptions:\s*$/.test(line)) {
+      flush();
+      section = "descriptions";
+      continue;
+    }
+    if (!section) continue;
+    if (line.trim().startsWith("#")) continue;
+    const m = line.match(/^  ([a-z0-9_]+):\s?(.*)$/);
+    if (m) {
+      flush();
+      key = m[1];
+      buf = [m[2]];
+    } else if (key) buf.push(line);
+  }
+  flush();
+  return out;
+};
+
 /** 读取 wfsim 的武器赋能，规范化成应用使用的 arcanes.json */
 export const convertArcanes = async (): Promise<any[] | null> => {
   const base = WFSIM_PREFIX + "data/arcanes";
   if (!(await fs.pathExists(base))) return null;
   const zhNames = await readZhNames();
+  // 灰机 UserDict 的赋能中文名（比 wfsim 更准确，且补齐 Pax / Residual 8 个）
+  const huijiText = await readHuijiText();
+  // DE 官方中文导出的 max-rank 描述
+  const zhArcanes = new Map<string, any>();
+  try {
+    const file = TMP_PREFIX + "de-Arcanes-zh.json";
+    if (await fs.pathExists(file)) {
+      const raw = JSON.parse(await fs.readFile(file, "utf-8"));
+      for (const z of raw?.ExportRelicArcane || []) if (z?.uniqueName) zhArcanes.set(z.uniqueName, z);
+    }
+  } catch {}
   const result: any[] = [];
   for (const slot of ["primary", "secondary", "melee"]) {
     const dir = path.join(base, slot);
@@ -70,16 +162,20 @@ export const convertArcanes = async (): Promise<any[] | null> => {
       try {
         const y: any = await readYaml(path.join(dir, file));
         if (!y?.id) continue;
+        const z: any = y.internal_name ? zhArcanes.get(y.internal_name) : null;
+        const zhStats = z?.levelStats?.[z.levelStats.length - 1]?.stats;
+        const descriptionZh = (zhStats?.length ? cleanGameText(zhStats.join("\n")) : "") || ARCANE_ZH_FALLBACK[y.id] || undefined;
         result.push({
           id: y.id,
           name: y.name,
-          nameZh: zhNames[y.id] || undefined,
+          nameZh: huijiText[y.name] || zhNames[y.id] || z?.name || undefined,
           slot,
           rarity: y.rarity,
           maxRank: y.max_rank ?? 5,
           internalName: y.internal_name,
           equipClasses: y.equip_classes,
           description: y.description || "",
+          descriptionZh,
           effects: cleanEffects(y.effects),
         });
       } catch (e) {
@@ -94,6 +190,12 @@ export const convertArcanes = async (): Promise<any[] | null> => {
 export const convertIncarnon = async (): Promise<any[] | null> => {
   const evoDir = WFSIM_PREFIX + "data/evolutions";
   if (!(await fs.pathExists(evoDir))) return null;
+  const huijiText = await readHuijiText();
+  const evoZh = await readEvolutionZh();
+  let zhPatch: Record<string, { nameZh?: string; descriptionZh?: string }> = {};
+  try {
+    zhPatch = JSON.parse(await fs.readFile(PATCH_PREFIX + "incarnon-zh.json", "utf-8"));
+  } catch {}
 
   // 武器 id -> 展示名（只需要读取每个 yaml 头部的 id/name 两行）
   const weaponNames = new Map<string, string>();
@@ -141,12 +243,17 @@ export const convertIncarnon = async (): Promise<any[] | null> => {
         return {
           tier,
           fixed: sorted.every(v => v.selection === "fixed"),
-          options: sorted.map(v => ({
-            id: v.id,
-            name: v.name,
-            description: v.description || "",
-            effects: cleanEffects(v.effects),
-          })),
+          options: sorted.map(v => {
+            const patch = zhPatch[v.id] || {};
+            return {
+              id: v.id,
+              name: v.name,
+              nameZh: huijiText[v.name] || patch.nameZh || evoZh.names[v.id] || undefined,
+              description: v.description || "",
+              descriptionZh: evoZh.descriptions[v.id] || patch.descriptionZh || undefined,
+              effects: cleanEffects(v.effects),
+            };
+          }),
         };
       });
     const genesis = list.some(y => (y.effects || []).some((e: any) => e?.kind === "unlocks_weapon"));
@@ -192,15 +299,21 @@ export const convertWarframes = async (): Promise<any | null> => {
     type: w.Type,
     description: w.Description,
     health: w.Health,
+    healthRank30: w.HealthRank30,
     shield: w.Shield,
+    shieldRank30: w.ShieldRank30,
     armor: w.Armor,
+    armorRank30: w.ArmorRank30,
     energy: w.Energy,
+    energyRank30: w.EnergyRank30,
     initialEnergy: w.InitialEnergy,
     sprint: w.Sprint,
     masteryReq: w.MasteryRank ?? w.Mastery,
     maxRank: w.MaxRank,
     polarities: w.Polarities,
     aura: w.AuraPolarity,
+    exilus: w.ExilusPolarity,
+    ...({ sex: w.Sex, playstyle: w.Playstyle, ignore: w._IgnoreEntry } as any),
     introduced: w.Introduced,
     internalName: w.InternalName,
     abilities: w.Abilities,

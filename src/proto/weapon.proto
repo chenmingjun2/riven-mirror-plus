@@ -27,6 +27,10 @@ message Weapons {
         float Corrosive = 13;
         float Void = 14;
         float True = 15;
+        float Tau = 16;
+        float Bind = 17;
+        float Marrow = 18;
+        float Rend = 19;
       }
       string type = 1;
       string name = 2;
@@ -48,6 +52,7 @@ message Weapons {
       int32 spool = 18;
       bool silent = 19;
       repeated float falloff = 20;
+      int32 magazine = 21;
     }
     // base
     string name = 1;

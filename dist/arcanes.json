@@ -2,12 +2,13 @@
   {
     "id": "melee_afflictions",
     "name": "Melee Afflictions",
-    "nameZh": "近战·苦痛",
+    "nameZh": "近战苦痛",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock",
     "description": "Enemies affected by Status Effects gain 6 additional stacks when they're knocked down or flung by melee attacks.",
+    "descriptionZh": "受到异常状态影响的敌人在被近战攻击击倒或击飞时，增加 6 层额外异常状态层数。",
     "effects": [
       { "kind": "duplicate_status_on_displacement", "rank0": 1, "rankMax": 6 }
     ]
@@ -15,12 +16,13 @@
   {
     "id": "melee_animosity",
     "name": "Melee Animosity",
-    "nameZh": "近战·憎恶",
+    "nameZh": "近战憎恶",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
     "description": "On Melee Hit: Gain 42% Critical Chance on your next Heavy Attack, up to 420%",
+    "descriptionZh": "近战命中时：下一次重击获得 42% 暴击几率，最多获得 420% 暴击几率。",
     "effects": [
       {
         "kind": "heavy_crit_per_input",
@@ -33,23 +35,25 @@
   {
     "id": "melee_assimilation",
     "name": "Melee Assimilation",
-    "nameZh": "近战·同化",
+    "nameZh": "近战同化",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
     "description": "On Shield Break: +150% Melee Damage on Heavy Attack and Heavy Attack kills restore +30% of max Shields for 20s.",
+    "descriptionZh": "护盾被打破时：\n+150% 在重击时的近战伤害 和 重击击杀可恢复 +30% 最大护盾值，持续 20 秒。",
     "effects": [{ "kind": "out_of_scope" }]
   },
   {
     "id": "melee_careen",
     "name": "Melee Careen",
-    "nameZh": "近战·疾驰",
+    "nameZh": "近战疾驰",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
     "description": "x2.50 Melee Damage against Frozen enemies. On Roll: <DT_FREEZE_COLOR> Freeze enemies in a 5.5m radius with a 2s Cooldown.",
+    "descriptionZh": "对被冰冻的敌人造成近战伤害 x2.50。翻滚时：冰冻 5.5 米范围内的敌人，冷却时间为 2 秒。",
     "effects": [
       { "kind": "damage_vs_frozen", "rank0": 1.25, "rankMax": 2.5 },
       { "kind": "out_of_scope" }
@@ -58,23 +62,25 @@
   {
     "id": "melee_crescendo",
     "name": "Melee Crescendo",
-    "nameZh": "近战·渐强",
+    "nameZh": "近战渐强",
     "slot": "melee",
     "rarity": "legendary",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
     "description": "On Finisher Kill: Gain 6 Initial Combo for the rest of your mission",
+    "descriptionZh": "处决击杀时：永久获得 6 初始连击，直到任务结束",
     "effects": [{ "kind": "out_of_scope" }]
   },
   {
     "id": "melee_doughty",
     "name": "Melee Doughty",
-    "nameZh": "近战·无畏",
+    "nameZh": "近战无畏",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
     "description": "Gain 1.0x Critical Damage for every 10% <DT_PUNCTURE_COLOR>Puncture Status chance on your Melee Weapon.",
+    "descriptionZh": "每 10% 近战武器 穿刺触发几率可获得 1.0 倍暴击伤害加成。",
     "effects": [
       { "kind": "crit_damage_per_puncture_chance", "rank0": 0.5, "rankMax": 1 }
     ]
@@ -82,12 +88,13 @@
   {
     "id": "melee_duplicate",
     "name": "Melee Duplicate",
-    "nameZh": "近战·刃影",
+    "nameZh": "近战刃影",
     "slot": "melee",
     "rarity": "legendary",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
     "description": "On Base Critical Hits: 100% chance for your attack to strike a second time",
+    "descriptionZh": "基础暴击命中时：有 100% 几率施加第二次攻击。",
     "effects": [
       { "kind": "duplicate_on_base_crit", "rank0": 0.25, "rankMax": 1 }
     ]
@@ -95,12 +102,13 @@
   {
     "id": "melee_exposure",
     "name": "Melee Exposure",
-    "nameZh": "近战·暴露",
+    "nameZh": "近战暴露",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
     "description": "On Ability Cast: Gain 60% Corrosive Damage on Melee strikes for 25s. Stacks up to 240%.",
+    "descriptionZh": "使用技能后：近战攻击获得 60% 腐蚀伤害，持续 25 秒。最多叠加到 240% 伤害。",
     "effects": [
       {
         "kind": "added_element",
@@ -114,23 +122,25 @@
   {
     "id": "melee_fortification",
     "name": "Melee Fortification",
-    "nameZh": "近战·坚壁",
+    "nameZh": "近战坚壁",
     "slot": "melee",
     "rarity": "common",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnMeleeKill",
     "description": "On Melee Kill: +210 Armor for 10s",
+    "descriptionZh": "近战击杀时：+210 护甲，持续 10 秒。",
     "effects": [{ "kind": "out_of_scope" }]
   },
   {
     "id": "melee_influence",
     "name": "Melee Influence",
-    "nameZh": "近战·侵染",
+    "nameZh": "近战侵染",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
     "description": "On Melee <DT_ELECTRICITY_COLOR>Electricity Status: 20% chance for elemental Melee Status Effects to apply to enemies within 20m for 18s. Cannot refresh while active.",
+    "descriptionZh": "近战造成 电击异常状态时：有 20% 几率使 18 秒内近战攻击触发的元素异常状态施加于 20 米内的敌人上。效果激活时无法刷新。",
     "effects": [
       {
         "kind": "status_spread",
@@ -146,12 +156,13 @@
   {
     "id": "melee_retaliation",
     "name": "Melee Retaliation",
-    "nameZh": "近战·报复",
+    "nameZh": "近战报复",
     "slot": "melee",
     "rarity": "common",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
     "description": "Gain 30% Melee Damage for every 200 current Shields, up to 420%. Bonus halved for Overshields.",
+    "descriptionZh": "当前每拥有 200 护盾，获得 30% 近战伤害，最多获得 420% 近战伤害。通过过载护盾获得的增益减半。",
     "effects": [
       {
         "kind": "shield_step_damage",
@@ -166,12 +177,13 @@
   {
     "id": "melee_scourge",
     "name": "Melee Scourge",
-    "nameZh": "近战·灾祸",
+    "nameZh": "近战灾祸",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
     "description": "While below 5x Combo Multiplier, Melee hits have a 15% chance to inflict 7 random Status Effects.",
+    "descriptionZh": "近战命中时：只要连击数小于 5x，就有 15% 几率施加 7 个随机异常状态",
     "effects": [
       { "kind": "melee_scourge", "chance": 0.15, "ranks": [2, 3, 4, 5, 6, 7] }
     ]
@@ -179,12 +191,13 @@
   {
     "id": "melee_vortex",
     "name": "Melee Vortex",
-    "nameZh": "近战·漩涡",
+    "nameZh": "近战漩涡",
     "slot": "melee",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PullEnemiesOnMeleeKill",
     "description": "Kill an enemy affected by <DT_MAGNETIC_COLOR>Magnetic Status for a 45% chance to pull in enemies within 18m radius",
+    "descriptionZh": "击杀受到 磁力异常状态影响的敌人时有 45% 几率将半径 18 米内的敌人拉近。",
     "effects": [
       {
         "kind": "melee_vortex",
@@ -198,12 +211,13 @@
   {
     "id": "fractalized_reset",
     "name": "Fractalized Reset",
-    "nameZh": "分形·重置",
+    "nameZh": "分形重置",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed",
     "description": "On Ability Cast:\n+X% Reload Speed for 5s",
+    "descriptionZh": "使用技能后：\n+240% 装填速度，持续 5 秒",
     "effects": [
       {
         "kind": "buff",
@@ -218,13 +232,14 @@
   {
     "id": "longbow_sharpshot",
     "name": "Longbow Sharpshot",
-    "nameZh": "弓箭·利矢",
+    "nameZh": "弓箭利矢",
     "slot": "primary",
     "rarity": "legendary",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
     "equipClasses": ["bow"],
     "description": "On Weak Point Hit: Gain +X% damage on your next shot.",
+    "descriptionZh": "命中弱点时：下一次射击 +300% 伤害。",
     "effects": [
       {
         "kind": "buff",
@@ -238,12 +253,13 @@
   {
     "id": "primary_blight",
     "name": "Primary Blight",
-    "nameZh": "主要·毒侵",
+    "nameZh": "主要毒侵",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
     "description": "On Toxin Status Effect:\n+X% Critical Damage and +X% Multishot for 12s. Stacks up to 40x.",
+    "descriptionZh": "触发 毒素异常状态时：\n+3.6% 暴击伤害 和 +1.8% 多重射击，持续 12 秒。最多叠加到 40 层。",
     "effects": [
       {
         "kind": "buff",
@@ -270,12 +286,13 @@
   {
     "id": "primary_bulwark",
     "name": "Primary Bulwark",
-    "nameZh": "主要·堡垒",
+    "nameZh": "主要堡垒",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour",
     "description": "Gain +1% damage for each unit of armor past 1,000, up to a max of +X%.",
+    "descriptionZh": "超过 1,000 护甲值的每一点护甲，增加 1% 伤害，最高可增加 500%。",
     "effects": [
       {
         "kind": "tenno_scaled",
@@ -291,12 +308,13 @@
   {
     "id": "primary_compression",
     "name": "Primary Compression",
-    "nameZh": "主要·压缩",
+    "nameZh": "主要压缩",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvergeRadialAttackOnAim",
     "description": "On aim: x0.2 explosion radius, +X% damage and +X% ammo efficiency for every 1m radius lost.",
+    "descriptionZh": "瞄准时：爆炸范围为 0.2 倍，且每缩小 1 米范围，增加 100% 伤害与 5.5% 弹药效率。",
     "effects": [
       { "kind": "compression_damage", "rank0": 0.5, "rankMax": 1 },
       { "kind": "compression_ammo_efficiency", "rank0": 0.03, "rankMax": 0.055 }
@@ -305,12 +323,13 @@
   {
     "id": "primary_crux",
     "name": "Primary Crux",
-    "nameZh": "主要·准星",
+    "nameZh": "主要准星",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
     "description": "On Weak Point Hit: Gain +X% Status Chance and +X% Ammo Efficiency for 10s. Stacks up to 10x.",
+    "descriptionZh": "命中弱点时：获得 +30% 触发几率和 +6% 弹药效率，持续 10 秒。最多可叠加 10 层。",
     "effects": [
       {
         "kind": "buff",
@@ -337,12 +356,13 @@
   {
     "id": "primary_darkshot",
     "name": "Primary Darkshot",
-    "nameZh": "主要·影击",
+    "nameZh": "主要影击",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
     "description": "Damaging Overguard while invisible increases Primary Critical Chance by +300% for 24s.",
+    "descriptionZh": "玩家隐身时对超宏防护造成伤害时：++300% 暴击几率，持续 24 秒。",
     "effects": [
       { "kind": "darkshot", "ranks": [0.5, 1, 1.5, 2, 2.5, 3], "duration": 4 }
     ]
@@ -350,12 +370,13 @@
   {
     "id": "primary_deadhead",
     "name": "Primary Deadhead",
-    "nameZh": "主要·死首",
+    "nameZh": "主要死首",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",
     "description": "On Weak Point Kill:\n+X% Damage for 24s. Stacks up to 3x.\n+30% to Headshot Multiplier\n-50% Weapon Recoil",
+    "descriptionZh": "弱点击杀时：\n+120% 伤害，持续 24 秒。最多叠加到 3 层。\n+30% 爆头倍率\n-50% 武器后坐力\n+30% 爆头倍率\n-50% 武器后坐力",
     "effects": [
       {
         "kind": "buff",
@@ -378,12 +399,13 @@
   {
     "id": "primary_debilitate",
     "name": "Primary Debilitate",
-    "nameZh": "主要·衰变",
+    "nameZh": "主要衰变",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
     "description": "If an enemy has 10 stacks of a combined Status Effect, inflicting the same Status Effect again has a X% chance to inflict one of the base Status Effects it is composed of.",
+    "descriptionZh": "如果敌人身上叠加了 10 层复合异常状态，再次造成相同的异常状态有 100% 的几率施加组成该异常状态的基础异常状态之一。",
     "effects": [
       {
         "kind": "debilitate",
@@ -396,12 +418,13 @@
   {
     "id": "primary_dexterity",
     "name": "Primary Dexterity",
-    "nameZh": "主要·熟练",
+    "nameZh": "主要熟练",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnMeleeKill",
     "description": "On Melee Kill:\n+X% Damage for 20s. Stacks up to 6x.\n+7.5s Combo Duration",
+    "descriptionZh": "近战击杀时：\n+60% 伤害，持续 20 秒。最多叠加到 6 层。\n+7.5 秒连击持续时间\n+7.5 秒连击持续时间",
     "effects": [
       {
         "kind": "buff",
@@ -419,23 +442,25 @@
   {
     "id": "primary_exhilarate",
     "name": "Primary Exhilarate",
-    "nameZh": "主要·激昂",
+    "nameZh": "主要激昂",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryEnergyRegenOnImpactProc",
     "description": "On Weapon Impact Status Effect:\n+X Energy Regen/s for 10s. Stacks up to 3x.",
+    "descriptionZh": "武器触发 冲击异常状态：\n每秒恢复 +1.2 能量，持续 10 秒。最多叠加到 3 层。",
     "effects": [{ "kind": "out_of_scope", "rank0": 0.2, "rankMax": 1.2 }]
   },
   {
     "id": "primary_frostbite",
     "name": "Primary Frostbite",
-    "nameZh": "主要·霜冻",
+    "nameZh": "主要霜冻",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc",
     "description": "On Cold Status Effect:\n+X% Critical Damage and +X% Multishot for 12s. Stacks up to 40x.",
+    "descriptionZh": "触发 冰冻异常状态时：\n+3% 暴击伤害 和 +2.25% 多重射击，持续 12 秒。最多叠加到 40 层。",
     "effects": [
       {
         "kind": "buff",
@@ -462,12 +487,13 @@
   {
     "id": "primary_merciless",
     "name": "Primary Merciless",
-    "nameZh": "主要·无情",
+    "nameZh": "主要无情",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
     "description": "On Kill:\n+X% Damage for 4s. Stacks up to 12x.\n+30% Reload Speed",
+    "descriptionZh": "击杀时：\n+30% 伤害，持续 4 秒。最多叠加到 12 层。\n+30% 装填速度\n+30% 装填速度",
     "effects": [
       {
         "kind": "buff",
@@ -485,23 +511,25 @@
   {
     "id": "primary_obstruct",
     "name": "Primary Obstruct",
-    "nameZh": "主要·滞阻",
+    "nameZh": "主要滞阻",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryJamEnemyWeaponsOnMagneticProc",
     "description": "On Weapon Magnetic Status Effect: Enemy weapons jam within 15m of target. Cooldown Xs.",
+    "descriptionZh": "武器触发 磁力异常状态时：目标 15 米内的敌人武器会被干扰。冷却时间 10 秒。",
     "effects": [{ "kind": "out_of_scope", "rank0": 60, "rankMax": 10 }]
   },
   {
     "id": "primary_overcharge",
     "name": "Primary Overcharge",
-    "nameZh": "主要·过载",
+    "nameZh": "主要过载",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForMaxEnergy",
     "description": "While at or above 90% Energy: Gain 35% of Max Energy as Multishot, capped at X%.",
+    "descriptionZh": "当能量值达到或超过 90% 时：获得最大能量值的 35% 作为多重射击，上限为 350%。",
     "effects": [
       {
         "kind": "tenno_scaled",
@@ -517,12 +545,13 @@
   {
     "id": "primary_plated_round",
     "name": "Primary Plated Round",
-    "nameZh": "主要·镀金弹头",
+    "nameZh": "主要镀金弹头",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamagePerAmmoOnReload",
     "description": "On Reload: Deal increased damage per round loaded based on max magazine size. Lasts for Xs.",
+    "descriptionZh": "装填时：每装填一发子弹可根据最大弹匣容量增加伤害。持续 10 秒。",
     "effects": [
       {
         "kind": "plated_round",
@@ -536,13 +565,14 @@
   {
     "id": "shotgun_chipflip",
     "name": "Shotgun Chipflip",
-    "nameZh": "霰弹·逆转",
+    "nameZh": "霰弹逆转",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
     "equipClasses": ["shotgun"],
     "description": "X weak-point pellets grant +X% Critical Chance for Xs. X non-weak-point pellets grant +X% Critical Damage for Xs.",
+    "descriptionZh": "使用 3 发子弹命中弱点时：增加 +150% 暴击几率，持续 5 秒。\n使用 3 发子弹命中非弱点时：增加 +150% 暴击伤害，持续 5 秒",
     "effects": [
       {
         "kind": "shotgun_chipflip",
@@ -555,13 +585,14 @@
   {
     "id": "shotgun_vendetta",
     "name": "Shotgun Vendetta",
-    "nameZh": "霰弹·仇杀",
+    "nameZh": "霰弹仇杀",
     "slot": "primary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
     "equipClasses": ["shotgun"],
     "description": "On shotgun kill within 5m of target:\n+X% Multishot and +X% Reload Speed for 15s.",
+    "descriptionZh": "在目标 5 米以内使用霰弹枪击杀时：\n+180% 多重射击 和 +75% 装填速度，持续 15 秒。",
     "effects": [
       {
         "kind": "buff",
@@ -588,12 +619,13 @@
   {
     "id": "akimbo_slip_shot",
     "name": "Akimbo Slip Shot",
-    "nameZh": "双枪·滑射",
+    "nameZh": "双枪滑射",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding",
     "description": "While sliding or aim gliding: Gain X% ammo efficiency with Dual Pistols.",
+    "descriptionZh": "滑行或处于飞身瞄准时：使用双持手枪获得 65% 的弹药效率。",
     "effects": [
       {
         "kind": "ammo_efficiency",
@@ -606,12 +638,13 @@
   {
     "id": "cascadia_accuracy",
     "name": "Cascadia Accuracy",
-    "nameZh": "瀑流·精准",
+    "nameZh": "瀑流精准",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnRollCritChanceOnHeadshot",
     "description": "On Roll:\n+X% Critical Chance on Weakpoint Hits for 4s",
+    "descriptionZh": "翻滚时：\n+300% 命中弱点暴击几率，持续 4 秒",
     "effects": [
       {
         "kind": "buff",
@@ -627,12 +660,13 @@
   {
     "id": "cascadia_empowered",
     "name": "Cascadia Empowered",
-    "nameZh": "瀑流·强化",
+    "nameZh": "瀑流强化",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnStatusProcBonusDamage",
     "description": "On Status Effect:\nDeals +X Damage matching the Damage Type of the Status Effect",
+    "descriptionZh": "触发异常状态时：\n造成与异常状态类型匹配的 750 伤害",
     "effects": [
       { "kind": "flat_damage_on_status", "rank0": 250, "rankMax": 750 }
     ]
@@ -640,12 +674,13 @@
   {
     "id": "cascadia_flare",
     "name": "Cascadia Flare",
-    "nameZh": "瀑流·耀炎",
+    "nameZh": "瀑流耀炎",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnHeatProc",
     "description": "On Heat Status Effect:\n+X% Damage for 10s. Stacks up to X%.",
+    "descriptionZh": "触发 火焰异常状态时：\n+12% 伤害，持续 10 秒。最多叠加到 480%。",
     "effects": [
       {
         "kind": "buff",
@@ -655,20 +690,20 @@
         "rankMax": 0.12,
         "max_stacks": 40,
         "duration": 10,
-        "decay": "all_at_once",
-        "one_stack_per_instance": true
+        "decay": "all_at_once"
       }
     ]
   },
   {
     "id": "cascadia_overcharge",
     "name": "Cascadia Overcharge",
-    "nameZh": "瀑流·溢能",
+    "nameZh": "瀑流溢能",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnOvershieldCritChance",
     "description": "While Overshields Active: +X% Critical Chance",
+    "descriptionZh": "「过载护盾」处于激活状态时：+300% 暴击几率。",
     "effects": [
       {
         "kind": "crit_chance_bonus",
@@ -681,12 +716,13 @@
   {
     "id": "conjunction_voltage",
     "name": "Conjunction Voltage",
-    "nameZh": "联结·电压",
+    "nameZh": "联结电压",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryReloadSpeedAndMultishotOnElectricProc",
     "description": "On Electricity Status Effect:\n+X% Reload Speed and +X% Multishot for 12s. Stacks up to 40x.",
+    "descriptionZh": "触发 电击异常状态时：\n+1.5% 装填速度 和 +3% 多重射击，持续 12 秒。最多叠加到 40 层。",
     "effects": [
       {
         "kind": "buff",
@@ -713,19 +749,25 @@
   {
     "id": "pax_bolt",
     "name": "Pax Bolt",
+    "nameZh": "和平电闪",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyEfficiencyOnHeadshot",
     "description": "On Headshot Kill: X% Increased Ability Strength and Efficiency on next ability.",
+    "descriptionZh": "爆头击杀时：\n使 4 秒内使用的下一个技能获得 +30% 技能效率 和 +30% 技能强度。",
     "effects": [{ "kind": "out_of_scope", "rank0": 0.075, "rankMax": 0.3 }]
   },
   {
     "id": "pax_charge",
     "name": "Pax Charge",
+    "nameZh": "和平电充",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BulletToBattery",
     "description": "Makes magazine rechargeable with X% Reduced Recharge Delay.",
+    "descriptionZh": "电池充电延迟减少 +50%",
     "effects": [
       { "kind": "rechargeable_magazine", "rank0": 0.125, "rankMax": 0.5 }
     ]
@@ -733,19 +775,25 @@
   {
     "id": "pax_seeker",
     "name": "Pax Seeker",
+    "nameZh": "和平追寻者",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SeekerProjOnHeadshotKill",
     "description": "On Headshot Kill: Releases X Homing projectiles.",
-    "effects": [{ "kind": "unmodelled", "rank0": 1, "rankMax": 4 }]
+    "descriptionZh": "爆头击杀时：\n在目标身上炸裂出 4 发自动导向邻近敌人头部的飞射物。",
+    "effects": [{ "kind": "pax_seeker", "rank0": 1, "rankMax": 4 }]
   },
   {
     "id": "pax_soar",
     "name": "Pax Soar",
+    "nameZh": "和平高飞",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/EyeInTheSky",
     "description": "While Airborne: X% Accuracy and Recoil, and increased Aim Glide / Wall Latch duration.",
+    "descriptionZh": "在空中时有 +50% 精准度\n在空中时有 -50% 武器后坐力\n+5秒 飞身瞄准/壁面攀附持续时间",
     "effects": [
       {
         "kind": "accuracy_bonus",
@@ -764,56 +812,113 @@
   {
     "id": "residual_boils",
     "name": "Residual Boils",
+    "nameZh": "残差燃沸",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BurningCystOnKill",
     "description": "On Kill: 20% chance to spawn volatile hives that explode when enemies approach, dealing 80 Heat Damage.",
+    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 生成不稳定的巢囊，持续 12 秒，在敌人靠近时，巢囊爆炸，并在 10 米内造成 80 火焰伤害。站在该区域内会对定理赋能施加 火焰伤害。",
     "effects": [
-      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+      {
+        "kind": "residual",
+        "element": "heat",
+        "rank0": 3,
+        "rankMax": 12,
+        "damage0": 20,
+        "damageMax": 80,
+        "radius0": 2.5,
+        "radiusMax": 10,
+        "interval": 3,
+        "status": 0
+      }
     ]
   },
   {
     "id": "residual_malodor",
     "name": "Residual Malodor",
+    "nameZh": "残差恶嗅",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/IceMistOnKill",
     "description": "On Kill: 20% chance to create a frigid mist, dealing 40 Cold Damage.",
+    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 制造一片持续时间为 12 秒的寒雾，每秒造成 40 冰冻伤害。站在该区域内会对定理赋能施加 冰冻伤害。",
     "effects": [
-      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+      {
+        "kind": "residual",
+        "element": "cold",
+        "rank0": 3,
+        "rankMax": 12,
+        "damage0": 40,
+        "damageMax": 40,
+        "radius0": 9,
+        "radiusMax": 9,
+        "interval": 1,
+        "status": 0.2
+      }
     ]
   },
   {
     "id": "residual_shock",
     "name": "Residual Shock",
+    "nameZh": "残差电击",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LightningStrikeOnKill",
     "description": "On Kill: 20% chance to spawn an electrified spike, dealing 200 Electricity Damage.",
+    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 生成电脉冲柱，持续 12 秒，对 10 米范围内的敌人造成 200 电击伤害。站在该区域内会对定理赋能施加 电击伤害。",
     "effects": [
-      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+      {
+        "kind": "residual",
+        "element": "electricity",
+        "rank0": 3,
+        "rankMax": 12,
+        "damage0": 50,
+        "damageMax": 200,
+        "radius0": 10,
+        "radiusMax": 10,
+        "interval": 2,
+        "status": 0
+      }
     ]
   },
   {
     "id": "residual_viremia",
     "name": "Residual Viremia",
+    "nameZh": "残差毒血",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
+    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ToxicBloodOnKill",
     "description": "On Kill: 20% chance to create a pool of toxic blood, dealing 40 Toxin Damage.",
+    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 制造持续时间为 12 秒的毒性血池，每秒造成 40 毒素伤害。站在该区域内会对定理赋能施加 毒素伤害。",
     "effects": [
-      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
+      {
+        "kind": "residual",
+        "element": "toxin",
+        "rank0": 3,
+        "rankMax": 12,
+        "damage0": 10,
+        "damageMax": 40,
+        "radius0": 9,
+        "radiusMax": 9,
+        "interval": 1,
+        "status": 0
+      }
     ]
   },
   {
     "id": "secondary_cryogenic",
     "name": "Secondary Cryogenic",
-    "nameZh": "次要·低温",
+    "nameZh": "次要低温",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture",
     "description": "On Puncture: Apply X Cold stacks on targets within Xm.",
+    "descriptionZh": "造成  穿刺时：对 15 米内的敌人施加 3 层  冰冻异常状态。",
     "effects": [
       {
         "kind": "proc_burst",
@@ -830,12 +935,13 @@
   {
     "id": "secondary_dauntless",
     "name": "Secondary Dauntless",
-    "nameZh": "次要·英勇",
+    "nameZh": "次要英勇",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
     "description": "While you have 18 or more Overguard, gain +36 Secondary Base Damage and consume 18 Overguard per hit.",
+    "descriptionZh": "每次命中消耗 18 超宏防护，使武器基础伤害增加，增加量为消耗的超宏防护的 200%。",
     "effects": [
       {
         "kind": "dauntless",
@@ -847,12 +953,13 @@
   {
     "id": "secondary_deadhead",
     "name": "Secondary Deadhead",
-    "nameZh": "次要·死首",
+    "nameZh": "次要死首",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee",
     "description": "On Weak Point Kill:\n+X% Damage for 24s. Stacks up to 3x.\n+30% to Headshot Multiplier\n-50% Weapon Recoil",
+    "descriptionZh": "弱点击杀时：\n+120% 伤害，持续 24 秒。最多叠加到 3 层。\n+30% 爆头倍率\n-50% 武器后坐力\n+30% 爆头倍率\n-50% 武器后坐力",
     "effects": [
       {
         "kind": "buff",
@@ -875,12 +982,13 @@
   {
     "id": "secondary_dexterity",
     "name": "Secondary Dexterity",
-    "nameZh": "次要·熟练",
+    "nameZh": "次要熟练",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnMeleeKill",
     "description": "On Melee Kill:\n+X% Damage for 20s. Stacks up to 6x.\n+7.5s Combo Duration",
+    "descriptionZh": "近战击杀时：\n+60% 伤害，持续 20 秒。最多叠加到 6 层。\n+7.5 秒连击持续时间\n+7.5 秒连击持续时间",
     "effects": [
       {
         "kind": "buff",
@@ -898,12 +1006,13 @@
   {
     "id": "secondary_encumber",
     "name": "Secondary Encumber",
-    "nameZh": "次要·妨害",
+    "nameZh": "次要妨害",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc",
     "description": "On Status Effect: +X% chance to trigger a second random Status Effect.",
+    "descriptionZh": "触发异常状态时：+24% 几率触发第二个随机异常状态。",
     "effects": [
       {
         "kind": "proc_conversion",
@@ -921,12 +1030,13 @@
   {
     "id": "secondary_enervate",
     "name": "Secondary Enervate",
-    "nameZh": "次要·失活",
+    "nameZh": "次要失活",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit",
     "description": "On Hit: Increase Critical Chance by 10%. Resets after X Big Critical Hit.",
+    "descriptionZh": "命中时：增加 10% 暴击几率。在 6 次强力暴击命中后重置。",
     "effects": [
       {
         "kind": "buff",
@@ -943,12 +1053,13 @@
   {
     "id": "secondary_fortifier",
     "name": "Secondary Fortifier",
-    "nameZh": "次要·筑垒",
+    "nameZh": "次要筑垒",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
     "description": "Gain 1 Overguard for every 100 Damage dealt to an enemy's Overguard.\nDeals xX Extra Damage to Overguard.",
+    "descriptionZh": "每对敌人的超宏防护造成 100 伤害，便获得 1 超宏防护。\n对超宏防护造成 x8 额外伤害。\n对超宏防护造成 x8 额外伤害。",
     "effects": [
       { "kind": "overguard_damage_bonus", "rank0": 2, "rankMax": 7 },
       { "kind": "overguard_on_damage", "rankMax": 0.01 }
@@ -957,12 +1068,13 @@
   {
     "id": "secondary_irradiate",
     "name": "Secondary Irradiate",
-    "nameZh": "次要·照射",
+    "nameZh": "次要照射",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
     "description": "On hitting enemies afflicted by 10 stacks of Radiation: Deal X% of the hit damage to enemies within Xm.",
+    "descriptionZh": "命中受到 10 层 辐射影响的敌人时：对 7 米范围内的敌人造成 180% 的命中伤害。",
     "effects": [
       {
         "kind": "aoe_echo",
@@ -977,12 +1089,13 @@
   {
     "id": "secondary_kinship",
     "name": "Secondary Kinship",
-    "nameZh": "次要·手足",
+    "nameZh": "次要手足",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritChancePerBuff",
     "description": "While Buffing Ally Warframes: +X% Critical Chance per buff",
+    "descriptionZh": "为友军战甲提供增益时：每个增益 +20% 暴击率。",
     "effects": [
       {
         "kind": "crit_chance_bonus",
@@ -997,12 +1110,13 @@
   {
     "id": "secondary_merciless",
     "name": "Secondary Merciless",
-    "nameZh": "次要·无情",
+    "nameZh": "次要无情",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnKill",
     "description": "On Kill:\n+X% Damage for 4s. Stacks up to 12x.\n+30% Reload Speed",
+    "descriptionZh": "击杀时：\n+30% 伤害，持续 4 秒。最多叠加到 12 层。\n+30% 装填速度\n+30% 装填速度",
     "effects": [
       {
         "kind": "buff",
@@ -1020,12 +1134,13 @@
   {
     "id": "secondary_outburst",
     "name": "Secondary Outburst",
-    "nameZh": "次要·爆发",
+    "nameZh": "次要爆发",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo",
     "description": "On swapping to Secondary Weapon, consume all Combo Multipliers to increase Secondary Weapon Critical Chance and Critical Damage by X% per Combo consumed for 30s.",
+    "descriptionZh": "切换到次要武器时消耗所有连击倍率，每层消耗的连击倍率增加 20% 的次要武器暴击几率和暴击伤害，持续 30 秒。",
     "effects": [
       {
         "kind": "buff",
@@ -1050,12 +1165,13 @@
   {
     "id": "secondary_shiver",
     "name": "Secondary Shiver",
-    "nameZh": "次要·冷颤",
+    "nameZh": "次要冷颤",
     "slot": "secondary",
     "rarity": "legendary",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryExtraDamagePerFreezeStack",
     "description": "Enemies take +X% damage per Cold Status",
+    "descriptionZh": "每层 冰冻异常状态会使敌人受到 +45% 的伤害",
     "effects": [
       {
         "kind": "per_status_damage_bonus",
@@ -1069,12 +1185,13 @@
   {
     "id": "secondary_surge",
     "name": "Secondary Surge",
-    "nameZh": "次要·激涌",
+    "nameZh": "次要激涌",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
     "description": "On Ability Cast: Next shot gains a Damage Multiplier for every 200 current Energy, up to xX.",
+    "descriptionZh": "施放技能时：当前每拥有 200 能量，下一次射击伤害增加 1 倍，最高可达 8 倍。",
     "effects": [
       {
         "kind": "buff",
@@ -1090,12 +1207,13 @@
   {
     "id": "secondary_targe",
     "name": "Secondary Targe",
-    "nameZh": "次要·圆盾",
+    "nameZh": "次要圆盾",
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 5,
     "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
     "description": "On Shield Break:\nFor 3s, Weak Point kills restore +X% of max Shields.",
+    "descriptionZh": "护盾被打破时：\n在 3 秒内，弱点击杀可恢复 +48% 的最大护盾值。",
     "effects": [{ "kind": "out_of_scope", "rank0": 0.08, "rankMax": 0.48 }]
   }
 ]

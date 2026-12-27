@@ -69,6 +69,8 @@ normalizedPropMap.set("% Magnetic", "emg");
 normalizedPropMap.set("% Viral", "evr");
 normalizedPropMap.set("% Gas", "egs");
 normalizedPropMap.set("% Blast", "ebl");
+normalizedPropMap.set("% Tau Damage", "etau");
+normalizedPropMap.set("% Void Damage", "evd");
 
 const parseDescription = (desc: string[]) => {
   return (
@@ -83,6 +85,9 @@ const parseDescription = (desc: string[]) => {
           const key = normalizedPropMap.get(normalizePropText(m[2]));
           if (key) return [key, +m[1]];
         }
+        // DE 对 Sentient 伤害用倍率写法（x1.03 = +3%），转成可计算的百分比
+        const sentientMul = dd.match(/^x(\d+(?:\.\d+)?)\s+Damage to Sentients$/i);
+        if (sentientMul) return ["smd", +((+sentientMul[1] - 1) * 100).toFixed(4)];
         if (extPropMap[dd]) return [extPropMap[dd]];
         if (extRexProp[dd]) return extRexProp[dd];
         // 触发条件行（"On Kill:" 等），保留下来用作“非自动填充”标记
@@ -92,6 +97,33 @@ const parseDescription = (desc: string[]) => {
       .filter(Boolean)
       .map(([key, value]) => ({ key, value }) as ModProp)
   );
+};
+
+/**
+ * 新版导出里部分弱点 MOD 仍以整段文字输出；把它们转成计算引擎使用的 Y / # 属性。
+ * 普通按级递增的属性仍由 NormalMod 乘 (level + 1)，所以这里需要按最高等级反推每级基础值。
+ */
+const normalizeWeakPointProp = (prop: ModProp, maxRank: number): ModProp => {
+  if (prop.value != null) return prop;
+  const text = normalizePropText(prop.key);
+
+  // Pain Points：每层 +10%~+60%，最多 10 层；配卡器按最大层数计入
+  let m = text.match(/^\+(\d+(?:\.\d+)?)% Weak Point Damage for 5s\. Stacks up to 10x\.$/i);
+  if (m) return { key: "Y", value: +m[1] * 10 };
+
+  // Death Sender / Exploitation / Final Mercy：0 级 +150%，3 级 +300%（只在可处决敌人时生效）
+  m = text.match(/^\+(\d+(?:\.\d+)?)% Weakpoint Damage to enemies open to Mercy Kills$/i);
+  if (m) return { key: "Y", value: (+m[1] * 2) / (maxRank + 1) };
+
+  // Primary / Pistol Acuity 的暴击行；多射限制保留在静态 MOD 数据中
+  m = text.match(/^\+(\d+(?:\.\d+)?)% Weak Point Critical Chance\. Multishot cannot be modified\.$/i);
+  if (m) return { key: "#", value: +m[1] };
+
+  // Worthy Comradery：0 级 +12.5%，5 级 +75%
+  m = text.match(/^Squad receives \+(\d+(?:\.\d+)?)% Weak Point Critical Chance$/i);
+  if (m) return { key: "#", value: +m[1] };
+
+  return prop;
 };
 
 export const convertMods = (rawmods: any, rawwfs: any) => {
@@ -132,7 +164,7 @@ export const convertMods = (rawmods: any, rawwfs: any) => {
 
   const converted = mods
     .map(({ name, polarity, rarity, type, subtype, baseDrain, fusionLimit, description, compatName, uniqueName }) => {
-      const props = parseDescription(description);
+      const props = parseDescription(description).map(prop => normalizeWeakPointProp(prop, fusionLimit));
       return {
         name,
         type: [type, baseToWarframe.get(subtype)].filter(Boolean).join(","),

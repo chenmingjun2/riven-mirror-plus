@@ -135,6 +135,8 @@ export declare namespace WikiWeapons {
     Trigger?: string;
     BurstCount?: number;
     ShotSpeed?: number | "???";
+    /** 灵化形态独立弹匣容量（总弹数） */
+    IncarnonCharges?: number;
 
     // useless
     Reload?: number; // ???

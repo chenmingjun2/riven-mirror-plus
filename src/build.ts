@@ -367,6 +367,74 @@ Vicious Approach`.split("\n")
               ].filter(x => x != null)
             );
           }
+          // DE 导出没有收录的旧版 PvE 战甲 MOD（Flawed 系列）。
+          // 这些在 Wiki 的 Module:Mods/data 中有完整条目，但不在官方 ExportUpgrades 里；
+          // 按 wiki 的最大等级说明反推出每级数值，保证旧账号/新手 MOD 也能在战甲配装器中使用。
+          const wikiModsPath = TMP_PREFIX + "wikia-Mods.json";
+          if (await fs.pathExists(wikiModsPath)) {
+            const wikiMods = (JSON.parse(await fs.readFile(wikiModsPath, "utf-8")).Mods || {}) as any;
+            const legacyWarframeProps: { [key: string]: any[] } = {
+              "Flawed Antitoxin": [["pr", 5]],
+              "Flawed Continuity": [["u", 3]],
+              "Flawed Diamond Skin": [["rr", 5]],
+              "Flawed Enemy Sense": [["er", 3]],
+              "Flawed Equilibrium": [["eq", 8]],
+              "Flawed Fast Deflection": [["r", 10]],
+              "Flawed Flame Repellent": [["fr", 5]],
+              "Flawed Flow": [["e", 12.5]],
+              "Flawed Insulation": [["cr", 5]],
+              "Flawed Intensify": [["t", 3]],
+              "Flawed Lightning Rod": [["ir", 5]],
+              "Flawed Maglev": [["l", 5], ["i", -5]],
+              "Flawed Provoked": [["ddb", 5]],
+              "Flawed Quick Thinking": [["z", 20]],
+              "Flawed Redirection": [["s", 6.25]],
+              "Flawed Reflection": [["ref", 12]],
+              "Flawed Rush": [["f", 2.5]],
+              "Flawed Steel Fiber": [["a", 8]],
+              "Flawed Streamline": [["x", 3]],
+              "Flawed Stretch": [["g", 5]],
+              "Flawed Thief's Wit": [["lr", 5]],
+              "Flawed Vitality": [["h", 6.25]],
+              "Flawed Heavy Impact": [["Create 2m seismic shockwaves from heavy landings, dealing 200 Damage and knocking foes off their feet."]],
+            };
+            const wikiPolarityCode: { [key: string]: string } = {
+              Madurai: "r",
+              Naramon: "-",
+              Vazarin: "d",
+              Zenurik: "=",
+              Unairu: "t",
+              Penjaga: "y",
+              Umbra: "w",
+              Aura: "o",
+            };
+            const wikiRarityCode: { [key: string]: string } = { Common: "n", Uncommon: "c", Rare: "r", Legendary: "l" };
+            for (const [key, w] of Object.entries(wikiMods) as [string, any][]) {
+              if (!w || w.Conclave) continue;
+              const name = w.Name || key;
+              if (names.has(name) || extraNames.has(name)) continue;
+              if (!w.IsFlawed) continue;
+              if (!["Warframe", "Aura"].includes(w.Type) && !w.IsAbilityAugment) continue;
+              const props = legacyWarframeProps[name] || (w.Description ? [[w.Description]] : null);
+              if (!props) continue;
+              const baseName = name.replace(/^Flawed /, "");
+              const isExilus = w.IsExilus === true || wikiMods[baseName]?.IsExilus === true;
+              const type = isExilus ? "Exilus" : w.Type === "Aura" ? "Aura" : "Warframe";
+              extraNames.add(name);
+              extraMods.push(
+                [
+                  allocKey(),
+                  name,
+                  props,
+                  type,
+                  wikiPolarityCode[w.Polarity] || w.Polarity,
+                  wikiRarityCode[w.Rarity] || "c",
+                  w.BaseDrain,
+                  w.MaxRank === 5 ? null : w.MaxRank,
+                ].filter(x => x != null)
+              );
+            }
+          }
           await fs.outputFile(TARGET_PREFIX + "mods-extra.json", await formatJSON(extraMods));
           console.log(chalk.green("[build] mods-extra"), extraMods.length);
 

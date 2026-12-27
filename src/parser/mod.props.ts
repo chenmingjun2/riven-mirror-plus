@@ -48,6 +48,8 @@ export const propMap = {
   "% Projectile Speed": "V",
   "% Multishot": "S",
   "% Critical Chance": "0",
+  "% Weak Point Damage": "Y",
+  "% Weak Point Critical Chance": "#",
   "% Life Steal": "ls",
   "% Magazine Capacity": "L",
   "% Fire Rate": "R",

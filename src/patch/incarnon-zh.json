@@ -1,0 +1,3622 @@
+{
+  "ack_and_brunt_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率后用重击来激活灵化形态。持续180秒。\n+100%近战伤害，+20%冲刺速度，旋身飞跃速度提升+20%\n空中进行近战攻击会向准心方向掷出投射物，滑行攻击同时也被替换为向准心方向掷出投射物。\n空中/滑铲掷出的投射物具有~14%基础暴击率、~34%基础触发几率、2.0x暴击伤害，投射物撞击造成298/149伤害，投射物撞击伤害为20%  冲击, 10%  穿刺, 70%  切割，空中/滑铲掷出的投射物爆炸造成606/303  火焰范围伤害并具有50%衰减率，范围伤害在5m内强制触发 冲击异常。"
+  },
+  "ack_and_brunt_templars_wrath": {
+    "nameZh": "圣殿骑士之怒",
+    "descriptionZh": "基础伤害增加+150，护甲超过450时：+70%重击效率"
+  },
+  "ack_and_brunt_shieldmaidens_rush": {
+    "nameZh": "盾女奇袭",
+    "descriptionZh": "基础伤害增加+150，打破护盾时：格挡时有+300%连击数几率，持续11秒"
+  },
+  "ack_and_brunt_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.7攻击范围"
+  },
+  "ack_and_brunt_abiding_hold": {
+    "nameZh": "定式收势",
+    "descriptionZh": "武器收起时暂停连击倒计时"
+  },
+  "ack_and_brunt_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+70%重击准备速度"
+  },
+  "ack_and_brunt_rogue_readiness": {
+    "nameZh": "侠盗战备",
+    "descriptionZh": "击杀时:50%几率使主要和次要武器立即装填"
+  },
+  "ack_and_brunt_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+17%"
+  },
+  "ack_and_brunt_versatile_creed": {
+    "nameZh": "多用途信条",
+    "descriptionZh": "基础暴击几率增加+9%，触发几率增加+9%"
+  },
+  "angstrum_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "直接命中为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "angstrum_haven_foray": {
+    "nameZh": "安逸冒险",
+    "descriptionZh": "基础伤害增加+50 拥有过载护盾时：基础伤害增加+50"
+  },
+  "angstrum_paladin_virtue": {
+    "nameZh": "骑士圣德",
+    "descriptionZh": "基础伤害增加+75 最大能量值大于700时：基础暴击倍率增加+0.5x"
+  },
+  "angstrum_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+30%投射物速度"
+  },
+  "angstrum_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "angstrum_hitmans_hoard": {
+    "nameZh": "杀意贮藏",
+    "descriptionZh": "增加+9弹药上限"
+  },
+  "angstrum_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+14% 基础暴击倍率增加+0.2x"
+  },
+  "angstrum_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+9% 基础触发几率增加+9%"
+  },
+  "angstrum_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标身上的每种异常状态可增加+40%的直接伤害"
+  },
+  "anku_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，增加滑行攻击造成的切割伤害和范围，滑行攻击后能使后续6秒内的所有近战攻击强制触发 切割异常。+100%近战伤害，+20%冲刺速度，+20%旋身飞跃速度。持续180秒。"
+  },
+  "anku_edge_of_justice": {
+    "nameZh": "正义之刃",
+    "descriptionZh": "基础伤害增加+50 只装备近战武器时：+40%攻击速度"
+  },
+  "anku_guardians_promise": {
+    "nameZh": "守护者的诺言",
+    "descriptionZh": "基础伤害增加+50 拥有过载护盾时：+80%重击效率"
+  },
+  "anku_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "收起时暂停近战连击计时"
+  },
+  "anku_swordsmans_celerity": {
+    "nameZh": "剑士疾行",
+    "descriptionZh": "+30%移动速度"
+  },
+  "anku_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+60%重击准备速度"
+  },
+  "anku_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+20%"
+  },
+  "anku_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+6% 基础触发几率增加+14%"
+  },
+  "anku_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+12%"
+  },
+  "atomos_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "atomos_paladin_virtue": {
+    "nameZh": "骑士圣德",
+    "descriptionZh": "基础伤害增加+24 能量最大值达到700以上：基础暴击伤害增加+1x"
+  },
+  "atomos_hoplite_virtue": {
+    "nameZh": "重兵圣德",
+    "descriptionZh": "基础伤害增加+24 打破护盾时：基础伤害增加+30，持续8s"
+  },
+  "atomos_moonrise_velocity": {
+    "nameZh": "皎月速升",
+    "descriptionZh": "+7攻击范围"
+  },
+  "atomos_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "弹药容量提升至560"
+  },
+  "atomos_resonant_restore": {
+    "nameZh": "共鸣恢复",
+    "descriptionZh": "空弹匣装填时：弹匣容量增加+5 最高叠加至7层"
+  },
+  "atomos_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+20%"
+  },
+  "atomos_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+19%"
+  },
+  "atomos_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10% 触发几率增加+10%"
+  },
+  "ballistica_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点为灵化转变充能，次要射击进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "ballistica_headcracker": {
+    "nameZh": "碎颅破脑",
+    "descriptionZh": "基础伤害增加+30 造成爆头后：+7.5%射速，持续4秒。最多叠加到10层。"
+  },
+  "ballistica_prolific_perforation": {
+    "nameZh": "连环贯穿",
+    "descriptionZh": "基础伤害增加+30 穿透命中时：+10%暴击几率，持续3秒。最多叠加到8层。"
+  },
+  "ballistica_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "ballistica_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "ballistica_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+40%精确度 -40%武器后坐力"
+  },
+  "ballistica_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "每个投射物的基础触发几率增加+20% 灵化形态的基础触发几率增加+20%"
+  },
+  "ballistica_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10% 每个投射物的基础触发几率增加+10% 灵化形态的基础触发几率增加+10%"
+  },
+  "ballistica_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+15% 基础暴击伤害倍率增加+1.0"
+  },
+  "ballistica_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点为灵化转变充能，次要射击进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "ballistica_prime_headcracker": {
+    "nameZh": "碎颅破脑",
+    "descriptionZh": "基础伤害增加+3 造成爆头后：+7.5%射速，持续4秒。最多叠加到10层。"
+  },
+  "ballistica_prime_prolific_perforation": {
+    "nameZh": "连环贯穿",
+    "descriptionZh": "基础伤害增加+3 穿透命中时：+10%暴击几率，持续3秒。最多叠加到8层。"
+  },
+  "ballistica_prime_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "ballistica_prime_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "ballistica_prime_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+40%精确度 -40%武器后坐力"
+  },
+  "ballistica_prime_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "每个投射物的基础触发几率增加+18% 灵化形态的基础触发几率增加+72%"
+  },
+  "ballistica_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+7% 每个投射物的基础触发几率增加+7% 灵化形态的基础触发几率增加+28%"
+  },
+  "ballistica_prime_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+12% 基础暴击伤害倍率增加+1.0"
+  },
+  "bo_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n+100%近战伤害，+4范围，+50%重击效率，+20%冲刺速度，+20%旋身飞跃速度"
+  },
+  "bo_stalwart_oak": {
+    "nameZh": "坚毅之橡",
+    "descriptionZh": "基础伤害增加+110 （原版） / +90 （MK1） / +34 （Prime）护甲大于450时： +30格挡角度，+300%格挡时额外连击几率"
+  },
+  "bo_swordsmans_flourish": {
+    "nameZh": "剑士翩跹",
+    "descriptionZh": "基础伤害增加+100 （原版） / +85 （MK1） / +30 （Prime） 装备近战武器时（切换到近战武器时）：+100%额外连击几率"
+  },
+  "bo_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.5范围"
+  },
+  "bo_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "+20%重击效率"
+  },
+  "bo_swordsmans_celerity": {
+    "nameZh": "剑士疾行",
+    "descriptionZh": "+30%移动速度"
+  },
+  "bo_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发冲击异常时有+40%几率触发切割异常"
+  },
+  "bo_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+12% （原版） / +15% （MK1） / +6% （Prime），基础触发几率增加+12% （原版） / +15% （MK1） / +6% （Prime）"
+  },
+  "bo_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+34% （原版） / +38% （MK1） / +30%（Prime）"
+  },
+  "bo_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n+100%近战伤害，+4范围，+50%重击效率，+20%冲刺速度，+20%旋身飞跃速度"
+  },
+  "bo_prime_stalwart_oak": {
+    "nameZh": "坚毅之橡",
+    "descriptionZh": "基础伤害增加+110 （原版） / +90 （MK1） / +34 （Prime）护甲大于450时： +30格挡角度，+300%格挡时额外连击几率"
+  },
+  "bo_prime_swordsmans_flourish": {
+    "nameZh": "剑士翩跹",
+    "descriptionZh": "基础伤害增加+100 （原版） / +85 （MK1） / +30 （Prime） 装备近战武器时（切换到近战武器时）：+100%额外连击几率"
+  },
+  "bo_prime_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.5范围"
+  },
+  "bo_prime_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "+20%重击效率"
+  },
+  "bo_prime_swordsmans_celerity": {
+    "nameZh": "剑士疾行",
+    "descriptionZh": "+30%移动速度"
+  },
+  "bo_prime_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发冲击异常时有+40%几率触发切割异常"
+  },
+  "bo_prime_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+12% （原版） / +15% （MK1） / +6% （Prime），基础触发几率增加+12% （原版） / +15% （MK1） / +6% （Prime）"
+  },
+  "bo_prime_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+34% （原版） / +38% （MK1） / +30%（Prime）"
+  },
+  "boar_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态发射三束能自动锁定准星 10° 范围内敌人的火焰射线，每根射线还能链接攻击 9 米内的 2 名敌人，链接伤害为之前的 80%。"
+  },
+  "boar_reified_bane": {
+    "nameZh": "具象克星",
+    "descriptionZh": "基础伤害增加 +10。\n空弹匣装填时：基础伤害增加 +10。"
+  },
+  "boar_fortress_salvo": {
+    "nameZh": "要塞齐射",
+    "descriptionZh": "基础伤害增加 +16。\n护甲大于 450 时：+4 穿透。"
+  },
+  "boar_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100% 装填速度。"
+  },
+  "boar_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "提升弹药上限至 195。"
+  },
+  "boar_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "精准度提升 +50%。"
+  },
+  "boar_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加 +12%。\n灵化形态的基础触发几率增加 +96%。"
+  },
+  "boar_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加 +20%。\n基础暴击伤害增加 +0.5x。"
+  },
+  "boar_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加 +10%。\n每个投射物的基础触发几率增加 +6%。\n灵化形态的基础触发几率增加 +48%。"
+  },
+  "boar_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态发射三束能自动锁定准星 10° 范围内敌人的火焰射线，每根射线还能链接攻击 9 米内的 2 名敌人，链接伤害为之前的 80%。"
+  },
+  "boar_prime_reified_bane": {
+    "nameZh": "具象克星",
+    "descriptionZh": "基础伤害增加 +10。\n空弹匣装填时：基础伤害增加 +10。"
+  },
+  "boar_prime_fortress_salvo": {
+    "nameZh": "要塞齐射",
+    "descriptionZh": "基础伤害增加 +16。\n护甲大于 450 时：+4 穿透。"
+  },
+  "boar_prime_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100% 装填速度。"
+  },
+  "boar_prime_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "提升弹药上限至 195。"
+  },
+  "boar_prime_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "精准度提升 +50%。"
+  },
+  "boar_prime_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加 +12%。\n灵化形态的基础触发几率增加 +96%。"
+  },
+  "boar_prime_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加 +20%。\n基础暴击伤害增加 +0.5x。"
+  },
+  "boar_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加 +10%。\n每个投射物的基础触发几率增加 +6%。\n灵化形态的基础触发几率增加 +48%。"
+  },
+  "boltor_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态下武器相较普通模式具有3基础多重射击，提升了射速以及暴击几率和倍率，伤害组成为10%冲击30%穿刺60%切割，但降低了精准度以及单个投射物的基础伤害。\n需要20次爆头才能完成充能。多重射击造成的爆头也会被计入充能中。\n每个投射物造成的爆头能为灵化形态提供8发弹药，最高至160。充能耗尽后武器会自动转变为普通模式。"
+  },
+  "boltor_hunters_mantra": {
+    "nameZh": "猎者密咒",
+    "descriptionZh": "基础伤害增加+18。 持续消耗能量类技能激活时：+4穿透 +40% 精准度。"
+  },
+  "boltor_crimson_overture": {
+    "nameZh": "猩红序曲",
+    "descriptionZh": "击杀时：基础伤害增加+12 （原版） / +2 （终极） / +2（Prime）和+25% 弹药效率，持续5秒。 最多叠加到3x。"
+  },
+  "boltor_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+60%投射物速度。"
+  },
+  "boltor_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+20弹匣容量。"
+  },
+  "boltor_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度。"
+  },
+  "boltor_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+20%。"
+  },
+  "boltor_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+8%，基础触发几率增加+8%。"
+  },
+  "boltor_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+12%。"
+  },
+  "boltor_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态下武器相较普通模式具有3基础多重射击，提升了射速以及暴击几率和倍率，伤害组成为10%冲击30%穿刺60%切割，但降低了精准度以及单个投射物的基础伤害。\n需要20次爆头才能完成充能。多重射击造成的爆头也会被计入充能中。\n每个投射物造成的爆头能为灵化形态提供8发弹药，最高至160。充能耗尽后武器会自动转变为普通模式。"
+  },
+  "boltor_prime_hunters_mantra": {
+    "nameZh": "猎者密咒",
+    "descriptionZh": "基础伤害增加+4。 持续消耗能量类技能激活时：+4穿透 +40% 精准度。"
+  },
+  "boltor_prime_crimson_overture": {
+    "nameZh": "猩红序曲",
+    "descriptionZh": "击杀时：基础伤害增加+12 （原版） / +2 （终极） / +2（Prime）和+25% 弹药效率，持续5秒。 最多叠加到3x。"
+  },
+  "boltor_prime_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+60%投射物速度。"
+  },
+  "boltor_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+20弹匣容量。"
+  },
+  "boltor_prime_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度。"
+  },
+  "boltor_prime_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+18%。"
+  },
+  "boltor_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+10%。"
+  },
+  "boltor_prime_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+14%。"
+  },
+  "braton_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态额外造成3米的范围伤害，拥有更高的基础伤害，暴击几率，暴击倍率和触发几率，但射速显著降低。"
+  },
+  "braton_daring_reverie": {
+    "nameZh": "勇敢梦想",
+    "descriptionZh": "基础伤害增加+24 持续消耗型技能激活时：基础伤害增加+30，+50% 弹药效率"
+  },
+  "braton_munitions_grit": {
+    "nameZh": "实弹胆魄",
+    "descriptionZh": "基础伤害增加+14 多重射击直接消耗弹匣中的弹药并将伤害提升+60%，+20% 多重射击（非灵化形态下消耗备弹增加伤害）"
+  },
+  "braton_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "弹药上限提升至675"
+  },
+  "braton_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "提升精准度并减少60%武器后坐力"
+  },
+  "braton_gunsmoke_pick_up": {
+    "nameZh": "硝烟拾起",
+    "descriptionZh": "穿透命中时：20%几率回复10%弹药"
+  },
+  "braton_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+16%，基础暴击伤害增加+0.4x"
+  },
+  "braton_prelude_of_might": {
+    "nameZh": "力量前奏",
+    "descriptionZh": "暴击几率低于50%时：基础暴击伤害增加+3.4x"
+  },
+  "braton_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+12%"
+  },
+  "braton_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态额外造成3米的范围伤害，拥有更高的基础伤害，暴击几率，暴击倍率和触发几率，但射速显著降低。"
+  },
+  "braton_prime_daring_reverie": {
+    "nameZh": "勇敢梦想",
+    "descriptionZh": "基础伤害增加+4 持续消耗型技能激活时：基础伤害增加+38，+50% 弹药效率"
+  },
+  "braton_prime_munitions_grit": {
+    "nameZh": "实弹胆魄",
+    "descriptionZh": "基础伤害增加+2 多重射击直接消耗弹匣中的弹药并将伤害提升+54%，+20% 多重射击（非灵化形态下消耗备弹增加伤害）"
+  },
+  "braton_prime_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "弹药上限提升至1125"
+  },
+  "braton_prime_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "提升精准度并减少60%武器后坐力"
+  },
+  "braton_prime_gunsmoke_pick_up": {
+    "nameZh": "硝烟拾起",
+    "descriptionZh": "穿透命中时：20%几率回复10%弹药"
+  },
+  "braton_prime_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+18%，基础暴击伤害增加+0.2x"
+  },
+  "braton_prime_prelude_of_might": {
+    "nameZh": "力量前奏",
+    "descriptionZh": "暴击几率低于50%时：基础暴击伤害增加+3x"
+  },
+  "braton_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+14%"
+  },
+  "braton_vandal_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态额外造成3米的范围伤害，拥有更高的基础伤害，暴击几率，暴击倍率和触发几率，但射速显著降低。"
+  },
+  "braton_vandal_daring_reverie": {
+    "nameZh": "勇敢梦想",
+    "descriptionZh": "基础伤害增加+12 持续消耗型技能激活时：基础伤害增加+34，+50% 弹药效率"
+  },
+  "braton_vandal_munitions_grit": {
+    "nameZh": "实弹胆魄",
+    "descriptionZh": "基础伤害增加+8 多重射击直接消耗弹匣中的弹药并将伤害提升+57%，+20% 多重射击（非灵化形态下消耗备弹增加伤害）"
+  },
+  "braton_vandal_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "弹药上限提升至750"
+  },
+  "braton_vandal_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "提升精准度并减少60%武器后坐力"
+  },
+  "braton_vandal_gunsmoke_pick_up": {
+    "nameZh": "硝烟拾起",
+    "descriptionZh": "穿透命中时：20%几率回复10%弹药"
+  },
+  "braton_vandal_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+16%，基础暴击伤害增加+0.4x"
+  },
+  "braton_vandal_prelude_of_might": {
+    "nameZh": "力量前奏",
+    "descriptionZh": "暴击几率低于50%时：基础暴击伤害增加+3"
+  },
+  "braton_vandal_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+12%"
+  },
+  "bronco_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "bronco_speeding_bullet": {
+    "nameZh": "超速子弹",
+    "descriptionZh": "基础伤害增加 +36。冲刺速度在1.2或更高时: +60%投射物速度"
+  },
+  "bronco_infused_shots": {
+    "nameZh": "注能射击",
+    "descriptionZh": "基础伤害增加 +20。每消耗50能量: 基础伤害增加 +10，持续10秒，最高可叠加至4x"
+  },
+  "bronco_kinetic_battle": {
+    "nameZh": "动能战斗",
+    "descriptionZh": "-50%后坐力"
+  },
+  "bronco_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "+30%精准度"
+  },
+  "bronco_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+2弹匣容量"
+  },
+  "bronco_enough_for_everyone": {
+    "nameZh": "人人有份",
+    "descriptionZh": "6米内至少有6名敌人时+75%弹药效率。"
+  },
+  "bronco_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "+20%基础暴击几率"
+  },
+  "bronco_rain_of_lead": {
+    "nameZh": "铅雨纷飞",
+    "descriptionZh": "+2基础多重射击"
+  },
+  "bronco_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "bronco_prime_speeding_bullet": {
+    "nameZh": "超速子弹",
+    "descriptionZh": "基础伤害增加 +30。冲刺速度在1.2或更高时: +60%投射物速度"
+  },
+  "bronco_prime_infused_shots": {
+    "nameZh": "注能射击",
+    "descriptionZh": "基础伤害增加 +16。每消耗50能量: 基础伤害增加 +9，持续10秒，最高可叠加至4x"
+  },
+  "bronco_prime_kinetic_battle": {
+    "nameZh": "动能战斗",
+    "descriptionZh": "-50%后坐力"
+  },
+  "bronco_prime_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "+30%精准度"
+  },
+  "bronco_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+2弹匣容量"
+  },
+  "bronco_prime_enough_for_everyone": {
+    "nameZh": "人人有份",
+    "descriptionZh": "6米内至少有6名敌人时+75%弹药效率。"
+  },
+  "bronco_prime_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "+20%基础暴击几率"
+  },
+  "bronco_prime_rain_of_lead": {
+    "nameZh": "铅雨纷飞",
+    "descriptionZh": "+2基础多重射击"
+  },
+  "burston_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n变为全自动射击模式，并造成范围火焰伤害。"
+  },
+  "burston_forceful_finality": {
+    "nameZh": "强制终结",
+    "descriptionZh": "基础伤害增加 +42。\n每个弹匣最后一轮射击的每一发获得 +5 多重射击。"
+  },
+  "burston_fortress_salvo": {
+    "nameZh": "要塞齐射",
+    "descriptionZh": "基础伤害增加 +42。\n护甲超过 450 时：+2 穿透。"
+  },
+  "burston_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "提升 +21 弹匣容量。"
+  },
+  "burston_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100% 装填速度。"
+  },
+  "burston_kinetic_battle": {
+    "nameZh": "动能战斗",
+    "descriptionZh": "-50% 武器后坐力。"
+  },
+  "burston_reavers_rapture": {
+    "nameZh": "掠夺者的狂喜",
+    "descriptionZh": "多发点射全部命中时：+20% 伤害，重新装填后重置。"
+  },
+  "burston_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加 +22%。"
+  },
+  "burston_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标身上的每种异常状态可增加 +40% 直接伤害。"
+  },
+  "burston_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n变为全自动射击模式，并造成范围火焰伤害。"
+  },
+  "burston_prime_forceful_finality": {
+    "nameZh": "强制终结",
+    "descriptionZh": "基础伤害增加 +42。\n每个弹匣最后一轮射击的每一发获得 +5 多重射击。"
+  },
+  "burston_prime_fortress_salvo": {
+    "nameZh": "要塞齐射",
+    "descriptionZh": "基础伤害增加 +42。\n护甲超过 450 时：+2 穿透。"
+  },
+  "burston_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "提升 +21 弹匣容量。"
+  },
+  "burston_prime_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100% 装填速度。"
+  },
+  "burston_prime_kinetic_battle": {
+    "nameZh": "动能战斗",
+    "descriptionZh": "-50% 武器后坐力。"
+  },
+  "burston_prime_reavers_rapture": {
+    "nameZh": "掠夺者的狂喜",
+    "descriptionZh": "多发点射全部命中时：+20% 伤害，重新装填后重置。"
+  },
+  "burston_prime_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加 +22%。"
+  },
+  "burston_prime_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标身上的每种异常状态可增加 +40% 直接伤害。"
+  },
+  "ceramic_dagger_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n+100%近战伤害，+25%冲刺速度，+25%跑酷速度\n灵化形态下重击会发射2个光谱匕首，并在命中后造成爆炸（范围伤害）。\n投射物直接命中的伤害属性分布为10% 冲击，33.33% 穿刺，56.67% 切割。\n爆炸造成 火焰伤害，并强制触发 冲击异常。"
+  },
+  "ceramic_dagger_gun_and_blade": {
+    "nameZh": "枪与刃",
+    "descriptionZh": "基础伤害增加+100。主要武器击杀时：+1初始连击。最多叠加至100。\n初始连击加成持续至死亡或任务结束。"
+  },
+  "ceramic_dagger_breachers_opportunity": {
+    "nameZh": "突破者之机遇",
+    "descriptionZh": "基础伤害增加+120。战甲护盾耗尽时：基础伤害增加+80，持续8秒。"
+  },
+  "ceramic_dagger_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1m近战攻击范围"
+  },
+  "ceramic_dagger_adept_reflexes": {
+    "nameZh": "熟练反射",
+    "descriptionZh": "+20初始连击"
+  },
+  "ceramic_dagger_rogue_readiness": {
+    "nameZh": "侠盗战备",
+    "descriptionZh": "击杀时：40%几率立即装填主要和次要武器"
+  },
+  "ceramic_dagger_red_right_hand": {
+    "nameZh": "神圣复仇",
+    "descriptionZh": "装备主要武器进行首次攻击时：基础暴击伤害倍率增加+2x。"
+  },
+  "ceramic_dagger_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+30%。"
+  },
+  "ceramic_dagger_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+30%。"
+  },
+  "cestra_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点时为灵化充能，按下次要开火键来激活。切换回原有模式将消耗剩余的充能。"
+  },
+  "cestra_steadfast_grit": {
+    "nameZh": "坚定不移",
+    "descriptionZh": "基础伤害增加+10 护盾/超宏防护破裂时：x3暴击伤害，持续6秒"
+  },
+  "cestra_fortress_salvo": {
+    "nameZh": "要塞齐射",
+    "descriptionZh": "基础伤害增加+10 护甲超过450时：+80%多重射击"
+  },
+  "cestra_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "cestra_slayers_nerve": {
+    "nameZh": "杀手的胆识",
+    "descriptionZh": "击中后：+6%精准度 和 -6%武器后坐力持续6秒。最多叠加到10层。"
+  },
+  "cestra_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "cestra_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+18%"
+  },
+  "cestra_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "基础暴击伤害倍率增加+2x"
+  },
+  "cestra_wisemans_regard": {
+    "nameZh": "智者慧眼",
+    "descriptionZh": "将当前暴击几率的30%增加到基础触发几率，最高可达40%"
+  },
+  "dera_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "dera_crimson_overture": {
+    "nameZh": "猩红序曲",
+    "descriptionZh": "基础伤害增加+8（原版）/ +6（破坏者） 击杀时：+25%弹药效率，持续5秒。最多叠加到3层。"
+  },
+  "dera_paragon_essence": {
+    "nameZh": "英豪本源",
+    "descriptionZh": "基础伤害增加+6 触发异常状态时：+5%射速，持续5秒。最多叠加到6层。"
+  },
+  "dera_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "基础弹匣容量增加+22"
+  },
+  "dera_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "dera_evolved_autoloader": {
+    "nameZh": "进化自填器",
+    "descriptionZh": "收起武器时弹匣每秒自动装填+50%"
+  },
+  "dera_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "基础暴击几率增加+14% 基础暴击伤害倍率增加+0.6x"
+  },
+  "dera_high_ground": {
+    "nameZh": "高地优势",
+    "descriptionZh": "将当前触发几率的25%增加到基础暴击几率，最高可达35%"
+  },
+  "dera_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加 by +18%"
+  },
+  "dera_vandal_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "dera_vandal_crimson_overture": {
+    "nameZh": "猩红序曲",
+    "descriptionZh": "基础伤害增加+8（原版）/ +6（破坏者） 击杀时：+25%弹药效率，持续5秒。最多叠加到3层。"
+  },
+  "dera_vandal_paragon_essence": {
+    "nameZh": "英豪本源",
+    "descriptionZh": "基础伤害增加+4 触发异常状态时：+5%射速，持续5秒。最多叠加到6层。"
+  },
+  "dera_vandal_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "基础弹匣容量增加+30"
+  },
+  "dera_vandal_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "dera_vandal_evolved_autoloader": {
+    "nameZh": "进化自填器",
+    "descriptionZh": "收起武器时弹匣每秒自动装填+50%"
+  },
+  "dera_vandal_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "基础暴击几率增加+14% 基础暴击伤害倍率增加+0.4x"
+  },
+  "dera_vandal_high_ground": {
+    "nameZh": "高地优势",
+    "descriptionZh": "将当前触发几率的25%增加到基础暴击几率，最高可达35%"
+  },
+  "dera_vandal_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加 by +14%"
+  },
+  "despair_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "despair_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "基础伤害增加+50 目标身上的每种异常状态增加+40%直接伤害"
+  },
+  "despair_stalkers_vendetta": {
+    "nameZh": "Stalker 仇杀",
+    "descriptionZh": "基础伤害增加+60 装备和时：多重射击将直接消耗弹药并使伤害增加+100%，+30%多重射击（非灵化姿态下消耗备弹增加伤害）"
+  },
+  "despair_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "despair_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "despair_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+100%装填速度"
+  },
+  "despair_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+24%"
+  },
+  "despair_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12%，基础触发几率增加+12%"
+  },
+  "despair_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+18%，基础暴击倍率增加+0.4x"
+  },
+  "destreza_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n重击发射幽影细剑。\n+100%近战伤害，+20%冲刺速度，+20%跑酷速度，每次重击击杀增加+10% 穿刺伤害，变形期间最高可达300%。"
+  },
+  "destreza_weighted_impetus": {
+    "nameZh": "加权动量",
+    "descriptionZh": "基础伤害增加+50（原版）/ +40（Prime） 重击击杀时：+100%重击准备速度，持续8秒"
+  },
+  "destreza_piercing_stature": {
+    "nameZh": "穿刺之姿",
+    "descriptionZh": "基础伤害增加+50（原版）/ +40（Prime） 触发 穿刺异常状态时：获得+20%触发几率，持续6秒。最多叠加到5层"
+  },
+  "destreza_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1攻击范围"
+  },
+  "destreza_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "基础重击效率固定为30%"
+  },
+  "destreza_adept_reflexes": {
+    "nameZh": "熟练反射",
+    "descriptionZh": "+20初始连击"
+  },
+  "destreza_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+20%（原版）/ +16%（Prime）"
+  },
+  "destreza_critical_forte": {
+    "nameZh": "致命强攻",
+    "descriptionZh": "基础暴击伤害倍率增加+1.2x（原版）/ +0.6x（Prime）"
+  },
+  "destreza_decisive_stature": {
+    "nameZh": "果断之姿",
+    "descriptionZh": "将当前触发几率的25%增加到基础暴击几率，最高可达35%"
+  },
+  "destreza_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n重击发射幽影细剑。\n+100%近战伤害，+20%冲刺速度，+20%跑酷速度，每次重击击杀增加+10% 穿刺伤害，变形期间最高可达300%。"
+  },
+  "destreza_prime_weighted_impetus": {
+    "nameZh": "加权动量",
+    "descriptionZh": "基础伤害增加+50（原版）/ +40（Prime） 重击击杀时：+100%重击准备速度，持续8秒"
+  },
+  "destreza_prime_piercing_stature": {
+    "nameZh": "穿刺之姿",
+    "descriptionZh": "基础伤害增加+50（原版）/ +40（Prime） 触发 穿刺异常状态时：获得+20%触发几率，持续6秒。最多叠加到5层"
+  },
+  "destreza_prime_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1攻击范围"
+  },
+  "destreza_prime_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "基础重击效率固定为30%"
+  },
+  "destreza_prime_adept_reflexes": {
+    "nameZh": "熟练反射",
+    "descriptionZh": "+20初始连击"
+  },
+  "destreza_prime_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+20%（原版）/ +16%（Prime）"
+  },
+  "destreza_prime_critical_forte": {
+    "nameZh": "致命强攻",
+    "descriptionZh": "基础暴击伤害倍率增加+1.2x（原版）/ +0.6x（Prime）"
+  },
+  "destreza_prime_decisive_stature": {
+    "nameZh": "果断之姿",
+    "descriptionZh": "将当前触发几率的25%增加到基础暴击几率，最高可达35%"
+  },
+  "dex_sybaris_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点时为灵化充能，按下次要开火键来激活。切换回原有模式将消耗剩余的充能。"
+  },
+  "dex_sybaris_well_rehearsed": {
+    "nameZh": "久经锤炼",
+    "descriptionZh": "基础伤害增加+15 连续击中弱点时：基础伤害增加+5。最多增加到3层。"
+  },
+  "dex_sybaris_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+15 开火时：+5%多重射击。最多增加到10层。"
+  },
+  "dex_sybaris_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "基础弹匣增加+10"
+  },
+  "dex_sybaris_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+60%装填速度"
+  },
+  "dex_sybaris_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "dex_sybaris_elemental_dominance": {
+    "nameZh": "元素主宰",
+    "descriptionZh": "基础触发几率增加+15% 灵化形态下翻倍"
+  },
+  "dex_sybaris_reavers_rapture": {
+    "nameZh": "掠夺者的狂喜",
+    "descriptionZh": "多发点射全部命中时：+20%伤害，重新装填后重置"
+  },
+  "dex_sybaris_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+5% 基础触发几率增加+10%"
+  },
+  "dread_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "dread_hitmans_opportunity": {
+    "nameZh": "杀意乘势",
+    "descriptionZh": "基础伤害增加+70 若敌人生命值低于一半，伤害增加+100%"
+  },
+  "dread_stalkers_resentment": {
+    "nameZh": "Stalker 怨恨",
+    "descriptionZh": "基础伤害增加+50 装备绝望和憎恨后命中时：基础伤害增加+10，射速+10%，最高叠加至5层。未命中时重置。"
+  },
+  "dread_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+30%投射物速度"
+  },
+  "dread_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "dread_hitmans_hoard": {
+    "nameZh": "杀意贮藏",
+    "descriptionZh": "弹药上限提升至144"
+  },
+  "dread_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+10%"
+  },
+  "dread_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+24%"
+  },
+  "dread_zeroed_in": {
+    "nameZh": "归零",
+    "descriptionZh": "基础暴击伤害增加+1x"
+  },
+  "dual_ichor_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，击杀后产生 毒素伤害力场，持续7秒。\n毒素力场直径约4m，持续7秒，每秒造成440 毒素伤害，可与装备的MOD复合。\n毒素力场伤害受基础伤害和元素伤害类MOD影响，无法暴击，触发几率固定为50%。\n死于力场伤害或后续异常状态伤害的敌人会再次产生毒素力场。\n+100%近战伤害，+20%冲刺速度，+20%旋身飞跃速度。"
+  },
+  "dual_ichor_alchemists_wrath": {
+    "nameZh": "炼金术士之怒",
+    "descriptionZh": "基础伤害增加+90 攻击受毒素异常影响的敌人+5连击"
+  },
+  "dual_ichor_ronins_rush": {
+    "nameZh": "浪人突刺",
+    "descriptionZh": "基础伤害增加+90 使用中立连击最后一击命中敌人时：+30%攻击速度，持续33s"
+  },
+  "dual_ichor_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.6范围"
+  },
+  "dual_ichor_resolute_force": {
+    "nameZh": "坚决突进",
+    "descriptionZh": "+7s连击持续时间"
+  },
+  "dual_ichor_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+100%重击准备速度"
+  },
+  "dual_ichor_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础触发几率增加+34%"
+  },
+  "dual_ichor_poison_parasite": {
+    "nameZh": "毒性寄生虫",
+    "descriptionZh": "击杀受3层以上毒素异常影响的敌人时：每秒生命回复+33，持续9s"
+  },
+  "dual_ichor_universal_readiness": {
+    "nameZh": "寰宇备战",
+    "descriptionZh": "拾取弹药时获得5近战连击数"
+  },
+  "dual_toxocyst_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "dual_toxocyst_carnage_reign": {
+    "nameZh": "屠杀统治",
+    "descriptionZh": "基础伤害增加 +60。\n目标身上的每种异常状态可增加 +33% 直接伤害。"
+  },
+  "dual_toxocyst_fevered_frenzy": {
+    "nameZh": "狂热乱暴",
+    "descriptionZh": "基础伤害增加 +50。\n使用技能后：+5% 多重射击。最多叠加到 20 层。"
+  },
+  "dual_toxocyst_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100% 装填速度。"
+  },
+  "dual_toxocyst_evolved_autoloader": {
+    "nameZh": "进化自填器",
+    "descriptionZh": "收起武器时弹匣每秒自动装填 +50%。"
+  },
+  "dual_toxocyst_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-50% 武器后坐力。"
+  },
+  "dual_toxocyst_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加 +20%。"
+  },
+  "dual_toxocyst_neurotoxin": {
+    "nameZh": "神经毒素",
+    "descriptionZh": "造成爆头后：+70% 毒素伤害，持续 3 秒。"
+  },
+  "dual_toxocyst_ripper_rounds": {
+    "nameZh": "撕裂弹头",
+    "descriptionZh": "击杀时：+3 穿透，持续 7 秒。"
+  },
+  "felarx_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "felarx_attuned_accuracy": {
+    "nameZh": "调和精准",
+    "descriptionZh": "瞄准时+40%精准度"
+  },
+  "felarx_kinetic_baffle": {
+    "nameZh": "动能隔档",
+    "descriptionZh": "-50%后坐力"
+  },
+  "felarx_frictionless_flight": {
+    "nameZh": "顺滑飞行",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "felarx_dual_mode_chamber": {
+    "nameZh": "双型膛室",
+    "descriptionZh": "装填时使武器在100%投射物速度和4米穿透效果之间切换。"
+  },
+  "felarx_evolved_autoloader": {
+    "nameZh": "进化自填器",
+    "descriptionZh": "收起武器时弹匣每秒自动装填+50%"
+  },
+  "felarx_mounting_momentum": {
+    "nameZh": "装载动能",
+    "descriptionZh": "重新装填的每发弹药可使射速提高+10%。再一次使用装填按键时重置。"
+  },
+  "felarx_brutal_edge": {
+    "nameZh": "残暴锋缘",
+    "descriptionZh": "+10%暴击几率 +10%触发几率"
+  },
+  "felarx_incarnon_catalyst": {
+    "nameZh": "灵化触媒",
+    "descriptionZh": "爆头增加50%灵化转变充能"
+  },
+  "felarx_racking_wrath": {
+    "nameZh": "毁灭之怒",
+    "descriptionZh": "+20%触发几率 -10%暴击几率"
+  },
+  "felarx_devastating_attrition": {
+    "nameZh": "毁灭损耗",
+    "descriptionZh": "有50%的几率在非暴击时造成+2000%伤害"
+  },
+  "felarx_ruptured_plentitude": {
+    "nameZh": "破裂满盈",
+    "descriptionZh": "开火穿透3名敌人时:+70%弹药效率，持续20秒"
+  },
+  "felarx_agile_executor": {
+    "nameZh": "矫捷行刑者",
+    "descriptionZh": "飞身瞄准和滑行时获得50%弹药效率"
+  },
+  "furax_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n重击震地会形成火焰区域，+100%近战伤害，+25%冲刺速度，+25%旋身飞跃速度，重击震地攻击获得90％重击效率。"
+  },
+  "furax_swordsmans_flourish": {
+    "nameZh": "剑士翩跹",
+    "descriptionZh": "基础伤害增加+110 （原版） / +100 （MK1） / +65 （亡魂） 只装备近战武器时：+100%额外连击几率"
+  },
+  "furax_kill_joy": {
+    "nameZh": "杀戮快意",
+    "descriptionZh": "基础伤害增加+90 （原版） / +80 （MK1） / +55 （亡魂） 6米内每有一名敌人便增加+10% 攻击速度，最多增加50%"
+  },
+  "furax_moonrise_velocity": {
+    "nameZh": "皎月速升",
+    "descriptionZh": "+1范围"
+  },
+  "furax_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "+20%重击效率"
+  },
+  "furax_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "收起武器时连击计数暂停"
+  },
+  "furax_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发冲击异常时+40%几率触发切割异常"
+  },
+  "furax_kinetic_killer": {
+    "nameZh": "动能杀手",
+    "descriptionZh": "滑行攻击增加4x基础暴击伤害"
+  },
+  "furax_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+24% （原版） / +22% （MK1） / +14% （亡魂）"
+  },
+  "furax_wraith_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n重击震地会形成火焰区域，+100%近战伤害，+25%冲刺速度，+25%旋身飞跃速度，重击震地攻击获得90％重击效率。"
+  },
+  "furax_wraith_swordsmans_flourish": {
+    "nameZh": "剑士翩跹",
+    "descriptionZh": "基础伤害增加+110 （原版） / +100 （MK1） / +65 （亡魂） 只装备近战武器时：+100%额外连击几率"
+  },
+  "furax_wraith_kill_joy": {
+    "nameZh": "杀戮快意",
+    "descriptionZh": "基础伤害增加+90 （原版） / +80 （MK1） / +55 （亡魂） 6米内每有一名敌人便增加+10% 攻击速度，最多增加50%"
+  },
+  "furax_wraith_moonrise_velocity": {
+    "nameZh": "皎月速升",
+    "descriptionZh": "+1范围"
+  },
+  "furax_wraith_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "+20%重击效率"
+  },
+  "furax_wraith_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "收起武器时连击计数暂停"
+  },
+  "furax_wraith_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发冲击异常时+40%几率触发切割异常"
+  },
+  "furax_wraith_kinetic_killer": {
+    "nameZh": "动能杀手",
+    "descriptionZh": "滑行攻击增加4x基础暴击伤害"
+  },
+  "furax_wraith_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+24% （原版） / +22% （MK1） / +14% （亡魂）"
+  },
+  "furis_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n发射短射程粗光束，造成火焰伤害。"
+  },
+  "furis_haven_foray": {
+    "nameZh": "安逸冒险",
+    "descriptionZh": "基础伤害增加 +28。\n过载护盾激活时：基础伤害增加 +30。"
+  },
+  "furis_stormburst": {
+    "nameZh": "风雷骤起",
+    "descriptionZh": "基础伤害增加 +28。\n命中受电击异常影响的目标时：+40% 多重射击，持续 2 秒。最多叠加到 3 层。"
+  },
+  "furis_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "精准度提升 +50%。"
+  },
+  "furis_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "提升 +25 弹匣容量。"
+  },
+  "furis_executioners_fortune": {
+    "nameZh": "行刑者财富",
+    "descriptionZh": "爆头时：10% 几率立即装填。"
+  },
+  "furis_headcracker": {
+    "nameZh": "碎颅破脑",
+    "descriptionZh": "爆头时：+5% 射速，持续 2 秒。最多叠加到 10 层。"
+  },
+  "furis_prelude_of_might": {
+    "nameZh": "力量前奏",
+    "descriptionZh": "暴击几率低于 40% 时，基础暴击伤害增加 +3x。"
+  },
+  "furis_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加 +28%。"
+  },
+  "gammacor_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "gammacor_sages_resolve": {
+    "nameZh": "贤者的决心",
+    "descriptionZh": "基础伤害增加+10 持续消耗型技能激活时：+25%多重射击"
+  },
+  "gammacor_infused_shots": {
+    "nameZh": "注能射击",
+    "descriptionZh": "基础伤害增加+6 每消耗50能量：基础伤害增加+5，持续10s，至多叠加至4x"
+  },
+  "gammacor_evolved_autoloader": {
+    "nameZh": "进化自填器",
+    "descriptionZh": "收起武器时弹匣每秒自动装填+50%"
+  },
+  "gammacor_moonrise_velocity": {
+    "nameZh": "皎月速升",
+    "descriptionZh": "+8射程"
+  },
+  "gammacor_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "弹匣容量增加+40"
+  },
+  "gammacor_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+20% 基础暴击倍率增加+0.2x"
+  },
+  "gammacor_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12% 基础触发几率增加+10%"
+  },
+  "gammacor_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+20%"
+  },
+  "gorgon_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "gorgon_hunters_mantra": {
+    "nameZh": "猎者密咒",
+    "descriptionZh": "基础伤害增加+10 持续消耗型技能激活时：+3穿透，+40%精准度"
+  },
+  "gorgon_hoplite_virtue": {
+    "nameZh": "重兵圣德",
+    "descriptionZh": "基础伤害增加+10 护盾被打破时：基础伤害增加+13，持续8s。"
+  },
+  "gorgon_resonant_restore": {
+    "nameZh": "共鸣恢复",
+    "descriptionZh": "空弹匣装填时，弹匣容量增加+15，至多叠加至3x。"
+  },
+  "gorgon_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "gorgon_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "-50%后坐力"
+  },
+  "gorgon_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+8% 基础触发几率增加+9%"
+  },
+  "gorgon_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+16%"
+  },
+  "gorgon_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+14%"
+  },
+  "gorgon_wraith_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "gorgon_wraith_hunters_mantra": {
+    "nameZh": "猎者密咒",
+    "descriptionZh": "基础伤害增加+5 持续消耗型技能激活时：+3穿透，+40%精准度"
+  },
+  "gorgon_wraith_hoplite_virtue": {
+    "nameZh": "重兵圣德",
+    "descriptionZh": "基础伤害增加+5 护盾被打破时：基础伤害增加+8，持续8s。"
+  },
+  "gorgon_wraith_resonant_restore": {
+    "nameZh": "共鸣恢复",
+    "descriptionZh": "空弹匣装填时，弹匣容量增加+15，至多叠加至3x。"
+  },
+  "gorgon_wraith_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "gorgon_wraith_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "-50%后坐力"
+  },
+  "gorgon_wraith_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+8% 基础触发几率增加+6%"
+  },
+  "gorgon_wraith_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+14%"
+  },
+  "gorgon_wraith_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+14%"
+  },
+  "hate_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。向前和中立连击将内置爆炸刀片。\n+100%近战伤害，+20%冲刺速度，+20%旋身飞跃速度。\n能量镰刀伤害（直接命中伤害和范围伤害）受架势倍率影响。\n投射物直接命中的伤害属性分布同憎恨的初始伤害，即15%冲击，15%穿透，70%切割。\n爆炸造成憎恨基础伤害50%的 火焰伤害。"
+  },
+  "hate_swordsmans_flourish": {
+    "nameZh": "剑士翩跹",
+    "descriptionZh": "基础伤害增加+30 只装备近战武器时：+100%额外连击几率"
+  },
+  "hate_stalkers_legacy": {
+    "nameZh": "Stalker 传承",
+    "descriptionZh": "基础伤害增加+30 装备 恐惧和 绝望时：+30初始连击"
+  },
+  "hate_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.8范围"
+  },
+  "hate_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+60%重击准备速度"
+  },
+  "hate_resolute_force": {
+    "nameZh": "坚决突进",
+    "descriptionZh": "+10s连击持续时间"
+  },
+  "hate_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+10%"
+  },
+  "hate_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+20%"
+  },
+  "hate_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+6%，基础触发几率增加+10%"
+  },
+  "innodem_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到5x连击倍率后用重击来激活灵化形态。"
+  },
+  "innodem_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.5攻击范围"
+  },
+  "innodem_bladed_harmony": {
+    "nameZh": "刀锋和谐",
+    "descriptionZh": "+25%攻击速度"
+  },
+  "innodem_striking_swiftness": {
+    "nameZh": "动目敏捷",
+    "descriptionZh": "+30%冲刺速度"
+  },
+  "innodem_hawk_momentum": {
+    "nameZh": "猎鹰动能",
+    "descriptionZh": "每连续滑行10米可获得5连击数"
+  },
+  "innodem_skyborne_hunter": {
+    "nameZh": "天行猎人",
+    "descriptionZh": "+0.5米空中近战攻击的范围。"
+  },
+  "innodem_blade_twister": {
+    "nameZh": "刀口旋风",
+    "descriptionZh": "+60%处决伤害"
+  },
+  "innodem_incarnon_imago": {
+    "nameZh": "灵化意象",
+    "descriptionZh": "达到3x连击倍率后用重击来激活灵化形态"
+  },
+  "innodem_swooping_lunge": {
+    "nameZh": "俯冲扑杀",
+    "descriptionZh": "空中近战击杀时:+50%近战伤害，持续10秒。最多叠加到3x。"
+  },
+  "innodem_protracted_execution": {
+    "nameZh": "持久处决",
+    "descriptionZh": "进行处决时获得20连击数"
+  },
+  "innodem_blood_anointed": {
+    "nameZh": "鲜血膏抹",
+    "descriptionZh": "处决攻击时:+40%重击效率,持续40秒"
+  },
+  "innodem_stunning_brutality": {
+    "nameZh": "震悚残暴",
+    "descriptionZh": "处决攻击时:眩晕10米范围内的敌人"
+  },
+  "innodem_armed_inspiration": {
+    "nameZh": "武装激发",
+    "descriptionZh": "收集弹药可获得5近战连击数"
+  },
+  "kunai_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "kunai_swift_conclusion": {
+    "nameZh": "迅速结果",
+    "descriptionZh": "基础伤害增加+70 对生命值低于一半的敌人增加+200%伤害"
+  },
+  "kunai_sages_resolve": {
+    "nameZh": "贤者的决心",
+    "descriptionZh": "基础伤害增加+80 持续消耗型技能激活时：+100%多重射击"
+  },
+  "kunai_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "kunai_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "弹匣容量增加+10"
+  },
+  "kunai_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "kunai_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "从主要武器切换后：基础暴击几率增加+40%，基础暴击伤害增加+1.4x 持续4秒。"
+  },
+  "kunai_accelerating_volley": {
+    "nameZh": "加速齐发",
+    "descriptionZh": "开火时：+20%射速，持续0.5s 最高叠加至5层"
+  },
+  "kunai_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12%，基础触发几率增加+12%"
+  },
+  "laetum_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "laetum_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-40% 武器后坐力。"
+  },
+  "laetum_rapid_wrath": {
+    "nameZh": "极速之怒",
+    "descriptionZh": "+20% 射速。"
+  },
+  "laetum_raptors_chase": {
+    "nameZh": "猛禽追逐",
+    "descriptionZh": "瞄准时增加 50% 移动速度。"
+  },
+  "laetum_lethal_rearmament": {
+    "nameZh": "致命重装",
+    "descriptionZh": "造成爆头后：+30% 装填速度，持续 12 秒。最多叠加到 3 层。"
+  },
+  "laetum_awakened_readiness": {
+    "nameZh": "觉醒备战",
+    "descriptionZh": "收起武器时弹匣每秒自动装填 +30%。"
+  },
+  "laetum_feather_of_justice": {
+    "nameZh": "正义之羽",
+    "descriptionZh": "飞身瞄准和滑行时获得 60% 弹药效率。"
+  },
+  "laetum_caput_mortuum": {
+    "nameZh": "死亡首级",
+    "descriptionZh": "+50% 爆头伤害。"
+  },
+  "laetum_incarnon_efficiency": {
+    "nameZh": "灵化效率",
+    "descriptionZh": "爆头增加 50% 灵化转变充能。"
+  },
+  "laetum_elemental_excess": {
+    "nameZh": "元素超量",
+    "descriptionZh": "+20% 触发几率，-10% 暴击几率。"
+  },
+  "laetum_devouring_attrition": {
+    "nameZh": "压制损耗",
+    "descriptionZh": "有 50% 的几率在非暴击时造成 +2000% 伤害。"
+  },
+  "laetum_reapers_plenty": {
+    "nameZh": "死神之裕",
+    "descriptionZh": "造成爆头后：+40% 弹药效率，持续 6 秒。"
+  },
+  "laetum_overwhelming_attrition": {
+    "nameZh": "强袭损耗",
+    "descriptionZh": "非暴击且非触发异常状态命中时：+400% 伤害，持续 10 秒。最多叠加到 3 层。"
+  },
+  "lato_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "lato_haven_foray": {
+    "nameZh": "安逸冒险",
+    "descriptionZh": "基础伤害增加+40 拥有过载护盾时：基础伤害增加+40"
+  },
+  "lato_reified_bane": {
+    "nameZh": "具象克星",
+    "descriptionZh": "基础伤害增加+30 空弹匣装填时：基础伤害增加+30"
+  },
+  "lato_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "提升精准度并-50%武器后坐力"
+  },
+  "lato_marksmans_gain": {
+    "nameZh": "善射之获",
+    "descriptionZh": "爆头命中时：20%几率获得+50%弹药效率，持续6s"
+  },
+  "lato_exact_penance": {
+    "nameZh": "精确忏悔",
+    "descriptionZh": "击杀时：50%几率立即装填"
+  },
+  "lato_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+20%，基础触发几率增加+12%"
+  },
+  "lato_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "从主要武器切换后：基础暴击几率增加+50%，基础暴击伤害增加+3.2x，持续4s"
+  },
+  "lato_carnage_reign": {
+    "nameZh": "屠杀统治",
+    "descriptionZh": "对每个受到的异常状态增加+40%直接伤害"
+  },
+  "lato_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "lato_prime_haven_foray": {
+    "nameZh": "安逸冒险",
+    "descriptionZh": "基础伤害增加+2 拥有过载护盾时：基础伤害增加+34"
+  },
+  "lato_prime_reified_bane": {
+    "nameZh": "具象克星",
+    "descriptionZh": "基础伤害增加+2 空弹匣装填时：基础伤害增加+24"
+  },
+  "lato_prime_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "提升精准度并-50%武器后坐力"
+  },
+  "lato_prime_marksmans_gain": {
+    "nameZh": "善射之获",
+    "descriptionZh": "爆头命中时：20%几率获得+50%弹药效率，持续6s"
+  },
+  "lato_prime_exact_penance": {
+    "nameZh": "精确忏悔",
+    "descriptionZh": "击杀时：50%几率立即装填"
+  },
+  "lato_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+4%，基础触发几率增加+10%"
+  },
+  "lato_prime_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "从主要武器切换后：基础暴击几率增加+30%，基础暴击伤害增加+2.3x，持续4s"
+  },
+  "lato_prime_carnage_reign": {
+    "nameZh": "屠杀统治",
+    "descriptionZh": "对每个受到的异常状态增加+40%直接伤害"
+  },
+  "lato_vandal_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "lato_vandal_haven_foray": {
+    "nameZh": "安逸冒险",
+    "descriptionZh": "基础伤害增加+22 拥有过载护盾时：基础伤害增加+40"
+  },
+  "lato_vandal_reified_bane": {
+    "nameZh": "具象克星",
+    "descriptionZh": "基础伤害增加+12 空弹匣装填时：基础伤害增加+30"
+  },
+  "lato_vandal_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "提升精准度并-50%武器后坐力"
+  },
+  "lato_vandal_marksmans_gain": {
+    "nameZh": "善射之获",
+    "descriptionZh": "爆头命中时：20%几率获得+50%弹药效率，持续6s"
+  },
+  "lato_vandal_exact_penance": {
+    "nameZh": "精确忏悔",
+    "descriptionZh": "击杀时：50%几率立即装填"
+  },
+  "lato_vandal_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+6%，基础触发几率增加+12%"
+  },
+  "lato_vandal_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "从主要武器切换后：基础暴击几率增加+38%，基础暴击伤害增加+2.6x，持续4s"
+  },
+  "lato_vandal_carnage_reign": {
+    "nameZh": "屠杀统治",
+    "descriptionZh": "对每个受到的异常状态增加+40%直接伤害"
+  },
+  "latron_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态下武器发射能够在命中后弹跳的投射物，至多弹跳6次并在弹跳时造成4米范围伤害。\n每次弹跳都会使投射物飞行速度降低。\n需要8次爆头才能完成充能。多重射击造成的爆头也会被计入充能中。\n每个投射物造成的爆头能为灵化形态提供5发弹药，最高至40。充能耗尽后武器会自动转变为普通模式。"
+  },
+  "latron_riddled_target": {
+    "nameZh": "百孔千疮",
+    "descriptionZh": "基础伤害增加+48 触发穿刺异常时：+25%多重射击，持续8秒，最高叠加至4层"
+  },
+  "latron_swift_punishment": {
+    "nameZh": "迅捷惩罚",
+    "descriptionZh": "基础伤害增加+48  冲刺速度不低于1.2时：对每个受到的异常状态增加+30%直接伤害"
+  },
+  "latron_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "latron_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "弹匣容量增加+15"
+  },
+  "latron_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "latron_flensing_spikes": {
+    "nameZh": "剥肤利钉",
+    "descriptionZh": "每层穿刺异常移除20%敌人护甲"
+  },
+  "latron_deadhead": {
+    "nameZh": "死亡头颅",
+    "descriptionZh": "+100%爆头倍率"
+  },
+  "latron_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+30%，基础暴击伤害增加+0.6x"
+  },
+  "latron_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态下武器发射能够在命中后弹跳的投射物，至多弹跳6次并在弹跳时造成4米范围伤害。\n每次弹跳都会使投射物飞行速度降低。\n需要8次爆头才能完成充能。多重射击造成的爆头也会被计入充能中。\n每个投射物造成的爆头能为灵化形态提供5发弹药，最高至40。充能耗尽后武器会自动转变为普通模式。"
+  },
+  "latron_prime_riddled_target": {
+    "nameZh": "百孔千疮",
+    "descriptionZh": "基础伤害增加+6 触发穿刺异常时：+25%多重射击，持续8秒，最高叠加至4层"
+  },
+  "latron_prime_swift_punishment": {
+    "nameZh": "迅捷惩罚",
+    "descriptionZh": "基础伤害增加+6  冲刺速度不低于1.2时：对每个受到的异常状态增加+30%直接伤害"
+  },
+  "latron_prime_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "latron_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "弹匣容量增加+15"
+  },
+  "latron_prime_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "latron_prime_flensing_spikes": {
+    "nameZh": "剥肤利钉",
+    "descriptionZh": "每层穿刺异常移除20%敌人护甲"
+  },
+  "latron_prime_deadhead": {
+    "nameZh": "死亡头颅",
+    "descriptionZh": "+100%爆头倍率"
+  },
+  "latron_prime_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+24%，基础暴击伤害增加+0.2x"
+  },
+  "latron_wraith_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态下武器发射能够在命中后弹跳的投射物，至多弹跳6次并在弹跳时造成4米范围伤害。\n每次弹跳都会使投射物飞行速度降低。\n需要8次爆头才能完成充能。多重射击造成的爆头也会被计入充能中。\n每个投射物造成的爆头能为灵化形态提供5发弹药，最高至40。充能耗尽后武器会自动转变为普通模式。"
+  },
+  "latron_wraith_riddled_target": {
+    "nameZh": "百孔千疮",
+    "descriptionZh": "基础伤害增加+12 触发穿刺异常时：+25%多重射击，持续8秒，最高叠加至4层"
+  },
+  "latron_wraith_swift_punishment": {
+    "nameZh": "迅捷惩罚",
+    "descriptionZh": "基础伤害增加+12  冲刺速度不低于1.2时：对每个受到的异常状态增加+30%直接伤害"
+  },
+  "latron_wraith_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "latron_wraith_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "弹匣容量增加+15"
+  },
+  "latron_wraith_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "latron_wraith_flensing_spikes": {
+    "nameZh": "剥肤利钉",
+    "descriptionZh": "每层穿刺异常移除20%敌人护甲"
+  },
+  "latron_wraith_deadhead": {
+    "nameZh": "死亡头颅",
+    "descriptionZh": "+100%爆头倍率"
+  },
+  "latron_wraith_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+24%，基础暴击伤害增加+0.2x"
+  },
+  "lex_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "lex_hoplite_virtue": {
+    "nameZh": "重兵圣德",
+    "descriptionZh": "基础伤害增加+80 战甲护盾被耗尽时，基础伤害增加+80，持续8秒。"
+  },
+  "lex_trusty_sidearm": {
+    "nameZh": "可信赖的副武",
+    "descriptionZh": "基础伤害增加+80持续能量消耗类技能激活时+60%弹药效率。"
+  },
+  "lex_lex_talionis": {
+    "nameZh": "以牙还牙",
+    "descriptionZh": "造成爆头后：-20%后坐力和+20%精准度，持续4秒。最多可叠加至4x。"
+  },
+  "lex_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+10弹匣容量。"
+  },
+  "lex_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100%装填速度。"
+  },
+  "lex_executioners_dawn": {
+    "nameZh": "行刑者黎明",
+    "descriptionZh": "装备时：+100%爆头伤害，持续4秒。"
+  },
+  "lex_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率+40%。"
+  },
+  "lex_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率+20%，基础暴击伤害+0.4x。"
+  },
+  "lex_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "lex_prime_hoplite_virtue": {
+    "nameZh": "重兵圣德",
+    "descriptionZh": "基础伤害增加+20 战甲护盾被耗尽时，基础伤害增加+80，持续8秒。"
+  },
+  "lex_prime_trusty_sidearm": {
+    "nameZh": "可信赖的副武",
+    "descriptionZh": "基础伤害增加+20持续能量消耗类技能激活时+60%弹药效率。"
+  },
+  "lex_prime_lex_talionis": {
+    "nameZh": "以牙还牙",
+    "descriptionZh": "造成爆头后：-20%后坐力和+20%精准度，持续4秒。最多可叠加至4x。"
+  },
+  "lex_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+10弹匣容量。"
+  },
+  "lex_prime_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100%装填速度。"
+  },
+  "lex_prime_executioners_dawn": {
+    "nameZh": "行刑者黎明",
+    "descriptionZh": "装备时：+100%爆头伤害，持续4秒。"
+  },
+  "lex_prime_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率+30%。"
+  },
+  "lex_prime_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率+19%，基础暴击伤害+0.4x。"
+  },
+  "magistar_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n+100%近战伤害，+30初始连击，+50%重击准备速度，+10%冲刺速度，+10%旋身飞跃速度。"
+  },
+  "magistar_crushing_verdict": {
+    "nameZh": "碾压式判决",
+    "descriptionZh": "基础伤害伤害增加+100（原版）/+20（圣洁）持续能量消耗类技能激活时：近战伤害穿透+100%"
+  },
+  "magistar_edge_of_justice": {
+    "nameZh": "正义之刃",
+    "descriptionZh": "基础伤害伤害增加+100 （原版）/+20 （圣洁）只装备近战武器时：+40%攻击速度"
+  },
+  "magistar_seismic_slam": {
+    "nameZh": "震撼抨击",
+    "descriptionZh": "+100%震地范围"
+  },
+  "magistar_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1.4近战攻击范围"
+  },
+  "magistar_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+30%重击准备速度"
+  },
+  "magistar_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发 冲击异常时+50%几率触发 切割异常"
+  },
+  "magistar_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+8% 基础触发几率增加+8%"
+  },
+  "magistar_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+16%（原版）/+12% （圣洁），基础暴击伤害增加+1x（原版）/+0.2（圣洁）"
+  },
+  "miter_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "miter_swift_sawblades": {
+    "nameZh": "迅捷锯片",
+    "descriptionZh": "基础伤害增加+77 持续消耗型技能激活时：+70%射速"
+  },
+  "miter_plentiful_mayhem": {
+    "nameZh": "丰饶混乱",
+    "descriptionZh": "基础伤害增加+57 多重射击直接消耗弹匣中的弹药并将伤害增加+20%"
+  },
+  "miter_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "miter_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+100%装填速度"
+  },
+  "miter_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "弹药容量提升至160"
+  },
+  "miter_sawblade_storm": {
+    "nameZh": "锯刃风暴",
+    "descriptionZh": "蓄力1秒以提升爆炸范围"
+  },
+  "miter_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+22%"
+  },
+  "miter_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+12%，基础触发几率增加+12%"
+  },
+  "mk1_bo_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n+100%近战伤害，+4范围，+50%重击效率，+20%冲刺速度，+20%旋身飞跃速度"
+  },
+  "mk1_bo_stalwart_oak": {
+    "nameZh": "坚毅之橡",
+    "descriptionZh": "基础伤害增加+110 （原版） / +90 （MK1） / +34 （Prime）护甲大于450时： +30格挡角度，+300%格挡时额外连击几率"
+  },
+  "mk1_bo_swordsmans_flourish": {
+    "nameZh": "剑士翩跹",
+    "descriptionZh": "基础伤害增加+100 （原版） / +85 （MK1） / +30 （Prime） 装备近战武器时（切换到近战武器时）：+100%额外连击几率"
+  },
+  "mk1_bo_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.5范围"
+  },
+  "mk1_bo_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "+20%重击效率"
+  },
+  "mk1_bo_swordsmans_celerity": {
+    "nameZh": "剑士疾行",
+    "descriptionZh": "+30%移动速度"
+  },
+  "mk1_bo_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发冲击异常时有+40%几率触发切割异常"
+  },
+  "mk1_bo_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+12% （原版） / +15% （MK1） / +6% （Prime），基础触发几率增加+12% （原版） / +15% （MK1） / +6% （Prime）"
+  },
+  "mk1_bo_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+34% （原版） / +38% （MK1） / +30%（Prime）"
+  },
+  "mk1_braton_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态额外造成3米的范围伤害，拥有更高的基础伤害，暴击几率，暴击倍率和触发几率，但射速显著降低。"
+  },
+  "mk1_braton_daring_reverie": {
+    "nameZh": "勇敢梦想",
+    "descriptionZh": "基础伤害增加+28 持续消耗型技能激活时：基础伤害增加+22，+50% 弹药效率"
+  },
+  "mk1_braton_munitions_grit": {
+    "nameZh": "实弹胆魄",
+    "descriptionZh": "基础伤害增加+20 多重射击直接消耗弹匣中的弹药并将伤害提升+48%，+20% 多重射击（非灵化形态下消耗备弹增加伤害）"
+  },
+  "mk1_braton_mercenary_chamber": {
+    "nameZh": "佣兵枪膛",
+    "descriptionZh": "弹药上限提升至600"
+  },
+  "mk1_braton_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "提升精准度并减少60%武器后坐力"
+  },
+  "mk1_braton_gunsmoke_pick_up": {
+    "nameZh": "硝烟拾起",
+    "descriptionZh": "穿透命中时：20%几率回复10%弹药"
+  },
+  "mk1_braton_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+18%，基础暴击伤害增加+0.5x"
+  },
+  "mk1_braton_prelude_of_might": {
+    "nameZh": "力量前奏",
+    "descriptionZh": "暴击几率低于50%时：基础暴击伤害增加+3.3x"
+  },
+  "mk1_braton_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12%，基础触发几率增加+12%"
+  },
+  "mk1_furax_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n重击震地会形成火焰区域，+100%近战伤害，+25%冲刺速度，+25%旋身飞跃速度，重击震地攻击获得90％重击效率。"
+  },
+  "mk1_furax_swordsmans_flourish": {
+    "nameZh": "剑士翩跹",
+    "descriptionZh": "基础伤害增加+110 （原版） / +100 （MK1） / +65 （亡魂） 只装备近战武器时：+100%额外连击几率"
+  },
+  "mk1_furax_kill_joy": {
+    "nameZh": "杀戮快意",
+    "descriptionZh": "基础伤害增加+90 （原版） / +80 （MK1） / +55 （亡魂） 6米内每有一名敌人便增加+10% 攻击速度，最多增加50%"
+  },
+  "mk1_furax_moonrise_velocity": {
+    "nameZh": "皎月速升",
+    "descriptionZh": "+1范围"
+  },
+  "mk1_furax_overhand": {
+    "nameZh": "过肩",
+    "descriptionZh": "+20%重击效率"
+  },
+  "mk1_furax_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "收起武器时连击计数暂停"
+  },
+  "mk1_furax_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发冲击异常时+40%几率触发切割异常"
+  },
+  "mk1_furax_kinetic_killer": {
+    "nameZh": "动能杀手",
+    "descriptionZh": "滑行攻击增加4x基础暴击伤害"
+  },
+  "mk1_furax_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+24% （原版） / +22% （MK1） / +14% （亡魂）"
+  },
+  "mk1_furis_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n发射短射程粗光束，造成火焰伤害。"
+  },
+  "mk1_furis_haven_foray": {
+    "nameZh": "安逸冒险",
+    "descriptionZh": "基础伤害增加 +34。\n过载护盾激活时：基础伤害增加 +30。"
+  },
+  "mk1_furis_stormburst": {
+    "nameZh": "风雷骤起",
+    "descriptionZh": "基础伤害增加 +34。\n命中受电击异常影响的目标时：+40% 多重射击，持续 2 秒。最多叠加到 3 层。"
+  },
+  "mk1_furis_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "精准度提升 +50%。"
+  },
+  "mk1_furis_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "提升 +25 弹匣容量。"
+  },
+  "mk1_furis_executioners_fortune": {
+    "nameZh": "行刑者财富",
+    "descriptionZh": "爆头时：10% 几率立即装填。"
+  },
+  "mk1_furis_headcracker": {
+    "nameZh": "碎颅破脑",
+    "descriptionZh": "爆头时：+5% 射速，持续 2 秒。最多叠加到 10 层。"
+  },
+  "mk1_furis_prelude_of_might": {
+    "nameZh": "力量前奏",
+    "descriptionZh": "暴击几率低于 40% 时，基础暴击伤害增加 +3x。"
+  },
+  "mk1_furis_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加 +39%。"
+  },
+  "mk1_kunai_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "mk1_kunai_swift_conclusion": {
+    "nameZh": "迅速结果",
+    "descriptionZh": "基础伤害增加+80 对生命值低于一半的敌人增加+200%伤害"
+  },
+  "mk1_kunai_sages_resolve": {
+    "nameZh": "贤者的决心",
+    "descriptionZh": "基础伤害增加+70 持续消耗型技能激活时：+100%多重射击"
+  },
+  "mk1_kunai_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "mk1_kunai_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "弹匣容量增加+10"
+  },
+  "mk1_kunai_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "mk1_kunai_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "从主要武器切换后：基础暴击几率增加+42%，基础暴击伤害增加+1x 持续4秒。"
+  },
+  "mk1_kunai_accelerating_volley": {
+    "nameZh": "加速齐发",
+    "descriptionZh": "开火时：+20%射速，持续0.5s 最高叠加至5层"
+  },
+  "mk1_kunai_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12%，基础触发几率增加+12%"
+  },
+  "mk1_paris_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "mk1_paris_deadly_pace": {
+    "nameZh": "致命步伐",
+    "descriptionZh": "基础伤害增加+50 拥有1.2或更高冲刺速度时： +80% 射速"
+  },
+  "mk1_paris_guardians_might": {
+    "nameZh": "守护者之力",
+    "descriptionZh": "基础伤害增加+50 拥有过载护盾时：基础伤害增加+40"
+  },
+  "mk1_paris_ardent_trigger": {
+    "nameZh": "炽热先机",
+    "descriptionZh": "穿透命中时：+40%射速，持续6s"
+  },
+  "mk1_paris_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "mk1_paris_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+60%投射物速度"
+  },
+  "mk1_paris_vicious_promise": {
+    "nameZh": "恶毒之诺",
+    "descriptionZh": "对未受伤害的敌人增加+40%基础暴击几率，+2x基础暴击伤害"
+  },
+  "mk1_paris_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+60%"
+  },
+  "mk1_paris_striking_succession": {
+    "nameZh": "连续猛攻",
+    "descriptionZh": "命中后：基础伤害增加+15，持续3s，最多叠加至4层"
+  },
+  "mk1_strun_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "mk1_strun_tenno_targeting": {
+    "nameZh": "Tenno 之瞄",
+    "descriptionZh": "基础伤害增加+68 持续消耗型技能激活时：+4穿透"
+  },
+  "mk1_strun_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+68 开火时：+5%多重射击，最多叠加至5层"
+  },
+  "mk1_strun_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度"
+  },
+  "mk1_strun_galvanic_reload": {
+    "nameZh": "电流重载",
+    "descriptionZh": "命中受Electricity异常影响的目标时，有40%从弹药中恢复一发子弹至弹匣"
+  },
+  "mk1_strun_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+30%投射物速度"
+  },
+  "mk1_strun_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+11%；"
+  },
+  "mk1_strun_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+10%"
+  },
+  "mk1_strun_brutal_edge": {
+    "nameZh": "残暴锋缘",
+    "descriptionZh": "基础暴击几率增加+2%，基础触发几率增加+2%"
+  },
+  "nami_solo_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率后用重击来激活灵化形态。持续180秒。\n+3攻击范围，+100%近战伤害，+20%冲刺速度，旋身飞跃速度提升+20%"
+  },
+  "nami_solo_brigands_frenzy": {
+    "nameZh": "强盗狂热",
+    "descriptionZh": "基础伤害增加+80，装备时：提升+30%攻击速度，持续4秒"
+  },
+  "nami_solo_masters_flourish": {
+    "nameZh": "大师之花",
+    "descriptionZh": "基础伤害增加+80，处决攻击时：每秒恢复+40生命值，持续10秒"
+  },
+  "nami_solo_lone_blade": {
+    "nameZh": "孤刃",
+    "descriptionZh": "仅装备近战武器时：近战伤害穿透增加+60%"
+  },
+  "nami_solo_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+50%重击准备速度"
+  },
+  "nami_solo_resolute_force": {
+    "nameZh": "坚决突进",
+    "descriptionZh": "+6秒连击持续时间"
+  },
+  "nami_solo_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+21%"
+  },
+  "nami_solo_versatile_creed": {
+    "nameZh": "多用途信条",
+    "descriptionZh": "基础暴击几率增加+14%，基础触发几率增加+14%"
+  },
+  "nami_solo_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+30%"
+  },
+  "obex_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率后用重击来激活灵化形态，持续90秒。\n每次处决攻击时，发动一次大规模的范围攻击。\n+100%近战伤害，+20%冲刺速度，+20%跑酷速度。"
+  },
+  "obex_balanced_stagger": {
+    "nameZh": "均衡硬直",
+    "descriptionZh": "基础伤害增加+50（原版）/ +10（棱晶） 20%几率眩晕被中立连击击中的敌人，从而可以对其进行处决。"
+  },
+  "obex_armored_finisher": {
+    "nameZh": "护甲终结者",
+    "descriptionZh": "基础伤害增加+50（原版）/ +10（棱晶） 护甲超过450时：+80%处决伤害。"
+  },
+  "obex_rapid_conclusion": {
+    "nameZh": "速战速决",
+    "descriptionZh": "处决击杀时：+2.5%跑酷速度。最多叠加到16层。"
+  },
+  "obex_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1.2攻击范围。"
+  },
+  "obex_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "武器收起时暂停连击倒计时。"
+  },
+  "obex_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+18%（原版）/+12%（棱晶）"
+  },
+  "obex_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+28%（原版）/ +20%（棱晶）"
+  },
+  "obex_critical_coefficient": {
+    "nameZh": "暴击系数",
+    "descriptionZh": "基础暴击伤害倍率+0.6x，灵化形态下效果加倍。"
+  },
+  "okina_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n击杀会产生瞄准敌人的光谱匕首，造成最高的 冰冻异常状态叠层。\n+100%近战伤害，+20%冲刺速度，+20%跑酷速度"
+  },
+  "okina_seeing_red": {
+    "nameZh": "怒火中烧",
+    "descriptionZh": "基础伤害增加+60（原版）/ +20（Prime） 对受 切割异常状态影响的目标有5额外连击"
+  },
+  "okina_synergist_surety": {
+    "nameZh": "协同保障",
+    "descriptionZh": "基础伤害增加+60（原版）/ +20（Prime） 造成暴击后：+8%（原版）/ +6%（Prime）异常状态伤害，持续10秒。最多叠加到5层。"
+  },
+  "okina_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1范围"
+  },
+  "okina_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "武器收起时暂停连击倒计时"
+  },
+  "okina_swordsmans_celerity": {
+    "nameZh": "剑士疾行",
+    "descriptionZh": "+30%移动速度"
+  },
+  "okina_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+12%（原版）/ +6%（Prime）"
+  },
+  "okina_alchemy_of_war": {
+    "nameZh": "战争奇术",
+    "descriptionZh": "基础触发几率增加+16%（原版）/ +12%（Prime） +25%触发时间"
+  },
+  "okina_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+6%（原版）/ +2%（Prime） 基础触发几率增加+10%（原版）/ +8%（Prime）"
+  },
+  "okina_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n击杀会产生瞄准敌人的光谱匕首，造成最高的 冰冻异常状态叠层。\n+100%近战伤害，+20%冲刺速度，+20%跑酷速度"
+  },
+  "okina_prime_seeing_red": {
+    "nameZh": "怒火中烧",
+    "descriptionZh": "基础伤害增加+60（原版）/ +20（Prime） 对受 切割异常状态影响的目标有5额外连击"
+  },
+  "okina_prime_synergist_surety": {
+    "nameZh": "协同保障",
+    "descriptionZh": "基础伤害增加+60（原版）/ +20（Prime） 造成暴击后：+8%（原版）/ +6%（Prime）异常状态伤害，持续10秒。最多叠加到5层。"
+  },
+  "okina_prime_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1范围"
+  },
+  "okina_prime_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "武器收起时暂停连击倒计时"
+  },
+  "okina_prime_swordsmans_celerity": {
+    "nameZh": "剑士疾行",
+    "descriptionZh": "+30%移动速度"
+  },
+  "okina_prime_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+12%（原版）/ +6%（Prime）"
+  },
+  "okina_prime_alchemy_of_war": {
+    "nameZh": "战争奇术",
+    "descriptionZh": "基础触发几率增加+16%（原版）/ +12%（Prime） +25%触发时间"
+  },
+  "okina_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+6%（原版）/ +2%（Prime） 基础触发几率增加+10%（原版）/ +8%（Prime）"
+  },
+  "onos_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "onos_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-30% 后坐力"
+  },
+  "onos_rapid_wrath": {
+    "nameZh": "疾速之怒",
+    "descriptionZh": "+25% 射速"
+  },
+  "onos_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50% 投射物速度"
+  },
+  "onos_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+10弹匣容量"
+  },
+  "onos_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+30% 装填速度"
+  },
+  "onos_hunters_rearmament": {
+    "nameZh": "猎人重装",
+    "descriptionZh": "击杀时：10%回复10弹药"
+  },
+  "onos_lethal_lance": {
+    "nameZh": "致命穿刺",
+    "descriptionZh": "击杀时： +2.5 穿透，持续20s"
+  },
+  "onos_incarnon_efficiency": {
+    "nameZh": "灵化效率",
+    "descriptionZh": "爆头增加50%灵化转变充能"
+  },
+  "onos_elemental_excess": {
+    "nameZh": "元素超量",
+    "descriptionZh": "+20% 触发几率 -10% 暴击几率"
+  },
+  "onos_sequential_skullbuster": {
+    "nameZh": "连续爆颅",
+    "descriptionZh": "连续爆头时：+30%爆头伤害。最多叠加至4x"
+  },
+  "onos_impalers_ferocity": {
+    "nameZh": "穿刺者的凶猛",
+    "descriptionZh": "穿透命中时：+200%伤害，持续10s。"
+  },
+  "onos_devastation_cascade": {
+    "nameZh": "毁灭连锁",
+    "descriptionZh": "以灵化形态命中敌人会使完全充能爆炸的暴击几率和暴击伤害提升+5%。最多叠加至50x"
+  },
+  "paris_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "paris_deadly_pace": {
+    "nameZh": "致命步伐",
+    "descriptionZh": "基础伤害增加+40 拥有1.2或更高冲刺速度时： +80% 射速"
+  },
+  "paris_guardians_might": {
+    "nameZh": "守护者之力",
+    "descriptionZh": "基础伤害增加+40 拥有过载护盾时：基础伤害增加+52"
+  },
+  "paris_ardent_trigger": {
+    "nameZh": "炽热先机",
+    "descriptionZh": "穿透命中时：+40%射速，持续6s"
+  },
+  "paris_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "paris_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+60%投射物速度"
+  },
+  "paris_vicious_promise": {
+    "nameZh": "恶毒之诺",
+    "descriptionZh": "对未受伤害的敌人增加+40%基础暴击几率，+2x基础暴击伤害"
+  },
+  "paris_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+60%"
+  },
+  "paris_striking_succession": {
+    "nameZh": "连续猛攻",
+    "descriptionZh": "命中后：基础伤害增加+15，持续3s，最多叠加至4层"
+  },
+  "paris_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "paris_prime_deadly_pace": {
+    "nameZh": "致命步伐",
+    "descriptionZh": "基础伤害增加+20 拥有1.2或更高冲刺速度时： +80% 射速"
+  },
+  "paris_prime_guardians_might": {
+    "nameZh": "守护者之力",
+    "descriptionZh": "基础伤害增加+20 拥有过载护盾时：基础伤害增加+74"
+  },
+  "paris_prime_ardent_trigger": {
+    "nameZh": "炽热先机",
+    "descriptionZh": "穿透命中时：+40%射速，持续6s"
+  },
+  "paris_prime_marksmans_focus": {
+    "nameZh": "善射之焦",
+    "descriptionZh": "-30%变焦"
+  },
+  "paris_prime_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+60%投射物速度"
+  },
+  "paris_prime_vicious_promise": {
+    "nameZh": "恶毒之诺",
+    "descriptionZh": "对未受伤害的敌人增加+40%基础暴击几率，+2x基础暴击伤害"
+  },
+  "paris_prime_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+60%"
+  },
+  "paris_prime_striking_succession": {
+    "nameZh": "连续猛攻",
+    "descriptionZh": "命中后：基础伤害增加+15，持续3s，最多叠加至4层"
+  },
+  "phenmor_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "phenmor_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+50%精准度和在瞄准时武器后坐力减少+50%"
+  },
+  "phenmor_rapid_wrath": {
+    "nameZh": "极速之怒",
+    "descriptionZh": "+20%射速"
+  },
+  "phenmor_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+80%投射物速度"
+  },
+  "phenmor_retributions_vessel": {
+    "nameZh": "报应之舟",
+    "descriptionZh": "+50%弹匣容量"
+  },
+  "phenmor_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填完后：+100%装填速度，持续6秒"
+  },
+  "phenmor_executioners_fortune": {
+    "nameZh": "行刑者财富",
+    "descriptionZh": "爆头击杀时：20%几率立即重新装填"
+  },
+  "phenmor_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "+10%暴击几率\n+10%触发几率"
+  },
+  "phenmor_incarnon_efficiency": {
+    "nameZh": "灵化效率",
+    "descriptionZh": "爆头增加50%灵化转变充能"
+  },
+  "phenmor_elemental_excess": {
+    "nameZh": "元素超量",
+    "descriptionZh": "+20%触发几率\n-10%暴击几率"
+  },
+  "phenmor_devouring_attrition": {
+    "nameZh": "压制损耗",
+    "descriptionZh": "有50%的几率在非暴击时造成+2000%伤害"
+  },
+  "phenmor_spiteful_defilement": {
+    "nameZh": "怨之亵渎",
+    "descriptionZh": "身上受到少于3个异常状态的敌人将遭受：+100%暴击伤害"
+  },
+  "phenmor_lingering_judgement": {
+    "nameZh": "恒久审判",
+    "descriptionZh": "在2秒内爆头击杀两次：+50%爆头伤害，持续8秒"
+  },
+  "praedos_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到5x连击倍率后用重击来激活灵化形态。\n灵化形态下：\n+3米攻击范围\n+40%攻击速度"
+  },
+  "praedos_seismic_slam": {
+    "nameZh": "震撼抨击",
+    "descriptionZh": "+50%震地范围"
+  },
+  "praedos_whirling_flurry": {
+    "nameZh": "旋风乱舞",
+    "descriptionZh": "+20%攻击速度"
+  },
+  "praedos_drifting_grace": {
+    "nameZh": "漂移优雅",
+    "descriptionZh": "+20%冲刺速度\n+20%滑行"
+  },
+  "praedos_shockwave_synergy": {
+    "nameZh": "协同震波",
+    "descriptionZh": "对每名被震地范围击中的敌人，获得4连击数"
+  },
+  "praedos_reaching_lunge": {
+    "nameZh": "拓疆猛冲",
+    "descriptionZh": "+1.5米滑行攻击范围"
+  },
+  "praedos_adept_reflexes": {
+    "nameZh": "熟练反射",
+    "descriptionZh": "+20初始连击"
+  },
+  "praedos_swift_transmute": {
+    "nameZh": "迅速转换",
+    "descriptionZh": "达到3x连击倍率后用重击来激活灵化形态"
+  },
+  "praedos_evolved_ascension": {
+    "nameZh": "进化跃升",
+    "descriptionZh": "+30%跑酷速度"
+  },
+  "praedos_vaulting_leap": {
+    "nameZh": "穹空飞跃",
+    "descriptionZh": "提升+100%二段跳强度"
+  },
+  "praedos_transfigured_momentum": {
+    "nameZh": "转化动量",
+    "descriptionZh": "滑行击杀时：+50%重击效率，持续30秒"
+  },
+  "praedos_kinetic_harmony": {
+    "nameZh": "动能协调",
+    "descriptionZh": "+100%重击准备速度"
+  },
+  "praedos_universal_readiness": {
+    "nameZh": "寰宇备战",
+    "descriptionZh": "收集弹药可获得5近战连击数"
+  },
+  "prisma_angstrum_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "直接命中为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "prisma_angstrum_haven_foray": {
+    "nameZh": "安逸冒险",
+    "descriptionZh": "基础伤害增加+50 拥有过载护盾时：基础伤害增加+50"
+  },
+  "prisma_angstrum_paladin_virtue": {
+    "nameZh": "骑士圣德",
+    "descriptionZh": "基础伤害增加+75 最大能量值大于700时：基础暴击倍率增加+0.5x"
+  },
+  "prisma_angstrum_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+30%投射物速度"
+  },
+  "prisma_angstrum_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "prisma_angstrum_hitmans_hoard": {
+    "nameZh": "杀意贮藏",
+    "descriptionZh": "增加+9弹药上限"
+  },
+  "prisma_angstrum_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+10% 基础暴击倍率增加+0.2x"
+  },
+  "prisma_angstrum_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+6% 基础触发几率增加+6%"
+  },
+  "prisma_angstrum_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标身上的每种异常状态可增加+40%的直接伤害"
+  },
+  "prisma_gorgon_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "prisma_gorgon_hunters_mantra": {
+    "nameZh": "猎者密咒",
+    "descriptionZh": "基础伤害增加+5 持续消耗型技能激活时：+3穿透，+40%精准度"
+  },
+  "prisma_gorgon_hoplite_virtue": {
+    "nameZh": "重兵圣德",
+    "descriptionZh": "基础伤害增加+5 护盾被打破时：基础伤害增加+8，持续8s。"
+  },
+  "prisma_gorgon_resonant_restore": {
+    "nameZh": "共鸣恢复",
+    "descriptionZh": "空弹匣装填时，弹匣容量增加+15，至多叠加至3x。"
+  },
+  "prisma_gorgon_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "prisma_gorgon_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "-50%后坐力"
+  },
+  "prisma_gorgon_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+2% 基础触发几率增加+6%"
+  },
+  "prisma_gorgon_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+12%"
+  },
+  "prisma_gorgon_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+6%"
+  },
+  "prisma_obex_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率后用重击来激活灵化形态，持续90秒。\n每次处决攻击时，发动一次大规模的范围攻击。\n+100%近战伤害，+20%冲刺速度，+20%跑酷速度。"
+  },
+  "prisma_obex_balanced_stagger": {
+    "nameZh": "均衡硬直",
+    "descriptionZh": "基础伤害增加+50（原版）/ +10（棱晶） 20%几率眩晕被中立连击击中的敌人，从而可以对其进行处决。"
+  },
+  "prisma_obex_armored_finisher": {
+    "nameZh": "护甲终结者",
+    "descriptionZh": "基础伤害增加+50（原版）/ +10（棱晶） 护甲超过450时：+80%处决伤害。"
+  },
+  "prisma_obex_rapid_conclusion": {
+    "nameZh": "速战速决",
+    "descriptionZh": "处决击杀时：+2.5%跑酷速度。最多叠加到16层。"
+  },
+  "prisma_obex_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1.2攻击范围。"
+  },
+  "prisma_obex_standoff": {
+    "nameZh": "僵持",
+    "descriptionZh": "武器收起时暂停连击倒计时。"
+  },
+  "prisma_obex_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+18%（原版）/+12%（棱晶）"
+  },
+  "prisma_obex_absolute_dominion": {
+    "nameZh": "绝对主宰",
+    "descriptionZh": "基础触发几率增加+28%（原版）/ +20%（棱晶）"
+  },
+  "prisma_obex_critical_coefficient": {
+    "nameZh": "暴击系数",
+    "descriptionZh": "基础暴击伤害倍率+0.6x，灵化形态下效果加倍。"
+  },
+  "prisma_skana_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。进入灵化形态或在灵化形态下进行处决会释放范围致盲效果。\n+100%近战伤害，+20%冲刺速度，+20%旋身飞跃速度"
+  },
+  "prisma_skana_guardians_promise": {
+    "nameZh": "守护者的诺言",
+    "descriptionZh": "基础伤害增加+100 （原版） / +100 （棱晶） / +10 （Prime） 拥有过载护盾时：+80% 重击效率"
+  },
+  "prisma_skana_wartime_nerve": {
+    "nameZh": "战斗神经",
+    "descriptionZh": "基础伤害增加+90 （原版） / +90 （棱晶） / +10 （Prime） 对未受伤害的敌人+9连击数"
+  },
+  "prisma_skana_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.4范围"
+  },
+  "prisma_skana_resolute_force": {
+    "nameZh": "坚决突进",
+    "descriptionZh": "+6s连击持续时间"
+  },
+  "prisma_skana_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+50%重击准备速度"
+  },
+  "prisma_skana_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12% （原版） / +12% （棱晶） / +2% （Prime），基础触发几率增加+10% （原版） / +10% （棱晶） / +4% （Prime）"
+  },
+  "prisma_skana_elemental_excess": {
+    "nameZh": "元素超量",
+    "descriptionZh": "基础触发几率增加+30% （原版） / +20% （棱晶） / +10% （Prime）"
+  },
+  "prisma_skana_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加 +25% （原版） / +25% （棱晶） / +4% （Prime）"
+  },
+  "rakta_ballistica_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点为灵化转变充能，次要射击进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "rakta_ballistica_headcracker": {
+    "nameZh": "碎颅破脑",
+    "descriptionZh": "基础伤害增加+10 造成爆头后：+7.5%射速，持续4秒。最多叠加到10层。"
+  },
+  "rakta_ballistica_prolific_perforation": {
+    "nameZh": "连环贯穿",
+    "descriptionZh": "基础伤害增加+10 穿透命中时：+10%暴击几率，持续3秒。最多叠加到8层。"
+  },
+  "rakta_ballistica_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "rakta_ballistica_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "rakta_ballistica_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+40%精确度 -40%武器后坐力"
+  },
+  "rakta_ballistica_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "每个投射物的基础触发几率增加+20% 灵化形态的基础触发几率增加+20%"
+  },
+  "rakta_ballistica_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+8% 每个投射物的基础触发几率增加+8% 灵化形态的基础触发几率增加+8%"
+  },
+  "rakta_ballistica_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+14% 基础暴击伤害倍率增加+1.0"
+  },
+  "ruvox_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率后用重击来激活灵化形态。"
+  },
+  "ruvox_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1 攻击范围"
+  },
+  "ruvox_lethal_impetus": {
+    "nameZh": "致命动力",
+    "descriptionZh": "击杀时：+15% 攻击速度，持续15秒。至多叠加至3层"
+  },
+  "ruvox_gathering_momentum": {
+    "nameZh": "积聚动量",
+    "descriptionZh": "每层近战连击倍率+5% 移动速度"
+  },
+  "ruvox_shockwave_synergy": {
+    "nameZh": "协同震波",
+    "descriptionZh": "对每名被震地范围攻击击中的敌人，+4连击数"
+  },
+  "ruvox_seismic_slam": {
+    "nameZh": "震撼抨击",
+    "descriptionZh": "+60% 震地范围"
+  },
+  "ruvox_adept_reflexes": {
+    "nameZh": "熟练反射",
+    "descriptionZh": "+20初始连击"
+  },
+  "ruvox_swift_transmute": {
+    "nameZh": "迅速转换",
+    "descriptionZh": "达到3x连击倍率时重击激活灵化形态"
+  },
+  "ruvox_ternary_vault": {
+    "nameZh": "三段弹跳",
+    "descriptionZh": "+1次空中跳跃次数"
+  },
+  "ruvox_inspiring_execution": {
+    "nameZh": "鼓舞处决",
+    "descriptionZh": "处决时+30% 额外连击数几率，持续20秒"
+  },
+  "ruvox_brutal_efficiency": {
+    "nameZh": "残暴效率",
+    "descriptionZh": "在刺穿5名或更多敌人时：+40%重击效率，持续20秒"
+  },
+  "ruvox_vulnerability_serum": {
+    "nameZh": "易伤血清",
+    "descriptionZh": "被刺穿的敌人+35%几率更易受触发影响"
+  },
+  "ruvox_permanent_perforation": {
+    "nameZh": "永久穿刺",
+    "descriptionZh": "敌人被刺穿时会受到5穿刺异常状态"
+  },
+  "sancti_magistar_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。\n+100%近战伤害，+30初始连击，+50%重击准备速度，+10%冲刺速度，+10%旋身飞跃速度。"
+  },
+  "sancti_magistar_crushing_verdict": {
+    "nameZh": "碾压式判决",
+    "descriptionZh": "基础伤害伤害增加+100（原版）/+20（圣洁）持续能量消耗类技能激活时：近战伤害穿透+100%"
+  },
+  "sancti_magistar_edge_of_justice": {
+    "nameZh": "正义之刃",
+    "descriptionZh": "基础伤害伤害增加+100 （原版）/+20 （圣洁）只装备近战武器时：+40%攻击速度"
+  },
+  "sancti_magistar_seismic_slam": {
+    "nameZh": "震撼抨击",
+    "descriptionZh": "+100%震地范围"
+  },
+  "sancti_magistar_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1.4近战攻击范围"
+  },
+  "sancti_magistar_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+30%重击准备速度"
+  },
+  "sancti_magistar_flashing_bleed": {
+    "nameZh": "顷刻淋血",
+    "descriptionZh": "触发 冲击异常时+50%几率触发 切割异常"
+  },
+  "sancti_magistar_subtle_force": {
+    "nameZh": "微妙之力",
+    "descriptionZh": "基础暴击几率增加+8% 基础触发几率增加+8%"
+  },
+  "sancti_magistar_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+16%（原版）/+12% （圣洁），基础暴击伤害增加+1x（原版）/+0.2（圣洁）"
+  },
+  "sibear_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。进行震地攻击或倒地处决时会短暂产生没有伤害的减速力场。\n+100%近战伤害，+50%重击准备速度，+10%冲刺速度，+10%旋身飞跃速度"
+  },
+  "sibear_masters_shatter": {
+    "nameZh": "大师之碎",
+    "descriptionZh": "基础伤害增加+20 对受 冰冻异常影响的敌人获得额外10连击数"
+  },
+  "sibear_thanes_wrath": {
+    "nameZh": "领主之怒",
+    "descriptionZh": "基础伤害增加+20 护甲超过450时：基础伤害增加+40"
+  },
+  "sibear_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+1范围"
+  },
+  "sibear_kinetic_harmony": {
+    "nameZh": "动能协调",
+    "descriptionZh": "+60%重击准备速度"
+  },
+  "sibear_resolute_force": {
+    "nameZh": "坚决突进",
+    "descriptionZh": "+6s连击持续时间"
+  },
+  "sibear_mounting_avalanche": {
+    "nameZh": "递增式雪崩",
+    "descriptionZh": "击杀受3层以上 冰冻异常影响的敌人时：+15初始连击，持续10s，最高叠加至4层。"
+  },
+  "sibear_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加+25%"
+  },
+  "sibear_red_right_hand": {
+    "nameZh": "神圣复仇",
+    "descriptionZh": "从主要武器切换至近战后的第一次攻击，基础暴击倍率增加+2x"
+  },
+  "sicarus_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点时为灵化充能，按下次要开火键来激活。 切换回原有模式将消耗剩余的充能。"
+  },
+  "sicarus_feigned_retreat": {
+    "nameZh": "假意撤退",
+    "descriptionZh": "基础伤害增加+50 对生命值低于一半的敌人造成+40%伤害"
+  },
+  "sicarus_kings_gambit": {
+    "nameZh": "帝王棋局",
+    "descriptionZh": "基础伤害增加+50 x0 击身暴击几率，+150%命中弱点暴击几率"
+  },
+  "sicarus_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+40%精准度 -40%武器后坐力"
+  },
+  "sicarus_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "sicarus_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "基础弹匣容量增加+9"
+  },
+  "sicarus_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+18%"
+  },
+  "sicarus_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加12% 基础触发几率增加至12%"
+  },
+  "sicarus_wisemans_regard": {
+    "nameZh": "智者慧眼",
+    "descriptionZh": "将当前暴击几率的30%增加到基础触发几率，最高可达40%"
+  },
+  "sicarus_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点时为灵化充能，按下次要开火键来激活。 切换回原有模式将消耗剩余的充能。"
+  },
+  "sicarus_prime_feigned_retreat": {
+    "nameZh": "假意撤退",
+    "descriptionZh": "基础伤害增加+40 对生命值低于一半的敌人造成+40%伤害"
+  },
+  "sicarus_prime_kings_gambit": {
+    "nameZh": "帝王棋局",
+    "descriptionZh": "基础伤害增加+40 x0 击身暴击几率，+150%命中弱点暴击几率"
+  },
+  "sicarus_prime_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+40%精准度 -40%武器后坐力"
+  },
+  "sicarus_prime_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "sicarus_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "基础弹匣容量增加+12"
+  },
+  "sicarus_prime_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加14%"
+  },
+  "sicarus_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+9% 基础触发几率增加至+9%"
+  },
+  "sicarus_prime_wisemans_regard": {
+    "nameZh": "智者慧眼",
+    "descriptionZh": "将当前暴击几率的30%增加到基础触发几率，最高可达40%"
+  },
+  "skana_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。进入灵化形态或在灵化形态下进行处决会释放范围致盲效果。\n+100%近战伤害，+20%冲刺速度，+20%旋身飞跃速度"
+  },
+  "skana_guardians_promise": {
+    "nameZh": "守护者的诺言",
+    "descriptionZh": "基础伤害增加+100 （原版） / +100 （棱晶） / +10 （Prime） 拥有过载护盾时：+80% 重击效率"
+  },
+  "skana_wartime_nerve": {
+    "nameZh": "战斗神经",
+    "descriptionZh": "基础伤害增加+90 （原版） / +90 （棱晶） / +10 （Prime） 对未受伤害的敌人+9连击数"
+  },
+  "skana_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.4范围"
+  },
+  "skana_resolute_force": {
+    "nameZh": "坚决突进",
+    "descriptionZh": "+6s连击持续时间"
+  },
+  "skana_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+50%重击准备速度"
+  },
+  "skana_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12% （原版） / +12% （棱晶） / +2% （Prime），基础触发几率增加+10% （原版） / +10% （棱晶） / +4% （Prime）"
+  },
+  "skana_elemental_excess": {
+    "nameZh": "元素超量",
+    "descriptionZh": "基础触发几率增加+30% （原版） / +20% （棱晶） / +10% （Prime）"
+  },
+  "skana_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加 +25% （原版） / +25% （棱晶） / +4% （Prime）"
+  },
+  "skana_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率并进行重击以激活灵化形态，持续180秒。进入灵化形态或在灵化形态下进行处决会释放范围致盲效果。\n+100%近战伤害，+20%冲刺速度，+20%旋身飞跃速度"
+  },
+  "skana_prime_guardians_promise": {
+    "nameZh": "守护者的诺言",
+    "descriptionZh": "基础伤害增加+100 （原版） / +100 （棱晶） / +10 （Prime） 拥有过载护盾时：+80% 重击效率"
+  },
+  "skana_prime_wartime_nerve": {
+    "nameZh": "战斗神经",
+    "descriptionZh": "基础伤害增加+90 （原版） / +90 （棱晶） / +10 （Prime） 对未受伤害的敌人+9连击数"
+  },
+  "skana_prime_orokin_reach": {
+    "nameZh": "Orokin 致远",
+    "descriptionZh": "+0.4范围"
+  },
+  "skana_prime_resolute_force": {
+    "nameZh": "坚决突进",
+    "descriptionZh": "+6s连击持续时间"
+  },
+  "skana_prime_swift_break": {
+    "nameZh": "迅疾突围",
+    "descriptionZh": "+50%重击准备速度"
+  },
+  "skana_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+12% （原版） / +12% （棱晶） / +2% （Prime），基础触发几率增加+10% （原版） / +10% （棱晶） / +4% （Prime）"
+  },
+  "skana_prime_elemental_excess": {
+    "nameZh": "元素超量",
+    "descriptionZh": "基础触发几率增加+30% （原版） / +20% （棱晶） / +10% （Prime）"
+  },
+  "skana_prime_absolute_valor": {
+    "nameZh": "绝对勇气",
+    "descriptionZh": "基础暴击几率增加 +25% （原版） / +25% （棱晶） / +4% （Prime）"
+  },
+  "soma_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "soma_fortress_salvo": {
+    "nameZh": "要塞齐射",
+    "descriptionZh": "基础伤害增加+12，护甲超过450时：+4穿透"
+  },
+  "soma_fortifying_bloodshed": {
+    "nameZh": "固盾血光",
+    "descriptionZh": "基础伤害增加+10，触发切割异常击杀时：+100过载护盾"
+  },
+  "soma_kinetic_battle": {
+    "nameZh": "动能战斗",
+    "descriptionZh": "-50%武器后坐力"
+  },
+  "soma_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "精准度提高+50%"
+  },
+  "soma_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "soma_fresh_havoc": {
+    "nameZh": "新生浩劫",
+    "descriptionZh": "空弹匣装填时：基础伤害增加+6。最多叠加到2层。"
+  },
+  "soma_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标身上的每种异常状态可增加+40%的直接伤害"
+  },
+  "soma_zeroed_in": {
+    "nameZh": "归零",
+    "descriptionZh": "基础暴击伤害增加+0.6x"
+  },
+  "soma_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "soma_prime_fortress_salvo": {
+    "nameZh": "要塞齐射",
+    "descriptionZh": "基础伤害增加+12，护甲超过450时：+4穿透"
+  },
+  "soma_prime_fortifying_bloodshed": {
+    "nameZh": "固盾血光",
+    "descriptionZh": "基础伤害增加+10，触发切割异常击杀时：+100过载护盾"
+  },
+  "soma_prime_kinetic_battle": {
+    "nameZh": "动能战斗",
+    "descriptionZh": "-50%武器后坐力"
+  },
+  "soma_prime_practiced_grip": {
+    "nameZh": "熟练之握",
+    "descriptionZh": "精准度提高+50%"
+  },
+  "soma_prime_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "soma_prime_fresh_havoc": {
+    "nameZh": "新生浩劫",
+    "descriptionZh": "空弹匣装填时：基础伤害增加+6。最多叠加到2层。"
+  },
+  "soma_prime_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标身上的每种异常状态可增加+40%的直接伤害"
+  },
+  "soma_prime_zeroed_in": {
+    "nameZh": "归零",
+    "descriptionZh": "基础暴击伤害增加+0.6x"
+  },
+  "strun_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "strun_tenno_targeting": {
+    "nameZh": "Tenno 之瞄",
+    "descriptionZh": "基础伤害增加+54 持续消耗型技能激活时：+4穿透"
+  },
+  "strun_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+54 开火时：+5%多重射击，最多叠加至5层"
+  },
+  "strun_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度"
+  },
+  "strun_galvanic_reload": {
+    "nameZh": "电流重载",
+    "descriptionZh": "命中受Electricity异常影响的目标时，有40%从弹药中恢复一发子弹至弹匣"
+  },
+  "strun_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+30%投射物速度"
+  },
+  "strun_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+11%；"
+  },
+  "strun_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+16%"
+  },
+  "strun_brutal_edge": {
+    "nameZh": "残暴锋缘",
+    "descriptionZh": "基础暴击几率增加+4%，基础触发几率增加+4%"
+  },
+  "strun_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "strun_prime_tenno_targeting": {
+    "nameZh": "Tenno 之瞄",
+    "descriptionZh": "基础伤害增加+2 持续消耗型技能激活时：+4穿透"
+  },
+  "strun_prime_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+2 开火时：+5%多重射击，最多叠加至5层"
+  },
+  "strun_prime_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度"
+  },
+  "strun_prime_galvanic_reload": {
+    "nameZh": "电流重载",
+    "descriptionZh": "命中受Electricity异常影响的目标时，有40%从弹药中恢复一发子弹至弹匣"
+  },
+  "strun_prime_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+30%投射物速度"
+  },
+  "strun_prime_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+11.3%；"
+  },
+  "strun_prime_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+12%"
+  },
+  "strun_prime_brutal_edge": {
+    "nameZh": "残暴锋缘",
+    "descriptionZh": "基础暴击几率增加+4%，基础触发几率增加+4%"
+  },
+  "strun_wraith_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "strun_wraith_tenno_targeting": {
+    "nameZh": "Tenno 之瞄",
+    "descriptionZh": "基础伤害增加+24 持续消耗型技能激活时：+4穿透"
+  },
+  "strun_wraith_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+24 开火时：+5%多重射击，最多叠加至5层"
+  },
+  "strun_wraith_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度"
+  },
+  "strun_wraith_galvanic_reload": {
+    "nameZh": "电流重载",
+    "descriptionZh": "命中受Electricity异常影响的目标时，有40%从弹药中恢复一发子弹至弹匣"
+  },
+  "strun_wraith_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+30%投射物速度"
+  },
+  "strun_wraith_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+10%；"
+  },
+  "strun_wraith_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+12%"
+  },
+  "strun_wraith_brutal_edge": {
+    "nameZh": "残暴锋缘",
+    "descriptionZh": "基础暴击几率增加+4，基础触发几率增加+4.8%"
+  },
+  "stug_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "直接命中为灵化转变充能，次要射击进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "stug_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+175 开火时：+5%多重射击，装填时充值。最多叠加到10层"
+  },
+  "stug_overcharge_blast": {
+    "nameZh": "过载爆炸",
+    "descriptionZh": "基础伤害增加+300 能量最大值超过700时：+50%爆炸范围"
+  },
+  "stug_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "stug_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50%投射物速度"
+  },
+  "stug_resonant_restore": {
+    "nameZh": "共鸣恢复",
+    "descriptionZh": "空弹匣装填时：基础弹匣容量+10。最多叠加到3层"
+  },
+  "stug_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+15% 基础触发几率增加至+15%"
+  },
+  "stug_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "基础暴击几率增加+25% 基础暴击伤害倍率增加+1.5x"
+  },
+  "stug_elemental_dominance": {
+    "nameZh": "元素主宰",
+    "descriptionZh": "基础触发几率增加+20% 灵化形态下效果加倍"
+  },
+  "sybaris_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点时为灵化充能，按下次要开火键来激活。切换回原有模式将消耗剩余的充能。"
+  },
+  "sybaris_well_rehearsed": {
+    "nameZh": "久经锤炼",
+    "descriptionZh": "基础伤害增加+20 连续击中弱点时：基础伤害增加+5。最多增加到3层。"
+  },
+  "sybaris_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+20 开火时：+5%多重射击。最多增加到10层。"
+  },
+  "sybaris_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "基础弹匣增加+8"
+  },
+  "sybaris_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+60%装填速度"
+  },
+  "sybaris_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "sybaris_elemental_dominance": {
+    "nameZh": "元素主宰",
+    "descriptionZh": "基础触发几率增加+15% 灵化形态下翻倍"
+  },
+  "sybaris_reavers_rapture": {
+    "nameZh": "掠夺者的狂喜",
+    "descriptionZh": "多发点射全部命中时：+20%伤害，重新装填后重置"
+  },
+  "sybaris_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+5% 基础触发几率增加+10%"
+  },
+  "sybaris_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点时为灵化充能，按下次要开火键来激活。切换回原有模式将消耗剩余的充能。"
+  },
+  "sybaris_prime_well_rehearsed": {
+    "nameZh": "久经锤炼",
+    "descriptionZh": "基础伤害增加+15 连续击中弱点时：基础伤害增加+5。最多增加到3层。"
+  },
+  "sybaris_prime_blazing_barrel": {
+    "nameZh": "炽热枪管",
+    "descriptionZh": "基础伤害增加+15 开火时：+5%多重射击。最多增加到10层。"
+  },
+  "sybaris_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "基础弹匣增加+12"
+  },
+  "sybaris_prime_ready_retaliation": {
+    "nameZh": "待命报复",
+    "descriptionZh": "空弹匣装填时：+60%装填速度"
+  },
+  "sybaris_prime_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "sybaris_prime_elemental_dominance": {
+    "nameZh": "元素主宰",
+    "descriptionZh": "基础触发几率增加+8% 灵化形态下翻倍"
+  },
+  "sybaris_prime_reavers_rapture": {
+    "nameZh": "掠夺者的狂喜",
+    "descriptionZh": "多发点射全部命中时：+20%伤害，重新装填后重置"
+  },
+  "sybaris_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+5% 基础触发几率增加+10%"
+  },
+  "synoid_gammacor_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "synoid_gammacor_sages_resolve": {
+    "nameZh": "贤者的决心",
+    "descriptionZh": "基础伤害增加+10 持续消耗型技能激活时：+25%多重射击"
+  },
+  "synoid_gammacor_infused_shots": {
+    "nameZh": "注能射击",
+    "descriptionZh": "基础伤害增加+6 每消耗50能量：基础伤害增加+5，持续10s，至多叠加至4x"
+  },
+  "synoid_gammacor_evolved_autoloader": {
+    "nameZh": "进化自填器",
+    "descriptionZh": "收起武器时弹匣每秒自动装填+50%"
+  },
+  "synoid_gammacor_moonrise_velocity": {
+    "nameZh": "皎月速升",
+    "descriptionZh": "+8射程"
+  },
+  "synoid_gammacor_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "弹匣容量增加+40"
+  },
+  "synoid_gammacor_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+10% 基础暴击倍率增加+0.2x"
+  },
+  "synoid_gammacor_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+6% 基础触发几率增加+6%"
+  },
+  "synoid_gammacor_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+10%"
+  },
+  "telos_boltor_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。\n灵化形态下武器相较普通模式具有3基础多重射击，提升了射速以及暴击几率和倍率，伤害组成为10%冲击30%穿刺60%切割，但降低了精准度以及单个投射物的基础伤害。\n需要20次爆头才能完成充能。多重射击造成的爆头也会被计入充能中。\n每个投射物造成的爆头能为灵化形态提供8发弹药，最高至160。充能耗尽后武器会自动转变为普通模式。"
+  },
+  "telos_boltor_hunters_mantra": {
+    "nameZh": "猎者密咒",
+    "descriptionZh": "基础伤害增加+4。 持续消耗能量类技能激活时：+4穿透 +40% 精准度。"
+  },
+  "telos_boltor_crimson_overture": {
+    "nameZh": "猩红序曲",
+    "descriptionZh": "击杀时：基础伤害增加+12 （原版） / +2 （终极） / +2（Prime）和+25% 弹药效率，持续5秒。 最多叠加到3x。"
+  },
+  "telos_boltor_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+60%投射物速度。"
+  },
+  "telos_boltor_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+20弹匣容量。"
+  },
+  "telos_boltor_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度。"
+  },
+  "telos_boltor_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加+20%。"
+  },
+  "telos_boltor_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+4%，基础触发几率增加+4%。"
+  },
+  "telos_boltor_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+6%。"
+  },
+  "thalys_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "达到6x连击倍率后用重击来激活灵化形态。\n攻击会对敌人嵌入破坏性碎片\n+3范围，+40%攻击速度"
+  },
+  "thalys_dreadful_reach": {
+    "nameZh": "恐怖之域",
+    "descriptionZh": "武器触发异常状态时：+0.1攻击范围，持续8秒。可叠加20层"
+  },
+  "thalys_whirling_flurry": {
+    "nameZh": "旋风乱舞",
+    "descriptionZh": "+20%攻击速度"
+  },
+  "thalys_raging_drift": {
+    "nameZh": "狂野漂移",
+    "descriptionZh": "滑行时+80%攻击速度。+20%滑行距离"
+  },
+  "thalys_nimble_scythe": {
+    "nameZh": "敏捷镰刀",
+    "descriptionZh": "每击中一名滑行攻击的敌人，获得+5连击数"
+  },
+  "thalys_echoes_of_rage": {
+    "nameZh": "怒火回响",
+    "descriptionZh": "破片伤害命中时+1连击数"
+  },
+  "thalys_adept_reflexes": {
+    "nameZh": "熟练反射",
+    "descriptionZh": "+20初始连击"
+  },
+  "thalys_swift_transmute": {
+    "nameZh": "迅速转换",
+    "descriptionZh": "达到3x连击倍率后用重击来激活灵化形态"
+  },
+  "thalys_vaulting_leap": {
+    "nameZh": "穹空飞跃",
+    "descriptionZh": "+100%跳跃与二段跳高度"
+  },
+  "thalys_devastating_mercy": {
+    "nameZh": "致命仁慈",
+    "descriptionZh": "地面处决会击倒6米范围内的敌人"
+  },
+  "thalys_explosive_growth": {
+    "nameZh": "爆裂进化",
+    "descriptionZh": "新破片生成时已有破片会成长，最多3次。完全成长的破片会从敌人体内爆裂，造成2倍伤害并将其钉在原地"
+  },
+  "thalys_chain_shatter": {
+    "nameZh": "连锁破碎",
+    "descriptionZh": "重击会引爆破片。爆炸范围内的其他破片将产生连锁爆炸"
+  },
+  "thalys_void_splinters": {
+    "nameZh": "虚空碎片",
+    "descriptionZh": "破片持续时间延长至30秒。破片转化为弱点部位，受击时享有+100%暴击几率。破片基础伤害降低50%"
+  },
+  "torid_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "直接命中为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "torid_final_fusillade": {
+    "nameZh": "终结齐发",
+    "descriptionZh": "基础伤害增加 +51。\n弹匣中的最后一发子弹 +3 多重射击。"
+  },
+  "torid_plentiful_mayhem": {
+    "nameZh": "丰饶混乱",
+    "descriptionZh": "基础伤害增加 +31。\n多重射击直接消耗弹匣中的弹药，并将其伤害提升 +60%。"
+  },
+  "torid_swift_deliverance": {
+    "nameZh": "迅速判决",
+    "descriptionZh": "+50% 投射物速度。"
+  },
+  "torid_renewed_horror": {
+    "nameZh": "再续恐惧",
+    "descriptionZh": "空弹匣装填时：在首次射击后，残留伤害区域的持续时间翻倍。"
+  },
+  "torid_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "基础弹匣容量增加 +9。"
+  },
+  "torid_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加 +20%。"
+  },
+  "torid_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加 +15%。\n基础触发几率增加 +15%。"
+  },
+  "torid_elemental_balance": {
+    "nameZh": "元素平衡",
+    "descriptionZh": "基础触发几率增加 +34%。"
+  },
+  "vasto_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "vasto_lone_gun": {
+    "nameZh": "孤枪",
+    "descriptionZh": "基础伤害增加+66，没有装备主要武器时：基础伤害增加+40，提升+14弹夹容量"
+  },
+  "vasto_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "基础伤害增加+66，从主要武器切换时：基础暴击几率增加+30%，基础暴击伤害增加+2.2x，持续3秒"
+  },
+  "vasto_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "提升+6弹夹容量"
+  },
+  "vasto_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-50%武器后坐力"
+  },
+  "vasto_awakened_readiness": {
+    "nameZh": "觉醒备战",
+    "descriptionZh": "收起武器时弹匣每秒自动装填+20%"
+  },
+  "vasto_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+16%"
+  },
+  "vasto_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+10%"
+  },
+  "vasto_reapers_plenty": {
+    "nameZh": "死神之裕",
+    "descriptionZh": "造成爆头后：+100%弹药效率，持续2秒"
+  },
+  "vasto_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "vasto_prime_lone_gun": {
+    "nameZh": "孤枪",
+    "descriptionZh": "基础伤害增加+24，没有装备主要武器时：基础伤害增加+40，提升+14弹夹容量"
+  },
+  "vasto_prime_deathtrap_trigger": {
+    "nameZh": "死陷触发",
+    "descriptionZh": "基础伤害增加+24，从主要武器切换时：基础暴击几率增加+30%，基础暴击伤害增加+0.8x，持续3秒"
+  },
+  "vasto_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "提升+6弹夹容量"
+  },
+  "vasto_prime_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-50%武器后坐力"
+  },
+  "vasto_prime_awakened_readiness": {
+    "nameZh": "觉醒备战",
+    "descriptionZh": "收起武器时弹匣每秒自动装填+20%"
+  },
+  "vasto_prime_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+18%"
+  },
+  "vasto_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+10%，基础触发几率增加+10%"
+  },
+  "vasto_prime_reapers_plenty": {
+    "nameZh": "死神之裕",
+    "descriptionZh": "造成爆头后：+100%弹药效率，持续2秒"
+  },
+  "vectis_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点为灵化转变充能，次要射击进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "vectis_inciting_incident": {
+    "nameZh": "导火索",
+    "descriptionZh": "基础伤害增加+100 导引技能激活时：+2穿透"
+  },
+  "vectis_lone_enforcer": {
+    "nameZh": "孤胆执法者",
+    "descriptionZh": "基础伤害增加+75 如果附近5米内没有敌人，+25%多重射击"
+  },
+  "vectis_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度"
+  },
+  "vectis_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "vectis_silent_running": {
+    "nameZh": "静步无声",
+    "descriptionZh": "降低100%敌人听见枪声的几率"
+  },
+  "vectis_deadhead": {
+    "nameZh": "死亡头颅",
+    "descriptionZh": "+25%爆头伤害"
+  },
+  "vectis_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+10% 基础暴击伤害倍率增加+0.5x"
+  },
+  "vectis_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "将当前暴击几率的30%增加到基础触发几率，最高可达40%"
+  },
+  "vectis_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "命中弱点为灵化转变充能，次要射击进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "vectis_prime_inciting_incident": {
+    "nameZh": "导火索",
+    "descriptionZh": "基础伤害增加+200 导引技能激活时：+2穿透"
+  },
+  "vectis_prime_lone_enforcer": {
+    "nameZh": "孤胆执法者",
+    "descriptionZh": "基础伤害增加150 如果附近5米内没有敌人，+25%多重射击"
+  },
+  "vectis_prime_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+60%装填速度"
+  },
+  "vectis_prime_marksmans_hand": {
+    "nameZh": "善射之手",
+    "descriptionZh": "-60%武器后坐力"
+  },
+  "vectis_prime_silent_running": {
+    "nameZh": "静步无声",
+    "descriptionZh": "降低100%敌人听见枪声的几率"
+  },
+  "vectis_prime_deadhead": {
+    "nameZh": "死亡头颅",
+    "descriptionZh": "+25%爆头伤害"
+  },
+  "vectis_prime_critical_parallel": {
+    "nameZh": "临界平行",
+    "descriptionZh": "基础暴击几率增加+8% 基础暴击伤害倍率增加+0.5x"
+  },
+  "vectis_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "将当前暴击几率的30%增加到基础触发几率，最高可达40%"
+  },
+  "zylok_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "zylok_precisions_payoff": {
+    "nameZh": "精准回报",
+    "descriptionZh": "基础伤害增加+76 多发点射爆头时: 基础伤害增加+20。最多叠加到3层。"
+  },
+  "zylok_maulers_magazine": {
+    "nameZh": "击手的弹夹",
+    "descriptionZh": "基础伤害增加+76 空弹匣装填时: 基础暴击伤害增加+1x。最多叠加到2层。"
+  },
+  "zylok_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+12 弹匣容量"
+  },
+  "zylok_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "zylok_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+60%精准度以及后座降低"
+  },
+  "zylok_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率和触发几率增加+20%"
+  },
+  "zylok_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+32%"
+  },
+  "zylok_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标每种不同的异常状态增加+40% 直接伤害"
+  },
+  "zylok_prime_evo1_incarnon_form": {
+    "nameZh": "灵化形态",
+    "descriptionZh": "爆头为灵化转变充能，次要开火进行转变。切换回原有模式将消耗剩余的充能。"
+  },
+  "zylok_prime_precisions_payoff": {
+    "nameZh": "精准回报",
+    "descriptionZh": "基础伤害增加+30 多发点射爆头时: 基础伤害增加+20。最多叠加到3层。"
+  },
+  "zylok_prime_maulers_magazine": {
+    "nameZh": "击手的弹夹",
+    "descriptionZh": "基础伤害增加+30 空弹匣装填时: 基础暴击伤害增加+1x。最多叠加到2层。"
+  },
+  "zylok_prime_extended_volley": {
+    "nameZh": "扩充齐发",
+    "descriptionZh": "+18 弹匣容量"
+  },
+  "zylok_prime_rapid_reinforcement": {
+    "nameZh": "急速强化",
+    "descriptionZh": "+50%装填速度"
+  },
+  "zylok_prime_voids_guidance": {
+    "nameZh": "虚空指引",
+    "descriptionZh": "+60%精准度以及后座降低"
+  },
+  "zylok_prime_survivors_edge": {
+    "nameZh": "生还占优",
+    "descriptionZh": "基础暴击几率增加+22%，基础触发几率增加+16%"
+  },
+  "zylok_prime_commodores_fortune": {
+    "nameZh": "准将沐福",
+    "descriptionZh": "基础暴击几率增加+30%"
+  },
+  "zylok_prime_fatal_affliction": {
+    "nameZh": "致命苦痛",
+    "descriptionZh": "目标每种不同的异常状态增加+40% 直接伤害"
+  }
+}
