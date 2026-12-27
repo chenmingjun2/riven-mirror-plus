@@ -1,5 +1,5 @@
 <template>
-  <draggable class="block" v-model="dragItems" item-key="key" :animation="250" handle=".mod-title">
+  <draggable class="block mod-slot-grid" v-model="dragItems" item-key="key" :animation="250" handle=".mod-title">
     <template #item="{ element, index }">
       <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
         <component
@@ -56,3 +56,11 @@ class ModSlotList extends Vue {
 
 export default toNative(ModSlotList);
 </script>
+
+<style lang="less">
+.mod-slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+</style>

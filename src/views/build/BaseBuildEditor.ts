@@ -25,6 +25,8 @@ declare interface BuildSelectorTab {
   buffs: Buff[];
   arcane?: WeaponArcaneData;
   arcaneStacks?: number;
+  secondaryArcane?: WeaponArcaneData;
+  secondaryArcaneStacks?: number;
   incarnon?: Record<number, string>;
 }
 // 抽象基类需要带括号形式（@ComponentBase 的类型只收非抽象构造器，运行时等价）
@@ -75,7 +77,7 @@ export abstract class BaseBuildEditor extends Vue {
     this.modelArmor = 0;
   }
   get isArmorDamageModel() {
-    return ["Eidolon", "Grineer", "Grineer Elite", "Corpus Elite", "Tenno", "Infested Jordas Golem"].includes(this.selectDamageModel);
+    return !!this.selectDamageModel;
   }
   dialogVisible = false;
   buffDialogVisible = false;
@@ -96,6 +98,12 @@ export abstract class BaseBuildEditor extends Vue {
       buffs.push(null);
       this.currentTab.mods = mods;
       this.currentTab.buffs = buffs;
+      // 分享链接中的赋能 / 灵化选择同步回当前页签，避免下一次刷新被页签旧值覆盖
+      this.currentTab.arcane = this.build.arcane;
+      this.currentTab.arcaneStacks = this.build.arcaneStacks;
+      this.currentTab.secondaryArcane = this.build.secondaryArcane;
+      this.currentTab.secondaryArcaneStacks = this.build.secondaryArcaneStacks;
+      this.currentTab.incarnon = { ...(this.build.incarnon || {}) };
       if (mods.some(v => v && v.level != v.maxLevel)) this.levelSetting = true;
     }
   }
@@ -126,6 +134,8 @@ export abstract class BaseBuildEditor extends Vue {
         buffs: cloneDeep(buffs),
         arcane: null,
         arcaneStacks: 0,
+        secondaryArcane: null,
+        secondaryArcaneStacks: 0,
         incarnon: { ...incarnon },
       }));
       this.tabs.forEach(tab => this.applyTabEnhancements(tab));
@@ -147,6 +157,8 @@ export abstract class BaseBuildEditor extends Vue {
     if (!tab?.build) return;
     tab.build.arcane = tab.arcane || null;
     tab.build.arcaneStacks = tab.arcaneStacks || 0;
+    tab.build.secondaryArcane = tab.secondaryArcane || null;
+    tab.build.secondaryArcaneStacks = tab.secondaryArcaneStacks || 0;
     tab.build.incarnon = { ...(tab.incarnon || {}) };
     tab.build.calcMods();
   }
@@ -171,6 +183,19 @@ export abstract class BaseBuildEditor extends Vue {
   arcaneStacksChange(value: number) {
     if (!this.currentTab) return;
     this.currentTab.arcaneStacks = Math.max(0, value || 0);
+    this.applyTabEnhancements(this.currentTab);
+  }
+  secondaryArcaneChange(id: string) {
+    if (!this.currentTab) return;
+    const data = id ? getWeaponArcane(id) : null;
+    this.currentTab.secondaryArcane = data || null;
+    this.currentTab.secondaryArcaneStacks = data ? getArcaneMaxStacks(data) : 0;
+    this.applyTabEnhancements(this.currentTab);
+    this.replaceState();
+  }
+  secondaryArcaneStacksChange(value: number) {
+    if (!this.currentTab) return;
+    this.currentTab.secondaryArcaneStacks = Math.max(0, value || 0);
     this.applyTabEnhancements(this.currentTab);
   }
   get mergedDmg() {
@@ -296,6 +321,8 @@ export abstract class BaseBuildEditor extends Vue {
   slotClick(modIndex: number) {
     this.selectModIndex = modIndex;
     this.dialogVisible = true;
+    // 选择器复用同一个组件实例，打开时重算收益列表，避免带入上一次配卡/紫卡改动之前缓存的收益
+    this.reloadSelector();
   }
   slotRemove(modIndex: number) {
     this.currentTab.mods[modIndex] = null;
@@ -324,6 +351,8 @@ export abstract class BaseBuildEditor extends Vue {
         buffs: this.currentTab.buffs,
         arcane: this.currentTab.arcane || null,
         arcaneStacks: this.currentTab.arcaneStacks || 0,
+        secondaryArcane: this.currentTab.secondaryArcane || null,
+        secondaryArcaneStacks: this.currentTab.secondaryArcaneStacks || 0,
         incarnon: { ...(this.currentTab.incarnon || {}) },
       });
       this.tabValue = newTabName;

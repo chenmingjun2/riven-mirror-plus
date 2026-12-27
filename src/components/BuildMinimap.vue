@@ -2,42 +2,38 @@
   <div class="build-minimap">
     <header>
       <!-- <img class="weapon-img" :src="imgSrc"> -->
-      {{$t(build.weapon.id)}}
+      {{ $t(build.weapon.id) }}
     </header>
     <section class="mods">
       <header v-t="`minimap.mods`"></header>
-      <div class="minimod" v-if="mods.length === 0">
-        -
-      </div>
+      <div class="minimod" v-if="mods.length === 0">-</div>
       <div v-else class="minimod" :class="[mod.rarity]" v-for="(mod, i) in mods" :key="i">
         <a :href="mod.wiki" target="_blank" rel="noopener noreferrer">
-          {{mod.name}}
+          {{ mod.name }}
         </a>
       </div>
     </section>
     <section class="buffs" v-if="buffs.length > 0">
       <header v-t="`minimap.buffs`"></header>
-      <div class="minimod" v-for="(buff, i) in buffs" :key="i">
-        {{buff.name}}: {{buff.value}}
-      </div>
+      <div class="minimod" v-for="(buff, i) in buffs" :key="i">{{ buff.name }}: {{ buff.value }}</div>
     </section>
     <section class="data">
       <header v-t="`minimap.data`"></header>
       <div class="minidata">
-        <div class="title">{{$t(`build.${dmgName}`)}}</div>
-        <div class="value">{{dmgVal}}</div>
+        <div class="title">{{ $t(`build.${dmgName}`) }}</div>
+        <div class="value">{{ dmgVal }}</div>
       </div>
       <div class="minidata">
-        <div class="title">{{$t(`build.fireRate`)}}</div>
-        <div class="value">{{toFixed(build.fireRate, 2)}}</div>
+        <div class="title">{{ $t(`build.fireRate`) }}</div>
+        <div class="value">{{ toFixed(build.fireRate, 2) }}</div>
       </div>
       <div class="minidata">
-        <div class="title">{{$t(`build.crit`)}}</div>
-        <div class="value">{{toPercent(build.critChance)}}% / {{toFixed(build.critMul, 1)}}x</div>
+        <div class="title">{{ $t(`build.crit`) }}</div>
+        <div class="value">{{ toPercent(build.critChance) }}% / {{ toFixed(build.critMul, 1) }}x</div>
       </div>
       <div class="minidata">
-        <div class="title">{{$t(`build.proc`)}}</div>
-        <div class="value">{{toPercent(build.procChance)}}%{{build.pellets > 1 ? ` / ${toFixed(build.pellets, 1)}` : ''}}</div>
+        <div class="title">{{ $t(`build.proc`) }}</div>
+        <div class="value">{{ toPercent(build.procChance) }}%{{ build.pellets > 1 ? ` / ${toFixed(build.pellets, 1)}` : "" }}</div>
       </div>
     </section>
   </div>
@@ -49,7 +45,7 @@ import { ModBuild } from "@/warframe/modbuild";
 import { RivenMod } from "@/warframe/rivenmod";
 
 @Component({ components: {} })
-class BuildMinimap extends Vue  {
+class BuildMinimap extends Vue {
   @Prop() build: ModBuild;
 
   get isMelee() {
@@ -73,6 +69,8 @@ class BuildMinimap extends Vue  {
           "attackDamagePS",
           "slideDamagePS",
           "heavyAttack",
+          "slamDamage",
+          "heavySlamDamage",
         ]
       : [
           // Gun
@@ -80,6 +78,9 @@ class BuildMinimap extends Vue  {
           "burstDamage",
           "sustainedDamage",
           "firstAmmoDamage",
+          "weakPointDamage",
+          "weakPointBurstDamage",
+          "weakPointSustainedDamage",
         ];
     return nameTable[this.build.compareMode];
   }

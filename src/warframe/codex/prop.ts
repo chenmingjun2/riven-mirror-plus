@@ -207,6 +207,8 @@ export const CommonPropertyDataBase: { [key: string]: CommonProperty } = [
   { id: "evr", dmg: true }, // 病毒伤害
   { id: "egs", dmg: true }, // 毒气伤害
   { id: "ebl", dmg: true }, // 爆炸伤害
+  { id: "etau", dmg: true }, // Tau 伤害
+  { id: "evd", dmg: true }, // 虚空伤害
   { id: "eed", dmg: true }, // 电击伤害
   { id: "efd", dmg: true }, // 火焰伤害
   { id: "etd", dmg: true }, // 毒素伤害
@@ -225,6 +227,7 @@ export const CommonPropertyDataBase: { [key: string]: CommonProperty } = [
 
   // abs-extra (percent) 绝对加法 (百分比)
   { id: "i0", dmg: true }, // 暴击率 Critical Chance
+  { id: "cda", dmg: true, nopercent: true, format: v => `${v >= 0 ? "+" : ""}${+v.toFixed(2)}x` }, // 最终暴击伤害倍率加值，如 +1.2x
   { id: "i1", dmg: true }, // 暴击伤害 Critical Damage
   { id: "i2" }, // 触发率
   { id: "i3" }, // 触发时间
@@ -260,6 +263,7 @@ export const CommonPropertyDataBase: { [key: string]: CommonProperty } = [
   { id: "oad", dmg: true }, // 最终伤害
   { id: "ds", dmg: true }, // 偷袭伤害
   { id: "sd", dmg: true }, // 触发伤害
+  { id: "tsd", dmg: true }, // 毒素异常状态伤害
   { id: "smd", dmg: true }, // 对Sentient伤害 Damage to Sentients
   { id: "dmg", dmg: true }, // 伤害
   { id: "cwh", dmg: true }, // 爆头暴击率
@@ -341,6 +345,25 @@ export const CommonPropertyDataBase: { [key: string]: CommonProperty } = [
   { id: "rmh", noplus: true }, // Regen
   { id: "chf", noplus: true }, // Regen
   { id: "rd", noplus: true }, // Reflects +1000% Damage
+  // 裂罅拼接词条
+  { id: "b", dmg: true }, // Blast Damage
+  { id: "d", dmg: true }, // Corrosive Damage
+  { id: "j", dmg: true }, // Gas Damage
+  { id: "n", dmg: true }, // Magnetic Damage
+  { id: "o", dmg: true }, // Radiation Damage
+  { id: "p", dmg: true }, // Viral Damage
+  { id: "W", dmg: true }, // Status Damage
+  { id: "Y", dmg: true }, // Weak Point Damage
+  { id: "#", dmg: true }, // Weak Point Critical Chance
+  { id: "q" }, // Ammo Efficiency
+  { id: "w" }, // Reload While Holstered
+  { id: "$" }, // Heavy Attack Wind Up Speed
+  { id: "%", dmg: true }, // Melee Damage on Heavy Attack
+  { id: "@" }, // Parry Angle
+  { id: "&", dmg: true }, // Slam Attack Damage
+  { id: "=", dmg: true }, // Damage vs. Orokin
+  { id: "?", dmg: true }, // Damage vs. Scaldra
+  { id: "~", dmg: true }, // Damage vs. Techrot
 
   // no parameter 无参数
   { id: "sp" }, // 魔改

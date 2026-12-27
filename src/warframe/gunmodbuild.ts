@@ -4,6 +4,7 @@ import { Enemy, NormalModDatabase, NormalMod, AcolyteModsList, Weapon } from "./
 import { ModBuild } from "./modbuild";
 import { RivenMod } from "./rivenmod";
 import { i18n } from "@/i18n";
+import type { AmpEffectStat } from "./codex/artifact";
 
 /*
  * MOD自动配置模块
@@ -21,6 +22,9 @@ export enum GunCompareMode {
   BurstDamage, // 爆发伤害
   SustainedDamage, // 持续伤害
   FirstAmmoDamage, // 首发伤害
+  WeakPointDamage, // 弱点单发伤害
+  WeakPointBurstDamage, // 弱点爆发伤害
+  WeakPointSustainedDamage, // 弱点持续伤害
 }
 export interface GunModBuildOptions {
   compareMode?: GunCompareMode;
@@ -39,6 +43,10 @@ export interface GunModBuildOptions {
   zoomLevel?: number;
   modeIndex?: number;
   calcCondiOver?: boolean;
+  /** 是否计入目标身上的病毒 / 冰冻异常状态增伤 */
+  useElementalBonus?: boolean;
+  viralStacks?: number;
+  coldStacks?: number;
 }
 /** 枪类 */
 export class GunModBuild extends ModBuild {
@@ -57,6 +65,8 @@ export class GunModBuild extends ModBuild {
   private _rangeLimitAdd = 0;
   private _damagePerStatus = 0;
   private _extraStatusCount = 0;
+  /** 弹药效率百分比，封顶 75；与多张来源加算。 */
+  private _ammoEfficiency = 0;
 
   /** 多重增幅倍率 */
   get multishotMul() {
@@ -104,7 +114,12 @@ export class GunModBuild extends ModBuild {
   }
   /** 子弹消耗速度 */
   get ammoCost() {
-    return this.mode.ammoCost || (this.mode.trigger === "Held" ? 0.5 : 1);
+    const base = this.mode.ammoCost || (this.mode.trigger === "Held" ? 0.5 : 1);
+    return base * (1 - this.ammoEfficiency);
+  }
+  /** 有效弹药效率（0–0.75）；增幅器与工匠使文物把它作为能量效率使用。 */
+  get ammoEfficiency() {
+    return Math.max(0, Math.min(75, this._ammoEfficiency)) / 100;
   }
   /** 距离限制 */
   get rangeLimit() {
@@ -133,6 +148,15 @@ export class GunModBuild extends ModBuild {
   zoomLevel = 0;
   /** 属性期望套用到异况加成 */
   calcCondiOver = true;
+  /** 计入目标身上的病毒 / 冰冻异常状态增伤 */
+  useElementalBonus = false;
+  /** 目标身上的病毒异常层数（0-10） */
+  viralStacks = 0;
+  /** 目标身上的冰冻异常层数（0-10） */
+  coldStacks = 0;
+  /** MOD 收益试算期间冻结当前已有的病毒易伤，避免卸下元素来源后基准伤害丢失 */
+  private preserveViralElement = false;
+  private preserveColdElement = false;
 
   constructor(weapon: Weapon = null, riven: RivenMod = null, options: GunModBuildOptions = null, fast = false) {
     super(weapon, riven, fast);
@@ -170,6 +194,9 @@ export class GunModBuild extends ModBuild {
     this.zoomLevel = typeof options.zoomLevel !== "undefined" ? options.zoomLevel : this.zoomLevel;
     this.modeIndex = typeof options.modeIndex !== "undefined" ? options.modeIndex : this.modeIndex;
     this.calcCondiOver = typeof options.calcCondiOver !== "undefined" ? options.calcCondiOver : this.calcCondiOver;
+    this.useElementalBonus = typeof options.useElementalBonus !== "undefined" ? options.useElementalBonus : this.useElementalBonus;
+    this.viralStacks = typeof options.viralStacks !== "undefined" ? options.viralStacks : this.viralStacks;
+    this.coldStacks = typeof options.coldStacks !== "undefined" ? options.coldStacks : this.coldStacks;
   }
   get options(): GunModBuildOptions {
     return {
@@ -189,6 +216,9 @@ export class GunModBuild extends ModBuild {
       zoomLevel: this.zoomLevel,
       modeIndex: this.modeIndex,
       calcCondiOver: this.calcCondiOver,
+      useElementalBonus: this.useElementalBonus,
+      viralStacks: this.viralStacks,
+      coldStacks: this.coldStacks,
     };
   }
   /** 生成伤害时间线 */
@@ -226,7 +256,7 @@ export class GunModBuild extends ModBuild {
       if (enemy.currentHealth > 0) {
         enemy.tickCount = nextDoTTick;
         nextDoTTick += enemy.TICKCYCLE;
-        enemy.nextSecond(this.procDamageMul);
+        enemy.nextSecond();
       }
     }
     return enemy.stateHistory;
@@ -246,17 +276,29 @@ export class GunModBuild extends ModBuild {
     const base = (this.mode.pellets || 1) + this._incarnonBaseMultishotAdd;
     return this.isLaser ? base : hAccMul(base, this.multishotMul);
   }
+  /** 触发判定始终按多重射击后的投射物数计算（包括连续武器） */
+  get procHits() {
+    const base = (this.mode.pellets || 1) + this._incarnonBaseMultishotAdd;
+    return hAccMul(base, this.multishotMul);
+  }
   /** 换弹时间 */
   get reloadTime() {
     // 一发发装的武器随弹匣变化
     const perReloadWeapons = ["Zarr", "Corinth", "Strun"];
     if (perReloadWeapons.includes(this.baseId)) {
-      return hAccMul(this.magazineSize / this.weapon.magazine, hAccDiv(this.weapon.reload, this.reloadSpeedMul));
+      return hAccMul(this.magazineSize / this.baseMagazineSize, hAccDiv(this.weapon.reload, this.reloadSpeedMul));
     }
     return hAccDiv(this.weapon.reload, this.reloadSpeedMul);
   }
+  /** 当前形态的原始弹匣容量（灵化形态使用数据里的独立弹匣） */
+  get baseMagazineSize() {
+    return this.mode.nativeMagazine || this.weapon.magazine;
+  }
   /** 弹夹容量 */
   get magazineSize() {
+    // 灵化等独立形态的弹匣是固定的，不受弹匣 MOD / 灵化弹匣词条影响
+    const nativeMagazine = this.mode.nativeMagazine;
+    if (nativeMagazine) return Math.max(1, Math.round(nativeMagazine));
     let s = Math.round((this.weapon.magazine + this._incarnonBaseMagazineAdd) * this.magazineMul);
     return s <= 1 ? 1 : s;
   }
@@ -284,35 +326,173 @@ export class GunModBuild extends ModBuild {
     return hAccMul(this.baseDamageMul, this.multishotMul);
   }
 
-  /** [overwrite] 全局伤害增幅倍率 */
+  /**
+   * [overwrite] 基伤增幅倍率。
+   * 镀层/枪炮 CO（Galvanized Aptitude / Savvy / Shot 等）与膛线等 +% 基伤加成加算。
+   */
+  get baseDamageMul() {
+    if (this.damagePerStatus > 0) return this._baseDamageMul / 100 + this.damagePerStatus * this.condiOverStatusCount;
+    return this._baseDamageMul / 100;
+  }
+
+  /**
+   * 期望的异常状态种类数（用于枪炮 CO）。
+   * 直接按触发分布计算，避免与 recalcStatusInfo 读取 baseDamage 时互相依赖。
+   */
+  get condiOverStatusCount() {
+    return (this.calcCondiOver ? this.averageProcCoverage : 0) + this._extraStatusCount;
+  }
+
+  /** 当前面板是否带有病毒伤害 */
+  get hasViralDamage() {
+    return this.baseDmg.some(([name, value]) => name === "Viral" && value > 0);
+  }
+  /** 当前面板是否带有冰冻伤害 */
+  get hasColdDamage() {
+    return this.baseDmg.some(([name, value]) => name === "Cold" && value > 0);
+  }
+  /** 有效病毒层数（上限 10） */
+  get viralStatusStacks() {
+    return Math.max(0, Math.min(10, Math.floor(Number(this.viralStacks) || 0)));
+  }
+  /** 有效冰冻层数（上限 10） */
+  get coldStatusStacks() {
+    return Math.max(0, Math.min(10, Math.floor(Number(this.coldStacks) || 0)));
+  }
+  /**
+   * 病毒异常对「生命」的伤害倍率（Wiki）：
+   * 1 层 = ×2；之后每层 +0.25x，10 层 = ×4.25。
+   * 与其它伤害加成相乘，只在开启元素增伤时生效。
+   */
+  get viralDamageMul() {
+    if (!this.useElementalBonus || (!this.hasViralDamage && !this.preserveViralElement)) return 1;
+    const stacks = this.viralStatusStacks;
+    return stacks > 0 ? 2 + 0.25 * (stacks - 1) : 1;
+  }
+  /** 当前模式是否为范围伤害（冰冻的暴击伤害加成不作用于 AoE） */
+  get isAreaDamageMode() {
+    const name = this.mode?.name || "";
+    return /\b(AoE|Radial Attack|Explosion|Cloud)\b/i.test(name);
+  }
+  /** 当前选择的是否为灵化形态（含灵化形态的衍生攻击） */
+  get isIncarnonForm() {
+    const mode = this.mode;
+    return /incarnon|灵化/i.test(`${mode?.name || ""} ${mode?.locName || ""}`);
+  }
+  /**
+   * 冰冻异常提供的暴击伤害倍率加值（Wiki）：
+   * 1~9 层 0.10x、0.15x ... 0.50x；第 10 层冻结时 +1.0x。
+   * 与暴击伤害 MOD 加算，在暴击层级计算前生效。
+   */
+  get coldCritDamageBonus() {
+    if (!this.useElementalBonus || (!this.hasColdDamage && !this.preserveColdElement) || this.isAreaDamageMode) return 0;
+    const stacks = this.coldStatusStacks;
+    if (stacks <= 0) return 0;
+    return stacks >= 10 ? 1 : 0.1 + 0.05 * (stacks - 1);
+  }
+  /** 额外暴击伤害倍率加值（供基类暴击倍率统一计算） */
+  get extraCritMulAdd() {
+    return this.coldCritDamageBonus + this._critMulAdd;
+  }
+  /**
+   * 在 MOD 收益试算（卸下 MOD 的基准配卡）上固定当前的目标异常状态。
+   * 否则卸下唯一的病毒/冰冻元素来源时，基准伤害会意外失去易伤倍率，
+   * 导致该 MOD 的边际收益被严重夸大。
+   */
+  freezeElementalStatusForBenchmark() {
+    this.preserveViralElement = this.useElementalBonus && this.hasViralDamage;
+    this.preserveColdElement = this.useElementalBonus && this.hasColdDamage;
+  }
+
+  /** [overwrite] 全局伤害增幅倍率（GunCO 已在 baseDamageMul 中计算） */
   get overallMul() {
-    if (this.damagePerStatus > 0)
-      return this._overallMul / 100 + this.damagePerStatus * (this.calcCondiOver ? this.averageProcQE + this._extraStatusCount : this._extraStatusCount);
     return this._overallMul / 100;
+  }
+
+  /** [overwrite] 总伤害倍率会乘上目标病毒的易伤倍率（仅对生命） */
+  get totalDamageMul() {
+    return this.critDamageMul * this.overallMul * this.enemyDmgMul * this.viralDamageMul;
+  }
+  get totalDamageMulFloor() {
+    return this.critDamageMulFloor * this.overallMul * this.enemyDmgMul * this.viralDamageMul;
+  }
+  get totalDamageMulCeil() {
+    return this.critDamageMulCeil * this.overallMul * this.enemyDmgMul * this.viralDamageMul;
   }
 
   /** [overwrite] 平均暴击区增幅倍率 */
   get critDamageMul() {
-    // 私法系列的暴击强化可以直接加在这里 因为白字无加成 去掉不暴击的概率
-    let upLvlChance = this.critChance >= 1 ? this.critLevelUpChance : this.critChance * this.critLevelUpChance;
-    return this.calcCritDamage(this.critChance + upLvlChance, this.critMul, this.headShotChance, this.headShotMul);
+    const withCritLevelUp = (chance: number) => {
+      // 私法系列的暴击强化：白字无加成，按当前暴击率放大
+      const upLvlChance = chance >= 1 ? this.critLevelUpChance : chance * this.critLevelUpChance;
+      return chance + upLvlChance;
+    };
+    // 普通命中与弱点命中分别计算；弱点暴击率加成只在弱点命中时生效
+    const body = this.calcCritDamage(withCritLevelUp(this.calcCritChanceAt(0)), this.critMul, 0, this.headShotMul);
+    const p = this.headShotChance;
+    if (p <= 0) return body;
+    const weakPoint = this.calcCritDamage(withCritLevelUp(this.calcCritChanceAt(1)), this.critMul, 1, this.headShotMul);
+    return body * (1 - p) + weakPoint * p;
+  }
+  /** 命中弱点时的平均暴击区增幅倍率 */
+  get weakPointCritDamageMul() {
+    const chance = this.weakPointCritChance;
+    const upLvlChance = chance >= 1 ? this.critLevelUpChance : chance * this.critLevelUpChance;
+    return this.calcCritDamage(chance + upLvlChance, this.critMul, 1, this.headShotMul);
+  }
+  /** 弱点命中时的总伤害增幅倍率 */
+  get weakPointTotalDamageMul() {
+    return this.weakPointCritDamageMul * this.overallMul * this.enemyDmgMul * this.viralDamageMul;
+  }
+  /** 弱点伤害（假设每发都命中弱点） */
+  get weakPointDamage() {
+    return this.panelDamage * this.weakPointTotalDamageMul;
+  }
+  /** 弱点爆发伤害（假设每发都命中弱点） */
+  get weakPointBurstDamage() {
+    return hAccMul(this.weakPointDamage, this.burstSampleFireRate);
+  }
+  /** 弱点持续伤害（假设每发都命中弱点） */
+  get weakPointSustainedDamage() {
+    return hAccMul(hAccMul(this.weakPointDamage, this.sustainedfirstAmmoMul), this.sustainedFireRate);
+  }
+  /** 原始弱点暴击区增幅倍率 */
+  get oriWeakPointCritDamageMul() {
+    return this.calcCritDamage(this.mode.critChance, this.mode.critMul + this.extraCritMulAdd, 1, this.oriHeadShotMul);
+  }
+  /** 原始弱点伤害 */
+  get oriWeakPointDamage() {
+    return this.originalDamage * this.oriWeakPointCritDamageMul * this.viralDamageMul;
+  }
+  /** [overwrite] 原始总伤也受当前病毒易伤基准影响 */
+  get oriTotalDamage() {
+    return this.originalDamage * this.oriCritDamageMul * this.viralDamageMul;
+  }
+  /** 原始弱点爆发伤害 */
+  get oriWeakPointBurstDamage() {
+    return hAccMul(this.oriWeakPointDamage, this.oriBurstSampleFireRate);
+  }
+  /** 原始弱点持续伤害 */
+  get oriWeakPointSustainedDamage() {
+    return hAccMul(this.oriWeakPointDamage, this.oriSustainedFireRate);
   }
   /** 平均射速增幅倍率  */
   get sustainedFireRateMul() {
-    return (60 / this.mode.fireRate + this.weapon.reload / this.weapon.magazine) * this.sustainedFireRate;
+    return (60 / this.mode.fireRate + (this.weapon.reload || 0) / (this.baseMagazineSize || 1)) * this.sustainedFireRate;
   }
   /** 原平均射速 = 弹匣 ÷ ((弹匣 − 1) ÷ 射速 + 装填) */
   get oriSustainedFireRate() {
-    const { reload: r, magazine } = this.weapon;
+    const r = this.weapon.reload;
+    const magazine = this.baseMagazineSize;
     const f = this.mode.fireRate / 60;
-    const m = ~~(magazine / this.ammoCost);
+    const m = Math.max(1, ~~(magazine / this.ammoCost));
     if (this.mode.type === "charge") return 1 / (1 / f + r / m);
     return (m * f) / (m - 1 + Math.max(1, r * f));
   }
 
   /** 有效弹匣容量 */
   get effectiveMagazineSize() {
-    return ~~(this.magazineSize / this.ammoCost);
+    return Math.max(1, ~~(this.magazineSize / this.ammoCost));
   }
   /**
    * [overwrite] 平均射速
@@ -387,11 +567,12 @@ export class GunModBuild extends ModBuild {
 
   /** 原爆发取样等效射速 */
   get oriBurstSampleFireRate() {
-    const { reload: r, magazine } = this.weapon;
+    const r = this.weapon.reload;
+    const magazine = this.baseMagazineSize;
     const f = this.mode.fireRate / 60;
     const b = this.burstSampleSize;
     if (!b) return f;
-    const m = ~~(magazine / this.ammoCost);
+    const m = Math.max(1, ~~(magazine / this.ammoCost));
     const isCharge = this.mode.type === "charge";
     let ar = isCharge ? m / f : (m - 1) / f, // 射完子弹需要的时间
       rt = isCharge ? m / f + r : (m - 1) / f + r; // 整个周期需要的时间
@@ -419,13 +600,22 @@ export class GunModBuild extends ModBuild {
   }
   /** [overwrite] 用于比较的伤害 */
   get compareDamage() {
-    return this.compareMode == GunCompareMode.TotalDamage
-      ? this.totalDamageAvg
-      : this.compareMode == GunCompareMode.FirstAmmoDamage
-        ? this.firstAmmoDamage
-        : this.compareMode == GunCompareMode.BurstDamage
-          ? this.burstDamage
-          : this.sustainedDamage;
+    switch (this.compareMode) {
+      case GunCompareMode.TotalDamage:
+        return this.totalDamageAvg;
+      case GunCompareMode.WeakPointDamage:
+        return this.weakPointDamage;
+      case GunCompareMode.WeakPointBurstDamage:
+        return this.weakPointBurstDamage;
+      case GunCompareMode.WeakPointSustainedDamage:
+        return this.weakPointSustainedDamage;
+      case GunCompareMode.FirstAmmoDamage:
+        return this.firstAmmoDamage;
+      case GunCompareMode.BurstDamage:
+        return this.burstDamage;
+      default:
+        return this.sustainedDamage;
+    }
   }
 
   /** [overwrite] 额外触发几率 */
@@ -472,12 +662,59 @@ export class GunModBuild extends ModBuild {
     this._slashWhenCrit = 0;
     this._damagePerStatus = 0;
     this._extraStatusCount = 0;
+    this._ammoEfficiency = 0;
 
     // 开镜加成
 
     if (this.zoomLevel) {
       const zoom = this.weapon.zoom[this.zoomLevel - 1];
       map(zoom.props, (v, n) => this.applyProp(null, n, v));
+    }
+  }
+
+  /**
+   * 应用类型化的增幅器/文物属性。文物资料和 resolver 不再使用旧 Mod 的 0/1/2/D/S 属性码。
+   * relative 的数值是百分数（60 = +60%），multiply 是独立乘区倍率（3 = ×3）。
+   */
+  applyAmpStat(stat: AmpEffectStat, value: number, operation: "relative" | "multiply" = "relative") {
+    if (operation === "multiply" && stat === "ampFinalMultiplier") {
+      this._overallMul *= value;
+      return;
+    }
+    switch (stat) {
+      case "ampBaseDamage":
+        this._baseDamageMul += value;
+        break;
+      case "ampStatusChance":
+        this._procChanceMul += value;
+        break;
+      case "ampStatusDamage":
+        this._procDamageMul += value;
+        break;
+      case "ampMultishot":
+        this._multishotMul = hAccSum(this._multishotMul, value);
+        break;
+      case "ampFireRate":
+        this._fireRateMul = hAccSum(this._fireRateMul, value);
+        break;
+      case "ampAmmoEfficiency":
+        this._ammoEfficiency = hAccSum(this._ammoEfficiency, value);
+        break;
+      case "ampCritChance":
+        this._critChanceMul += value;
+        break;
+      case "ampCritDamage":
+        this._critMulMul += value;
+        break;
+      case "ampMaxEnergy":
+        this._magazineMul = hAccSum(this._magazineMul, value);
+        break;
+      case "ampEnergyRegen":
+        this._reloadSpeedMul = hAccSum(this._reloadSpeedMul, value);
+        break;
+      case "ampFinalMultiplier":
+        this._overallMul = (this._overallMul * (100 + value)) / 100;
+        break;
     }
   }
   /**
@@ -535,6 +772,9 @@ export class GunModBuild extends ModBuild {
         break;
       case "fsb":
         /* 第一发子弹伤害加成 firstAmmoMul */ this._firstAmmoMul = hAccSum(this._firstAmmoMul, pValue);
+        break;
+      case "ae":
+        /* 弹药效率（百分比，多个来源加算，75 封顶） */ this._ammoEfficiency = hAccSum(this._ammoEfficiency, pValue);
         break;
       case "eed":
         /* 电击伤害 */ this.mode.prjSpeed

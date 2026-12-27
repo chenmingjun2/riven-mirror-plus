@@ -150,18 +150,15 @@
               </el-col>
             </el-row>
             <el-row type="flex" class="mod-slot-container autozoom" :gutter="12">
-              <draggable class="block" v-model="item.mods" @end="refleshMods()" :animation="250" handle=".mod-title">
-                <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6" v-for="(mod, index) in item.mods" :key="index">
-                  <LeveledModSlot
-                    @level="refleshMods()"
-                    @change="slotClick(index)"
-                    @remove="slotRemove(index)"
-                    :mod="mod"
-                    :build="item.build"
-                    :polarization="item.build.polarizations[index]"
-                  />
-                </el-col>
-              </draggable>
+              <ModSlotList
+                :mods="item.mods"
+                :build="item.build"
+                :level-setting="true"
+                @update:mods="onModsUpdate(item, $event)"
+                @level="refleshMods()"
+                @change="slotClick($event)"
+                @remove="slotRemove($event)"
+              />
             </el-row>
             <div class="buff-head">{{ $t("build.buff") }}</div>
             <!-- Buff区域 -->
@@ -310,6 +307,7 @@ import { compact } from "lodash-es";
 import { Vue, Component, Watch, toNative } from "vue-facing-decorator";
 import { WarframeBuild } from "@/warframe/warframebuild";
 import LeveledModSlot from "@/components/LeveledModSlot.vue";
+import ModSlotList from "@/components/ModSlotList.vue";
 import ModSelector from "@/components/ModSelector.vue";
 import BuffSelector from "@/components/BuffSelector.vue";
 import PropDiff from "@/components/PropDiff.vue";
@@ -330,7 +328,7 @@ interface BuildSelectorTab {
 }
 
 @Component({
-  components: { PropDiff, LeveledModSlot, ModSelector, ShareQR, BuffSelector },
+  components: { PropDiff, LeveledModSlot, ModSlotList, ModSelector, ShareQR, BuffSelector },
   options: {
     beforeRouteEnter(to, from, next) {
       const core = WarframeDataBase.getWarframeById(String(to.params.id).replace(/_/g, " "));
@@ -468,6 +466,10 @@ class WarframeEditor extends Vue {
     this.currentTab.mods = this.build.mods;
     this.build.recalcPolarizations();
     this.pushState();
+  }
+  onModsUpdate(item: any, mods: NormalMod[]) {
+    item.mods = mods;
+    this.refleshMods();
   }
 
   pushState() {

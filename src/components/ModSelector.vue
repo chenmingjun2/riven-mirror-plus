@@ -23,6 +23,7 @@
           <div class="mod-item" :class="[mod.rarity]" @click="handleClick(mod.id)">
             <WfIcon v-if="mod.elemType" :type="mod.elemType.toLowerCase()" />
             {{ mod.name }}
+            <span v-if="tab.gains && tab.gains[index] != null" class="mod-gain">+{{ (tab.gains[index] * 100).toFixed(1) }}%</span>
           </div>
         </div>
       </div>
@@ -52,7 +53,7 @@
 import { compact, map } from "lodash-es";
 import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";
 import RivenEditor from "@/components/RivenEditor.vue";
-import { NormalMod, NormalModDatabase, VirtualMeleeMods, Codex, AcolyteModsList, MainTag } from "@/warframe/codex";
+import { NormalMod, NormalModDatabase, VirtualMeleeMods, Codex, AcolyteModsList, MainTag, CommonPropertyDataBase } from "@/warframe/codex";
 import { RivenMod } from "@/warframe/rivenmod";
 import { CommonBuild } from "@/warframe/commonbuild";
 
@@ -60,6 +61,8 @@ declare interface ModSelectorTab {
   id: string;
   name: string;
   mods: NormalMod[];
+  /** 「收益排序」页签中与 mods 一一对应的实际收益（小数） */
+  gains?: number[];
 }
 
 @Component({ components: { RivenEditor } })
@@ -198,8 +201,12 @@ class ModSelector extends Vue {
     if (!this.isVirtual && riven.name !== this.build.baseId)
       this.$confirm(this.$t("modselector.weaponWarnTip") as string, this.$t("modselector.weaponWarn") as string, { type: "warning" }).then(() => {
         this.$emit("command", riven.normalMod(this.build["weapon"]));
+        this.reload();
       });
-    else this.$emit("command", riven.normalMod(this.build["weapon"]));
+    else {
+      this.$emit("command", riven.normalMod(this.build["weapon"]));
+      this.reload();
+    }
   }
 
   @Watch("build")
@@ -259,38 +266,42 @@ class ModSelector extends Vue {
         break;
       case "Weapon":
         {
-          const cat_damage = "01DSKEGICO".split("").concat(["oad", "co", "od"]),
-            cat_elements = "456789A".split(""),
-            cat_speed = "RLFJ".split("").concat(["bsk"]),
-            cat_benefit = [...cat_damage, ...cat_elements, ...cat_speed];
+          const cat_elements = "456789A".split("").concat(["etau", "evd", "ebl", "ecd", "egs", "emg", "erd", "evr", "b", "d", "j", "n", "o", "p"]);
+          const cat_speed = "RLFJ".split("").concat(["bsk", "ca", "rc", "wu", "$"]);
+          const isDamageProp = (id: string) => !!CommonPropertyDataBase[id]?.dmg;
+          const isElementMod = (v: NormalMod) => v.props.some(k => cat_elements.includes(k[0]));
+          const isSpeedMod = (v: NormalMod) => v.props.some(k => cat_speed.includes(k[0]));
+          const isDamageMod = (v: NormalMod) => v.props.some(k => isDamageProp(k[0]) && !cat_elements.includes(k[0]) && !cat_speed.includes(k[0]));
+          // 不再用属性白名单筛选收益列表：所有可用 MOD 都按实际引擎重算后的收益排序
+          let benefitSorted = mods
+            .map(v => [v, this.build.testMod(v)] as [NormalMod, number])
+            .filter(([, gain]) => gain > 0)
+            .sort((a, b) => b[1] - a[1]);
           this.tabs = [
             {
               id: "benefit",
               name: this.$t("modselector.sorted") as string,
-              mods: mods
-                .filter(v => v.props.some(k => cat_benefit.includes(k[0])))
-                .map(v => [v, this.build.testMod(v)] as [NormalMod, number])
-                .sort((a, b) => b[1] - a[1])
-                .map(([v]) => v),
+              mods: benefitSorted.map(([v]) => v),
+              gains: benefitSorted.map(([, gain]) => gain),
             },
             {
               id: "damage",
               name: this.$t("modselector.damage") as string,
-              mods: mods.filter(v => v.props.some(k => cat_damage.includes(k[0]))),
+              mods: mods.filter(isDamageMod),
             },
-            { id: "elements", name: this.$t("modselector.element") as string, mods: mods.filter(v => v.props.some(k => "456789A".indexOf(k[0]) >= 0)) },
+            { id: "elements", name: this.$t("modselector.element") as string, mods: mods.filter(isElementMod) },
             {
               id: "speed",
               name: this.$t("modselector.speed") as string,
-              mods: mods.filter(v => v.props.some(k => cat_speed.includes(k[0]))),
+              mods: mods.filter(isSpeedMod),
             },
             {
               id: "other",
               name: this.$t("modselector.other") as string,
-              mods: mods.filter(v => v.props.every(k => !cat_benefit.includes(k[0]))),
+              mods: mods.filter(v => !isDamageMod(v) && !isElementMod(v) && !isSpeedMod(v)),
             },
           ];
-          if (!"benefit,damage,speed,other".split(",").includes(this.selectTab)) this.selectTab = "fast";
+          if (!["benefit", "damage", "elements", "speed", "other"].includes(this.selectTab)) this.selectTab = "fast";
         }
         break;
       default:
@@ -384,5 +395,13 @@ export default toNative(ModSelector);
   color: white;
   box-shadow: 0 0 0 4px #a8c7ff80;
   border-color: transparent;
+}
+.mod-gain {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #2e9d52;
+}
+.mod-item:hover .mod-gain {
+  color: #fff;
 }
 </style>

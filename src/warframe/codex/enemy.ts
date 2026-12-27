@@ -1,6 +1,9 @@
 import { camelCase } from "lodash-es";
 import { hAccSum } from "../util";
 import { i18n } from "@/i18n";
+import { armorDamageMultiplier, viralHealthDamageMultiplier } from "../engine/mitigation";
+
+export { armorDamageMultiplier, armorDamageReduction, ARMOR_CAP } from "../engine/mitigation";
 
 /** 伤害类型 */
 export enum DamageType {
@@ -19,6 +22,10 @@ export enum DamageType {
   /** 病毒 */ Viral = "Viral",
   /** 真实 */ True = "True",
   /** 虚空 */ Void = "Void",
+  /** Tau */ Tau = "Tau",
+  /** 束缚（Tau + 冲击） */ Bind = "Bind",
+  /** 穿骨（Tau + 穿刺） */ Marrow = "Marrow",
+  /** 撕裂（Tau + 切割） */ Rend = "Rend",
 }
 
 export interface DamageTypeData {
@@ -32,21 +39,25 @@ export interface DamageTypeData {
 }
 
 const _damageTypeDatabase = {
-  Impact: ["Physical", null, [-0.25, -0.25, 0, 0, 0, 0, 0.25, 0, 0, 0.5, 0.25, 0, 0]],
-  Puncture: ["Physical", null, [0, 0, 0, 0, 0, 0.25, 0, 0.25, 0, -0.2, -0.5, 0.5, 0.15]],
-  Slash: ["Physical", null, [0.25, 0.25, 0.15, 0.25, 0.5, 0, 0, -0.25, 0, 0, 0, -0.15, -0.5]],
-  Cold: ["Elemental", null, [0, 0, -0.25, 0, -0.5, 0.25, 0, 0, 0, 0.5, 0, 0, 0.25]],
-  Electricity: ["Elemental", null, [0, 0, 0, 0, 0, 0, 0.5, 0.5, 0, 0, 0, 0, -0.5]],
-  Heat: ["Elemental", null, [0, 0.25, 0, 0.25, 0.5, 0, 0, 0, 0, 0, -0.5, 0, 0]],
-  Toxin: ["Elemental", null, [0.5, 0, -0.5, 0, 0, 0, -0.25, -0.25, 0, NaN, NaN, 0, 0]],
-  Blast: ["Combined", "Cold+Heat", [0, 0, 0.5, 0, 0, -0.5, 0.75, 0, 0, 0, 0, -0.25, 0]],
-  Corrosive: ["Combined", "Electricity+Toxin", [0, 0, 0.75, 0, 0, 0, 0, 0, 0, 0, -0.5, 0.75, 0]],
-  Gas: ["Combined", "Heat+Toxin", [-0.25, -0.5, 0, 0.75, 0.5, 0, 0, 0, 0, 0, 0, 0, 0]],
-  Magnetic: ["Combined", "Cold+Electricity", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0.75, 0.75, 0, -0.5]],
-  Radiation: ["Combined", "Electricity+Heat", [0, 0, -0.75, -0.5, 0, 0.5, 0, 0.25, 0, -0.25, 0, 0, 0.75]],
-  Viral: ["Combined", "Cold+Toxin", [0.5, 0.75, 0, -0.5, 0, 0, -0.25, 0, 0, 0, 0, 0, 0]],
-  True: ["Standalone", null, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, NaN, NaN]],
-  Void: ["Standalone", null, [0, -0.5, -0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  Impact: ["Physical", null, [1, 1.5, 1, 1, 1, 1, 1, 1.5, 1, 1, 1, 1, 1, 1, 1.5, 1, 1.5, 1.5]],
+  Puncture: ["Physical", null, [1, 1, 1.5, 1, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  Slash: ["Physical", null, [1, 1, 1, 1.5, 1, 1, 1, 1, 1, 1, 1, 1.5, 1, 1, 1, 1, 1, 1]],
+  Cold: ["Elemental", null, [1, 1, 1, 1, 1, 1.5, 1, 1, 1, 1, 1.5, 1, 1, 1, 1, 0.5, 1, 1]],
+  Electricity: ["Elemental", null, [1, 1, 1, 1, 1, 1, 1, 1, 1.5, 1, 1.5, 1, 1.5, 1, 1, 1, 1.5, 1]],
+  Heat: ["Elemental", null, [1, 1, 1, 1.5, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  Toxin: ["Elemental", null, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 1.5, 1, 1, 1, 1, 1, 1]],
+  Blast: ["Combined", "Cold+Heat", [1, 1, 1, 1, 1, 1, 1, 1, 0.5, 1.5, 1, 1, 1, 1, 1, 1, 1, 1]],
+  Corrosive: ["Combined", "Electricity+Toxin", [1, 1.5, 1, 1, 1, 0.5, 1, 1.5, 1, 1, 1, 1, 1, 1, 1.5, 1, 1, 1]],
+  Gas: ["Combined", "Heat+Toxin", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 1, 1, 1, 1, 0.5, 1.5, 1, 1]],
+  Magnetic: ["Combined", "Cold+Electricity", [1, 1, 1.5, 1, 1, 1, 1, 1, 1.5, 1, 1, 0.5, 1, 1, 1, 1.5, 1, 1]],
+  Radiation: ["Combined", "Electricity+Heat", [1, 1, 1, 1, 0.5, 1.5, 1, 1, 1, 1, 1, 1, 1.5, 1, 1, 1, 0.5, 0.5]],
+  Viral: ["Combined", "Cold+Toxin", [1, 1, 1, 1, 1.5, 1, 1, 1, 1, 0.5, 1, 1, 0.5, 1, 1, 1, 1, 1]],
+  True: ["Standalone", null, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  Void: ["Standalone", null, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 1, 1, 1, 1]],
+  Tau: ["Standalone", null, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5]],
+  Bind: ["Combined", "Impact+Tau", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  Marrow: ["Combined", "Puncture+Tau", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+  Rend: ["Combined", "Slash+Tau", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
 } as { [key: string]: [string, string, number[]] };
 
 /**
@@ -71,6 +82,9 @@ export const CombElementMap: { [key: string]: DamageType } = {
   "Cold+Electricity": DamageType.Magnetic,
   "Electricity+Heat": DamageType.Radiation,
   "Cold+Toxin": DamageType.Viral,
+  "Impact+Tau": DamageType.Bind,
+  "Puncture+Tau": DamageType.Marrow,
+  "Slash+Tau": DamageType.Rend,
 };
 
 export enum FleshType {
@@ -111,6 +125,39 @@ export enum EnemyFaction {
   Orokin,
   Sentient,
   Wild,
+  KuvaGrineer,
+  CorpusAmalgam,
+  InfestedDeimos,
+  FornaxDrowners,
+  Narmer,
+  TheMurmur,
+  Zariman,
+  Scaldra,
+  Techrot,
+  Anarchs,
+  SumpDazannah,
+}
+
+/** 派系对应的旧版派系伤害 MOD 匹配代码（Grineer / Corpus / Infested / Orokin / Sentient） */
+export function enemyFactionDamageCode(faction: EnemyFaction): string {
+  switch (faction) {
+    case EnemyFaction.Grineer:
+    case EnemyFaction.KuvaGrineer:
+      return "G";
+    case EnemyFaction.Corpus:
+    case EnemyFaction.CorpusAmalgam:
+      return "C";
+    case EnemyFaction.Infested:
+    case EnemyFaction.InfestedDeimos:
+      return "I";
+    case EnemyFaction.Orokin:
+      return "O";
+    case EnemyFaction.Sentient:
+    case EnemyFaction.FornaxDrowners:
+      return "S";
+    default:
+      return " ";
+  }
 }
 
 export interface IEnemyData {
@@ -265,50 +312,42 @@ export const EnemyList = _enemyList.map(
       armorType: (v[8] || 0) + 11,
       resistence: v[9] || 0,
       ignoreProc: v[10] || 0,
-      headMul: v[11] || 2,
+      headMul: v[11] || 3,
     })
 );
 
 /** 伤害模型序列 [id, faction, flesh, shield, armor, resistence, ignoreProc] */
-type DamageModelDataArray = [string, number, number, number, number, number, number];
+type DamageModelDataArray = [string, EnemyFaction];
 
-const _damageModelList = [
-  // 伤害模型列表
-  ["Eidolon", 5, 6, , 1, 0.6, 3],
-  ["Eidolon Unarmored", 5, 6, , , 0.6, 3],
-  ["Eidolon Shield", 5, 10, , , 0.6, 4],
-  ["Orb", 5, 6, , 1, 0, 2],
-  ["Grineer", 1, 1, , 0, 0, 0],
-  ["Grineer Unarmored", 1, 1, , , 0, 0],
-  ["Grineer Elite", 1, 1, , 1, 0, 0],
-  ["Corpus", 2, 0, , , 0, 0],
-  ["Corpus Robotic", 2, 1, , , 0, 0],
-  ["Corpus Shield", 2, , 0, , 0, 0],
-  ["Corpus Elite", 2, 0, , 1, 0, 0],
-  ["Corpus Elite Shield", 2, , 1, , 0, 0],
-  ["Infested", 3, 3, , , 0, 0],
-  ["Infested Flesh", 3, 4, , , 0, 0],
-  ["Infested Elite", 3, 2, , , 0, 0],
-  ["Infested Jordas Golem", 3, 5, , 0, 0, 0],
-  ["Tenno", 0, 0, , 0, 0, 0],
-] as DamageModelDataArray[];
+/** 当前版本的伤害模型：按派系决定伤害类型克制，不再区分肉体 / 护甲 / 护盾类型 */
+const _damageModelList: DamageModelDataArray[] = [
+  ["Tenno", EnemyFaction.Tenno],
+  ["Grineer", EnemyFaction.Grineer],
+  ["Kuva Grineer", EnemyFaction.KuvaGrineer],
+  ["Corpus", EnemyFaction.Corpus],
+  ["Corpus Amalgam", EnemyFaction.CorpusAmalgam],
+  ["Infested", EnemyFaction.Infested],
+  ["Infested Deimos", EnemyFaction.InfestedDeimos],
+  ["Orokin", EnemyFaction.Orokin],
+  ["Sentient", EnemyFaction.Sentient],
+  ["Fornax Drowners", EnemyFaction.FornaxDrowners],
+  ["Narmer", EnemyFaction.Narmer],
+  ["The Murmur", EnemyFaction.TheMurmur],
+  ["Zariman", EnemyFaction.Zariman],
+  ["Scaldra", EnemyFaction.Scaldra],
+  ["Techrot", EnemyFaction.Techrot],
+  ["Anarchs", EnemyFaction.Anarchs],
+  ["Sump Dazannah", EnemyFaction.SumpDazannah],
+];
 
 export interface IDamageModelData {
-  /** 模型ID */
+  /** 模型ID / 派系名称 */
   id: string;
-  /** 模型本地化名称 */
-  name: string;
   /** 派系 */
   faction?: EnemyFaction;
-  /** 血肉类型 */
-  fleshType?: FleshType;
-  /** 护盾类型 */
-  shieldType?: FleshType;
-  /** 护甲模型 */
-  armorType?: FleshType;
-  /** 伤害抗性 */
+  /** 伤害抗性（保留用于特殊敌人） */
   resistence?: number;
-  /** 计算模式 夜灵=3 */
+  /** 计算模式：夜灵等特殊目标 = 3 */
   ignoreProc?: number;
 }
 
@@ -320,28 +359,17 @@ export class DamageModelData implements IDamageModelData {
     return i18n.te(key) ? i18n.t(key) : this.id;
   }
   faction?: EnemyFaction;
-  fleshType?: FleshType;
-  shieldType?: FleshType;
-  armorType?: FleshType;
   resistence?: number;
   ignoreProc?: number;
   constructor(data: IDamageModelData | DamageModelDataArray) {
     if (Array.isArray(data)) {
-      const [id, faction, fleshType, shieldType, armorType, resistence, ignoreProc] = data;
-      this.id = id;
-      this.faction = faction;
-      this.fleshType = fleshType || 0;
-      if (typeof shieldType === "number") this.shieldType = shieldType + 9;
-      if (typeof armorType === "number") this.armorType = armorType + 11;
-      this.resistence = resistence;
-      this.ignoreProc = ignoreProc;
+      [this.id, this.faction] = data;
+      this.resistence = 0;
+      this.ignoreProc = 0;
     } else {
-      const { id, faction, fleshType, shieldType, armorType, resistence, ignoreProc } = data;
+      const { id, faction, resistence, ignoreProc } = data;
       this.id = id;
       this.faction = faction;
-      this.fleshType = fleshType || 0;
-      this.shieldType = shieldType;
-      this.armorType = armorType;
       this.resistence = resistence;
       this.ignoreProc = ignoreProc;
     }
@@ -350,22 +378,27 @@ export class DamageModelData implements IDamageModelData {
 
 export const DamageModelList = _damageModelList.map(v => new DamageModelData(v));
 
+/** 计算伤害类型对某派系的伤害倍率 */
+export function getFactionDamageMultiplier(id: string, faction: EnemyFaction): number {
+  const dtype = Damage2_0.getDamageType(id as DamageType);
+  return dtype?.dmgMul[faction] ?? 1;
+}
+
 /** 简单伤害模型 */
 export class SimpleDamageModel extends DamageModelData {
   currentArmor: number = 0;
   constructor(data: DamageModelData, currentArmor: number) {
-    super(data);
+    super({ id: data.id, faction: data.faction, resistence: data.resistence, ignoreProc: data.ignoreProc });
     this.currentArmor = currentArmor;
   }
 
   /**
-   * 根据克制修正系数计算伤害模型
+   * 根据派系克制修正计算伤害模型
    *
    * @param {[string, number][]} dmgs
    * @param critChance 暴击几率
    * @param threshold 阈值
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
+   * @returns {[string, number][]} 映射后的伤害数值
    */
   mapDamage(dmgs: [string, number][], critChance: number = 0, threshold = 300) {
     if (this.ignoreProc > 3)
@@ -379,83 +412,32 @@ export class SimpleDamageModel extends DamageModelData {
   }
 
   /**
-   * 根据克制修正系数计算触发伤害模型
+   * 根据派系克制修正计算触发伤害模型
    *
    * @param {[string, number][]} dmgs
-   * @param critChance 暴击几率
-   * @param threshold 阈值
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
+   * @returns {[string, number][]}
    */
   mapProcDamage(dmgs: [string, number][]) {
-    if (this.ignoreProc > 1) return dmgs.map(([vn, vv]) => [vn, 0] as [string, number]);
+    if (this.ignoreProc > 1) return dmgs.map(([vn]) => [vn, 0] as [string, number]);
     else return this.mapDamageNormal(dmgs, true);
   }
 
   /**
-   * 根据克制修正系数计算伤害模型
+   * 根据派系克制修正计算伤害模型
    *
    * @param {[string, number][]} dmgs
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
+   * @returns {[string, number][]}
    */
   mapDamageNormal(dmgs: [string, number][], dot = false) {
-    if (typeof this.shieldType === "number") return this.mapDamageShield(dmgs, dot);
-    if (typeof this.armorType === "number") return this.mapDamageArmor(dmgs, dot);
-    if (typeof this.fleshType === "number") return this.mapDamageHealth(dmgs, dot);
-    return dmgs;
-  }
-
-  /**
-   * 根据克制修正系数计算护盾伤害模型
-   *
-   * @param {[string, number][]} dmgs
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
-   */
-  mapDamageShield(dmgs: [string, number][], dot = false) {
+    const armorMul = armorDamageMultiplier(this.currentArmor);
     return dmgs.map(([id, dmg]) => {
-      let dtype = Damage2_0.getDamageType((dot && id) as DamageType);
+      // 切割异常造成的是无视护甲的流血；它仍保留 Slash 这个标签供调用方按异常类型汇总。
+      const effectiveId = dot && id === DamageType.Slash ? DamageType.True : (id as DamageType);
+      let dtype = Damage2_0.getDamageType(effectiveId);
       if (!dtype) return [id, dmg];
-      let SM = dtype.dmgMul[this.shieldType];
-      // 毒素伤害直接穿透护盾对血量进行打击, 不计算对护盾的伤害
-      let DM = isNaN(SM) ? 0 : 1 + SM;
-      return [id, dmg * DM * (1 - this.resistence)];
-    }) as [string, number][];
-  }
-
-  /**
-   * 根据克制修正系数计算护甲伤害模型
-   *
-   * @param {[string, number][]} dmgs
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
-   */
-  mapDamageArmor(dmgs: [string, number][], dot = false) {
-    return dmgs.map(([id, dmg]) => {
-      let dtype = Damage2_0.getDamageType(id as DamageType);
-      if (!dtype) return [id, dmg];
-      let HM = dtype.dmgMul[this.fleshType];
-      let AM = dtype.dmgMul[this.armorType];
-      let DM = ((1 + HM) * (1 + AM)) / (1 + (this.currentArmor * (1 - AM)) / 300);
-      return [id, dmg * DM * (1 - this.resistence)];
-    }) as [string, number][];
-  }
-
-  /**
-   * 根据克制修正系数计算血肉伤害模型
-   *
-   * @param {[string, number][]} dmgs
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
-   */
-  mapDamageHealth(dmgs: [string, number][], dot = false) {
-    return dmgs.map(([id, dmg]) => {
-      let dtype = Damage2_0.getDamageType(id as DamageType);
-      if (!dtype) return [id, dmg];
-      let HM = dtype.dmgMul[this.fleshType];
-      let DM = 1 + HM;
-      return [id, dmg * DM * (1 - this.resistence)];
+      const factionMul = dtype.dmgMul[this.faction] ?? 1;
+      const armor = this.currentArmor > 0 && effectiveId !== DamageType.True ? armorMul : 1;
+      return [id, dmg * factionMul * armor * (1 - (this.resistence || 0))];
     }) as [string, number][];
   }
 
@@ -463,10 +445,9 @@ export class SimpleDamageModel extends DamageModelData {
    * 应用伤害(夜灵)
    *
    * @param {[string, number][]} dmgs 伤害表
-   * @param critChance 暴击率
+   * @param critChance 暴击几率
    * @param threshold 阈值
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
+   * @returns {[string, number][]}
    */
   mapEidolonDmg(dmgs: [string, number][], critChance: number, threshold = 300) {
     let mapped = this.mapDamageNormal(dmgs);
@@ -485,6 +466,7 @@ export class Procs {
   Toxin: [number, number][] = [];
   Gas: [number, number][] = [];
   Electricity: [number, number][] = [];
+  /** 期望病毒层数，最多 10 层；用于静态期望时间线，不是整数层数的逐次抽样。 */
   Viral: number = 0;
   HeatProc: number = 0;
 
@@ -522,13 +504,11 @@ export class Procs {
   }
 
   /**
-   * 结算触发伤害
+   * 结算触发伤害。进入队列的值已经乘过触发伤害加成，这里不再重复乘。
    *
-   * @param {number} procDamageMul 触发伤害加成
    * @returns {[DamageType, number][]}
-   * @memberof Procs
    */
-  pop(procDamageMul: number): [DamageType, number][] {
+  pop(): [DamageType, number][] {
     // 求和 然后去掉持续时间到0的
     let totalSlash = this.Slash.reduce((a, b) => a + b[0], 0);
     this.Slash = this.Slash.filter(v => --v[1] > 0) as [number, number][];
@@ -541,11 +521,11 @@ export class Procs {
     let totalElectricity = this.Electricity.reduce((a, b) => a + b[0], 0);
     this.Electricity = this.Electricity.filter(v => --v[1] > 0) as [number, number][];
     let dmgs = [];
-    if (totalSlash > 0) dmgs.push([DamageType.True, procDamageMul * totalSlash]);
-    if (totalToxin > 0) dmgs.push([DamageType.Toxin, procDamageMul * totalToxin]);
-    if (totalGas > 0) dmgs.push([DamageType.Gas, procDamageMul * totalGas]);
-    if (totalHeat > 0) dmgs.push([DamageType.Heat, procDamageMul * totalHeat]);
-    if (totalElectricity > 0) dmgs.push([DamageType.Electricity, procDamageMul * totalElectricity]);
+    if (totalSlash > 0) dmgs.push([DamageType.True, totalSlash]);
+    if (totalToxin > 0) dmgs.push([DamageType.Toxin, totalToxin]);
+    if (totalGas > 0) dmgs.push([DamageType.Gas, totalGas]);
+    if (totalHeat > 0) dmgs.push([DamageType.Heat, totalHeat]);
+    if (totalElectricity > 0) dmgs.push([DamageType.Electricity, totalElectricity]);
     return dmgs;
   }
 }
@@ -685,101 +665,65 @@ export class Enemy extends EnemyData {
    * @memberof Enemy
    */
   mapDamage(dmgs: [string, number][]) {
-    if (this.currentShield > 1) return this.mapDamageShield(dmgs);
-    if (this.currentArmor > 1) return this.mapDamageArmor(dmgs);
-    return this.mapDamageHealth(dmgs);
+    // 伤害类型克制现在只由目标派系决定，和目标是护盾 / 护甲 / 生命值无关
+    if (this.currentShield > 1) return this.mapFactionDamage(dmgs, false);
+    if (this.currentArmor > 1) return this.mapFactionDamage(dmgs, true);
+    return this.mapFactionDamage(dmgs, false);
   }
-  /**
-   * 根据克制修正系数计算血肉伤害模型
-   *
-   * @param {[string, number][]} dmgs
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
-   */
+  /** 根据派系克制和当前护甲计算伤害 */
+  mapFactionDamage(dmgs: [string, number][], applyArmor = false): [string, number][] {
+    const armorMul = armorDamageMultiplier(this.currentArmor);
+    return dmgs.map(([id, dmg]) => {
+      let dtype = Damage2_0.getDamageType(id as DamageType);
+      if (!dtype) return [id, dmg] as [string, number];
+      const factionMul = dtype.dmgMul[this.faction] ?? 1;
+      const armor = applyArmor && id !== DamageType.True ? armorMul : 1;
+      return [id, dmg * factionMul * armor * (1 - this.resistence)] as [string, number];
+    });
+  }
   mapDamageHealth(dmgs: [string, number][]) {
-    return dmgs.map(([id, dmg]) => {
-      let dtype = Damage2_0.getDamageType(id as DamageType);
-      if (!dtype) return [id, dmg];
-      let HM = dtype.dmgMul[this.fleshType];
-      let DM = 1 + HM;
-      return [id, dmg * DM * (1 - this.resistence)];
-    }) as [string, number][];
+    return this.mapFactionDamage(dmgs, false);
   }
-  /**
-   * 根据克制修正系数计算护甲伤害模型
-   *
-   * @param {[string, number][]} dmgs
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
-   */
   mapDamageArmor(dmgs: [string, number][]) {
-    return dmgs.map(([id, dmg]) => {
-      let dtype = Damage2_0.getDamageType(id as DamageType);
-      if (!dtype) return [id, dmg];
-      let HM = dtype.dmgMul[this.fleshType];
-      if (isNaN(HM)) return [id, 0];
-      let AM = dtype.dmgMul[this.armorType];
-      if (isNaN(AM)) AM = 0;
-      let DM = ((1 + HM) * (1 + AM)) / (1 + (this.currentArmor * (1 - AM)) / 300);
-      console.log(id, dmg * DM * (1 - this.resistence))
-      return [id, dmg * DM * (1 - this.resistence)];
-    }) as [string, number][];
+    return this.mapFactionDamage(dmgs, true);
   }
-  /**
-   * 根据克制修正系数计算护盾伤害模型
-   *
-   * @param {[string, number][]} dmgs
-   * @returns 映射后的伤害数值
-   * @memberof Enemy
-   */
   mapDamageShield(dmgs: [string, number][]) {
-    return dmgs.map(([id, dmg]) => {
-      let dtype = Damage2_0.getDamageType(id as DamageType);
-      if (!dtype) return [id, dmg];
-      let SM = dtype.dmgMul[this.shieldType];
-      // 毒素伤害直接穿透护盾对血量进行打击, 不计算对护盾的伤害
-      let DM = isNaN(SM) ? 0 : 1 + SM;
-      return [id, dmg * DM * (1 - this.resistence)];
-    }) as [string, number][];
+    return this.mapFactionDamage(dmgs, false);
   }
-  /**
-   * 应用伤害
-   *
-   * @param {[string, number][]} dmgs 伤害表
-   * @returns
-   * @memberof Enemy
-   */
+  /** 应用伤害 */
   applyDmg(dmgs: [string, number][]) {
-    let mapped = this.mapDamage(dmgs);
-    let totalDmg = mapped.reduce((a, b) => a + b[1], 0);
+    const armorMul = armorDamageMultiplier(this.currentArmor);
+    const resistanceMul = 1 - (this.resistence || 0);
+    const factor = (id: string, applyArmor: boolean) => {
+      const dtype = Damage2_0.getDamageType(id as DamageType);
+      const factionMul = dtype?.dmgMul[this.faction] ?? 1;
+      const armor = applyArmor && id !== DamageType.True ? armorMul : 1;
+      return factionMul * armor * resistanceMul;
+    };
 
-    for (let i = 0; i < mapped.length; i++) {
-      let [id, dmg] = mapped[i];
-      // 真实伤害
-      if (id === DamageType.True) {
-        this.currentHealth -= dmg;
-      } else {
-        // 毒素穿透护盾
-        if (this.currentShield > 0) {
-          if (id === DamageType.Toxin) {
-            let dtype = Damage2_0.getDamageType(id as DamageType);
-            let HM = dtype.dmgMul[this.fleshType];
-            let AM = dtype.dmgMul[this.armorType];
-            let DM = ((1 + HM) * (1 + AM)) / (1 + (this.currentArmor * (1 - AM)) / 300);
-            this.currentHealth -= dmgs[i][1] * DM;
-          } else {
-            this.currentShield -= dmg;
-          }
-        } else {
-          this.currentHealth -= dmg;
-        }
+    for (const [id, rawDmg] of dmgs) {
+      if (!rawDmg) continue;
+      // 真实伤害和毒素都绕过护盾直接进入生命池；区别是真实伤害无视护甲。
+      if (id === DamageType.True || id === DamageType.Toxin) {
+        this.currentHealth -= rawDmg * factor(id, id !== DamageType.True);
+        continue;
       }
-    }
-    // 如果伤害穿透护盾之后还有剩 按剩余比例再计算一次
-    if (this.currentShield < 0) {
-      let remaingDmgRate = 1 - this.currentShield / totalDmg;
-      this.currentShield = 0;
-      this.applyDmg(dmgs.map(([id, dmg]) => [id, dmg * remaingDmgRate] as [string, number]));
+      if (this.currentShield <= 0) {
+        this.currentHealth -= rawDmg * factor(id, true);
+        continue;
+      }
+
+      // 护盾阶段不吃护甲。只有真正用于击破剩余护盾的那部分原始伤害，才带着剩余比例进入生命池；
+      // 不能拿包含毒素/真实伤害的总伤害求比例，否则已经绕过护盾的部分会再次被扣除。
+      const shieldMul = factor(id, false);
+      const shieldDamage = rawDmg * shieldMul;
+      if (shieldDamage <= this.currentShield) {
+        this.currentShield -= shieldDamage;
+      } else {
+        const consumedRaw = shieldMul > 0 ? this.currentShield / shieldMul : rawDmg;
+        this.currentShield = 0;
+        this.currentHealth -= Math.max(0, rawDmg - consumedRaw) * factor(id, true);
+      }
     }
     return this;
   }
@@ -810,30 +754,32 @@ export class Enemy extends EnemyData {
    */
   applyDoTDmg(dmgs: [string, number][], durationMul: number = 1, procDamageMul: number = 1) {
     let immediateDamages = dmgs.map(([vn, vv]) => {
+      // 首次触发的那一跳和后续各跳使用同一个已结算加成后的伤害，避免首跳漏乘、后续再乘一次。
+      const tickDamage = vv * procDamageMul;
       switch (vn) {
         // 切割伤害: https://warframe.huijiwiki.com/wiki/Damage_2.0/Slash_Damage
         // 无立即伤害
         case "Slash":
-          this.currentProcs.push(DamageType.Slash, vv * procDamageMul, durationMul);
-          return [DamageType.True, vv];
+          this.currentProcs.push(DamageType.Slash, tickDamage, durationMul);
+          return [DamageType.True, tickDamage];
         // 毒素伤害: https://warframe.huijiwiki.com/wiki/Damage_2.0/Toxin_Damage
         // 无立即伤害
         case "Toxin":
-          this.currentProcs.push(DamageType.Toxin, vv * procDamageMul, durationMul);
-          return [DamageType.Toxin, vv];
+          this.currentProcs.push(DamageType.Toxin, tickDamage, durationMul);
+          return [DamageType.Toxin, tickDamage];
         // 毒气伤害: https://warframe.huijiwiki.com/wiki/Damage_2.0/Gas_Damage
         // 无立即伤害
         case "Gas":
-          this.currentProcs.push(DamageType.Gas, vv * procDamageMul, durationMul);
-          return [DamageType.Gas, vv];
+          this.currentProcs.push(DamageType.Gas, tickDamage, durationMul);
+          return [DamageType.Gas, tickDamage];
         // 火焰伤害: https://warframe.huijiwiki.com/wiki/Damage_2.0/Heat_Damage
         case "Heat":
-          this.currentProcs.push(DamageType.Heat, vv * procDamageMul, durationMul);
-          return [DamageType.Heat, vv];
+          this.currentProcs.push(DamageType.Heat, tickDamage, durationMul);
+          return [DamageType.Heat, tickDamage];
         // 电击伤害: https://warframe.huijiwiki.com/wiki/Damage_2.0/Electricity_Damage
         case "Electricity":
-          this.currentProcs.push(DamageType.Electricity, vv * procDamageMul, durationMul);
-          return [DamageType.Electricity, vv];
+          this.currentProcs.push(DamageType.Electricity, tickDamage, durationMul);
+          return [DamageType.Electricity, tickDamage];
       }
     }) as [DamageType, number][];
     return this.applyDmg(immediateDamages);
@@ -882,9 +828,10 @@ export class Enemy extends EnemyData {
         this.applyDmg(dmgs.map(([vn, vv]) => [vn, (vv * bh) / pellets] as [string, number]));
       } else {
         // [1.按当前病毒触发比例减少血上限 / 火减甲]
-        let currentViral = this.currentProcs.Viral;
+        let currentViral = Math.min(10, this.currentProcs.Viral);
         let currentHeat = this.currentProcs.HeatProc;
-        this.currentHealth *= 1 - 0.5 * currentViral;
+        const viralMul = viralHealthDamageMultiplier(currentViral);
+        this.currentHealth /= viralMul;
         this.currentArmor *= 1 - 0.5 * currentHeat;
         // [2.直接伤害]
         this.applyDmg(dmgs.map(([vn, vv]) => [vn, (vv * bh) / pellets] as [string, number]));
@@ -897,10 +844,10 @@ export class Enemy extends EnemyData {
           this.currentShield *= 0.25 ** (procChance[DamageType.Magnetic] * bh);
         }
         // [4.2.病毒少血]
-        if (procChance[DamageType.Viral] > 0 && this.currentProcs.Viral < 1) {
-          // 将病毒触发连续化计算增伤
+        if (procChance[DamageType.Viral] > 0 && this.currentProcs.Viral < 10) {
+          // 用期望层数连续化计算增伤：第 1 层 2 倍，之后每层 +0.25，10 层 4.25 倍。
           let newViral = currentViral + procChance[DamageType.Viral] * bh;
-          this.currentProcs.Viral = newViral > 1 ? 1 : newViral;
+          this.currentProcs.Viral = newViral > 10 ? 10 : newViral;
         }
         // [4.3.火减甲]
         if (procChance[DamageType.Heat] > 0 && this.currentProcs.HeatProc < 1) {
@@ -916,7 +863,7 @@ export class Enemy extends EnemyData {
             procDamageMul
           );
         // [6.将病毒下降的血量恢复 / 火减甲]
-        this.currentHealth /= 1 - 0.5 * currentViral;
+        this.currentHealth *= viralMul;
         this.currentArmor /= 1 - 0.5 * currentHeat;
       }
       bls = hAccSum(bls, -1);
@@ -932,8 +879,8 @@ export class Enemy extends EnemyData {
   /**
    * 将DoT计时器进入下一秒
    */
-  nextSecond(procDamageMul: number) {
-    let dotDmgs = this.currentProcs.pop(procDamageMul);
+  nextSecond() {
+    let dotDmgs = this.currentProcs.pop();
     this.applyDmg(dotDmgs);
     this.pushState(true);
   }

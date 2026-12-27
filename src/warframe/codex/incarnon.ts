@@ -17,7 +17,9 @@ export interface IncarnonEffect {
 export interface IncarnonOption {
   id: string;
   name: string;
+  nameZh?: string;
   description: string;
+  descriptionZh?: string;
   effects: IncarnonEffect[];
 }
 

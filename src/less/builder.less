@@ -94,6 +94,27 @@
   }
 }
 
+.progenitor-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+
+  .el-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .el-input-number {
+    width: 110px;
+    flex: 0 0 110px;
+  }
+
+  .progenitor-percent {
+    color: var(--el-text-color-secondary);
+  }
+}
+
 .build-tools {
   margin-top: 16px;
 
@@ -180,6 +201,13 @@
 .buff-head {
   color: @theme_main;
   margin: 8px 0;
+}
+
+// 加成和 MOD 一样使用自适应栅格，而不是把 el-col 挤在普通 block 里竖排
+.buff-slot-container > .block {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 .buff-slot {

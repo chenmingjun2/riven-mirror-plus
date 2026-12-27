@@ -26,6 +26,8 @@ export interface RivenProperty {
   noDmg?: boolean;
   displayPre?: string;
   eDisplayPre?: string;
+  /** 通过裂罅拼接获得，不会出现在普通循环的随机词条池中 */
+  spliced?: boolean;
 }
 
 const baseProperty: RivenProperty[] = [
@@ -86,6 +88,37 @@ const meleeProperty: RivenProperty[] = [
   { id: "Q", sName: "连击获取", eName: "Combo Count Chance", name: "的几率无法获得连击数", prefix: "laci", subfix: "nus", noDmg: true, onlyNegative: true }, //
 ];
 
+/**
+ * 裂罅拼接（Riven Splicer）产生的 18 个专属词条。
+ * id 继续沿用单字符，以兼容裂罅二维码 / 分享码中的属性编码。
+ */
+const splicedCommonProperty: RivenProperty[] = [
+  { id: "b", sName: "爆炸", eName: "Blast Damage", name: "爆炸伤害", prefix: "fraga", subfix: "tus", onlyPositive: true, spliced: true }, //
+  { id: "d", sName: "腐蚀", eName: "Corrosive Damage", name: "腐蚀伤害", prefix: "cori", subfix: "or", onlyPositive: true, spliced: true }, //
+  { id: "j", sName: "毒气", eName: "Gas Damage", name: "毒气伤害", prefix: "cali", subfix: "fel", onlyPositive: true, spliced: true }, //
+  { id: "n", sName: "磁力", eName: "Magnetic Damage", name: "磁力伤害", prefix: "magni", subfix: "bra", onlyPositive: true, spliced: true }, //
+  { id: "o", sName: "辐射", eName: "Radiation Damage", name: "辐射伤害", prefix: "radi", subfix: "lo", onlyPositive: true, spliced: true }, //
+  { id: "p", sName: "病毒", eName: "Viral Damage", name: "病毒伤害", prefix: "cari", subfix: "sco", onlyPositive: true, spliced: true }, //
+  { id: "W", sName: "状态伤害", eName: "Status Damage", name: "状态伤害", prefix: "plaga", subfix: "mna", onlyPositive: true, spliced: true }, //
+  { id: "=", sName: "对Orokin", eName: "Damage vs. Orokin", name: "对Orokin伤害", prefix: "effi", subfix: "tas", onlyPositive: true, spliced: true }, //
+  { id: "?", sName: "对Scaldra", eName: "Damage vs. Scaldra", name: "对Scaldra伤害", prefix: "exsi", subfix: "llo", onlyPositive: true, spliced: true }, //
+  { id: "~", sName: "对Techrot", eName: "Damage vs. Techrot", name: "对Techrot伤害", prefix: "muti", subfix: "gia", onlyPositive: true, spliced: true }, //
+];
+
+const splicedGunProperty: RivenProperty[] = [
+  { id: "q", sName: "弹药效率", eName: "Ammo Efficiency", name: "弹药效率", prefix: "parci", subfix: "pia", onlyPositive: true, spliced: true }, //
+  { id: "w", sName: "收起时装填", eName: "Reload While Holstered", name: "收起时装填", prefix: "parci", subfix: "pia", onlyPositive: true, spliced: true }, //
+  { id: "Y", sName: "弱点伤害", eName: "Weak Point Damage", name: "弱点伤害", prefix: "eni", subfix: "vo", onlyPositive: true, spliced: true }, //
+  { id: "#", sName: "弱点暴击", eName: "Weak Point Critical Chance", name: "弱点暴击几率", prefix: "exiti", subfix: "eus", onlyPositive: true, spliced: true }, //
+];
+
+const splicedMeleeProperty: RivenProperty[] = [
+  { id: "$", sName: "重击蓄力", eName: "Heavy Attack Wind Up Speed", name: "重击蓄力速度", prefix: "uti", subfix: "tia", onlyPositive: true, spliced: true }, //
+  { id: "%", sName: "重击伤害", eName: "Melee Damage on Heavy Attack", name: "重击伤害", prefix: "tori", subfix: "bo", onlyPositive: true, spliced: true }, //
+  { id: "@", sName: "格挡角度", eName: "Parry Angle", name: "格挡角度", prefix: "defi", subfix: "so", onlyPositive: true, spliced: true }, //
+  { id: "&", sName: "震地攻击", eName: "Slam Attack Damage", name: "震地攻击伤害", prefix: "proci", subfix: "lam", onlyPositive: true, spliced: true }, //
+];
+
 export interface RivenProperties {
   Rifle: RivenProperty[];
   Shotgun: RivenProperty[];
@@ -102,149 +135,222 @@ export interface RivenProperties {
 export type RivenTypes = keyof RivenProperties;
 
 export const RivenPropertyDataBase: RivenProperties = {
-  Rifle: baseProperty.concat(gun2Property),
-  Shotgun: baseProperty.concat(gun2Property.filter(v => v.id != "H")),
-  Secondary: baseProperty.concat(gunProperty),
-  Kitgun: baseProperty.concat(gunProperty),
-  "Arch-Gun": baseProperty.concat(gun2Property),
+  Rifle: baseProperty.concat(gun2Property, splicedCommonProperty, splicedGunProperty),
+  Shotgun: baseProperty.concat(gun2Property, splicedCommonProperty, splicedGunProperty),
+  Secondary: baseProperty.concat(gunProperty, splicedCommonProperty, splicedGunProperty),
+  Kitgun: baseProperty.concat(gunProperty, splicedCommonProperty, splicedGunProperty),
+  "Arch-Gun": baseProperty.concat(
+    gun2Property.filter(v => v.id != "V"),
+    splicedCommonProperty,
+    splicedGunProperty.filter(v => v.id != "w")
+  ),
   "Arch-Melee": [],
   Amp: [],
-  Melee: base2Property.concat(meleeProperty),
-  Zaw: base2Property.concat(meleeProperty),
-  all: baseProperty.concat(gunProperty, meleeProperty),
+  Melee: base2Property.concat(meleeProperty, splicedCommonProperty, splicedMeleeProperty),
+  Zaw: base2Property.concat(meleeProperty, splicedCommonProperty, splicedMeleeProperty),
+  all: baseProperty.concat(gunProperty, meleeProperty, splicedCommonProperty, splicedGunProperty, splicedMeleeProperty),
 };
 
-export const ExtraDmgSet = new Set(["4", "5", "6", "7", "8", "9", "A"]);
+export const ExtraDmgSet = new Set(["4", "5", "6", "7", "8", "9", "A", "etau", "evd"]);
 
 const RPVBRifle = {
-  0: 15, // 暴击率
-  1: 12, // 暴击伤害
+  0: 14.9994, // 暴击率
+  1: 11.9997, // 暴击伤害
   2: 9, // 触发几率
-  3: 10, // 触发时间
+  3: 9.999, // 触发时间
   4: 9, // 火焰伤害
   5: 9, // 冰冻伤害
   6: 9, // 毒素伤害
   7: 9, // 电击伤害
-  8: 12, // 冲击伤害
-  9: 12, // 穿刺伤害
-  A: 12, // 切割伤害
+  8: 18, // 冲击伤害
+  9: 18, // 穿刺伤害
+  A: 18, // 切割伤害
   G: 4.5, // 对Grineer伤害
   I: 4.5, // 对Infested伤害
   C: 4.5, // 对Corpus伤害
-  D: 16.5, // 伤害
+  D: 16.49997, // 伤害
   S: 9, // 多重射击
-  R: 6, // 射速（弓类武器效果加倍）
-  L: 5, // 弹匣容量
-  F: 5, // 装填速度
-  M: 5, // 弹药最大值
+  R: 6.003, // 射速（弓类武器效果加倍）
+  L: 4.9995, // 弹匣容量
+  F: 4.9995, // 装填速度
+  M: 4.995, // 弹药最大值
   P: 27, // 穿透
-  H: 6, // 变焦
+  H: 5.9994, // 变焦
   V: 9, // 投射物速度
   Z: -9, // 后坐力
+  b: 9, // 爆炸伤害（拼接）
+  d: 9, // 腐蚀伤害（拼接）
+  j: 9, // 毒气伤害（拼接）
+  n: 9, // 磁力伤害（拼接）
+  o: 9, // 辐射伤害（拼接）
+  p: 9, // 病毒伤害（拼接）
+  W: 9, // 状态伤害（拼接）
+  Y: 22.5, // 弱点伤害（拼接）
+  "#": 24.75, // 弱点暴击几率（拼接）
+  q: 4.5, // 弹药效率（拼接）
+  w: 9, // 收起时装填（拼接）
+  "=": 4.5, // 对Orokin伤害（拼接）
+  "?": 4.5, // 对Scaldra伤害（拼接）
+  "~": 4.5, // 对Techrot伤害（拼接）
 };
 const RPVBShotgun = {
   0: 9, // 暴击率
   1: 9, // 暴击伤害
   2: 9, // 触发几率
-  3: 10, // 触发时间
+  3: 9.999, // 触发时间
   4: 9, // 火焰伤害
   5: 9, // 冰冻伤害
   6: 9, // 毒素伤害
   7: 9, // 电击伤害
-  8: 12, // 冲击伤害
-  9: 12, // 穿刺伤害
-  A: 12, // 切割伤害
+  8: 18, // 冲击伤害
+  9: 18, // 穿刺伤害
+  A: 18, // 切割伤害
   G: 4.5, // 对Grineer伤害
   I: 4.5, // 对Infested伤害
   C: 4.5, // 对Corpus伤害
-  D: 16.5, // 伤害
-  S: 12, // 多重射击
+  D: 16.47, // 伤害
+  S: 11.97, // 多重射击
   R: 9, // 射速
-  L: 5, // 弹匣容量
-  F: 5, // 装填速度
+  L: 4.9995, // 弹匣容量
+  F: 4.9995, // 装填速度
   M: 9, // 弹药最大值
   P: 27, // 穿透
-  H: 6, // 变焦
+  H: 4.1994, // 变焦
   V: 9, // 投射物速度
   Z: -9, // 后坐力
+  b: 9, // 爆炸伤害（拼接）
+  d: 9, // 腐蚀伤害（拼接）
+  j: 9, // 毒气伤害（拼接）
+  n: 9, // 磁力伤害（拼接）
+  o: 9, // 辐射伤害（拼接）
+  p: 9, // 病毒伤害（拼接）
+  W: 9, // 状态伤害（拼接）
+  Y: 22.5, // 弱点伤害（拼接）
+  "#": 24.75, // 弱点暴击几率（拼接）
+  q: 4.5, // 弹药效率（拼接）
+  w: 9, // 收起时装填（拼接）
+  "=": 4.5, // 对Orokin伤害（拼接）
+  "?": 4.5, // 对Scaldra伤害（拼接）
+  "~": 4.5, // 对Techrot伤害（拼接）
 };
 const RPVBPistol = {
-  0: 15, // 暴击率
+  0: 14.9994, // 暴击率
   1: 9, // 暴击伤害
   2: 9, // 触发几率
-  3: 10, // 触发时间
+  3: 9.999, // 触发时间
   4: 9, // 火焰伤害
   5: 9, // 冰冻伤害
   6: 9, // 毒素伤害
   7: 9, // 电击伤害
-  8: 12, // 冲击伤害
-  9: 12, // 穿刺伤害
-  A: 12, // 切割伤害
+  8: 18, // 冲击伤害
+  9: 18, // 穿刺伤害
+  A: 18, // 切割伤害
   G: 4.5, // 对Grineer伤害
   I: 4.5, // 对Infested伤害
   C: 4.5, // 对Corpus伤害
-  D: 22, // 伤害
-  S: 12, // 多重射击
-  R: 7.5, // 射速
-  L: 5, // 弹匣容量
-  F: 5, // 装填速度
+  D: 21.96, // 伤害
+  S: 11.97, // 多重射击
+  R: 7.47, // 射速
+  L: 4.9995, // 弹匣容量
+  F: 4.9995, // 装填速度
   M: 9, // 弹药最大值
   P: 27, // 穿透
-  H: 8, // 变焦
+  H: 8.01, // 变焦
   V: 9, // 投射物速度
   Z: -9, // 后坐力
+  b: 9, // 爆炸伤害（拼接）
+  d: 9, // 腐蚀伤害（拼接）
+  j: 9, // 毒气伤害（拼接）
+  n: 9, // 磁力伤害（拼接）
+  o: 9, // 辐射伤害（拼接）
+  p: 9, // 病毒伤害（拼接）
+  W: 9, // 状态伤害（拼接）
+  Y: 22.5, // 弱点伤害（拼接）
+  "#": 24.75, // 弱点暴击几率（拼接）
+  q: 4.5, // 弹药效率（拼接）
+  w: 9, // 收起时装填（拼接）
+  "=": 4.5, // 对Orokin伤害（拼接）
+  "?": 4.5, // 对Scaldra伤害（拼接）
+  "~": 4.5, // 对Techrot伤害（拼接）
 };
 const RPVBArchgun = {
-  0: 10, // 暴击率
-  1: 8, // 暴击伤害
-  2: 6, // 触发几率
-  3: 10, // 触发时间
-  4: 12, // 火焰伤害
-  5: 12, // 冰冻伤害
-  6: 12, // 毒素伤害
-  7: 12, // 电击伤害
-  8: 9, // 冲击伤害
-  9: 9, // 穿刺伤害
-  A: 9, // 切割伤害
+  0: 9.99, // 暴击率
+  1: 8.01, // 暴击伤害
+  2: 6.03, // 触发几率
+  3: 9.999, // 触发时间
+  4: 11.97, // 火焰伤害
+  5: 11.97, // 冰冻伤害
+  6: 11.97, // 毒素伤害
+  7: 11.97, // 电击伤害
+  8: 18, // 冲击伤害
+  9: 18, // 穿刺伤害
+  A: 18, // 切割伤害
   G: 4.5, // 对Grineer伤害
   I: 4.5, // 对Infested伤害
   C: 4.5, // 对Corpus伤害
-  D: 10, // 伤害
-  S: 6, // 多重射击
-  R: 6, // 射速
-  L: 6, // 弹匣容量
-  F: 10, // 装填速度
-  M: 9, // 弹药最大值
+  D: 9.99, // 伤害
+  S: 6.03, // 多重射击
+  R: 6.003, // 射速
+  L: 6.03, // 弹匣容量
+  F: 9.99, // 装填速度
+  M: 9.99, // 弹药最大值
   P: 27, // 穿透
-  H: 6, // 变焦
+  H: 5.9994, // 变焦
   V: 9, // 投射物速度
   Z: -9, // 后坐力
+  b: 9, // 爆炸伤害（拼接）
+  d: 9, // 腐蚀伤害（拼接）
+  j: 9, // 毒气伤害（拼接）
+  n: 9, // 磁力伤害（拼接）
+  o: 9, // 辐射伤害（拼接）
+  p: 9, // 病毒伤害（拼接）
+  W: 9, // 状态伤害（拼接）
+  Y: 22.5, // 弱点伤害（拼接）
+  "#": 24.75, // 弱点暴击几率（拼接）
+  q: 4.5, // 弹药效率（拼接）
+  "=": 4.5, // 对Orokin伤害（拼接）
+  "?": 4.5, // 对Scaldra伤害（拼接）
+  "~": 4.5, // 对Techrot伤害（拼接）
 };
 const RPVBMelee = {
   0: 18, // 暴击率
   1: 9, // 暴击伤害
   2: 9, // 触发几率
-  3: 10, // 触发时间
+  3: 9.999, // 触发时间
   4: 9, // 火焰伤害
   5: 9, // 冰冻伤害
   6: 9, // 毒素伤害
   7: 9, // 电击伤害
-  8: 12, // 冲击伤害
-  9: 12, // 穿刺伤害
-  A: 12, // 切割伤害
+  8: 18, // 冲击伤害
+  9: 18, // 穿刺伤害
+  A: 18, // 切割伤害
   G: 4.5, // 对Grineer伤害
   I: 4.5, // 对Infested伤害
   C: 4.5, // 对Corpus伤害
-  K: 16.5, // 近战伤害
-  T: 20, // 攻击范围
-  J: 5.5, // 攻击速度
-  B: 220, // 初始连击
-  U: 6, // 连击效率
-  O: 6, // 连击获取
-  Q: 12, // 连击获取
+  K: 16.47, // 近战伤害
+  T: 19.422, // 攻击范围
+  J: 5.49, // 攻击速度
+  B: 245.016, // 初始连击
+  U: 7.344, // 连击效率
+  O: 5.877, // 连击获取
+  Q: 10.485, // 连击获取
   N: 81, // 连击持续时间
-  E: 15, // 滑行攻击造成暴击几率
-  X: 12, // 处决伤害
+  E: 12.0006, // 滑行攻击造成暴击几率
+  X: 11.97, // 处决伤害
+  b: 9, // 爆炸伤害（拼接）
+  d: 9, // 腐蚀伤害（拼接）
+  j: 9, // 毒气伤害（拼接）
+  n: 9, // 磁力伤害（拼接）
+  o: 9, // 辐射伤害（拼接）
+  p: 9, // 病毒伤害（拼接）
+  W: 9, // 状态伤害（拼接）
+  "=": 4.5, // 对Orokin伤害（拼接）
+  "?": 4.5, // 对Scaldra伤害（拼接）
+  "~": 4.5, // 对Techrot伤害（拼接）
+  $: 11.97, // 重击蓄力速度（拼接）
+  "%": 11.97, // 重击伤害（拼接）
+  "@": 8.1, // 格挡角度（拼接）
+  "&": 11.97, // 震地攻击伤害（拼接）
 };
 /**
  * 属性基础值

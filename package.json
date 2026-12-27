@@ -11,6 +11,7 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"type-check": "vue-tsc --noEmit",
+		"test": "bun test",
 		"si": "bun tools/sync-i18n.ts",
 		"electron:build": "vite build --mode electron && vite build --config vite.electron.config.ts && electron-builder",
 		"electron:start": "electron .",

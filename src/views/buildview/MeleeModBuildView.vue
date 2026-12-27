@@ -50,7 +50,7 @@
         <!-- 武器模式 -->
         <el-form-item :label="$t('build.weaponMode')" v-if="weapon.modes.length > 1">
           <el-select v-model="modeIndex" @change="debouncedRecalc" :placeholder="$t('build.weaponMode')">
-            <el-option v-for="(item, k) in weapon.modes" :key="k" :label="item.locName" :value="k" />
+            <el-option v-for="item in weaponModeOptions" :key="item.index" :label="item.locName" :value="item.index" />
           </el-select>
         </el-form-item>
         <!-- 选择武器 -->
@@ -76,6 +76,8 @@
             <el-radio-button :label="1">{{ $t("buildview.slideDamage") }}</el-radio-button>
             <el-radio-button :label="2">{{ $t("buildview.attackDamagePS") }}</el-radio-button>
             <el-radio-button :label="3">{{ $t("buildview.slideDamagePS") }}</el-radio-button>
+            <el-radio-button :label="5" v-if="hasSlamAttack">{{ $t("buildview.slamDamage") }}</el-radio-button>
+            <el-radio-button :label="6" v-if="hasHeavySlamAttack">{{ $t("buildview.heavySlamDamage") }}</el-radio-button>
           </el-radio-group>
         </el-form-item>
         <!-- 限制MOD槽位 -->
@@ -202,10 +204,23 @@ class MeleeModBuildView extends BaseModBuildView {
   get availableArcanes() {
     return Codex.getAvailableArcanes(this.weapon);
   }
+  /** 震地攻击由独立引擎计算，普通模式下拉仅保留非震地模式 */
+  get weaponModeOptions() {
+    return (this.weapon?.modes || [])
+      .map((mode, index) => ({ name: mode.name || "", locName: mode.locName, index }))
+      .filter(mode => !/slam attack$/i.test(mode.name));
+  }
+  get hasSlamAttack() {
+    return !!this.weapon?.modes?.some(mode => (mode.name || "").toLowerCase() === "slam attack");
+  }
+  get hasHeavySlamAttack() {
+    return !!this.weapon?.modes?.some(mode => (mode.name || "").toLowerCase() === "heavy slam attack");
+  }
 
   // === 计算属性 ===
   get selectCompMethodText() {
-    return this.$t("buildview." + ["attackDamage", "slideDamage", "attackDamagePS", "slideDamagePS"][this.selectCompMethod]).toString();
+    const key = ["attackDamage", "slideDamage", "attackDamagePS", "slideDamagePS", "heavyAttack", "slamDamage", "heavySlamDamage"][this.selectCompMethod];
+    return this.$t((this.selectCompMethod >= 4 ? "build." : "buildview.") + key).toString();
   }
 
   /**
@@ -263,7 +278,7 @@ class MeleeModBuildView extends BaseModBuildView {
     if (this.isVirtualWeaponSelected && this.selectCompMethod > 0) this.selectCompMethod = 0;
     let options = {
       compareMode: this.selectCompMethod,
-      comboLevel: ~~((this.comboMul - 1) * 2),
+      comboLevel: this.comboMul / 2,
       allowElementTypes: (this.selectDamageType && this.elementTypes[this.selectDamageType]) || null,
       extraBaseDamage: +this.extraBaseDamage,
       extraOverall: +this.extraOverall,

@@ -86,6 +86,15 @@
             <el-tooltip effect="dark" :content="$t('buildview.sustainedDamageTip')" placement="bottom">
               <el-radio-button :label="2">{{ $t("buildview.sustainedDamage") }}</el-radio-button>
             </el-tooltip>
+            <el-tooltip effect="dark" :content="$t('buildview.weakPointDamageTip')" placement="bottom">
+              <el-radio-button :label="4">{{ $t("buildview.weakPointDamage") }}</el-radio-button>
+            </el-tooltip>
+            <el-tooltip effect="dark" :content="$t('buildview.weakPointBurstDamageTip')" placement="bottom">
+              <el-radio-button :label="5">{{ $t("buildview.weakPointBurstDamage") }}</el-radio-button>
+            </el-tooltip>
+            <el-tooltip effect="dark" :content="$t('buildview.weakPointSustainedDamageTip')" placement="bottom">
+              <el-radio-button :label="6">{{ $t("buildview.weakPointSustainedDamage") }}</el-radio-button>
+            </el-tooltip>
           </el-radio-group>
         </el-form-item>
         <!-- 限制MOD槽位 -->
@@ -240,9 +249,15 @@ class GunModBuildView extends BaseModBuildView {
 
   // === 计算属性 ===
   get selectCompMethodText() {
-    return [this.$t("buildview.totalDamage"), this.$t("buildview.burstDamage"), this.$t("buildview.sustainedDamage"), this.$t("buildview.firstAmmoDamage")][
-      this.selectCompMethod
-    ];
+    return [
+      this.$t("buildview.totalDamage"),
+      this.$t("buildview.burstDamage"),
+      this.$t("buildview.sustainedDamage"),
+      this.$t("buildview.firstAmmoDamage"),
+      this.$t("buildview.weakPointDamage"),
+      this.$t("buildview.weakPointBurstDamage"),
+      this.$t("buildview.weakPointSustainedDamage"),
+    ][this.selectCompMethod];
   }
 
   /**

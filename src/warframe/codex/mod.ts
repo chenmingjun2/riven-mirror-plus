@@ -48,6 +48,8 @@ const elems = {
   evr: "Viral",
   egs: "Gas",
   ebl: "Blast",
+  etau: "Tau",
+  evd: "Void",
 };
 
 /**
@@ -69,6 +71,8 @@ export class NormalMod implements NormalModData {
   primed?: string;
   riven?: string;
   setMul: number = 1;
+  /** 套装内按属性区分的独立倍率（未列出的属性沿用 setMul） */
+  setMulByProp: { [key: string]: number } = null;
   /** 元素名称 */
   get elemType() {
     const elem = this.props.find(v => elems[v[0]]);
@@ -76,14 +80,15 @@ export class NormalMod implements NormalModData {
   }
 
   get props() {
-    if (this.setMul === 1 && this.level === this.maxLevel && this._propsMax) return this._propsMax;
+    if (this.setMul === 1 && !this.setMulByProp && this.level === this.maxLevel && this._propsMax) return this._propsMax;
     let hasAbs = false;
     let nprops = this._props.map(([vn, vv]) => {
+      const mul = (this.setMulByProp && this.setMulByProp[vn]) || this.setMul;
       if (vn.startsWith("!")) {
         hasAbs = true;
-        return [vn, +(vv * this.setMul).toFixed(4)] as [string, number];
+        return [vn, +(vv * mul).toFixed(4)] as [string, number];
       }
-      return [vn, +(vv * (this.level + 1) * this.setMul).toFixed(4)] as [string, number];
+      return [vn, +(vv * (this.level + 1) * mul).toFixed(4)] as [string, number];
     });
     if (hasAbs) {
       let pn = {};
@@ -94,7 +99,7 @@ export class NormalMod implements NormalModData {
       });
       nprops = map(pn, (v, i) => [i, v] as [string, number]);
     }
-    if (this.setMul === 1 && this.level === this.maxLevel) this._propsMax = nprops;
+    if (this.setMul === 1 && !this.setMulByProp && this.level === this.maxLevel) this._propsMax = nprops;
     return nprops;
   }
   /**
@@ -245,6 +250,11 @@ const normalizeModProps = (props: any[], maxLevel: number) =>
         // 旧静态表存的是满级面板文案（如 "+60% Magnetic"），转成每级基础值
         const key = combinedElementProps[m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase()];
         return [key, +m[1] / (maxLevel + 1)];
+      }
+      const weakPointDamage = prop[0].match(/^\+\s*(\d+(?:\.\d+)?)%\s*Weak\s*Point\s*Damage$/i);
+      if (weakPointDamage) {
+        // 官方导出中部分新 MOD 的弱点伤害仍是每级文案（Focus Fire 等），转为可计算的 Y 属性
+        return ["Y", +weakPointDamage[1]];
       }
     }
     return prop;

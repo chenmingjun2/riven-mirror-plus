@@ -50,6 +50,8 @@ export class SearchEngine {
   }
 
   engine: Fuse<SearchResult>;
+  /** 同一查询的复用（输入框来回删除/重输时命中） */
+  private resultCache = new Map<string, ReturnType<Fuse<SearchResult>["search"]>>();
 
   config = {
     mod: true,
@@ -191,7 +193,16 @@ export class SearchEngine {
     this.engine = new Fuse(searchData, options); // "list" is the item array
   }
   search(query: string) {
-    const raw = this.engine.search(query);
+    const key = (query || "").trim().toLowerCase();
+    if (!key) return [];
+    const cached = this.resultCache.get(key);
+    if (cached) return cached;
+    const raw = this.engine.search(key);
+    if (this.resultCache.size >= 100) {
+      const oldest = this.resultCache.keys().next().value;
+      if (oldest !== undefined) this.resultCache.delete(oldest);
+    }
+    this.resultCache.set(key, raw);
     return raw;
   }
 }

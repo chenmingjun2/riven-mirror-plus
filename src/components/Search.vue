@@ -4,6 +4,7 @@
       class="search-input"
       popper-class="search-complete"
       v-model="data"
+      :debounce="80"
       :fetch-suggestions="querySearch"
       :placeholder="'Riven.IM ' + version"
       @select="handleSelect"
@@ -23,6 +24,7 @@
 </template>
 <script lang="ts">
 import { Vue, Component, toNative } from "vue-facing-decorator";
+import { markRaw } from "vue";
 
 import { SearchEngine, SearchResult, IndexedSearchResult } from "@/search";
 import { version } from "@/version";
@@ -34,8 +36,13 @@ class Search extends Vue {
   data = "";
   modDialogVisible = false;
   selectedMod: NormalMod = null;
-  engine = new SearchEngine();
+  // Fuse 内部有数千条索引数据；不要交给 Vue 做深层响应式代理，否则每次查询都会经过 Proxy 并且明显变慢
+  engine = markRaw(new SearchEngine());
   querySearch(query: string, cb: (rs: any) => void) {
+    if (!query || !query.trim()) {
+      cb([]);
+      return;
+    }
     const results = this.engine.search(query);
     // 调用 callback 返回建议列表的数据
     cb(results);

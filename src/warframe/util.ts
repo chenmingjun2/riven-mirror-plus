@@ -57,15 +57,20 @@ export class StringTree<T> {
 function hAccOperator(reducer: (a: number, b: number) => number, fixer: (maxShift: number, level: number) => number) {
   return (...args: number[]) => {
     let maxShift = 0;
-    return args.map(v => {
-      let dig = v.toString().split(".");
-      if (dig.length > 1) {
-        let shift = dig[1].length;
-        if (shift < 15 && shift > maxShift)
-          maxShift = shift;
+    // 这是属性累加的最热路径：避免每个操作数都 split/map 并创建多份临时数组。
+    // 十进制位移的判定和运算顺序与旧实现一致（含 NaN/Infinity 与指数记号的语义）。
+    for (let i = 0; i < args.length; i++) {
+      const text = args[i].toString();
+      const dot = text.indexOf(".");
+      if (dot >= 0) {
+        const shift = text.length - dot - 1;
+        if (shift < 15 && shift > maxShift) maxShift = shift;
       }
-      return v;
-    }).map(v => v * (10 ** maxShift)).reduce(reducer) / fixer(maxShift, args.length);
+    }
+    const scale = 10 ** maxShift;
+    let result = args[0] * scale;
+    for (let i = 1; i < args.length; i++) result = reducer(result, args[i] * scale);
+    return result / fixer(maxShift, args.length);
   };
 }
 

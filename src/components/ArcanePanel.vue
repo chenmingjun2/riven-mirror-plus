@@ -1,56 +1,122 @@
 <template>
   <el-card v-if="available.length" class="enhance-card arcane-panel" shadow="never">
-    <template #header>
-      <div class="enhance-title">
-        <span>{{ $t("build.arcane") }}</span>
-        <el-tag v-if="arcane" size="small">{{ arcane.name }}</el-tag>
-      </div>
-    </template>
-    <el-select
-      class="arcane-select"
-      size="small"
-      :model-value="arcane?.id || ''"
-      clearable
-      filterable
-      :placeholder="$t('build.arcanePlaceholder')"
-      @change="onArcaneChange"
-    >
-      <el-option v-for="item in available" :key="item.id" :label="arcaneName(item)" :value="item.id">
-        <div class="arcane-option-row">
-          <span>{{ arcaneName(item) }}</span>
-          <span class="arcane-option-desc">{{ shortDesc(item) }}</span>
+    <div class="enhance-compact">
+      <div class="enhance-compact-head">
+        <div class="enhance-compact-title">
+          <span>{{ title || $t("build.arcane") }}</span>
+          <el-tag v-if="arcane" size="small">{{ arcaneName(arcane) }}</el-tag>
         </div>
-      </el-option>
-    </el-select>
-    <template v-if="arcane">
-      <div class="arcane-description">{{ arcane.description }}</div>
-      <div v-if="maxStacks > 1" class="arcane-stacks">
-        <span>{{ $t("build.arcaneStacks") }}</span>
-        <el-input-number size="small" :model-value="stacks" :min="0" :max="maxStacks" @change="onStacksChange" />
-        <span>/ {{ maxStacks }}</span>
+        <el-button size="small" type="primary" plain @click="openDialog">{{ $t("build.arcaneChoose") }}</el-button>
       </div>
-      <div class="enhance-tip">{{ $t("build.arcaneTip") }}</div>
-    </template>
-    <div v-else class="enhance-tip">{{ $t("build.arcaneEmpty") }}</div>
+      <template v-if="arcane">
+        <div class="arcane-compact-desc">{{ arcaneDesc(arcane) }}</div>
+        <div class="arcane-compact-foot">
+          <div v-if="maxStacks > 1" class="arcane-stacks">
+            <span>{{ $t("build.arcaneStacks") }}</span>
+            <el-input-number size="small" :model-value="stacks" :min="0" :max="maxStacks" @change="onStacksChange" />
+            <span>/ {{ maxStacks }}</span>
+          </div>
+          <span class="arcane-gain">{{ $t("build.arcaneGain", [formatGain(currentBenefit)]) }}</span>
+        </div>
+      </template>
+      <div v-else class="enhance-tip compact">{{ $t("build.arcaneEmpty") }}</div>
+    </div>
+
+    <el-dialog v-model="visible" :title="$t('build.arcaneChoose')" width="840px" top="6vh" append-to-body class="enhance-dialog">
+      <div class="arcane-dialog-toolbar">
+        <el-input v-model="query" clearable size="small" :placeholder="$t('build.arcaneSearch')" class="arcane-search" />
+        <el-button-group size="small">
+          <el-button :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ $t("build.arcaneSortGain") }}</el-button>
+          <el-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ $t("build.arcaneSortName") }}</el-button>
+        </el-button-group>
+      </div>
+      <div v-if="list.length" class="arcane-choice-list">
+        <div
+          v-for="row in list"
+          :key="row.item.id"
+          class="arcane-choice"
+          :class="{ active: arcane && arcane.id === row.item.id }"
+          @click="selectArcane(row.item)"
+        >
+          <div class="arcane-choice-head">
+            <span class="arcane-choice-name">{{ arcaneName(row.item) }}</span>
+            <span class="arcane-gain">{{ formatGain(row.benefit) }}</span>
+          </div>
+          <div class="arcane-choice-desc">{{ arcaneDesc(row.item) }}</div>
+          <div v-if="getMaxStacks(row.item) > 1" class="arcane-choice-meta">{{ $t("build.arcaneStacks") }} 0 - {{ getMaxStacks(row.item) }}</div>
+        </div>
+      </div>
+      <div v-else class="enhance-tip">{{ $t("build.arcaneNoResult") }}</div>
+      <template #footer>
+        <el-button v-if="arcane" type="danger" plain @click="clearArcane">{{ $t("build.arcaneRemove") }}</el-button>
+        <el-button @click="visible = false">{{ $t("build.close") }}</el-button>
+      </template>
+    </el-dialog>
   </el-card>
 </template>
 
 <script lang="ts">
 import { Vue, Component, Prop, toNative } from "vue-facing-decorator";
 import { Weapon, WeaponArcaneData, getArcanesForWeapon, getArcaneMaxStacks } from "@/warframe/codex";
+import type { ArcaneSlot } from "@/warframe/codex/arcane";
+import { ModBuild } from "@/warframe/modbuild";
 import { i18n } from "@/i18n";
+
+interface ArcaneRow {
+  item: WeaponArcaneData;
+  benefit: number;
+}
 
 @Component({})
 class ArcanePanel extends Vue {
   @Prop() weapon: Weapon;
   @Prop({ default: null }) arcane: WeaponArcaneData;
   @Prop({ type: Number, default: 0 }) stacks: number;
+  @Prop() build: ModBuild;
+  /** Archgun 分别渲染主武器 / 副武器赋能槽时传入对应槽位 */
+  @Prop({ default: null }) slot: ArcaneSlot;
+  @Prop({ default: "" }) title: string;
+
+  visible = false;
+  query = "";
+  sortBy: "gain" | "name" = "gain";
+  benefitMap: Record<string, number> = {};
 
   get available(): WeaponArcaneData[] {
-    return getArcanesForWeapon(this.weapon);
+    return getArcanesForWeapon(this.weapon, this.slot || undefined);
   }
   get maxStacks() {
     return this.arcane ? getArcaneMaxStacks(this.arcane) : 0;
+  }
+  get currentBenefit() {
+    if (!this.arcane || !this.build) return 0;
+    return this.build.testArcane(this.arcane, this.stacks, this.slot || "primary");
+  }
+  get list(): ArcaneRow[] {
+    const q = this.query.trim().toLowerCase();
+    let rows = this.available
+      .filter(item => {
+        if (!q) return true;
+        return this.arcaneName(item).toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || this.arcaneDesc(item).toLowerCase().includes(q);
+      })
+      .map(item => ({ item, benefit: this.benefitMap[item.id] ?? 0 }));
+    if (this.sortBy === "gain") rows.sort((a, b) => b.benefit - a.benefit);
+    else rows.sort((a, b) => this.arcaneName(a.item).localeCompare(this.arcaneName(b.item)));
+    return rows;
+  }
+
+  refreshBenefits() {
+    if (!this.build) return;
+    const map: Record<string, number> = {};
+    for (const item of this.available) map[item.id] = this.build.testArcane(item, undefined, this.slot || "primary");
+    this.benefitMap = map;
+  }
+  openDialog() {
+    this.refreshBenefits();
+    this.visible = true;
+  }
+  getMaxStacks(item: WeaponArcaneData) {
+    return getArcaneMaxStacks(item);
   }
   arcaneName(item: WeaponArcaneData) {
     const key = `arcanes.${item.id}`;
@@ -58,12 +124,23 @@ class ArcanePanel extends Vue {
     if (item.nameZh && i18n.locale && i18n.locale.startsWith("zh")) return item.nameZh;
     return item.name;
   }
-  shortDesc(item: WeaponArcaneData) {
-    const line = (item.description || "").split(/\r?\n/).find(v => v.trim()) || "";
-    return line.length > 70 ? line.slice(0, 70) + "…" : line;
+  arcaneDesc(item: WeaponArcaneData) {
+    if (i18n.locale && i18n.locale.startsWith("zh") && item.descriptionZh) return item.descriptionZh;
+    return item.description || "";
   }
-  onArcaneChange(id: string) {
-    this.$emit("update:arcane", id || "");
+  formatGain(value: number) {
+    const n = +(value * 100).toFixed(1);
+    return (n > 0 ? "+" : "") + n + "%";
+  }
+  selectArcane(item: WeaponArcaneData) {
+    this.$emit("update:arcane", item.id);
+    this.$emit("update:stacks", getArcaneMaxStacks(item));
+    this.visible = false;
+  }
+  clearArcane() {
+    this.$emit("update:arcane", "");
+    this.$emit("update:stacks", 0);
+    this.visible = false;
   }
   onStacksChange(value: number) {
     this.$emit("update:stacks", value || 0);
@@ -75,31 +152,96 @@ export default toNative(ArcanePanel);
 
 <style lang="less">
 .arcane-panel {
-  .arcane-select {
-    width: 100%;
+  .el-card__body {
+    padding: 10px 12px;
   }
-  .arcane-description {
-    margin-top: 8px;
+  .arcane-compact-desc {
     font-size: 12px;
     white-space: pre-line;
     line-height: 1.5;
+  }
+  .arcane-compact-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
   }
   .arcane-stacks {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 8px;
     font-size: 12px;
   }
-  .arcane-option-row {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.3;
-    padding: 4px 0;
+  .arcane-gain {
+    color: var(--el-color-primary);
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
   }
-  .arcane-option-desc {
-    font-size: 11px;
-    color: var(--el-text-color-secondary);
+}
+
+.enhance-dialog {
+  .arcane-dialog-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .arcane-search {
+    flex: 1 1 220px;
+    min-width: 160px;
+  }
+  .arcane-choice-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 62vh;
+    overflow: auto;
+    padding-right: 2px;
+  }
+  .arcane-choice {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 280px;
+    padding: 8px 10px;
+    border: 1px solid var(--el-border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    box-sizing: border-box;
+    background: var(--el-bg-color);
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+    &:hover {
+      border-color: var(--el-color-primary);
+    }
+    &.active {
+      border-color: var(--el-color-primary);
+      background: var(--el-color-primary-light-9);
+    }
+    .arcane-choice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .arcane-choice-name {
+      font-weight: 600;
+    }
+    .arcane-choice-desc {
+      font-size: 12px;
+      color: var(--el-text-color-secondary);
+      white-space: pre-line;
+      line-height: 1.45;
+    }
+    .arcane-choice-meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--el-text-color-placeholder);
+    }
   }
 }
 </style>

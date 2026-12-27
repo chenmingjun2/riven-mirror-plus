@@ -27,6 +27,8 @@ export interface WeaponArcaneData {
   internalName?: string;
   equipClasses?: string[];
   description: string;
+  /** 官方中文描述（max rank 文本，用于中文界面） */
+  descriptionZh?: string;
   effects: ArcaneEffect[];
 }
 
@@ -37,12 +39,16 @@ export const getWeaponArcane = (id: string) => arcaneMap.get(id);
 /** 赋能的最大叠层（不叠层的赋能为 1） */
 export const getArcaneMaxStacks = (data: WeaponArcaneData) => Math.max(1, ...(data?.effects || []).map(e => Number(e.max_stacks) || 0));
 
-/** 某把武器可以装备的武器赋能（按槽位；Exalted 武器使用对应主/副/近战槽） */
-export const getArcanesForWeapon = (weapon: Weapon) => {
-  const slot = weapon?.arcaneSlot;
-  if (!slot) return [] as WeaponArcaneData[];
+/**
+ * 某把武器可以装备的武器赋能（按槽位；Exalted 武器使用对应主/副/近战槽）。
+ * Archgun 有主武器、副武器两个赋能槽，可用 slot 参数单独筛选一个槽位。
+ */
+export const getArcanesForWeapon = (weapon: Weapon, slot?: ArcaneSlot) => {
+  const slots = weapon?.arcaneSlots || (weapon?.arcaneSlot ? [weapon.arcaneSlot] : []);
+  if (!slots.length) return [] as WeaponArcaneData[];
   return WeaponArcaneDatabase.filter(a => {
-    if (a.slot !== slot) return false;
+    if (!slots.includes(a.slot)) return false;
+    if (slot && a.slot !== slot) return false;
     if (!a.equipClasses?.length) return true;
     return a.equipClasses.some(c => {
       if (c === "bow") return weapon.tags.has("Bow") && !weapon.tags.has("Crossbow");

@@ -3,16 +3,26 @@ import { Enemy, NormalModDatabase, NormalMod, Weapon } from "./codex";
 import { ModBuild } from "./modbuild";
 import { RivenMod } from "./rivenmod";
 
+/** 震地模式是独立的武器 mode；按需构建并缓存带全部 Mod/加成、但切换了首元素与暴击参数的视图。 */
+const slamBuildCache = new WeakMap<
+  object,
+  { slam?: MeleeModBuild; heavySlam?: MeleeModBuild; modeIndex?: number; damageModel?: unknown }
+>();
+
 export enum MeleeCompareMode {
   TotalDamage, // 平砍DPH
   SlideDamage, // 滑砍DPH
   TotalDamagePS, // 平砍DPS
   SlideDamagePS, // 滑砍DPS
   HeavyDamage, // 重击DPH
+  SlamDamage, // 普通震地DPH
+  HeavySlamDamage, // 重击震地DPH
 }
 export interface MeleeModBuildOptions {
   compareMode?: MeleeCompareMode;
   comboLevel?: number;
+  /** 镀层MOD的近战击杀层数（0–4，共用） */
+  galvanizedStacks?: number;
   allowElementTypes?: string[];
   isUseFury?: boolean;
   isUseStrike?: boolean;
@@ -42,7 +52,13 @@ export class MeleeModBuild extends ModBuild {
   private _damagePerStatus = 0;
   private _extraStatusCount = 0;
   private _heavyBaseDamageMul = 0;
+  /** 仅对下一次重击生效的暴击率加成（近战憎恶） */
+  private _heavyCritChanceMul = 0;
   private _windUpMul = 0;
+  /** 震地伤害独立乘区：Seismic Wave、Nira's Set、裂罅震地词条、震地类 Buff，按合计%增加。 */
+  private _slamDamageMul = 0;
+  /** 镀层斩铁 / 镀层增幅线圈 / 镀层元素师的近战击杀增益层数 */
+  galvanizedStacks = 4;
 
   /** 范围增幅倍率 */
   get rangeAdd() {
@@ -50,11 +66,19 @@ export class MeleeModBuild extends ModBuild {
   }
   /** 初始连击 */
   get initialCombo() {
-    return this._initialCombo / 100;
+    return this._initialCombo;
+  }
+  /** 初始连击提供的保底连击倍率（每 20 点提升 1x，上限 12x） */
+  get initialComboMultiplier() {
+    return Math.min(12, 1 + Math.floor(Math.max(0, this.initialCombo) / 20));
   }
   /** 连击效率 */
   get comboEffMul() {
     return this._comboEffMul / 100;
+  }
+  /** 重击效率：重击后保留的连击比例，上限 90% */
+  get heavyAttackEfficiency() {
+    return Math.max(0, Math.min(0.9, this._comboEffMul / 100 - 1));
   }
 
   /** 连击时间增值 */
@@ -119,6 +143,7 @@ export class MeleeModBuild extends ModBuild {
   set options(options: MeleeModBuildOptions) {
     this.compareMode = typeof options.compareMode !== "undefined" ? options.compareMode : this.compareMode;
     this.comboLevel = typeof options.comboLevel !== "undefined" ? options.comboLevel : this.comboLevel;
+    this.galvanizedStacks = typeof options.galvanizedStacks !== "undefined" ? options.galvanizedStacks : this.galvanizedStacks;
     this.allowElementTypes = typeof options.allowElementTypes !== "undefined" ? options.allowElementTypes : this.allowElementTypes;
     this.extraBaseDamage = typeof options.extraBaseDamage !== "undefined" ? options.extraBaseDamage : this.extraBaseDamage;
     this.extraOverall = typeof options.extraOverall !== "undefined" ? options.extraOverall : this.extraOverall;
@@ -133,6 +158,7 @@ export class MeleeModBuild extends ModBuild {
     return {
       compareMode: this.compareMode,
       comboLevel: this.comboLevel,
+      galvanizedStacks: this.galvanizedStacks,
       allowElementTypes: this.allowElementTypes,
       extraBaseDamage: this.extraBaseDamage,
       extraOverall: this.extraOverall,
@@ -142,6 +168,15 @@ export class MeleeModBuild extends ModBuild {
       calcCondiOver: this.calcCondiOver,
       modeIndex: this.modeIndex,
     };
+  }
+
+  /** 计算输入变化后，丢弃按其他攻击模式构建的震地视图 */
+  calcMods() {
+    slamBuildCache.delete(this);
+    super.calcMods();
+    // Nira's Contempt 是近战 MOD；它每装备 1 张，同样提供 Nira's Set 的 +150% 震地伤害
+    const niraMeleeMods = this._mods.filter(mod => mod?.id === "Nira's Contempt").length;
+    if (niraMeleeMods) this._slamDamageMul += niraMeleeMods * 150;
   }
 
   /**
@@ -175,6 +210,24 @@ export class MeleeModBuild extends ModBuild {
   get heavyMode() {
     return this.compareMode === MeleeCompareMode.HeavyDamage;
   }
+  /** 普通震地攻击在 weapon.modes 中的索引；没有该攻击模式时为 -1 */
+  get slamModeIndex() {
+    return (this.weapon?.modes || []).findIndex(mode => (mode.name || "").toLowerCase() === "slam attack");
+  }
+  /** 重击震地攻击在 weapon.modes 中的索引 */
+  get heavySlamModeIndex() {
+    return (this.weapon?.modes || []).findIndex(mode => (mode.name || "").toLowerCase() === "heavy slam attack");
+  }
+  get hasSlamAttack() {
+    return this.slamModeIndex >= 0;
+  }
+  get hasHeavySlamAttack() {
+    return this.heavySlamModeIndex >= 0;
+  }
+  /** 震地伤害独立乘区倍率（1 + 震地MOD/加成合计%） */
+  get slamDamageMul() {
+    return 1 + this._slamDamageMul / 100;
+  }
 
   /** 滑行攻击倍率 */
   get slideAttackMul() {
@@ -185,9 +238,13 @@ export class MeleeModBuild extends ModBuild {
     return this.weapon.heavyAttack;
   }
 
-  /** 连击倍率 */
+  /** 当前实际使用的连击倍率：手动连击倍率与初始连击保底倍率取较高者 */
+  get comboMulti() {
+    return Math.max(this.comboLevel * 2 || 1, this.initialComboMultiplier);
+  }
+  /** 连击倍率相对 1x 的增量（Blood Rush / Weeping Wounds 公式中的 Combo Multi - 1） */
   get comboMul() {
-    return (this.comboLevel * 2 || 1) - 1;
+    return this.comboMulti - 1;
   }
   /** 连击数增加暴击率 */
   get comboCritChance() {
@@ -234,7 +291,7 @@ export class MeleeModBuild extends ModBuild {
       0,
       this.critChanceLock != -1
         ? this.critChanceLock // Locked
-        : (this.mode.critChance + this._incarnonBaseCritChanceAdd) * ((this.critChanceMul - 1) * 2 + 1 + this.comboCritChance) +
+        : (this.mode.critChance + this._incarnonBaseCritChanceAdd) * ((this.critChanceMul + this._heavyCritChanceMul - 1) * 2 + 1 + this.comboCritChance) +
             this.critChanceAdd +
             this._incarnonCritChanceAfterMods
     );
@@ -243,8 +300,19 @@ export class MeleeModBuild extends ModBuild {
   /** [overwrite] 基伤增幅倍率 */
   get baseDamageMul() {
     if (this.damagePerStatus > 0)
-      return this._baseDamageMul / 100 + this.damagePerStatus * (this.calcCondiOver ? this.averageProcQE + this._extraStatusCount : this._extraStatusCount);
+      return (
+        this._baseDamageMul / 100 + this.damagePerStatus * (this.calcCondiOver ? this.averageProcCoverage + this._extraStatusCount : this._extraStatusCount)
+      );
     return this._baseDamageMul / 100;
+  }
+
+  /** [overwrite] 近战憎恶只给下一次重击加暴击率，且与 True Steel 等暴击率 MOD 加算 */
+  protected applyArcaneEffect(e: any, stacks: number) {
+    if (e.kind === "heavy_crit_per_input") {
+      if (stacks) this._heavyCritChanceMul += (e.rankMax ?? e.value ?? 0) * stacks * 100;
+      return;
+    }
+    super.applyArcaneEffect(e, stacks);
   }
 
   /** [overwrite] 真实触发几率 */
@@ -366,7 +434,7 @@ export class MeleeModBuild extends ModBuild {
   /** 重击真实伤害模型映射输出 */
   get dmgHeavy() {
     if (this.damageModel)
-      return this.damageModel.mapDamage(this.dmgRawHeavy, this.critChance, this.weapon.tags.has("Sniper") ? 300 : 300 / this.fireRate) as [string, number][];
+      return this.damageModel.mapDamage(this.dmgRawHeavy, this.heavyCritChance, this.weapon.tags.has("Sniper") ? 300 : 300 / this.fireRate) as [string, number][];
     return this.dmgRawHeavy;
   }
   /** 重击所有伤害类型面板 */
@@ -375,7 +443,7 @@ export class MeleeModBuild extends ModBuild {
   }
   /** 重击面板伤害增幅倍率 */
   get heavyPanelDamageMul() {
-    return this.panelBaseDamageMul * this.extraDmgMul;
+    return this.heavyBaseDamageMul * this.extraDmgMul;
   }
   /** 重击无模型面板伤害 */
   get panelHeavyDamageRaw() {
@@ -390,9 +458,68 @@ export class MeleeModBuild extends ModBuild {
     if (this.damagePerStatus > 0)
       return (
         (this._baseDamageMul + this._heavyBaseDamageMul) / 100 +
-        this.damagePerStatus * (this.calcCondiOver ? this.averageProcQE + this._extraStatusCount : this._extraStatusCount)
+        this.damagePerStatus * (this.calcCondiOver ? this.averageProcCoverage + this._extraStatusCount : this._extraStatusCount)
       );
     return (this._baseDamageMul + this._heavyBaseDamageMul) / 100;
+  }
+
+  /**
+   * 按指定震地攻击的独立 mode 构建一个完整计算结果视图：
+   * 保留当前全部 MOD、赋能、灵化、连击与 Buff，仅切换攻击的基础伤害/暴击/触发/元素。
+   */
+  private getSlamModeBuild(kind: "slam" | "heavySlam"): MeleeModBuild | null {
+    const modeIndex = kind === "slam" ? this.slamModeIndex : this.heavySlamModeIndex;
+    if (modeIndex < 0) return null;
+    let cache = slamBuildCache.get(this);
+    if (!cache || cache.modeIndex !== this.modeIndex || cache.damageModel !== this.damageModel) {
+      cache = { modeIndex: this.modeIndex, damageModel: this.damageModel };
+      slamBuildCache.set(this, cache);
+    }
+    if (cache[kind]) return cache[kind];
+    const nb = this.cloneForCalc();
+    nb.compareMode = kind === "slam" ? MeleeCompareMode.TotalDamage : MeleeCompareMode.HeavyDamage;
+    nb.modeIndex = modeIndex;
+    nb.calcMods();
+    cache[kind] = nb;
+    return nb;
+  }
+
+  /** 震地边缘伤害衰减后的倍率：普通震地通常 50%，重击震地 70% */
+  get slamFalloffEndMul() {
+    const falloff = this.weapon?.modes?.[this.slamModeIndex]?.falloff;
+    return Array.isArray(falloff) && falloff.length >= 3 ? Math.max(0, 1 - falloff[2]) : 1;
+  }
+  get heavySlamFalloffEndMul() {
+    const falloff = this.weapon?.modes?.[this.heavySlamModeIndex]?.falloff;
+    return Array.isArray(falloff) && falloff.length >= 3 ? Math.max(0, 1 - falloff[2]) : 1;
+  }
+
+  /** 普通震地中心伤害（武器该模式的撞地伤害 × 常规近战加成 × 震地独立乘区） */
+  get slamDamage() {
+    const b = this.getSlamModeBuild("slam");
+    return b ? b.normalDamage * b.slamDamageMul : 0;
+  }
+  /** 普通震地边缘伤害（按武器模式的 falloff 衰减） */
+  get slamDamageMin() {
+    return this.slamDamage * this.slamFalloffEndMul;
+  }
+  get oriSlamDamage() {
+    const b = this.getSlamModeBuild("slam");
+    return b ? b.oriTotalDamage : 0;
+  }
+
+  /** 重击震地中心伤害：重击震地模式自带 3x 基础伤害，再吃连击倍率与重击加成，不再乘武器普通重击倍率 */
+  get heavySlamDamage() {
+    const b = this.getSlamModeBuild("heavySlam");
+    return b ? b.panelHeavyDamage * b.heavyTotalDamageMul * b.slamDamageMul : 0;
+  }
+  /** 重击震地边缘伤害 */
+  get heavySlamDamageMin() {
+    return this.heavySlamDamage * this.heavySlamFalloffEndMul;
+  }
+  get oriHeavySlamDamage() {
+    const b = this.getSlamModeBuild("heavySlam");
+    return b ? b.oriTotalDamage * b.comboMulti : 0;
   }
 
   /** [overwrite] 用于比较的伤害 */
@@ -404,6 +531,10 @@ export class MeleeModBuild extends ModBuild {
         return this.slideDamage;
       case MeleeCompareMode.HeavyDamage:
         return this.heavyDamage;
+      case MeleeCompareMode.SlamDamage:
+        return this.slamDamage;
+      case MeleeCompareMode.HeavySlamDamage:
+        return this.heavySlamDamage;
       default:
       case MeleeCompareMode.TotalDamagePS:
         return this.normalDamagePS;
@@ -457,7 +588,9 @@ export class MeleeModBuild extends ModBuild {
     this._damagePerStatus = 0;
     this._extraStatusCount = 0;
     this._heavyBaseDamageMul = 0;
+    this._heavyCritChanceMul = 0;
     this._windUpMul = 0;
+    this._slamDamageMul = 0;
   }
 
   /**
@@ -467,6 +600,20 @@ export class MeleeModBuild extends ModBuild {
    * @param pValue 属性值
    */
   applyProp(mod: NormalMod, pName: string, pValue: number) {
+    // 镀层三件套的「近战消灭时」属性：按共同层数叠加，而不是按固定一层常驻
+    const galvanizedStacks = Math.max(0, Math.min(4, Math.floor(Number(this.galvanizedStacks) || 0)));
+    if (mod?.id === "Galvanized Steel" && pName === "1") {
+      this._critMulMul += pValue * galvanizedStacks;
+      return;
+    }
+    if (mod?.id === "Galvanized Reflex" && pName === "B") {
+      this._initialCombo += pValue * galvanizedStacks;
+      return;
+    }
+    if (mod?.id === "Galvanized Elementalist" && pName === "2") {
+      this._procChanceMul += pValue * galvanizedStacks;
+      return;
+    }
     switch (pName) {
       case "T":
         /* 攻击范围 range */ this._rangeAdd += pValue;
@@ -498,6 +645,12 @@ export class MeleeModBuild extends ModBuild {
       case "hd":
         /* 重击伤害 */ this._heavyBaseDamageMul += pValue;
         break;
+      case "$":
+        /* 重击蓄力速度 */ this._windUpMul += pValue;
+        break;
+      case "%":
+        /* 重击伤害（裂罅拼接） */ this._heavyBaseDamageMul += pValue;
+        break;
       case "bldr":
         this._comboCritChanceMul += pValue;
         break;
@@ -510,6 +663,11 @@ export class MeleeModBuild extends ModBuild {
       case "ds":
         this._stealthDamageMul += pValue;
         break;
+      case "msd":
+      case "&":
+        /* 震地伤害独立乘区（Seismic Wave / Nira's Set / 裂罅震地） */
+        this._slamDamageMul += pValue;
+        break;
       case "co":
         /* 异况超量 */ this._damagePerStatus = this._damagePerStatus += pValue;
         break;
@@ -520,6 +678,15 @@ export class MeleeModBuild extends ModBuild {
         super.applyProp(mod, pName, pValue);
         break;
     }
+  }
+
+  /** 灵化词条中的初始连击只对近战生效 */
+  protected applyIncarnonEffect(e: any) {
+    if (e.kind === "initial_combo") {
+      this._initialCombo += e.value || 0;
+      return;
+    }
+    super.applyIncarnonEffect(e);
   }
 
   /**

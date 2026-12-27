@@ -71,6 +71,9 @@ export async function createApp({ beforeApp = () => {}, afterApp = () => {}, loc
   app.component("Tip", Tip);
 
   app.config.performance = true;
+  app.config.errorHandler = (err, _instance, info) => {
+    console.error("[Vue error]", err instanceof Error ? err.stack || err.message : String(err), info);
+  };
 
   const result: CreateAppResult = { app, router, store };
 

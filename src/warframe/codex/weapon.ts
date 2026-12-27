@@ -113,11 +113,16 @@ export class Weapon {
       // 国服切换回老版本
       const { variants, modes, tags, ...weapon } = data;
       Object.assign(this, fixBuf(weapon));
+      // proto3 不编码默认值 0；零弹匣 / 零装填武器（如 Balefire Charger）解码后需要补回 0
+      if (typeof this.reload !== "number") this.reload = 0;
+      if (typeof this.magazine !== "number") this.magazine = 0;
       // 2026 年 10 月起官方移除了裂罅倾向差异：统一为等价旧系统 1.2 的数值范围
       this.disposition = 1.2;
 
       if (tags) {
-        this.tags = new WeaponTag(tags);
+        const resolvedTags = tags.slice();
+        if (this.traits?.includes("Technocyte Coda") && !resolvedTags.includes("Coda Weapon")) resolvedTags.push("Coda Weapon");
+        this.tags = new WeaponTag(resolvedTags);
         this.mod = this.tags.mainTag;
       }
       if (modes) {
@@ -159,6 +164,10 @@ export class Weapon {
   /** proto名 */
   get baseName() {
     return this.base || this.name;
+  }
+  /** 赤毒 / 信条 / 终幕系列武器，可带有 0-60% 的 Progenitor 初始元素 */
+  get isProgenitorWeapon() {
+    return this.tags.has("Kuva Weapon") || this.tags.has("Tenet Weapon") || this.tags.has("Coda Weapon") || (this.traits || []).includes("Technocyte Coda");
   }
   // 辅助函数
   /** URL */
@@ -267,6 +276,16 @@ export class Weapon {
         return null;
     }
   }
+  /** 是否为 Archwing 枪械（Arch-Gun） */
+  get isArchgun() {
+    return this.mod === MainTag["Arch-Gun"];
+  }
+  /** 可装备的武器赋能槽；Archgun 同时拥有主武器、副武器两个赋能槽 */
+  get arcaneSlots(): ArcaneSlot[] {
+    if (this.isArchgun) return ["primary", "secondary"];
+    const slot = this.arcaneSlot;
+    return slot ? [slot] : [];
+  }
 
   /** 获取武器对应紫卡属性范围 */
   getPropBaseValue(prop: string) {
@@ -320,8 +339,18 @@ export class WeaponBuildMode implements CoreWeaponMode {
   get reload() {
     return this.weapon.reload;
   }
+  /** 当前形态的独立弹匣；灵化形态的子攻击继承主灵化形态的独立弹匣 */
+  get nativeMagazine() {
+    const mode = this.weapon.modes[this.mode];
+    if (!mode) return undefined;
+    if (mode.magazine) return mode.magazine;
+    if (/incarnon/i.test(mode.name || "")) {
+      return this.weapon.modes.find(v => /incarnon/i.test(v.name || "") && v.magazine)?.magazine;
+    }
+    return undefined;
+  }
   get magazine() {
-    return this.weapon.magazine;
+    return this.nativeMagazine || this.weapon.magazine;
   }
   get maxAmmo() {
     return this.weapon.maxAmmo;
@@ -422,7 +451,8 @@ export class WeaponBuildMode implements CoreWeaponMode {
   }
   /** 子弹消耗 */
   get ammoCost() {
-    return this.weapon.modes[this.mode].ammoCost;
+    // 某些显赫武器的维基数据省略 ammoCost，按单发消耗 1 处理
+    return this.weapon.modes[this.mode].ammoCost || 1;
   }
   /** 蓄力时间 */
   get chargeTime() {

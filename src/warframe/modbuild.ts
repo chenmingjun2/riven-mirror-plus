@@ -20,15 +20,37 @@ import {
   SimpleDamageModel,
   WeaponBuildMode,
   MainTag,
-  FleshType,
   IncarnonDatabase,
   WeaponArcaneData,
+  getWeaponArcane,
+  getArcaneMaxStacks,
+  enemyFactionDamageCode,
 } from "./codex";
 import { RivenMod, toUpLevel, toNegaUpLevel, ValuedRivenProperty } from "./rivenmod";
 import { HH } from "@/var";
 import { CommonBuild } from "./commonbuild";
+import { simulateEnervateCritChance } from "./enervate";
+import { elementOrderVariants, optimizeLoadout, OptimizeLoadoutResult } from "./engine/search";
+import { fitsCapacity } from "./engine/capacity";
 
 export type StatusInfo = { [key: string]: SpecialStatusInfo };
+
+/** 赤毒、信条、终幕武器可用的初始元素 */
+export type ProgenitorElement = "Heat" | "Cold" | "Toxin" | "Electricity" | "Impact" | "Magnetic" | "Radiation";
+export const ProgenitorElementList: ProgenitorElement[] = ["Heat", "Cold", "Toxin", "Electricity", "Impact", "Magnetic", "Radiation"];
+/** 这些元素加成的属性码会写入 initialDamage，作为基础伤害参与后续计算 */
+const progenitorElementProp: { [key: string]: string } = {
+  Heat: "b4",
+  Cold: "b5",
+  Toxin: "b6",
+  Electricity: "b7",
+  Impact: "b8",
+  Magnetic: "bM",
+  Radiation: "bR",
+};
+
+/** 搜索热路径会反复请求同一张卡的语义 key；卡对象不可变时只序列化一次。 */
+const modSearchKeyCache = new WeakMap<NormalMod, { level: number; setMul: number; setMulByProp: any; propsRef: any; key: string }>();
 
 // 基础类
 export abstract class ModBuild implements CommonBuild {
@@ -44,6 +66,7 @@ export abstract class ModBuild implements CommonBuild {
   set modeName(value: string) {
     this._mode = this.weapon.getMode(value);
     this.recalcElements();
+    this._trialCache?.clear();
   }
   get modeIndex() {
     return this._modeIndex;
@@ -52,9 +75,15 @@ export abstract class ModBuild implements CommonBuild {
     this._modeIndex = value;
     this._mode = this.weapon.getMode(value);
     this.recalcElements();
+    this._trialCache?.clear();
   }
   get mode() {
     return this._mode;
+  }
+  /** 当前选中的武器模式是否为灵化形态 */
+  protected isIncarnonFormMode() {
+    const mode = this.mode;
+    return /incarnon|灵化/i.test(`${mode?.name || ""} ${mode?.locName || ""}`);
   }
 
   /** 所有适用的MOD */
@@ -109,8 +138,22 @@ export abstract class ModBuild implements CommonBuild {
   arcane: WeaponArcaneData = null;
   /** 赋能叠层数（0 = 未触发叠层条件；不叠层的赋能为 0/1） */
   arcaneStacks = 0;
+  /** Archgun 的副武器赋能槽（普通武器不使用） */
+  secondaryArcane: WeaponArcaneData = null;
+  secondaryArcaneStacks = 0;
+  /** 已装备的武器赋能；Archgun 可同时启用主武器、副武器两个槽位 */
+  get equippedArcanes(): [WeaponArcaneData, number][] {
+    const result: [WeaponArcaneData, number][] = [];
+    if (this.arcane) result.push([this.arcane, this.arcaneStacks]);
+    if (this.secondaryArcane && this.weapon?.arcaneSlots?.includes("secondary")) result.push([this.secondaryArcane, this.secondaryArcaneStacks]);
+    return result;
+  }
   /** 灵化词条选择：tier -> evolution id */
   incarnon: Record<number, string> = {};
+  /** 赤毒/信条/终幕武器的初始元素（空字符串表示无） */
+  progenitorElement = "";
+  /** 初始元素加成百分比，0-60，按武器基础伤害计算 */
+  progenitorPercent = 60;
 
   // ### 属性 ###
   protected _baseDamageMul = 100;
@@ -119,7 +162,13 @@ export abstract class ModBuild implements CommonBuild {
   protected _critChanceAdd = 0;
   protected _critChanceExtra = 100;
   protected _critWhenHeadshotAdd = 0;
+  /** 弱点伤害加成（直接加在弱点倍率上，单位为百分比） */
+  protected _weakPointDamageMul = 0;
+  /** 弱点暴击几率（与暴击率 MOD 加算，单位为百分比） */
+  protected _weakPointCritChanceMul = 0;
   protected _critMulMul = 100;
+  /** 最终暴击伤害倍率的绝对加值（十进倍数，例如坚韧连结的 +1.2x） */
+  protected _critMulAdd = 0;
   protected _critMulExtra = 100;
   protected _procChanceMul = 100;
   protected _procChanceAdd = 0;
@@ -127,6 +176,7 @@ export abstract class ModBuild implements CommonBuild {
   protected _procDurationMul = 100;
   protected _procDurationExtra = 100;
   protected _procDamageMul = 100;
+  protected _toxinStatusDamageMul = 100;
   protected _enemyDmgMul = [100, 100, 100, 100, 100];
   protected _fireRateMul = 100;
   protected _headShotMulMul = 100;
@@ -139,6 +189,8 @@ export abstract class ModBuild implements CommonBuild {
 
   protected _extraProcChance: [string, number][] = [];
   protected _statusInfo: StatusInfo = null;
+  /** 当前配卡状态下的试算结果缓存；任何 calcMods 都会清空，候选 key 自包含。 */
+  protected _trialCache: Map<string, number> = new Map();
   /** 快速模式 */
   fastMode = false;
 
@@ -245,6 +297,13 @@ export abstract class ModBuild implements CommonBuild {
   get pellets() {
     return this.mode.pellets || 1;
   }
+  /**
+   * 每次攻击参与触发判定的投射物数。
+   * 与伤害面板的 pellets 不同：连续武器也会按最新版规律完整享受多重射击的触发收益。
+   */
+  get procHits() {
+    return this.pellets;
+  }
   /** 空占比 */
   get dutyCycle() {
     return 0;
@@ -273,6 +332,7 @@ export abstract class ModBuild implements CommonBuild {
     if (value > 1) value = 1;
     if (value < 0) value = 0;
     this._headShotChance = value;
+    this._trialCache?.clear();
   }
 
   private _compareMode: number = 0;
@@ -282,6 +342,8 @@ export abstract class ModBuild implements CommonBuild {
   }
   set compareMode(value: number) {
     this._compareMode = value;
+    // 收益缓存按当前指标计算；切换比较模式后必须重新计算 MOD 收益
+    this._trialCache?.clear();
   }
 
   // 修改武器基础数据
@@ -327,8 +389,9 @@ export abstract class ModBuild implements CommonBuild {
     return this._target;
   }
   set target(value) {
-    this.enemyDmgType = value ? "TGCIOSW"[value.faction] : " ";
+    this.enemyDmgType = value ? enemyFactionDamageCode(value.faction) : " ";
     this._target = value;
+    this._trialCache?.clear();
   }
 
   abstract getTimeline(limit?: number): EnemyTimelineState[];
@@ -346,13 +409,47 @@ export abstract class ModBuild implements CommonBuild {
     while (mods.length < 8) mods.push(null);
     let normal = mods.map(v => (v && v.key + (v.level !== v.maxLevel ? "@" + base62(v.level) : "")) || "00").join("");
     let buffseq = this.buffs.map(v => `_${v.data.id}:${v.powerEnable && v.power ? base62(v.power * 10) : ""}${v.layerEnable ? ":" + v.layer : ""}`).join("");
-    if (this.riven && mods.some(v => v && v.key === "01") && this.riven.properties.length > 1) return normal + this.riven.qrCodeBase64 + buffseq;
-    if (normal === "0000000000000000") return buffseq;
-    else return normal + buffseq;
+    let base = normal + buffseq;
+    if (this.riven && mods.some(v => v && v.key === "01") && this.riven.properties.length > 1) base = normal + this.riven.qrCodeBase64 + buffseq;
+    if (normal === "0000000000000000") base = buffseq;
+    // 武器赋能 / 灵化选择使用 ~ 后缀，保持旧分享链接完全兼容
+    const extras: string[] = [];
+    if (this.arcane) extras.push(`a${this.arcane.id}:${Math.max(0, this.arcaneStacks || 0)}`);
+    if (this.secondaryArcane && this.weapon?.arcaneSlots?.includes("secondary")) {
+      extras.push(`s${this.secondaryArcane.id}:${Math.max(0, this.secondaryArcaneStacks || 0)}`);
+    }
+    const incarnonData = IncarnonDatabase.get(this.weapon?.name);
+    if (incarnonData) {
+      const parts: string[] = [];
+      for (const tier of incarnonData.tiers) {
+        const optionId = this.incarnon?.[tier.tier];
+        if (!optionId) continue;
+        const optionIndex = tier.options.findIndex(v => v.id === optionId);
+        if (optionIndex >= 0) parts.push(`${tier.tier}.${optionIndex}`);
+      }
+      if (parts.length) extras.push(`i${parts.join("-")}`);
+    }
+    const gun = this as any;
+    if (typeof gun.useElementalBonus === "boolean") {
+      const viral = Math.max(0, Math.min(10, Math.floor(Number(gun.viralStacks) || 0)));
+      const cold = Math.max(0, Math.min(10, Math.floor(Number(gun.coldStacks) || 0)));
+      if (gun.useElementalBonus || viral || cold) extras.push(`e${gun.useElementalBonus ? 1 : 0}:${viral}:${cold}`);
+    }
+    if (this.progenitorElement) {
+      const percent = Math.max(0, Math.min(60, Number(this.progenitorPercent) || 0));
+      extras.push(`p${this.progenitorElement}:${percent}`);
+    }
+    return extras.length ? `${base}~${extras.join("~")}` : base;
   }
 
   set miniCode(code: string) {
-    if (code.startsWith("!") || code.startsWith("_")) code = "0000000000000000" + code;
+    let enhancePart = "";
+    const enhanceIndex = code.indexOf("~");
+    if (enhanceIndex >= 0) {
+      enhancePart = code.slice(enhanceIndex + 1);
+      code = code.slice(0, enhanceIndex);
+    }
+    if (!code || code.startsWith("!") || code.startsWith("_")) code = "0000000000000000" + code;
     let normal = code.match(/..(?:@.)?/g).slice(0, 8);
     let subPart = code.substr(normal.join("").length);
     let buffIdx = subPart.indexOf("_");
@@ -378,8 +475,71 @@ export abstract class ModBuild implements CommonBuild {
       if (level) mod.level = debase62(level);
       return mod;
     });
-    this._mods = mods;
+    this._mods = this.mapRankUpMods(mods);
     this._buffs = bufflist;
+    // 旧链接没有增强后缀时恢复默认状态（默认灵化选择与编辑器一致）
+    this.arcane = null;
+    this.arcaneStacks = 0;
+    this.secondaryArcane = null;
+    this.secondaryArcaneStacks = 0;
+    const incarnonData = IncarnonDatabase.get(this.weapon?.name);
+    const hasIncarnonToken = enhancePart.split("~").some(token => token.startsWith("i"));
+    this.incarnon = incarnonData ? (hasIncarnonToken ? {} : IncarnonDatabase.getDefaultSelection(incarnonData)) : {};
+    const gun = this as any;
+    if (typeof gun.useElementalBonus === "boolean") {
+      gun.useElementalBonus = false;
+      gun.viralStacks = 0;
+      gun.coldStacks = 0;
+    }
+    this.progenitorElement = "";
+    this.progenitorPercent = 60;
+    for (const token of enhancePart.split("~")) {
+      if (!token) continue;
+      if (token.startsWith("a")) {
+        const [id, stackText] = token.slice(1).split(":");
+        const data = getWeaponArcane(id);
+        if (data) {
+          this.arcane = data;
+          this.arcaneStacks = Math.max(0, Math.min(Number(stackText) || 0, getArcaneMaxStacks(data)));
+        }
+      } else if (token.startsWith("s") && this.weapon?.arcaneSlots?.includes("secondary")) {
+        const [id, stackText] = token.slice(1).split(":");
+        const data = getWeaponArcane(id);
+        if (data && data.slot === "secondary") {
+          this.secondaryArcane = data;
+          this.secondaryArcaneStacks = Math.max(0, Math.min(Number(stackText) || 0, getArcaneMaxStacks(data)));
+        }
+      } else if (token.startsWith("i")) {
+        if (!incarnonData) continue;
+        for (const part of token.slice(1).split("-")) {
+          const [tierIndex, optionIndex] = part.split(".").map(Number);
+          const tier = incarnonData.tiers.find(v => v.tier === tierIndex);
+          const option = tier?.options[optionIndex];
+          if (option) this.incarnon[tier.tier] = option.id;
+        }
+      } else if (token.startsWith("e") && typeof gun.useElementalBonus === "boolean") {
+        const [enabled, viral, cold] = token.slice(1).split(":");
+        gun.useElementalBonus = enabled === "1";
+        gun.viralStacks = Math.max(0, Math.min(10, Math.floor(Number(viral) || 0)));
+        gun.coldStacks = Math.max(0, Math.min(10, Math.floor(Number(cold) || 0)));
+      } else if (token.startsWith("p")) {
+        const [element, percentText] = token.slice(1).split(":");
+        if (ProgenitorElementList.includes(element as ProgenitorElement)) {
+          this.progenitorElement = element;
+          this.progenitorPercent = Math.max(0, Math.min(60, Number(percentText) || 0));
+        }
+      }
+    }
+    // 兼容旧分享链接：以前通过“赤毒加成 / 信条加成”BUFF 录入，现在迁移到武器元素输入框
+    for (let i = bufflist.length - 1; i >= 0; i--) {
+      const match = String(bufflist[i]?.name || "").match(/^(?:kuva|tenet)(Heat|Cold|Toxin|Electricity|Impact|Magnetic|Radiation)$/);
+      if (!match) continue;
+      if (!this.progenitorElement) {
+        this.progenitorElement = match[1];
+        this.progenitorPercent = Math.max(0, Math.min(60, Number(bufflist[i].power) || 0));
+      }
+      bufflist.splice(i, 1);
+    }
     this.calcMods();
     this.fastMode || this.recalcPolarizations();
   }
@@ -391,21 +551,41 @@ export abstract class ModBuild implements CommonBuild {
   get critChanceLock() {
     return this._critChanceLock / 100;
   }
-  /** 暴击率 */
+  /** 次要失活的动态重置次数；没有装备时为 0 */
+  protected get enervateResetAfter() {
+    const effect = this.equippedArcanes.flatMap(([data]) => data.effects || []).find(e => e && (e.reset_after_big_crits_rankMax != null || e.reset_after_big_crits_rank0 != null));
+    if (!effect) return 0;
+    return Number(effect.reset_after_big_crits_rankMax ?? effect.reset_after_big_crits_rank0 ?? 6);
+  }
+  /** 暴击率（按当前爆头率折算） */
   get critChance() {
     if (this.critChanceLock != -1) return this.critChanceLock;
-    return Math.max(
+    return this.calcCritChanceAt(this.headShotChance);
+  }
+  /** 命中弱点时的暴击率 */
+  get weakPointCritChance() {
+    if (this.critChanceLock != -1) return this.critChanceLock;
+    return this.calcCritChanceAt(1);
+  }
+  protected calcCritChanceAt(headShotChance: number) {
+    const chance = Math.max(
       0,
-      (Math.max(0, this.mode.critChance + this._incarnonBaseCritChanceAdd) * this.critChanceMul +
+      (Math.max(0, this.mode.critChance + this._incarnonBaseCritChanceAdd) * (this.critChanceMul + headShotChance * this.weakPointCritChanceMul) +
         this.critChanceAdd +
-        this.headShotChance * this.critWhenHeadshotAdd) *
+        headShotChance * this.critWhenHeadshotAdd) *
         this.finalCritChanceMul +
         this._incarnonCritChanceAfterMods
     );
+    const resetAfter = this.enervateResetAfter;
+    return resetAfter > 0 ? simulateEnervateCritChance(chance, resetAfter) : chance;
+  }
+  /** 额外暴击伤害倍率加值（例如目标身上的冰冻异常、坚韧连结） */
+  get extraCritMulAdd(): number {
+    return this._critMulAdd;
   }
   /** 暴击倍率 */
   get critMul() {
-    return (this.mode.critMul + this._incarnonBaseCritMulAdd) * this.critMulMul * this.finalCritMulMul;
+    return (this.mode.critMul + this._incarnonBaseCritMulAdd) * this.critMulMul * this.finalCritMulMul + this.extraCritMulAdd;
   }
   /** 平均暴击区增幅倍率 */
   get critDamageMul() {
@@ -482,6 +662,19 @@ export abstract class ModBuild implements CommonBuild {
   public set slashMul(value) {
     this._slashMul = value;
   }
+  protected _tauMul = 0;
+  /** Tau 伤害增幅倍率（和元素伤害一样按基础伤害的百分比增加） */
+  public get tauMul() {
+    return this._tauMul / 100;
+  }
+  public set tauMul(value) {
+    this._tauMul = value;
+  }
+  /** 本次配卡中通过 MOD 添加的物理伤害类型（按属性生效顺序） */
+  protected _physicalModOrder: string[] = [];
+  protected recordPhysicalMod(vn: string) {
+    if (!this._physicalModOrder.includes(vn)) this._physicalModOrder.push(vn);
+  }
   /** 所有元素增幅倍率 */
   public get elementsMul() {
     return {
@@ -507,6 +700,8 @@ export abstract class ModBuild implements CommonBuild {
   /** 重新计算元素顺序 */
   recalcElements() {
     this._extraDmgMul = this._heatMul + this._coldMul + this._toxinMul + this._electricityMul;
+    const tauFrac = this._tauMul / 100;
+    if (tauFrac > 0) this._extraDmgMul += tauFrac * 100;
     let eleOrder = clone(this.elementsOrder),
       otherOrder = [],
       eleMul = this.elementsMul;
@@ -547,6 +742,20 @@ export abstract class ModBuild implements CommonBuild {
       });
       oridmg = oridmg.filter(v => v[1]);
     }
+    // Tau 只和「通过 MOD 添加的物理伤害」组合，不消耗武器本身的物理伤害
+    let tauTarget: string = null;
+    if (tauFrac > 0 && this._physicalModOrder.length > 0) {
+      for (const pn of this._physicalModOrder) {
+        const base = oridmg.find(v => v[0] === pn);
+        const modFrac = pn in eleMul ? eleMul[pn] : 0;
+        if (base && base[1] > 0 && modFrac > 0) {
+          tauTarget = pn;
+          break;
+        }
+      }
+    }
+    const tauCombType = ({ Impact: "Bind", Puncture: "Marrow", Slash: "Rend" } as { [key: string]: string })[tauTarget];
+    const tauCombos: [string, number][] = [];
     // 计算武器原本属性
     oridmg.forEach(([vn, vv]) => {
       let eMul = vn in eleMul ? eleMul[vn] + 1 : 1; // 1是复合属性
@@ -564,14 +773,28 @@ export abstract class ModBuild implements CommonBuild {
         // 物理
         case "Impact":
         case "Puncture":
-        case "Slash":
-          totalMul = (eMul > 0 ? eMul : 0) * totalMul;
+        case "Slash": {
+          const baseFrac = totalMul;
+          totalMul = (eMul > 0 ? eMul : 0) * baseFrac;
+          this._extraDmgMul = this._extraDmgMul + totalMul * 100;
+          if (tauFrac > 0 && vn === tauTarget) {
+            // 仅MOD增加的物理伤害与Tau合成，武器原本的物理伤害保留
+            otherOrder.push([vn, baseFrac]);
+            const moddedPhysical = Math.max(0, eMul - 1) * baseFrac;
+            const combFrac = moddedPhysical + tauFrac;
+            if (combFrac > 0) tauCombos.push([tauCombType, combFrac]);
+          } else {
+            otherOrder.push([vn, totalMul]);
+          }
+          break;
+        }
         default:
           this._extraDmgMul = this._extraDmgMul + totalMul * 100;
           otherOrder.push([vn, totalMul]);
           break;
       }
     });
+    if (tauFrac > 0 && !tauTarget) tauCombos.push(["Tau", tauFrac]);
     let combs = chunk(eleOrder, 2);
     // 复合元素合成
     let tmpCombs = combs.map(comb => {
@@ -593,15 +816,15 @@ export abstract class ModBuild implements CommonBuild {
         tmpCombs.push([vn, vv]);
       }
     });
-    this._combElementsOrder = tmpCombs.concat(otherOrder);
+    this._combElementsOrder = tmpCombs.concat(tauCombos, otherOrder);
   }
   /** 重新计算触发信息 */
   recalcStatusInfo() {
     let dotMap = new Map(this.dotBaseDamageMap as [string, number][]);
     let pwAll = this.procChanceMap.reduce((a, b) => a + b[1], 0);
     this._statusInfo = {};
-    const { pellets, sustainedFireRate, fireRate, dutyCycle } = this;
-    const hits = this.weapon.tags.has("Continuous") ? 1 : pellets;
+    const { sustainedFireRate, fireRate, dutyCycle } = this;
+    const hits = this.procHits;
     this.procChanceMap.forEach(([vn, vv]) => {
       if (vv <= 0) return;
       let dur = procDurationMap[vn] * this.procDurationMul;
@@ -612,15 +835,10 @@ export abstract class ModBuild implements CommonBuild {
         duration: dur,
         coverage: cor,
       };
-      if (pellets !== 1) this._statusInfo[vn].appearRate = vv;
-      // [腐蚀 病毒 磁力]
-      if (vn === "Corrosive" || vn === "Viral" || vn === "Magnetic") {
-        this._statusInfo[vn].procPerHit = vv * hits;
-        this._statusInfo[vn].procPerSecond = vv * hits * fireRate;
-      } else {
-        this._statusInfo[vn].appearRatePerHit = 1 - (1 - vv) ** hits;
-        this._statusInfo[vn].appearRatePerSecond = 1 - (1 - vv) ** (hits * fireRate);
-      }
+      if (hits !== 1) this._statusInfo[vn].appearRate = vv;
+      // Wiki「Average Procs」：所有伤害类型的触发都用期望数量表示，而不是只对叠层类异常做特殊处理
+      this._statusInfo[vn].procPerHit = vv * hits;
+      this._statusInfo[vn].procPerSecond = vv * hits * fireRate;
       if (vn === "Slash" || vn === "Toxin" || vn === "Gas" || vn === "Electricity" || vn === "Heat") {
         let dd = dotMap.get(vn);
         // [毒气 电击]
@@ -659,8 +877,8 @@ export abstract class ModBuild implements CommonBuild {
     return {
       averageProcQE: this.averageProcQE,
       appearRate: this.realProcChance,
-      appearRatePerHit: this.procChancePerHit,
-      appearRatePerSecond: this.procChancePerSecond,
+      averageProcsPerHit: this.averageProcCountPerHit,
+      averageProcsPerSecond: this.averageProcCountPerSecond,
     };
   }
 
@@ -694,6 +912,7 @@ export abstract class ModBuild implements CommonBuild {
   }
   set modelArmor(value) {
     if (this._damageModel) this._damageModel.currentArmor = value;
+    this._trialCache?.clear();
   }
   protected _damageModel: SimpleDamageModel = null; // new SimpleDamageModel(DamageModelList[0], this.modelArmor)
   /** 伤害模型 */
@@ -702,8 +921,9 @@ export abstract class ModBuild implements CommonBuild {
   }
   set damageModel(value) {
     this._damageModel = value;
-    this.enemyDmgType = value && value.faction ? "TGCIOS"[value.faction] : this.enemyDmgType;
+    if (value && value.faction != null) this.enemyDmgType = enemyFactionDamageCode(value.faction);
     this.recalcStatusInfo();
+    this._trialCache?.clear();
   }
   /** 所有伤害类型面板 */
   get dmgRaw() {
@@ -749,11 +969,21 @@ export abstract class ModBuild implements CommonBuild {
   /** 原爆头倍率 */
   get oriHeadShotMul() {
     if (this.target) return this.target.headMul;
-    return 2;
+    return 3;
   }
   /** 爆头倍率 */
   get headShotMul() {
-    return this.oriHeadShotMul * this.headShotMulMul;
+    const base = this.oriHeadShotMul * this.headShotMulMul;
+    // 弱点伤害加成与弱点倍率加算；弱点同时也是头部时按 1.5 倍计入
+    return base + (this._weakPointDamageMul / 100) * (this.oriHeadShotMul > 1 ? 1.5 : 1);
+  }
+  /** 弱点伤害加成（小数，如 2.25 = +225%） */
+  get weakPointDamageBonus() {
+    return this._weakPointDamageMul / 100;
+  }
+  /** 弱点暴击几率加成（小数，与其它暴击率 MOD 加算） */
+  get weakPointCritChanceMul() {
+    return this._weakPointCritChanceMul / 100;
   }
 
   /** 触发几率 */
@@ -859,13 +1089,42 @@ export abstract class ModBuild implements CommonBuild {
   get procChancePerSecond() {
     return ~~this.procChancePerHit * this.fireRate + 1 - (1 - (this.procChancePerHit % 1)) ** this.fireRate;
   }
+  /**
+   * 每发平均触发的异常数量（Wiki: Average Number of Procs Per Shot）
+   * = 多重射击下的投射物数 ×（每个投射物的期望触发次数）
+   * 额外触发（如暴击强制切割等）已经并入 procChanceMap。
+   */
+  get averageProcCountPerHit() {
+    const perProjectile = this.procChanceMap.reduce((sum, [, chance]) => sum + Math.max(0, chance), 0);
+    return perProjectile * this.procHits;
+  }
+  /** 每秒平均触发的异常数量（Wiki: Average Number of Procs per Second） */
+  get averageProcCountPerSecond() {
+    return this.averageProcCountPerHit * this.fireRate;
+  }
   /** 平均状态量期望 */
   get averageProcQE() {
     // before 27.2
     // return map(this._statusInfo, (v, type) => {
     //   return (type === "Blast" ? 2 : 1) * v.coverage;
     // }).reduce((a, b) => a + b);
-    return map(this._statusInfo, v => v.coverage).reduce((a, b) => a + b);
+    return map(this._statusInfo, v => v.coverage).reduce((a, b) => a + b, 0);
+  }
+  /**
+   * 直接从触发分布计算期望异常覆盖种类数。
+   * 与 averageProcQE 等价，但不依赖 _statusInfo，可用于避免
+   * 「基伤 → 触发 DOT → 触发信息 → 异常覆盖 → 基伤」的递归。
+   */
+  get averageProcCoverage() {
+    const { sustainedFireRate } = this;
+    const hits = this.procHits;
+    let count = 0;
+    for (const [vn, vv] of this.procChanceMap) {
+      if (vv <= 0) continue;
+      const dur = procDurationMap[vn] * this.procDurationMul;
+      count += vv >= 1 ? 1 : 1 - (1 - vv) ** (hits * sustainedFireRate * dur);
+    }
+    return count;
   }
 
   /** 面板基础伤害增幅倍率 */
@@ -947,7 +1206,7 @@ export abstract class ModBuild implements CommonBuild {
   }
   /** 毒DoT的基伤 */
   get toxinBaseDamage() {
-    return this.baseDamage * (1 + this.toxinMul) * 0.5;
+    return this.baseDamage * (1 + this.toxinMul) * 0.5 * (this._toxinStatusDamageMul / 100);
   }
   /** 毒气DoT的基伤 */
   get gasBaseDamage() {
@@ -973,7 +1232,7 @@ export abstract class ModBuild implements CommonBuild {
   }
   /** 原平均暴击区增幅倍率 */
   get oriCritDamageMul() {
-    return this.calcCritDamage(this.mode.critChance, this.mode.critMul, this.headShotChance, this.oriHeadShotMul);
+    return this.calcCritDamage(this.mode.critChance, this.mode.critMul + this.extraCritMulAdd, this.headShotChance, this.oriHeadShotMul);
   }
 
   protected _originalDamage: number;
@@ -994,7 +1253,7 @@ export abstract class ModBuild implements CommonBuild {
     return this._enemyDmgType;
   }
   set enemyDmgType(value) {
-    if (this._enemyDmgType !== value && "GCIOS".includes(value)) {
+    if (this._enemyDmgType !== value && (value === " " || "GCIOS".includes(value))) {
       this._enemyDmgType = value;
     }
   }
@@ -1011,15 +1270,21 @@ export abstract class ModBuild implements CommonBuild {
    * @param v 爆头倍率 [=2]
    */
   calcCritDamage(m: number, n: number, p = 0, v = 2) {
-    if (v != 2) return m * (n * (p * (this.oriHeadShotMul * v - 1) + 1) - p * (v - 1) - 1) + p * (v - 1) + 1; // m (n (p (2 v - 1) + 1) - p (v - 1) - 1) + p (v - 1) + 1
-    if (p != 0) return m * (n * (3 * p + 1) - p - 1) + p + 1;
-    return m * (n - 1) + 1;
+    // 普通命中期望：1 + 暴击率 × (暴击倍率 - 1)
+    const body = m * (n - 1) + 1;
+    if (!p) return body;
+    // 弱点（爆头）暴击：暴击层级伤害 = 弱点倍率 × (1 + 层级 × (2 × 暴击倍率 - 1))
+    // 基础弱点倍率为 1 的敌人不享受额外的爆头暴击加成
+    const headCritMul = v > 1 ? 2 * n - 1 : n - 1;
+    const head = v * (1 + m * headCritMul);
+    return body * (1 - p) + head * p;
   }
 
   /** 应用MOD */
   applyMod(mod: NormalMod | NormalMod[]) {
     if (Array.isArray(mod)) this._mods.push(...mod);
     else this._mods.push(mod);
+    this._mods = this.mapRankUpMods(this._mods);
     this.calcMods();
     return this;
   }
@@ -1057,6 +1322,10 @@ export abstract class ModBuild implements CommonBuild {
         break;
       case "flat_base_status_chance":
         this._incarnonBaseStatusAdd += e.value || 0;
+        break;
+      case "flat_base_status_chance_by_form":
+        // 灵化形态与普通形态使用不同的基础触发几率加成
+        this._incarnonBaseStatusAdd += Number(this.isIncarnonFormMode() ? e.incarnon : e.base) || 0;
         break;
       case "flat_base_magazine":
         this._incarnonBaseMagazineAdd += e.value || 0;
@@ -1108,15 +1377,28 @@ export abstract class ModBuild implements CommonBuild {
     }
   }
 
-  /** 应用已装备的武器赋能（在 mod/buff 之前结算） */
+  /** 当前配卡是否能造成某种异常状态（用于赋能触发条件判断） */
+  protected hasStatusProc(status: string) {
+    const target = status.replace(/_status$/, "").toLowerCase();
+    return this.procChanceMap.some(([name, chance]) => name.toLowerCase() === target && chance > 0);
+  }
+
+  /** 应用已装备的武器赋能（在 MOD / BUFF / 元素计算之后结算） */
   protected applyArcane() {
-    const data = this.arcane;
-    if (!data) return;
-    const stacks = Math.max(0, this.arcaneStacks || 0);
-    for (const e of data.effects || []) this.applyArcaneEffect(e, stacks);
+    for (const [data, rawStacks] of this.equippedArcanes) {
+      const stacks = Math.max(0, rawStacks || 0);
+      for (const e of data.effects || []) {
+        // 元素触发类赋能：面板没有该异常状态时不可能叠层，收益必须为 0
+        if (e.trigger && e.trigger.endsWith("_status") && !this.hasStatusProc(e.trigger)) continue;
+        if (e.kind === "per_status_damage_bonus" && e.status && !this.hasStatusProc(e.status)) continue;
+        this.applyArcaneEffect(e, stacks);
+      }
+    }
   }
 
   protected applyArcaneEffect(e: any, stacks: number) {
+    // 次要失活是动态叠层 / Big Critical Hit 重置效果，由 critChance 里的蒙特卡洛模拟处理
+    if (e.reset_after_big_crits_rankMax != null || e.reset_after_big_crits_rank0 != null) return;
     const conditionalOk = !e.condition || stacks > 0;
     switch (e.kind) {
       case "buff": {
@@ -1144,7 +1426,9 @@ export abstract class ModBuild implements CommonBuild {
       }
       case "per_status_damage_bonus": {
         if (!stacks) break;
-        this._overallMul = (this._overallMul * (100 + (e.rankMax ?? e.value ?? 0) * stacks * 100)) / 100;
+        // 次要冷颤等按异常层数增伤：与基础伤害（膛线 / 枪炮 CO）加算，不是独立总伤害乘区
+        const activeStacks = e.max_stacks ? Math.min(stacks, e.max_stacks) : stacks;
+        this._baseDamageMul += (e.rankMax ?? e.value ?? 0) * activeStacks * 100;
         break;
       }
       case "heavy_crit_per_input": {
@@ -1193,7 +1477,8 @@ export abstract class ModBuild implements CommonBuild {
         this._procDamageMul += value * 100;
         break;
       case "weakpoint_crit_chance":
-        this._critWhenHeadshotAdd += value * 100;
+        // 弱点暴击几率与暴击率 MOD 加算（不是爆头后的加法暴击率）
+        this._weakPointCritChanceMul += value * 100;
         break;
       case "flat_base_damage":
         this._incarnonBaseDamageAdd += value;
@@ -1208,9 +1493,13 @@ export abstract class ModBuild implements CommonBuild {
 
   /** 将Mod属性写入到增幅上 */
   calcMods() {
+    this._trialCache?.clear();
     this.reset();
     this.applyIncarnon();
-    this.applyArcane();
+    if (this.progenitorElement && progenitorElementProp[this.progenitorElement]) {
+      const percent = Math.max(0, Math.min(60, Number(this.progenitorPercent) || 0));
+      if (percent) this.applyProp(null, progenitorElementProp[this.progenitorElement], percent);
+    }
     // 加载Mod
     this._mods.forEach(mod => {
       // 后者优先 主要用于紫卡有多个元素词条时
@@ -1220,11 +1509,18 @@ export abstract class ModBuild implements CommonBuild {
     this._buffs.forEach(buff => {
       buff && buff.props.forEach(prop => this.applyProp(null, prop[0], prop[1]));
     });
+    // 工匠使文物、专属赋能等非普通 Mod 槽的静态贡献。子类按需覆盖；必须在元素合成前结算。
+    this.applyAdditionalModifiers();
+    this.recalcElements();
+    this.applyArcane();
     this.recalcElements();
     if (!this.fastMode) {
       this.recalcStatusInfo();
     }
   }
+
+  /** 给子类添加不占普通容量/Mod 槽的装备加成；默认没有。 */
+  protected applyAdditionalModifiers() {}
 
   /** 重置所有属性增幅器 */
   reset() {
@@ -1232,8 +1528,11 @@ export abstract class ModBuild implements CommonBuild {
     this._extraDmgMul = 100;
     this._critChanceMul = 100;
     this._critMulMul = 100;
+    this._critMulAdd = 0;
     this._critChanceAdd = 0;
     this._critWhenHeadshotAdd = 0;
+    this._weakPointDamageMul = 0;
+    this._weakPointCritChanceMul = 0;
     this._procChanceMul = 100;
     this._procChanceAdd = 0;
     this._critChanceExtra = 100;
@@ -1242,6 +1541,7 @@ export abstract class ModBuild implements CommonBuild {
     this._procDurationExtra = 100;
     this._procDurationMul = 100;
     this._procDamageMul = 100;
+    this._toxinStatusDamageMul = 100;
     this._enemyDmgMul = [100, 100, 100, 100, 100];
     this._headShotMulMul = 100;
     this._fireRateMul = 100;
@@ -1252,6 +1552,8 @@ export abstract class ModBuild implements CommonBuild {
     this._impactMul = 0;
     this._punctureMul = 0;
     this._slashMul = 0;
+    this._tauMul = 0;
+    this._physicalModOrder = [];
     this.elementsOrder = [];
     this._combElementsOrder = [];
     this._extraProcChance = [];
@@ -1318,10 +1620,27 @@ export abstract class ModBuild implements CommonBuild {
   mapRankUpMods(mods: NormalMod[]): NormalMod[] {
     let umbraSet = { CD: [1, 1.25], DD: [1, 1.25] };
     let umbraSetCount = mods.filter(v => v && v.key in umbraSet).length - 1;
+    // 胞绊套：两张同时装备时，不同属性有各自的套装数值
+    const kinboundSet: { [key: string]: { [prop: string]: number } } = {
+      "3d": { R: 165 / 132, smd: 35 / 33 },
+      "3e": { D: 265 / 220, smd: 35 / 33 },
+    };
+    const kinboundCount = mods.filter(v => v && v.key in kinboundSet).length;
     let rst = mods.map(mod => {
       if (mod && mod.key in umbraSet) {
         let mapped = clone(mod);
         mapped.setMul = umbraSet[mod.key][umbraSetCount];
+        return mapped;
+      }
+      if (mod && mod.key in kinboundSet) {
+        let mapped = clone(mod);
+        mapped.setMulByProp = kinboundCount >= 2 ? { ...kinboundSet[mod.key] } : null;
+        return mapped;
+      }
+      if (mod && mod.id === "Sentient Surge") {
+        // Sentient Surge：每根激活的触须使暴击率 / 触发几率 +60%，最多 4 根触须
+        let mapped = clone(mod);
+        mapped.setMulByProp = { "0": 4, "2": 4 };
         return mapped;
       }
       return mod;
@@ -1330,125 +1649,154 @@ export abstract class ModBuild implements CommonBuild {
   }
 
   /**
-   * 返回MOD价值收益
-   * @param index 也可以是mod.id
-   * @return MOD价值收益 (-∞ ~ +∞ 小数)
+   * 创建用于收益试算的独立配卡副本。
+   * 必须复制会影响计算的全部状态，否则删除 MOD 时会连带丢失赋能 / 灵化等加成。
+   */
+  cloneForCalc(): this {
+    const Ctor = this.constructor as any;
+    const nb = new Ctor(this.weapon, this.riven, this.options) as this;
+    const skip = new Set([
+      "weapon",
+      "riven",
+      "_target",
+      "_damageModel",
+      "_mode",
+      "avaliableMods",
+      "_rawmods",
+      "_trialCache",
+      "_selectionBaseCache",
+      "_gainCache",
+      "_buildRevision",
+      "_originalDamage",
+      "_polarizations",
+      "_formaCount",
+      "_umbraCount",
+    ]);
+    for (const key of Object.keys(this)) {
+      if (skip.has(key)) continue;
+      (nb as any)[key] = cloneDeep((this as any)[key]);
+    }
+    nb.weapon = this.weapon;
+    nb.riven = this.riven;
+    nb._target = this._target;
+    nb._mode = this._mode;
+    nb.avaliableMods = this.avaliableMods;
+    nb.fastMode = this.fastMode;
+    if (this._damageModel) nb._damageModel = new SimpleDamageModel(this._damageModel, this._damageModel.currentArmor);
+    nb.calcMods();
+    return nb;
+  }
+
+  /**
+   * 返回 MOD 对当前配卡的边际收益（当前伤害 / 卸下 MOD 后伤害 - 1，小数）。
+   * @param index 也可以是 mod.id
    */
   modValue(index: number | string) {
     if (typeof index === "string") index = this._mods.findIndex(v => v && v.id === index);
-    if (!this._mods[index]) return 0;
-    let nb = new (this.constructor as any)(this.weapon, this.riven, this.options);
-    nb._mods = this.mods;
-    nb._buffs = this.buffs;
-    nb.damageModel = this.damageModel;
-    nb.modelArmor = this.modelArmor;
-    nb.modeIndex = this.modeIndex;
+    if (typeof index !== "number" || !this._mods[index]) return 0;
+    const cacheKey = `remove|${this.modSearchKey(this._mods[index])}`;
+    const cached = this._trialCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+    const baseVal = this.compareDamage;
+    if (!(baseVal > 0)) return 0;
+    const nb = this.cloneForCalc();
+    if (typeof (nb as any).freezeElementalStatusForBenchmark === "function") (nb as any).freezeElementalStatusForBenchmark();
     nb._mods.splice(index, 1);
-    let oldVal = this.compareDamage;
+    nb._mods = nb.mapRankUpMods(nb._mods);
     nb.calcMods();
-    let newVal = nb.compareDamage;
-    return oldVal / newVal - 1;
+    const withoutVal = nb.compareDamage;
+    const result = withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
+    this._trialCache.set(cacheKey, result);
+    return result;
   }
 
   /**
-   * 返回BUFF价值收益
-   * @param index 也可以是buff.id
-   * @return MOD价值收益 (-∞ ~ +∞ 小数)
+   * 返回 BUFF 对当前配卡的边际收益（当前伤害 / 卸下 BUFF 后伤害 - 1，小数）。
+   * @param index 也可以是 buff.id
    */
   buffValue(index: number | string) {
-    if (typeof index === "string") index = this._buffs.findIndex(v => v.data.id === index);
-    if (!this._buffs[index]) return 0;
-    let nb = new (this.constructor as any)(this.weapon, this.riven, this.options);
-    nb._mods = this.mods;
-    nb._buffs = this.buffs;
-    nb.damageModel = this.damageModel;
-    nb.modelArmor = this.modelArmor;
-    nb.modeIndex = this.modeIndex;
+    if (typeof index === "string") index = this._buffs.findIndex(v => v && v.data.id === index);
+    if (typeof index !== "number" || !this._buffs[index]) return 0;
+    const baseVal = this.compareDamage;
+    if (!(baseVal > 0)) return 0;
+    const nb = this.cloneForCalc();
     nb._buffs.splice(index, 1);
-    let oldVal = this.compareDamage;
     nb.calcMods();
-    let newVal = nb.compareDamage;
-    return oldVal / newVal - 1;
+    const withoutVal = nb.compareDamage;
+    return withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
   }
 
   /**
-   * 返回MOD增幅数值
-   * @param mod NormalMod
-   * @return MOD增幅数值
+   * 返回把 MOD（或元素组合）加入当前配卡后的实际伤害提升（小数）。
+   * 不再使用按属性写死的近似公式，所有情况都走完整重算，保证排序与引擎结果一致。
+   * @param mod NormalMod 或用于元素组合的 NormalMod[]
    */
   testMod(mod: NormalMod | NormalMod[]) {
-    if (Array.isArray(mod)) {
-      if (mod.length === 0) return -1;
-      if (mod.length === 1) {
-        mod = mod[0];
-      } else {
-        if (mod.some(m => !this.isValidMod(m))) return -1;
-        if (mod.some(m => this.isNoNeedMod(m))) return -1;
-        if (mod.length + this._mods.length > 8) return -1;
-        let oldVal = this.compareDamage;
-        const oldLen = this._mods.length;
-        this._mods.push(...mod);
-        this.calcMods();
-        let newVal = this.compareDamage;
-        this._mods.length = oldLen;
-        this.calcMods();
-        return newVal / oldVal - 1;
-      }
-    }
+    const added = (Array.isArray(mod) ? mod : [mod]).filter(Boolean);
+    if (added.length === 0) return -1;
+    const cacheKey = `add|${added.map(item => this.modSearchKey(item)).join("\u001f")}`;
+    const cached = this._trialCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+    if (added.some(m => !this.isValidMod(m) || this.isNoNeedMod(m))) return -1;
+    const baseVal = this.compareDamage;
+    if (!(baseVal > 0) || !Number.isFinite(baseVal)) return -1;
+    const nb = this.cloneForCalc();
+    if (typeof (nb as any).freezeElementalStatusForBenchmark === "function") (nb as any).freezeElementalStatusForBenchmark();
+    nb._mods = nb.mapRankUpMods(compact(nb._mods).concat(added));
+    nb.calcMods();
+    const newVal = nb.compareDamage;
+    const result = Number.isFinite(newVal) && newVal > 0 ? newVal / baseVal - 1 : -1;
+    this._trialCache.set(cacheKey, result);
+    return result;
+  }
 
-    // MOD查重
-    if (!this.isValidMod(mod)) return -1;
-    if (this.isNoNeedMod(mod)) return -1;
-    // 效率优化
-    let props = mod.vProps ? mod.vProps.filter(v => v.dmg) : [null, null];
-    if (props.length === 0) return -1;
-    if (props.length === 1) {
-      let oriDmg: [string, number];
-      switch (props[0].id) {
-        case "D": // 伤害 baseDmg
-        case "K": // 近战伤害 baseDmg
-          return props[0].value / this._baseDamageMul;
-        case "da": // 正中红心 overallMul
-        case "oad": // 总伤害 overallMul
-          return props[0].value / 100;
-        case "S": // 多重射击 multiShot
-          return props[0].value / this._multishotMul;
-        case "4": // 火焰伤害 heatDmg
-        case "5": // 冰冻伤害 coldDmg
-        case "6": // 毒素伤害 toxiDmg
-        case "7": // 电击伤害 elecDmg
-          return props[0].value / this._extraDmgMul;
-        case "8": // 冲击伤害 impaDmg
-          oriDmg = this.initialDamage.find(v => v[0] == "Impact");
-          if (oriDmg) return (props[0].value * oriDmg[1]) / this.originalDamage / this._extraDmgMul;
-          break;
-        case "9": // 穿刺伤害 puncDmg
-          oriDmg = this.initialDamage.find(v => v[0] == "Puncture");
-          if (oriDmg) return (props[0].value * oriDmg[1]) / this.originalDamage / this._extraDmgMul;
-          break;
-        case "A": // 切割伤害 slasDmg
-          oriDmg = this.initialDamage.find(v => v[0] == "Slash");
-          if (oriDmg) return (props[0].value * oriDmg[1]) / this.originalDamage / this._extraDmgMul;
-          break;
-        case "G": // 对Grineer伤害 grinDmg
-          return this.enemyDmgType === "G" ? props[0].value / this._enemyDmgMul[0] : 0;
-        case "C": // 对Corpus伤害 corpDmg
-          return this.enemyDmgType === "C" ? props[0].value / this._enemyDmgMul[1] : 0;
-        case "I": // 对Infested伤害 infeDmg
-          return this.enemyDmgType === "I" ? props[0].value / this._enemyDmgMul[2] : 0;
-        case "od": // 对堕落者伤害
-          return this.enemyDmgType === "O" ? props[0].value / this._enemyDmgMul[3] : 0;
-      }
+  /**
+   * 返回某个赋能对当前配卡的收益（总伤害相对提升，小数）。
+   * 以同一套配卡不装备任何赋能为基准；默认按满层计算。
+   */
+  testArcane(arcane: WeaponArcaneData, stacks?: number, slot: "primary" | "secondary" | "melee" = "primary") {
+    if (!arcane) return 0;
+    const base = this.cloneForCalc();
+    if (slot === "secondary") {
+      base.secondaryArcane = null;
+      base.secondaryArcaneStacks = 0;
+    } else {
+      base.arcane = null;
+      base.arcaneStacks = 0;
     }
-    // 通用方法
-    let oldVal = this.compareDamage;
-    const oldLen = this._mods.length;
-    this._mods.push(mod);
-    this.calcMods();
-    let newVal = this.compareDamage;
-    this._mods.length = oldLen;
-    this.calcMods();
-    return newVal / oldVal - 1;
+    base.calcMods();
+    const target = this.cloneForCalc();
+    if (slot === "secondary") {
+      target.secondaryArcane = arcane;
+      target.secondaryArcaneStacks = typeof stacks === "number" ? stacks : getArcaneMaxStacks(arcane);
+    } else {
+      target.arcane = arcane;
+      target.arcaneStacks = typeof stacks === "number" ? stacks : getArcaneMaxStacks(arcane);
+    }
+    target.calcMods();
+    const baseVal = base.compareDamage;
+    if (!baseVal) return 0;
+    return target.compareDamage / baseVal - 1;
+  }
+
+  /**
+   * 计算某个灵化词条在当前配卡下的收益。
+   * 基准为保留其他阶段当前选择、仅移除该阶段词条；目标为在该阶段选择指定词条。
+   */
+  testIncarnon(tier: number, optionId: string) {
+    const data = IncarnonDatabase.get(this.weapon?.name);
+    const stage = data?.tiers.find(v => v.tier === tier);
+    if (!stage || !stage.options.some(v => v.id === optionId)) return 0;
+    const base = this.cloneForCalc();
+    base.incarnon = { ...(base.incarnon || {}) };
+    delete base.incarnon[tier];
+    base.calcMods();
+    const target = this.cloneForCalc();
+    target.incarnon = { ...(target.incarnon || {}), [tier]: optionId };
+    target.calcMods();
+    const baseVal = base.compareDamage;
+    if (!baseVal) return 0;
+    return target.compareDamage / baseVal - 1;
   }
 
   /**
@@ -1462,6 +1810,117 @@ export abstract class ModBuild implements CommonBuild {
     this.fillEmpty(slots, useRiven);
   }
 
+  /** 搜索缓存的 MOD 身份：只依赖卡本身，不依赖它在候选数组里的位置。 */
+  protected modSearchKey(mod: NormalMod): string {
+    if (!mod) return "";
+    const cached = modSearchKeyCache.get(mod);
+    if (cached && cached.level === mod.level && cached.setMul === mod.setMul && cached.setMulByProp === mod.setMulByProp && cached.propsRef === mod._props) return cached.key;
+    const key = mod.id === "RIVENFAKE" ? `RIVENFAKE:${mod.props[0]?.[0] ?? ""}` : `${mod.riven ?? mod.id}|${mod.props.map(([id, value]) => `${id}:${value}`).join(",")}`;
+    modSearchKeyCache.set(mod, { level: mod.level, setMul: mod.setMul, setMulByProp: mod.setMulByProp, propsRef: mod._props, key });
+    return key;
+  }
+
+  /** 搜索时允许使用的最大容量；“放入后全匹配极化”不改变伤害身份。 */
+  protected getSearchCapacityLimit(slots: number): number {
+    return this.isExtendCost ? Math.max(this.maxCost, 60 + 4 * Math.min(5, slots) + (this.weapon.tags.has("Melee") ? 10 : 0)) : this.maxCost;
+  }
+
+  /**
+   * 轻量级自动填充：纯搜索负责移动，ModBuild 只提供一个带语义缓存的评分器。
+   * 用户已有的卡保持位置不动；新增的卡可以在替换、删除和元素重排之间继续改进。
+   */
+  protected fillEmptySearch(slots: number, useRiven: number, lib: NormalMod[]) {
+    let existing = compact(this._mods);
+    if (useRiven === 2 && this.riven) {
+      this.applyMod(this.riven.normalMod(this.weapon));
+      existing = compact(this._mods);
+    }
+
+    const keyOf = (mod: NormalMod) => this.modSearchKey(mod);
+    const present = new Set(existing.map(keyOf));
+    const candidates = (lib || []).filter(mod => mod && !present.has(keyOf(mod)));
+    if (useRiven === 1 && this.riven) candidates.push(this.riven.normalMod(this.weapon));
+
+    if (existing.length >= slots || candidates.length === 0) {
+      this._mods = existing.slice(0, slots);
+      this.calcMods();
+      if (!this.fastMode) this.recalcPolarizations();
+      return;
+    }
+
+    const cache = new Map<string, number>();
+    const workspace = this.cloneForCalc() as ModBuild;
+    // 搜索只需要 compareDamage；跳过每个候选的状态覆盖展示和极化重算，最终命中后写回再完整计算。
+    workspace.fastMode = true;
+    if (typeof (workspace as any).freezeElementalStatusForBenchmark === "function") (workspace as any).freezeElementalStatusForBenchmark();
+    const stateKey = (mods: NormalMod[]) => mods.map(keyOf).join("\u001f");
+    const score = (mods: NormalMod[]) => {
+      const key = stateKey(mods);
+      const cached = cache.get(key);
+      if (cached !== undefined) return cached;
+      workspace._mods = compact(workspace.mapRankUpMods(mods));
+      workspace.calcMods();
+      const value = workspace.compareDamage;
+      const result = Number.isFinite(value) && value > 0 ? value : -Infinity;
+      cache.set(key, result);
+      return result;
+    };
+    const capacityLimit = this.getSearchCapacityLimit(slots);
+    const canUse = (state: NormalMod[], candidate: NormalMod) => {
+      if (!candidate) return false;
+      // 自动推荐不得给出超容量配卡。这里按“每槽都可极化到匹配极性”的最小消耗判断：
+      // 满极化仍装不下才是真正的不合法，Forma 的次数只影响成本，不影响伤害身份。
+      if (!fitsCapacity([...state, candidate], capacityLimit)) return false;
+      const previous = this._mods;
+      this._mods = state;
+      try {
+        return this.isValidMod(candidate) && !this.isNoNeedMod(candidate);
+      } finally {
+        this._mods = previous;
+      }
+    };
+    const isElement = (mod: NormalMod) => mod.props.some(([id]) => ["4", "5", "6", "7"].includes(id));
+    const orderVariants = (items: NormalMod[], lockedCount: number) => elementOrderVariants(items, isElement, keyOf, lockedCount);
+    const lockedCount = existing.length;
+    const common = {
+      maxSlots: slots,
+      lockedCount,
+      keyOf,
+      score,
+      tieOf: (items: NormalMod[]) => items.reduce((sum, mod) => sum + (mod?.cost || 0), 0),
+      canUse,
+      orderVariants,
+      candidateSeeds: false,
+      maxPasses: 12,
+      maxEvaluations: 8000,
+    };
+
+    // 多起点：原始配卡 + 每种主要元素最强的可用载体。单独一个全元素起点容易卡在局部最优。
+    const starts: NormalMod[][] = [existing.slice()];
+    const elementBest = new Map<string, { mod: NormalMod; value: number }>();
+    for (const mod of candidates) {
+      for (const [id, value] of mod.props) {
+        if (!["4", "5", "6", "7"].includes(id) || !(value > 0)) continue;
+        const previous = elementBest.get(id);
+        if (!previous || value > previous.value) elementBest.set(id, { mod, value });
+      }
+    }
+    for (const { mod } of elementBest.values()) {
+      if (existing.length < slots && canUse(existing, mod)) starts.push([...existing, mod]);
+    }
+
+    let best: OptimizeLoadoutResult<NormalMod> = null;
+    for (const start of starts) {
+      const result = optimizeLoadout({ ...common, initial: start, candidates });
+      if (!best || result.score > best.score + 1e-10) best = result;
+    }
+    this._mods = this.mapRankUpMods((best?.items || existing).slice(0, slots));
+    this.calcMods();
+    // 保持列表长度以兼容编辑器的 8 槽渲染；空位用 undefined 表示。
+    if (this._mods.length < 8) this._mods.length = 8;
+    if (!this.fastMode) this.recalcPolarizations();
+  }
+
   /**
    * 自动按武器属性填充MOD(不移除已有,使用特定卡库)
    *
@@ -1471,6 +1930,10 @@ export abstract class ModBuild implements CommonBuild {
    * @param [rivenLimit=0] 紫卡词条数
    */
   fillEmpty(slots = 8, useRiven = 0, lib = this.avaliableMods, rivenLimit = 0) {
+    // 紫卡词条试算把一条紫卡拆成多个虚拟 MOD 参与填卡，仍使用原有的专门流程。
+    // 普通填卡/自动配卡走新的纯搜索核心。
+    if (!rivenLimit) return this.fillEmptySearch(slots, useRiven, lib);
+
     // 根据武器自动选择所有可安装的MOD
     let mods = (this._mods = compact(this._mods));
     let othermods = lib.filter(v => !mods.some(k => (v.id === k.id && (v.id === "RIVENFAKE" ? v.props[0][0] === k.props[0][0] : true)) || v.primed === k.id));
@@ -1493,12 +1956,12 @@ export abstract class ModBuild implements CommonBuild {
 
     let sortableMods = [...othermods.map(v => [[v], 0] as [NormalMod[], number]), ...elementsGroups.map(v => [v, 0] as [NormalMod[], number])];
     let iteration = 0;
-    while (mods.length < rivenSlots && sortableMods.length > 0) {
+    while (this._mods.length < rivenSlots && sortableMods.length > 0) {
       ++iteration;
       // 2. 计算收益
       // console.log("开始计算收益: ", this._mods.length)
       sortableMods.forEach(v => {
-        if (v[0][0].id === "RIVENFAKE" ? rivenCount >= rivenLimit : mods.length - rivenCount >= rivenSlots - rivenLimit) v[1] = -2;
+        if (v[0][0].id === "RIVENFAKE" ? rivenCount >= rivenLimit : this._mods.length - rivenCount >= rivenSlots - rivenLimit) v[1] = -2;
         else v[1] = this.testMod(v[0]);
         // if (v[0][0].id !== "RIVENFAKE") console.log(`[第${iteration}次迭代]测试收益(在[${this._mods.map(v => v.name).join(",")}]中): [`, v[0].join(), "]的收益是", v[1]);
       });
@@ -1520,31 +1983,12 @@ export abstract class ModBuild implements CommonBuild {
     if (this._mods.length < 8) this._mods.length = 8;
     if (!this.fastMode) this.recalcPolarizations();
   }
-  /**
-   * 自动按武器属性生成最佳紫卡
-   * 算法4.0
-   * 1. 过滤紫卡属性
-   * 2. 将紫卡属性作为虚拟MOD参与正常fill
-   * 3. 返回最终结算结果的紫卡
-   * @param slots 可用的插槽数
-   */
+  /** 旧的虚拟词条流程已被统一搜索替代，保留入口只为兼容旧调用方。 */
   findBestRiven4(slots = 8): RivenMod {
-    let newBuild: ModBuild = new (this.constructor as any)(this.weapon, this.riven, this.options, true);
-    let riven1 = this.findBestRivenSub(slots, 1),
-      riven2 = this.findBestRivenSub(slots, 2);
-    if (riven1.qrCode == riven2.qrCode) return riven1;
-    let score1: number, score2: number;
-    newBuild.riven = riven1;
-    newBuild.fill(slots, 2);
-    newBuild.calcMods();
-    score1 = newBuild.compareDamage;
-    newBuild.riven = riven2;
-    newBuild.fill(slots, 2);
-    newBuild.calcMods();
-    score2 = newBuild.compareDamage;
-    console.log("offset=1 紫卡:", riven1, "分数:", score1, "offset=2 紫卡:", riven2, "分数:", score2);
-    return score1 > score2 ? riven1 : riven2;
+    return this.findBestRiven(slots);
   }
+
+  /** @deprecated 旧紫卡虚拟词条启发式；新代码使用 findBestRiven 的统一搜索。 */
   findBestRivenSub(slots = 8, offset = 1): RivenMod {
     let newBuild: ModBuild = new (this.constructor as any)(this.weapon, this.riven, this.options, true);
     newBuild.fill(slots - offset, 0);
@@ -1618,69 +2062,82 @@ export abstract class ModBuild implements CommonBuild {
     return newRiven;
   }
   /**
-   * [已废弃]自动按武器属性生成最佳紫卡
-   * 算法2.0 介绍 精度最高但效率太低: (复杂度: O(n!))
-   * 1. 过滤紫卡属性
-   * 2. 生成所有紫卡
-   * 3. 计算所有紫卡的配置
-   * 4. 返回收益最高的配置的紫卡
-   * @param slots 可用的插槽数
+   * 自动按当前武器和目标生成“满roll理想紫卡”的推荐。
+   *
+   * 枚举所有合理的 3 正词条组合 → 用固定六卡基准快速粗筛 → 对前列候选跑同一套
+   * 容量过滤、带缓存和多起点的配卡搜索，再按最终 compareDamage 选优。
+   * 这是有范围、有粗筛的候选搜索，不宣称是全部紫卡词条、全部数值区间的全局最优；
+   * 推荐结果只用于估价，不覆盖玩家手头的真实紫卡。
    */
   findBestRiven(slots = 8): RivenMod {
-    let newBuild: ModBuild = new (this.constructor as any)(this.weapon, this.riven, this.options);
-    // 生成所有紫卡
-    // 1. 列出所有属性
-    let upLevel = toUpLevel(4, true),
-      negaUpLevel = toNegaUpLevel(3, true);
-    let isDPS = this.testMod(
-      new NormalMod({
-        key: "aa",
-        id: "DPSTEST",
-        props: [["R", 100]],
-        type: "Any",
-        cost: 0,
-        level: 5,
-        polarity: "r",
-        rarity: "r",
-      })
-    );
+    const Ctor = this.constructor as any;
+    const upLevel = toUpLevel(4, true);
+    const negaUpLevel = toNegaUpLevel(3, true);
     const rivenRef = this.riven.weapon;
-    let avaliableProps = RivenPropertyDataBase[this.riven.mod]
+    const propertyPool = RivenPropertyDataBase[this.riven.mod];
+    const elementProps = ["4", "5", "6", "7", "8", "9", "A"];
+    const availableProps = propertyPool
       .filter(v => {
-        if (v.noDmg) return false;
-        if (!this.enemyDmgType && ["G", "I", "C", "O"].includes(v.id)) return false;
-        const dmgPropList = ["0", "1", "7", "D", "S", "R", "K"];
-        if (!isDPS && v.id === "R") return false;
-        if (!dmgPropList.includes(v.id)) return false;
+        if (v.noDmg || v.onlyNegative || v.spliced) return false;
+        // 只把已选中的派系/允许的元素纳入推荐，避免生成当前目标根本吃不到的“最优”。
+        if (["G", "I", "C"].includes(v.id)) return this.enemyDmgType === v.id;
+        if (this.allowElementTypes && elementProps.includes(v.id)) return this.allowElementTypes.includes(v.id);
         return true;
       })
-      .map(v => {
-        let base = rivenRef.getPropBaseValue(v.id) * upLevel;
-        return new ValuedRivenProperty(v, 1, base, upLevel);
-      });
-    let propsOfMods = choose(avaliableProps, 3); // 只用三条属性 代表3+1-
-    // 负面属性
-    let negativeProp = RivenPropertyDataBase[this.riven.mod].find(
-      v => v.id === (this.weapon.name === "Vectis Prime" ? "L" : "H") || v.id === "X" || (this.riven.mod === "Shotgun" && v.id === "Z")
-    );
-    let valuedNegativeProp = new ValuedRivenProperty(negativeProp, 1, rivenRef.getPropBaseValue(negativeProp.id), -negaUpLevel);
+      .map(v => new ValuedRivenProperty(v, 1, rivenRef.getPropBaseValue(v.id) * upLevel, upLevel));
+    const combos = choose(availableProps, 3);
+    if (!availableProps.length || !combos.length) return this.riven;
 
-    let newRivens = propsOfMods.map(v => {
-      let newRiven = new RivenMod(this.riven);
-      newRiven.properties = v;
-      newRiven.properties.push(valuedNegativeProp);
-      newRiven.upLevel = 1;
-      newRiven.rank = 16;
-      newRiven.subfix = "";
-      newRiven.recycleTimes = 999;
-      newRiven.hasNegativeProp = true;
-      return newRiven;
+    // 负面词条取不影响当前模型的“无害负面”。若该武器类型没有首选词条，回退到同类的无害项。
+    const preferredNegative = this.weapon.name === "Vectis Prime" ? "L" : "H";
+    const negativeProp =
+      propertyPool.find(v => v.id === preferredNegative && !v.onlyPositive) ||
+      propertyPool.find(v => ["Z", "V", "M"].includes(v.id) && !v.onlyPositive && !v.spliced) ||
+      propertyPool.find(v => !v.onlyPositive && !v.spliced && v.noDmg) ||
+      propertyPool.find(v => !v.onlyPositive && !v.spliced);
+    if (!negativeProp) return this.riven;
+    const negativeValue = rivenRef.getPropBaseValue(negativeProp.id);
+
+    const makeRiven = (props: ValuedRivenProperty[]) => {
+      const candidate = new RivenMod(this.riven);
+      candidate.properties = props.concat(new ValuedRivenProperty(negativeProp, 1, negativeValue, -negaUpLevel));
+      candidate.upLevel = 1;
+      candidate.rank = 16;
+      candidate.subfix = "";
+      candidate.recycleTimes = 999;
+      candidate.hasNegativeProp = true;
+      return candidate;
+    };
+
+    // 便宜的第一阶段：六张固定普卡只负责给不同紫卡词条组合一个可比较的基准。
+    const reference = new Ctor(this.weapon, this.riven, this.options, true);
+    reference.fill(Math.max(1, slots - 2), 0);
+    const referenceMods: NormalMod[] = reference.vmods;
+    const capacityLimit = this.getSearchCapacityLimit(slots);
+    const rough = combos.map(props => {
+      const candidate = makeRiven(props);
+      const rivenMod = candidate.normalMod(this.weapon);
+      if (!fitsCapacity([...referenceMods, rivenMod], capacityLimit)) return { candidate, score: -Infinity };
+      const probe = new Ctor(this.weapon, candidate, this.options, true);
+      probe.applyMod(referenceMods.concat(rivenMod));
+      const value = probe.compareDamage;
+      return { candidate, score: Number.isFinite(value) ? value : -Infinity };
     });
-    let bestRiven = maxBy(newRivens, v => {
-      newBuild.riven = v;
-      newBuild.fill(slots, 2);
-      return newBuild.compareDamage;
-    });
+    rough.sort((a, b) => b.score - a.score);
+    const shortlist = rough.slice(0, Math.min(8, rough.length));
+
+    // 第二阶段：粗筛幸存者才付出完整搜索成本；它们都走和自动填充完全相同的评估与合法性规则。
+    let bestRiven = shortlist[0]?.candidate || this.riven;
+    let bestScore = -Infinity;
+    for (const { candidate } of shortlist) {
+      const evaluated = new Ctor(this.weapon, candidate, this.options, true);
+      evaluated.fill(slots, 2);
+      const value = evaluated.compareDamage;
+      if (Number.isFinite(value) && value > bestScore) {
+        bestScore = value;
+        bestRiven = candidate;
+      }
+    }
     return bestRiven;
   }
   /**
@@ -1726,12 +2183,15 @@ export abstract class ModBuild implements CommonBuild {
         break;
       case "8":
         /* 冲击伤害 impaDmg */ this.impactMul = this._impactMul + pValue;
+        if (mod && pValue > 0) this.recordPhysicalMod("Impact");
         break;
       case "9":
         /* 穿刺伤害 puncDmg */ this.punctureMul = this._punctureMul + pValue;
+        if (mod && pValue > 0) this.recordPhysicalMod("Puncture");
         break;
       case "A":
         /* 切割伤害 slasDmg */ this.slashMul = this._slashMul + pValue;
+        if (mod && pValue > 0) this.recordPhysicalMod("Slash");
         break;
       case "G":
         /* 对Grineer伤害 grinDmg */ this._enemyDmgMul[0] = this._enemyDmgMul[0] + pValue;
@@ -1758,6 +2218,9 @@ export abstract class ModBuild implements CommonBuild {
       case "sd":
         /* 触发伤害 procDamageMul */ this._procDamageMul = this._procDamageMul + pValue;
         break;
+      case "tsd":
+        /* 毒素异常状态伤害 */ this._toxinStatusDamageMul = this._toxinStatusDamageMul + pValue;
+        break;
       case "e0":
         /* 总暴击率 */ this._critChanceExtra += (this._critChanceExtra * (100 + pValue)) / 100;
         break;
@@ -1772,6 +2235,9 @@ export abstract class ModBuild implements CommonBuild {
         break;
       case "i0":
         /* 加法暴击 critChanceAdd */ this._critChanceAdd = this._critChanceAdd + pValue;
+        break;
+      case "cda":
+        /* 最终暴击伤害倍率加值 */ this._critMulAdd = this._critMulAdd + pValue;
         break;
       case "cwh":
         /* 爆头加法暴击 critWhenHeadshotAdd */ this._critWhenHeadshotAdd = this._critWhenHeadshotAdd + pValue;
@@ -1796,6 +2262,43 @@ export abstract class ModBuild implements CommonBuild {
         break;
       case "ebl":
         /* 爆炸伤害 */ this.applyStandaloneElement("Blast", pValue / 100);
+        break;
+      case "etau":
+        /* Tau 伤害 */ this.tauMul = this._tauMul + pValue;
+        break;
+      case "evd":
+        /* 虚空伤害 */ this.applyStandaloneElement("Void", pValue / 100);
+        break;
+      // 裂罅拼接专属词条
+      case "b":
+        /* 爆炸伤害 */ this.applyStandaloneElement("Blast", pValue / 100);
+        break;
+      case "d":
+        /* 腐蚀伤害 */ this.applyStandaloneElement("Corrosive", pValue / 100);
+        break;
+      case "j":
+        /* 毒气伤害 */ this.applyStandaloneElement("Gas", pValue / 100);
+        break;
+      case "n":
+        /* 磁力伤害 */ this.applyStandaloneElement("Magnetic", pValue / 100);
+        break;
+      case "o":
+        /* 辐射伤害 */ this.applyStandaloneElement("Radiation", pValue / 100);
+        break;
+      case "p":
+        /* 病毒伤害 */ this.applyStandaloneElement("Viral", pValue / 100);
+        break;
+      case "W":
+        /* 状态伤害 */ this._procDamageMul += pValue;
+        break;
+      case "Y":
+        /* 弱点伤害 */ this._weakPointDamageMul += pValue;
+        break;
+      case "#":
+        /* 弱点暴击几率 */ this._weakPointCritChanceMul += pValue;
+        break;
+      case "=":
+        /* 对Orokin伤害 */ this._enemyDmgMul[3] += pValue;
         break;
       case "eed":
         /* 电击伤害 */ this.electricityMul = this._electricityMul + pValue;
@@ -1919,7 +2422,7 @@ export abstract class ModBuild implements CommonBuild {
 
   /** 极化次数增加最大容量 */
   get isExtendCost() {
-    return this.weapon.tags.has("Kuva Weapon") || this.weapon.tags.has("Tenet Weapon") || this.weapon.name == "Paracesis";
+    return this.weapon.isProgenitorWeapon || this.weapon.name == "Paracesis";
   }
   /** 最大容量 */
   get maxCost() {
@@ -2022,8 +2525,8 @@ export abstract class ModBuild implements CommonBuild {
         const [modIndex] = delta[i];
         const pol = mods[modIndex].polarity;
         if (pol === "w") {
-          if (this._polarizations[modIndex - 2] !== pol) {
-            this._polarizations[modIndex - 2] = pol;
+          if (this._polarizations[modIndex] !== pol) {
+            this._polarizations[modIndex] = pol;
             ++this._umbraCount;
           }
         }

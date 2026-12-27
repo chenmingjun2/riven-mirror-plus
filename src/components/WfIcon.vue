@@ -1,5 +1,6 @@
 <template>
-  <svg class="icon" :class="[`wf-icon-`+name, { shadow }]" :viewBox="size">
+  <img v-if="image" class="icon wf-icon-img" :class="[`wf-icon-` + name, { shadow }]" :src="image" :alt="name" />
+  <svg v-else class="icon" :class="[`wf-icon-` + name, { shadow }]" :viewBox="size">
     <path :d="path"></path>
   </svg>
 </template>
@@ -20,11 +21,19 @@ const AliasTable = {
   corrupted: "orokin",
   fissure: "void",
   prime: "orokin",
-  vaulted: "void"
+  vaulted: "void",
+};
+
+const ImageTable = {
+  tau: "/img/dmg-tau.png",
+  bind: "/img/dmg-bind.png",
+  marrow: "/img/dmg-marrow.png",
+  rend: "/img/dmg-rend.png",
+  void: "/img/dmg-void.png",
 };
 
 @Component({})
-class WfIcon extends Vue  {
+class WfIcon extends Vue {
   @Prop() type: string;
   @Prop({ type: Boolean }) shadow: boolean;
   get name() {
@@ -37,6 +46,9 @@ class WfIcon extends Vue  {
   }
   get path() {
     return this.raw && this.raw.path;
+  }
+  get image() {
+    return ImageTable[this.name] || "";
   }
   get size() {
     let vs = (this.raw && this.raw.size) || 32;
@@ -57,6 +69,9 @@ export default toNative(WfIcon);
   stroke-width: 0;
   stroke: currentColor;
   fill: currentColor;
+  &.wf-icon-img {
+    object-fit: contain;
+  }
   // transform: translateY(2px);
   &.shadow {
     filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.2));

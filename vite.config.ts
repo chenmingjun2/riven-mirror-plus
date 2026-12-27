@@ -134,5 +134,9 @@ export default defineConfig(({ command, mode }) => ({
   },
   server: {
     port: 8080,
+    watch: {
+      // Harness/编辑器原子写入时会产生瞬时 *.tmpdir，避免 watcher 在临时文件锁释放前崩溃
+      ignored: ["**/*.tmpdir/**", "**/*.tmp"],
+    },
   },
 }));

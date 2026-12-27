@@ -356,7 +356,7 @@ A段位12023
     const weapon = this.weapon;
     // console.log(weapon, RivenPropertyDataBase[this.mod]);
     let props = sampleSize(
-      RivenPropertyDataBase[this.mod].filter(v => !v.onlyNegative),
+      RivenPropertyDataBase[this.mod].filter(v => !v.onlyNegative && !v.spliced),
       count
     ).map(v => [v.id, round(devi() * this.upLevel * weapon.getPropBaseValue(v.id), 1)]) as [string, number][];
     if (this.hasNegativeProp) {

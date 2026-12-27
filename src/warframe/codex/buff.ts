@@ -1,5 +1,6 @@
 import { ValuedProperty } from "./prop";
 import { i18n } from "@/i18n";
+import type { AmpEffectStat } from "./artifact";
 
 /**
  * 加成
@@ -23,6 +24,10 @@ export interface BuffData {
   /** 默认参数 */
   defaultValue?: number;
   defaultLayer?: number;
+  /** 仅用于兼容旧分享链接，不在加成选择器中显示 */
+  hidden?: boolean;
+  /** 增幅器专属属性；不要伪装成普通武器的弹匣/装填/射速属性码。 */
+  ampEffects?: { stat: AmpEffectStat; value: number }[];
 }
 
 export interface MultiLayer {
@@ -42,6 +47,8 @@ export enum BuffType {
   CritDamage,
   Speed,
   Other,
+  ArchonShard,
+  SlamDamage,
 }
 /**
  * 实体BUFF类
@@ -69,10 +76,8 @@ export class Buff {
     if (this.data.props) pout = pout.concat(this.data.props);
     if (this.data.dynamicProps) pout = pout.concat(this.data.dynamicProps.map(([n, v, p]) => [n, v * this.power + p]));
     if (this.data.multiLayer) {
-      if (this.data.multiLayer.stackableProps)
-        pout = pout.concat(this.data.multiLayer.stackableProps.map(([n, v]) => [n, v * (this.layer + this.baseLayer)]));
-      if (this.data.multiLayer.unstackableProps)
-        pout = pout.concat(this.data.multiLayer.unstackableProps[this.layer - 1]);
+      if (this.data.multiLayer.stackableProps) pout = pout.concat(this.data.multiLayer.stackableProps.map(([n, v]) => [n, v * (this.layer + this.baseLayer)]));
+      if (this.data.multiLayer.unstackableProps) pout = pout.concat(this.data.multiLayer.unstackableProps[this.layer - 1]);
     }
     return pout;
   }
@@ -128,7 +133,16 @@ export const BuffList: BuffData[] = [
     ["aQ", "arcaneRage", [["D", 30]], "Primary"], // 愤怒赋能
     ["aR", "arcaneTempo", [["R", 15]], "Shotgun"], // 节奏赋能
     ["aS", "arcaneVelocity", [["R", 20]], "Secondary"], // 迅速赋能
-    ["aT", "paxBolt", [["t", 7.5], ["x", 7.5]], "Warframe", 3], // 和平电闪
+    [
+      "aT",
+      "paxBolt",
+      [
+        ["t", 7.5],
+        ["x", 7.5],
+      ],
+      "Warframe",
+      3,
+    ], // 和平电闪
     ["aU", "arcaneTanker", [["onEquip"], ["ea", 200]], "Warframe"], // 坦克赋能
   ].map(
     v =>
@@ -143,52 +157,84 @@ export const BuffList: BuffData[] = [
           maxStack: v[4] || 5,
           stackableProps: v[2],
         },
-      } as BuffData)
+      }) as BuffData
   ),
+  {
+    id: "aH", // 赋能·热火：技能造成火焰异常时，每层提高 6% 武器暴击率，最多 50 层
+    name: "arcaneHotShot",
+    type: BuffType.Arcane,
+    target: "Weapon",
+    multiLayer: {
+      maxStack: 50,
+      stackableProps: [["0", 6]],
+    },
+    defaultLayer: 50,
+  },
+  // 增幅器赋能：Virtuos 10 种。值按满级卡面；选择装备后按“已触发/满层”计入静态面板。
   ...[
-    ["vA", "virtuosNull", [["erc", 5]], "Amp"], // 正直空无
-    ["vB", "virtuosTempo", [["R", 15]], "Amp"], // 正直节奏
-    ["vC", "virtuosFury", [["D", 7.5]], "Amp"], // 正直狂怒
-    ["vD", "virtuosStrike", [["1", 15]], "Amp"], // 正直打击
-    ["vE", "virtuosShadow", [["0", 15]], "Amp"], // 正直暗影
-    ["vF", "virtuosGhost", [["2", 15]], "Amp"], // 正直鬼魅
-    ["vH", "virtuosSurge", [["vte", 25]], "Amp"], // 正直特洛伊
-    ["vG", "virtuosTrojan", [["vtv", 25]], "Amp"], // 正直突波
-    ["vI", "virtuosSpike", [["vtp", 25]], "Amp"], // 正直尖刺
-    ["vJ", "virtuosForge", [["vth", 25]], "Amp"], // 正直熔炉
-    // ["mA", "magusVigor", [[]], "Operator"],
-    // ["mB", "magusHusk", [[]], "Operator"],
-    // ["mC", "magusCloud", [[]], "Operator"],
-    // ["mD", "magusCadence", [[]], "Operator"],
-    // ["mE", "magusReplenish", [[]], "Operator"],
-    // ["mF", "magusElevate", [[]], "Operator"],
-    // ["mG", "magusNourish", [[]], "Operator"],
-    // ["mH", "magusOverload", [[]], "Operator"],
-    // ["mI", "magusGlitch", [[]], "Operator"],
-    // ["mJ", "magusRevert", [[]], "Operator"],
-    // ["mK", "magusFirewall", [[]], "Operator"],
-    // ["mL", "magusDrive", [[]], "Operator"],
-    // ["mM", "magusLockdown", [[]], "Operator"],
-    // ["mN", "magusDestruct", [[]], "Operator"],
-    // ["mO", "magusAnomaly", [[]], "Operator"],
-    ["mP", "magusMelt", [["4", 25]], "Amp"],
-    // ["mQ", "magusAccelerant", [[]], "Operator"],
-    // ["mR", "magusRepair", [[]], "Operator"],
+    ["vA", "virtuosNull", []],
+    ["vB", "virtuosTempo", [["R", 60]]],
+    ["vC", "virtuosFury", [["D", 30]]],
+    ["vD", "virtuosStrike", [["1", 80]]],
+    ["vE", "virtuosShadow", [["0", 60]]],
+    ["vF", "virtuosGhost", [["2", 60]]],
+    ["vG", "virtuosTrojan", [["vtv", 98]]],
+    ["vH", "virtuosSurge", [["vte", 98]]],
+    ["vI", "virtuosSpike", [["vtp", 98]]],
+    ["vJ", "virtuosForge", [["vth", 98]]],
   ].map(
     v =>
       ({
         id: v[0],
         name: v[1],
         type: BuffType.Arcane,
-        target: v[3],
-        defaultLayer: v[4] || 3,
-        multiLayer: {
-          baseLayer: 1,
-          maxStack: v[4] || 3,
-          stackableProps: v[2],
-        },
-      } as BuffData)
+        target: "Amp",
+        props: v[2],
+        ...(v[0] === "vA" ? { ampEffects: [{ stat: "ampEnergyRegen" as AmpEffectStat, value: 20 }] } : {}),
+      }) as BuffData
   ),
+  ...[
+    ["etA", "eternalEradicate", [["D", 60]]],
+    ["etB", "eternalLogistics", [["ae", 75]]],
+    ["etC", "eternalOnslaught", [["0", 180]]],
+  ].map(v => ({ id: v[0], name: v[1], type: BuffType.Arcane, target: "Amp", props: v[2] }) as BuffData),
+  // 工匠使文物赋能（Zid-An 5 种）。
+  ...[
+    ["ziA", "zidAnAsheir", []],
+    ["ziB", "zidAnHaras", [["ae", 18]]],
+    ["ziC", "zidAnSekEel", []],
+    ["ziD", "zidAnUskos", []],
+    ["ziE", "zidAnOsbok", []],
+  ].map(v => ({ id: v[0], name: v[1], type: BuffType.Arcane, target: "Artifact", props: v[2] }) as BuffData),
+  // 指挥官赋能（Magus）。除热熔外只影响生存/机动/控制，保留槽位与说明，不虚增伤害。
+  ...([
+    ["mA", "magusVigor"],
+    ["mB", "magusHusk"],
+    ["mC", "magusCloud"],
+    ["mD", "magusCadence"],
+    ["mE", "magusReplenish"],
+    ["mF", "magusElevate"],
+    ["mG", "magusNourish"],
+    ["mH", "magusOverload"],
+    ["mI", "magusGlitch"],
+    ["mJ", "magusRevert"],
+    ["mK", "magusFirewall"],
+    ["mL", "magusDrive"],
+    ["mM", "magusLockdown"],
+    ["mN", "magusDestruct"],
+    ["mO", "magusAnomaly"],
+    ["mQ", "magusAccelerant"],
+    ["mR", "magusRepair"],
+    ["mS", "magusAggress"],
+  ] as [string, string][]).map(v => ({ id: v[0], name: v[1], type: BuffType.Arcane, target: "Operator" }) as BuffData),
+  {
+    id: "mP",
+    name: "magusMelt",
+    type: BuffType.Arcane,
+    target: "Operator",
+    defaultLayer: 7,
+    multiLayer: { maxStack: 7, stackableProps: [["4", 30]] },
+  },
   ...[
     ["b4", "kuvaHeat", [["b4", 1, 0]], "Kuva Weapon"], // 初始火伤
     ["b5", "kuvaCold", [["b5", 1, 0]], "Kuva Weapon"], // 初始冰伤
@@ -214,7 +260,8 @@ export const BuffList: BuffData[] = [
         dynamicProps: v[2],
         parms: ["power", "%"],
         defaultValue: 60,
-      } as BuffData)
+        hidden: true,
+      }) as BuffData
   ),
   // 战甲加成
   ...[
@@ -232,7 +279,7 @@ export const BuffList: BuffData[] = [
           maxStack: v[4] || 6,
           stackableProps: v[2],
         },
-      } as BuffData)
+      }) as BuffData
   ),
   {
     id: "rb",
@@ -288,7 +335,10 @@ export const BuffList: BuffData[] = [
     name: "vitalityMote", // Wisp 活力尘埃
     type: BuffType.Team,
     target: "Warframe+",
-    dynamicProps: [["eh", 3, 0], ["hps", 0.3, 0]],
+    dynamicProps: [
+      ["eh", 3, 0],
+      ["hps", 0.3, 0],
+    ],
     parms: ["power", "%"],
     defaultValue: 200,
   },
@@ -306,7 +356,10 @@ export const BuffList: BuffData[] = [
     name: "hasteMote", // Wisp 急速尘埃
     type: BuffType.Speed,
     target: "Weapon",
-    dynamicProps: [["R", 0.3, 0], ["J", 0.2, 0]],
+    dynamicProps: [
+      ["R", 0.3, 0],
+      ["J", 0.2, 0],
+    ],
     parms: ["power", "%"],
     defaultValue: 200,
   },
@@ -342,7 +395,10 @@ export const BuffList: BuffData[] = [
     name: "corruption", // 堕落
     type: BuffType.Other,
     target: "Warframe+",
-    props: [["ovs", 100], ["ovr", 100]],
+    props: [
+      ["ovs", 100],
+      ["ovr", 100],
+    ],
   },
   {
     id: "Ab",
@@ -458,7 +514,10 @@ export const BuffList: BuffData[] = [
     name: "elementalWard6", // 龙2 元素之护 毒
     type: BuffType.Team,
     target: "Warframe+",
-    dynamicProps: [["F", 0.35, 0], ["hr", 0.35, 0]],
+    dynamicProps: [
+      ["F", 0.35, 0],
+      ["hr", 0.35, 0],
+    ],
     parms: ["power", "%"],
     defaultValue: 348,
   },
@@ -476,7 +535,10 @@ export const BuffList: BuffData[] = [
     name: "vexArmor", // 龙3 怨怒护甲
     type: BuffType.Team,
     target: "Warframe+",
-    dynamicProps: [["a", 3.5, 0], ["dmg", 2.75, 0]],
+    dynamicProps: [
+      ["a", 3.5, 0],
+      ["dmg", 2.75, 0],
+    ],
     parms: ["power", "%"],
     defaultValue: 348,
   },
@@ -628,7 +690,10 @@ export const BuffList: BuffData[] = [
     target: "Companion",
     multiLayer: {
       maxStack: 4,
-      stackableProps: [["eh", 300], ["ea", 180]],
+      stackableProps: [
+        ["eh", 300],
+        ["ea", 180],
+      ],
     },
     defaultLayer: 1,
   },
@@ -655,7 +720,10 @@ export const BuffList: BuffData[] = [
     name: "stealth", // 偷袭
     type: BuffType.TotalDamage,
     target: "Melee",
-    dynamicProps: [["ds", 20, 100], ["sd", 20, 100]],
+    dynamicProps: [
+      ["ds", 20, 100],
+      ["sd", 20, 100],
+    ],
     parms: ["level", ""],
     defaultValue: 30,
   },
@@ -711,6 +779,24 @@ export const BuffList: BuffData[] = [
     type: BuffType.ElementDamage,
     target: "Weapon",
     dynamicProps: [["ecd", 1, 0]],
+    parms: ["power", "%"],
+    defaultValue: 348,
+  },
+  {
+    id: "nourish", // Grendel 消化滋养（本体 75% 病毒伤害）
+    name: "nourish",
+    type: BuffType.ElementDamage,
+    target: "Weapon",
+    dynamicProps: [["evr", 0.75, 0]],
+    parms: ["power", "%"],
+    defaultValue: 348,
+  },
+  {
+    id: "nourishHelminth", // 移植版消化滋养（45% 病毒伤害）
+    name: "nourishHelminth",
+    type: BuffType.ElementDamage,
+    target: "Weapon",
+    dynamicProps: [["evr", 0.45, 0]],
     parms: ["power", "%"],
     defaultValue: 348,
   },
@@ -777,7 +863,10 @@ export const BuffList: BuffData[] = [
     name: "covenant", // 主教4 庇佑圣约
     type: BuffType.CritDamage,
     target: "Weapon",
-    props: [["i0", 50], ["cwh", 150]],
+    props: [
+      ["i0", 50],
+      ["cwh", 150],
+    ],
   },
   {
     id: "l",
@@ -806,6 +895,13 @@ export const BuffList: BuffData[] = [
     target: "Weapon",
     props: [["ccl", 200]],
   },
+  {
+    id: "tb",
+    name: "tenaciousBond", // 同伴暴击几率≥50%时，武器获得 +1.2x 最终暴击伤害倍率（绝对加值）
+    type: BuffType.CritDamage,
+    target: "Weapon",
+    props: [["cda", 1.2]],
+  },
   // 复合类
   {
     id: "V",
@@ -824,7 +920,10 @@ export const BuffList: BuffData[] = [
     name: "energyShell", // 能量护罩
     type: BuffType.Other,
     target: "Ranged",
-    props: [["e1", 100], ["efd", 50]],
+    props: [
+      ["e1", 100],
+      ["efd", 50],
+    ],
   },
   {
     id: "e",
@@ -841,11 +940,75 @@ export const BuffList: BuffData[] = [
     name: "mutalistQuanta", // 异融量子枪次要
     type: BuffType.Other,
     target: "Ranged",
-    props: [["e1", 25], ["i0", 25], ["oad", -33.3]],
+    props: [
+      ["e1", 25],
+      ["i0", 25],
+      ["oad", -33.3],
+    ],
     multiLayer: {
       maxStack: 3,
       unstackableProps: [[["eed", 100]], [["eed", 366.6]], [["eed", 500]]],
     },
     defaultLayer: 3,
+  },
+  // 执刑官源力石（Archon Shards）
+  ...[
+    { id: "acritM", name: "crimsonMeleeCrit", target: "Melee", props: [["1", 25]] },
+    { id: "acritMT", name: "crimsonMeleeCritTau", target: "Melee", props: [["1", 37.5]] },
+    { id: "acritP", name: "crimsonPrimaryStatus", target: "Primary", props: [["2", 25]] },
+    { id: "acritPT", name: "crimsonPrimaryStatusTau", target: "Primary", props: [["2", 37.5]] },
+    { id: "acritS", name: "crimsonSecondaryCrit", target: "Secondary", props: [["0", 25]] },
+    { id: "acritST", name: "crimsonSecondaryCritTau", target: "Secondary", props: [["0", 37.5]] },
+    {
+      id: "atopazS",
+      name: "topazSecondaryCrit",
+      target: "Secondary",
+      multiLayer: { maxStack: 50, stackableProps: [["0", 1]] },
+      defaultLayer: 50,
+    },
+    {
+      id: "atopazST",
+      name: "topazSecondaryCritTau",
+      target: "Secondary",
+      multiLayer: { maxStack: 50, stackableProps: [["0", 1.5]] },
+      defaultLayer: 50,
+    },
+    {
+      id: "avioletE",
+      name: "violetPrimaryElectricity",
+      target: "Primary",
+      dynamicProps: [["7", 1, 0]],
+      parms: ["power", "%"],
+      defaultValue: 30,
+    },
+    {
+      id: "avioletET",
+      name: "violetPrimaryElectricityTau",
+      target: "Primary",
+      dynamicProps: [["7", 1, 0]],
+      parms: ["power", "%"],
+      defaultValue: 45,
+    },
+    { id: "avioletM", name: "violetMeleeCrit", target: "Melee", props: [["1", 25]] },
+    { id: "avioletMT", name: "violetMeleeCritTau", target: "Melee", props: [["1", 37.5]] },
+    { id: "avioletMH", name: "violetMeleeCritHighEnergy", target: "Melee", props: [["1", 50]] },
+    { id: "avioletMHT", name: "violetMeleeCritHighEnergyTau", target: "Melee", props: [["1", 75]] },
+    { id: "aemeraldT", name: "emeraldToxinStatusDamage", target: "Weapon", props: [["tsd", 30]] },
+    { id: "aemeraldTT", name: "emeraldToxinStatusDamageTau", target: "Weapon", props: [["tsd", 45]] },
+  ].map(v => ({ ...v, type: BuffType.ArchonShard }) as BuffData),
+  // 战甲上的震地类 MOD（作用于近战）；每一张 Nira's Set MOD 提供 +150% 震地伤害
+  {
+    id: "niraHatred",
+    name: "niraHatred",
+    type: BuffType.SlamDamage,
+    target: "Melee",
+    props: [["msd", 150]],
+  },
+  {
+    id: "niraAnguish",
+    name: "niraAnguish",
+    type: BuffType.SlamDamage,
+    target: "Melee",
+    props: [["msd", 150]],
   },
 ];

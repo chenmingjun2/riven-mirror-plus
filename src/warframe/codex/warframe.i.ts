@@ -18,6 +18,8 @@ export interface WarframeData {
   passiveDescription?: string;
   abilities?: string[];
   aura?: string;
+  /** 全部光环槽极性（Jade 等拥有多个光环槽的战甲） */
+  auras?: string[];
   exilus?: string;
   sex?: string;
   // prime only props

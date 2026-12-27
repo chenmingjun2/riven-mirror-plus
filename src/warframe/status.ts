@@ -1,19 +1,23 @@
 /** 触发持续时间表 */
 export const procDurationMap = {
   Impact: 6,
-  Puncture: 6,
+  Puncture: 10,
   Slash: 6,
   Cold: 6,
   Electricity: 6,
   Heat: 6,
   Toxin: 6,
-  Blast: 6,
+  Blast: 1.5,
   Corrosive: 8,
   Gas: 6,
   Magnetic: 6,
   Radiation: 12,
   Viral: 6,
   Void: 3,
+  Tau: 8,
+  Bind: 8,
+  Marrow: 8,
+  Rend: 8,
 };
 
 /** 其他触发参数 */
@@ -21,52 +25,52 @@ export interface SpecialStatusInfo {
   // [所有类型]
 
   /** 弹片触发率 */
-  appearRate?: number
+  appearRate?: number;
   /** 比重 */
-  proportion: number
+  proportion: number;
   /** 持续时间 */
-  duration: number
+  duration: number;
   /** 覆盖率 */
-  coverage: number
+  coverage: number;
 
   // [腐蚀 病毒 磁力]
 
   /** 每发触发量 */
-  procPerHit?: number
+  procPerHit?: number;
   /** 每秒触发量 */
-  procPerSecond?: number
+  procPerSecond?: number;
 
   // [其他]
 
   /** 每发触发率 */
-  appearRatePerHit?: number
+  appearRatePerHit?: number;
   /** 每秒触发率 */
-  appearRatePerSecond?: number
+  appearRatePerSecond?: number;
 
   // [毒气 电击]
 
   /** 弹片立即触发伤害 */
-  instantProcDamage?: number
+  instantProcDamage?: number;
   /** 每发立即触发伤害 */
-  instantProcDamagePerHit?: number
+  instantProcDamagePerHit?: number;
   /** 每秒立即触发伤害 */
-  instantProcDamagePerSecond?: number
+  instantProcDamagePerSecond?: number;
 
   // [切割 毒素 毒气 电击]
 
   /** 弹片潜在触发伤害 */
-  latentProcDamage?: number
+  latentProcDamage?: number;
   /** 每发潜在触发伤害 */
-  latentProcDamagePerHit?: number
+  latentProcDamagePerHit?: number;
   /** 每秒潜在触发伤害 */
-  latentProcDamagePerSecond?: number
+  latentProcDamagePerSecond?: number;
 
   // [火焰 切割 毒素 毒气 电击]
 
   /** 弹片平均触发伤害 */
-  averageProcDamage?: number
+  averageProcDamage?: number;
   /** 每发平均触发伤害 */
-  averageProcDamagePerHit?: number
+  averageProcDamagePerHit?: number;
   /** 每秒平均触发伤害 */
-  averageProcDamagePerSecond?: number
+  averageProcDamagePerSecond?: number;
 }
