@@ -23,6 +23,10 @@
   &.active {
     cursor: pointer;
   }
+  &:focus-visible {
+    outline: 2px solid @theme_main;
+    outline-offset: 2px;
+  }
   &.n {
     border-left-color: @mod_n;
   }

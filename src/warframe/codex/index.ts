@@ -46,3 +46,4 @@ export * from "./warframe.i";
 export * from "./arcane";
 export * from "./incarnon";
 export * from "./artifact";
+export * from "./modular";

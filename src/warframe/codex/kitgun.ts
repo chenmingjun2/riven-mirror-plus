@@ -179,8 +179,35 @@ export const KitgunLoaderData: KitgunLoader[] = _kitgunLoader.map(v => ({
 }));
 
 export const NoneKitgunGripData: number[] = [4, 0, 3, 4, 4, 4];
+/** 主武器握把默认值：与副武器默认编号一一对应（Gibber 对应 Brash，Haymaker 对应 Tremor）。 */
+export const NoneKitgunPrimaryGripData: number[] = [9, 5, 8, 9, 9, 9];
 
 export const NoneKitgunLoaderData: KitgunLoader = KitgunLoaderData[14];
+
+export interface KitgunGripBenefit {
+  /** 枪膛在当前主/副形态下的基础总伤害（各伤害类型直接相加）。 */
+  baseDamage: number;
+  /** 握把对该枪膛的伤害修正。 */
+  damageAdd: number;
+  /** 握把提供的射速（发/秒）。 */
+  fireRate: number;
+  /** 收益系数 = (基础总伤害 + 握把伤害修正) × 握把射速。 */
+  coefficient: number;
+}
+
+/**
+ * 组合枪握把的简化收益系数。
+ * 主武器握把取枪膛 pdmgs，副武器握把取 sdmgs；射速按每 60 发折算为每秒。
+ */
+export function kitgunGripBenefit(chamber: KitgunChamber, grip: KitgunGrip): KitgunGripBenefit {
+  if (!chamber || !grip) return { baseDamage: 0, damageAdd: 0, fireRate: 0, coefficient: 0 };
+  const dmgs = grip.type === "Primary" ? chamber.pdmgs : chamber.sdmgs;
+  const baseDamage = dmgs.reduce((sum, [, value]) => sum + value, 0);
+  const data = grip.chambersData[chamber.index] || { dmgAdd: 0, fireRate: 0 };
+  const damageAdd = data.dmgAdd;
+  const fireRate = data.fireRate / 60;
+  return { baseDamage, damageAdd, fireRate, coefficient: (baseDamage + damageAdd) * fireRate };
+}
 
 const getName = (url: string) => {
   let parts = url.split("-");
@@ -194,6 +221,16 @@ export class Kitgun extends Weapon {
   loader: KitgunLoader;
 
   mod = MainTag.Kitgun;
+
+  get mode(): "primary" | "secondary" {
+    return this.grip?.type === "Primary" ? "primary" : "secondary";
+  }
+
+  /** 某个枪膛在指定组装方式下的默认握把。 */
+  static defaultGrip(chamber: KitgunChamber, mode: "primary" | "secondary"): KitgunGrip {
+    const defaults = mode === "primary" ? NoneKitgunPrimaryGripData : NoneKitgunGripData;
+    return KitgunGripData[defaults[chamber?.index ?? 0]] || null;
+  }
 
   static loadGrip(chamber: KitgunChamber, grip: KitgunGrip) {
     const data = { ...grip.chambersData[chamber.index], type: grip.type };
@@ -239,14 +276,16 @@ export class Kitgun extends Weapon {
     this.name = this.chamber.name;
     // 2026 年 10 月起官方移除了裂罅倾向差异
     this.disposition = 1.2;
+    const isPrimary = this.grip.type === "Primary";
     const mode = {} as CoreWeaponMode;
     const dmgs = this.grip.type === "Primary" ? this.chamber.pdmgs : this.chamber.sdmgs;
-    mode.damage = dmgs
+    const mappedDamage = dmgs
       .map(
         ([n, v]) =>
           [n, hAccSum(v, (this.name === "Tombfinger" && this.grip.type === "Secondary" && n === "Radiation" ? 4 : 1) * grip.dmgAdd)] as [string, number]
       )
       .filter(v => v[1] > 0);
+    mode.damage = mappedDamage;
     mode.critMul = hAccSum(loader.critDamage, this.chamber.name === "Sporelacer" && this.grip.type === "Secondary" ? 3 : 2);
     mode.critChance = hAccSum(this.chamber.critChance, loader.critChance);
     mode.procChance = hAccSum(this.chamber.procChance, loader.procChance);
@@ -259,13 +298,15 @@ export class Kitgun extends Weapon {
     this.magazine = loader.magazine;
     switch (this.name) {
       case "Catchmoon":
-        mode.prjSpeed = 70;
-        mode.range = this.grip.type === "Primary" ? 40 : 20;
+        mode.prjSpeed = 100;
+        mode.range = isPrimary ? 42 : 20;
+        mode.falloff = isPrimary ? [20, 40, 0.9416] : [8, 16, 0.9375];
         break;
       case "Tombfinger":
-        mode.prjSpeed = 200;
-        if (this.grip.type === "Primary") {
-          mode.chargeTime = [0.5, 0.8, 1.0, 1.1, 1.5][this.grip.index % 5];
+        mode.prjSpeed = isPrimary ? 90 : 180;
+        if (isPrimary) {
+          // 主武器握把顺序：Brash / Palmaris / Shrewd / Steadyslam / Tremor。
+          mode.chargeTime = [0.5, 0.5, 0.8, 1.1, 1.4][this.grip.index % 5];
         }
         break;
       case "Gaze":
@@ -274,6 +315,7 @@ export class Kitgun extends Weapon {
         } else {
           mode.range = [30, 26, 23, 20, 16][this.grip.index % 5];
         }
+        break;
       case "Vermisplicer":
         if (this.grip.type === "Secondary") {
           mode.range = [31, 28, 21, 15, 12][this.grip.index % 5];
@@ -281,17 +323,76 @@ export class Kitgun extends Weapon {
           mode.range = [30, 28, 26, 20, 16][this.grip.index % 5];
         }
         break;
+      case "Sporelacer":
+        mode.prjSpeed = isPrimary ? 50 : 57;
+        mode.falloff = isPrimary ? [8, 16, 0] : [13, 26, 0];
         break;
     }
-    this.modes = [mode];
-    if (this.name === "Tombfinger" && this.grip.type === "Primary") {
-      const cmode = { ...mode } as CoreWeaponMode;
-      cmode.type = "charge";
-      cmode.radius = 6.2;
-      cmode.damage = [["Radiation", mode.damage.reduce((r, v) => r + v[1], 0) + 374]];
-      cmode.fireRate = 60 / cmode.chargeTime;
-      this.modes.push(cmode);
+
+    const modes: CoreWeaponMode[] = [];
+    const pushMode = (overrides: Partial<CoreWeaponMode>) => modes.push({ ...mode, ...overrides } as CoreWeaponMode);
+
+    if (this.name === "Sporelacer") {
+      // 孢射：冲击是弹头直击、毒素是范围爆炸；分开后可分别查看两种面板。
+      const directDamage = mappedDamage.filter(([type]) => type === "Impact");
+      const areaDamage = mappedDamage.filter(([type]) => type !== "Impact");
+      if (directDamage.length) pushMode({ name: "Projectile Impact", damage: directDamage });
+      if (areaDamage.length) {
+        pushMode({
+          type: "area",
+          name: "Area",
+          damage: areaDamage,
+          prjSpeed: undefined,
+          // Wiki：主武器 2.1m / 20% 衰减；副武器 4.7m / 50% 衰减。
+          radius: isPrimary ? 2.1 : 4.7,
+          falloff: isPrimary ? [0, 2.1, 0.2] : [0, 4.7, 0.5],
+        });
+      }
+    } else if (this.name === "Tombfinger" && isPrimary) {
+      // 主武器墓指：快速射击直击、快速射击爆炸、蓄力射击爆炸。
+      pushMode({ name: "Quick Shot" });
+      pushMode({
+        type: "area",
+        name: "Quick Shot Explosion",
+        // Wiki 当前数值随握把变化：快速射击爆炸 = 当前弹体总伤害 - 8。
+        damage: [["Radiation", Math.max(0, mappedDamage.reduce((sum, [, value]) => sum + value, 0) - 8)]],
+        prjSpeed: undefined,
+        radius: 1.7,
+        falloff: [0, 1.7, 0.25],
+      });
+      pushMode({
+        type: "charge",
+        name: "Charged Shot Explosion",
+        damage: [["Radiation", mappedDamage.reduce((sum, [, value]) => sum + value, 0) + 374]],
+        prjSpeed: undefined,
+        radius: 6.2,
+        falloff: [0, 6.2, 0.7],
+        fireRate: 60 / (mode.chargeTime || 1),
+      });
+    } else if (this.name === "Tombfinger") {
+      // 副武器墓指：直击包含全部冲击/穿刺与约 19.5% 辐射，其余约 80.5% 辐射进入爆炸。
+      const radiation = mappedDamage.find(([type]) => type === "Radiation")?.[1] || 0;
+      const nonRadiation = mappedDamage.filter(([type]) => type !== "Radiation");
+      const directDamage = [...nonRadiation, ["Radiation", +(radiation * 0.195).toFixed(4)] as [string, number]].filter(([, value]) => value > 0);
+      pushMode({ name: "Projectile Impact", damage: directDamage });
+      if (radiation > 0) {
+        pushMode({
+          type: "area",
+          name: "Explosion",
+          damage: [["Radiation", +(radiation * 0.805).toFixed(4)]],
+          prjSpeed: undefined,
+          radius: 1.9,
+          falloff: [0, 1.9, 0.3],
+        });
+      }
+    } else if (this.name === "Gaze" && isPrimary) {
+      // 主武器凝目的射线终点会产生同伤害的 3m 范围伤害。
+      pushMode({ name: "Beam" });
+      pushMode({ type: "area", name: "Area of Effect", radius: 3, falloff: [0, 3, 0], range: undefined });
+    } else {
+      pushMode({});
     }
+    this.modes = modes;
     this.modes = this.modes.map(mode => {
       if (mode.name || mode.type) {
         const locKey = `weaponmode.${camelCase(mode.name || mode.type || "default")}`;

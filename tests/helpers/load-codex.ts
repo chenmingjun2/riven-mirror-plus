@@ -20,16 +20,25 @@ export async function loadRuntime() {
     const Weapons = root.lookupType("Weapons");
     const bytes = fs.readFileSync(path.resolve("data/dist/weapons.data"));
     const decoded = Weapons.toObject(Weapons.decode(bytes), { arrays: true, objects: true });
-    const [codex, gun, melee, rivenmod, ampbuild] = await Promise.all([
+    const [codex, gun, melee, rivenmod, ampbuild, modularbuild] = await Promise.all([
       import("../../src/warframe/codex/index"),
       import("../../src/warframe/gunmodbuild"),
       import("../../src/warframe/meleemodbuild"),
       import("../../src/warframe/rivenmod"),
       import("../../src/warframe/ampbuild"),
+      import("../../src/warframe/modularbuild"),
     ]);
     codex.WeaponDatabase.load(decoded.weapons as any);
     codex.RivenDatabase.reload();
-    return { ...codex, ...rivenmod, GunModBuild: gun.GunModBuild, MeleeModBuild: melee.MeleeModBuild, AmpModBuild: ampbuild.AmpModBuild };
+    return {
+      ...codex,
+      ...rivenmod,
+      GunModBuild: gun.GunModBuild,
+      MeleeModBuild: melee.MeleeModBuild,
+      AmpModBuild: ampbuild.AmpModBuild,
+      KitgunModBuild: modularbuild.KitgunModBuild,
+      ZawModBuild: modularbuild.ZawModBuild,
+    };
   } finally {
     console.warn = warn;
     console.log = log;

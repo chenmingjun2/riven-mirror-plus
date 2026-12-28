@@ -16,6 +16,7 @@ import {
 } from "@/warframe/codex";
 import { RivenMod } from "@/warframe/rivenmod";
 import localStorage from "universal-localstorage";
+import { i18n } from "@/i18n";
 
 declare interface BuildSelectorTab {
   title: string;
@@ -47,6 +48,10 @@ export abstract class BaseBuildEditor extends Vue {
   get code() {
     const code = this.$route.params.code;
     return (Array.isArray(code) ? code[0] : code) || this.savedBuilds[this.weapon.name];
+  }
+  /** 编辑已保存配装时，保持地址栏里的 record 查询参数。 */
+  get libraryRouteQuery() {
+    return Object.keys(this.$route.query || {}).length ? { query: this.$route.query } : {};
   }
   @Prop({ default: 0 }) modeIndex: number;
 
@@ -152,6 +157,10 @@ export abstract class BaseBuildEditor extends Vue {
   get currentTab() {
     return this.tabs.find(v => v.name === this.tabValue);
   }
+  /** 当前点击的 MOD 槽内容（供 ModSelector 识别是否在修改已装备的裂罅） */
+  get selectedMod() {
+    return this.currentTab?.mods?.[this.selectModIndex] || null;
+  }
   /** 把当前配置页的赋能/灵化选择写入 build */
   applyTabEnhancements(tab: BuildSelectorTab) {
     if (!tab?.build) return;
@@ -161,6 +170,26 @@ export abstract class BaseBuildEditor extends Vue {
     tab.build.secondaryArcaneStacks = tab.secondaryArcaneStacks || 0;
     tab.build.incarnon = { ...(tab.incarnon || {}) };
     tab.build.calcMods();
+  }
+  /**
+   * 组合武器（增幅器 / 组合枪 / ZAW）在配置页更换部件后武器 URL 会变化，
+   * 需要同步新的武器 id、分享码、模式路径与页面标题。
+   */
+  syncWeaponIdentity() {
+    this.build.calcMods();
+    const code = this.build.miniCode;
+    const id = this.build.weapon.url;
+    const mode = this.build.modeIndex.toString();
+    if (code) {
+      if (this.build.modeIndex) this.$router.replace({ name: "BuildEditorWithCodeMode", params: { id, mode, code }, ...this.libraryRouteQuery });
+      else this.$router.replace({ name: "BuildEditorWithCode", params: { id, code }, ...this.libraryRouteQuery });
+    } else if (this.build.modeIndex) {
+      this.$router.replace({ name: "BuildEditorMode", params: { id, mode }, ...this.libraryRouteQuery });
+    } else {
+      this.$router.replace({ name: "BuildEditor", params: { id }, ...this.libraryRouteQuery });
+    }
+    this.setBuild(this.build);
+    document.title = i18n.t("title.sub", [i18n.t("title.weapon", [this.build.weapon.displayName])]);
   }
   incarnonChange(selection: Record<number, string>) {
     if (!this.currentTab) return;
@@ -215,25 +244,27 @@ export abstract class BaseBuildEditor extends Vue {
   replaceState() {
     const code = this.build.miniCode;
     const mode = this.build.modeIndex.toString();
+    const id = this.weapon.url;
     if (code) {
-      if (this.build.modeIndex) this.$router.replace({ name: "BuildEditorWithCodeMode", params: { code, mode } });
-      else this.$router.replace({ name: "BuildEditorWithCode", params: { code } });
+      if (this.build.modeIndex) this.$router.replace({ name: "BuildEditorWithCodeMode", params: { id, code, mode }, ...this.libraryRouteQuery });
+      else this.$router.replace({ name: "BuildEditorWithCode", params: { id, code }, ...this.libraryRouteQuery });
       this.setBuild(this.build);
     } else {
-      if (this.build.modeIndex) this.$router.replace({ name: "BuildEditorMode", params: { mode } });
-      else this.$router.replace({ name: "BuildEditor" });
+      if (this.build.modeIndex) this.$router.replace({ name: "BuildEditorMode", params: { id, mode }, ...this.libraryRouteQuery });
+      else this.$router.replace({ name: "BuildEditor", params: { id }, ...this.libraryRouteQuery });
     }
   }
   pushState() {
     const code = this.build.miniCode;
     const mode = this.build.modeIndex.toString();
+    const id = this.weapon.url;
     if (code) {
-      if (this.build.modeIndex) this.$router.push({ name: "BuildEditorWithCodeMode", params: { code, mode } });
-      else this.$router.push({ name: "BuildEditorWithCode", params: { code } });
+      if (this.build.modeIndex) this.$router.push({ name: "BuildEditorWithCodeMode", params: { id, code, mode }, ...this.libraryRouteQuery });
+      else this.$router.push({ name: "BuildEditorWithCode", params: { id, code }, ...this.libraryRouteQuery });
       this.setBuild(this.build);
     } else {
-      if (this.build.modeIndex) this.$router.push({ name: "BuildEditorMode", params: { mode } });
-      else this.$router.push({ name: "BuildEditor" });
+      if (this.build.modeIndex) this.$router.push({ name: "BuildEditorMode", params: { id, mode }, ...this.libraryRouteQuery });
+      else this.$router.push({ name: "BuildEditor", params: { id }, ...this.libraryRouteQuery });
     }
   }
   modeIndexChange() {
@@ -321,8 +352,21 @@ export abstract class BaseBuildEditor extends Vue {
   slotClick(modIndex: number) {
     this.selectModIndex = modIndex;
     this.dialogVisible = true;
-    // 选择器复用同一个组件实例，打开时重算收益列表，避免带入上一次配卡/紫卡改动之前缓存的收益
-    this.reloadSelector();
+    // 选择器复用同一个组件实例，等弹框真正显示后再刷新并聚焦搜索框。
+    this.$nextTick(() => {
+      const selector: any = this.$refs.selector;
+      if (selector?.open) selector.open();
+      else selector?.reload?.();
+    });
+  }
+  focusModSelector() {
+    (this.$refs.selector as any)?.focusInitial?.();
+  }
+  focusModSlotAfterClose() {
+    this.$nextTick(() => {
+      const slots = Array.from((this.$el as HTMLElement).querySelectorAll(".mod-slot-grid .mod-slot")).filter(slot => (slot as HTMLElement).offsetParent) as HTMLElement[];
+      slots[this.selectModIndex]?.focus();
+    });
   }
   slotRemove(modIndex: number) {
     this.currentTab.mods[modIndex] = null;
@@ -380,21 +424,31 @@ export abstract class BaseBuildEditor extends Vue {
   // tour
 
   get steps() {
-    let data = this.$t("tour.builde");
-    return Array(data.length)
-      .fill(0)
-      .map((_, i) => ({
-        target: '[data-v-step="' + (i + 1) + '"]',
-        content: data[i],
-        params: {
-          placement: "top",
-        },
-      }));
+    // vue-i18n v11 的 $t 不能直接取数组消息：对 tour.builde 会返回键名字符串，
+    // 旧写法会把键名拆成 "t" / "o" / "u"... 逐字符生成引导步骤。这里逐项取值。
+    return [0, 1, 2, 3]
+      .map(i => {
+        const key = `tour.builde.${i}`;
+        return { key, target: '[data-v-step="' + (i + 1) + '"]', content: this.$t(key) as string };
+      })
+      .filter(step => !!step.content && step.content !== step.key)
+      .map(({ key: _key, ...step }) => ({ ...step, params: { placement: "top" } }));
+  }
+  get tourOptions() {
+    return {
+      labels: {
+        buttonSkip: this.$t("tour.labels.buttonSkip"),
+        buttonPrevious: this.$t("tour.labels.buttonPrevious"),
+        buttonNext: this.$t("tour.labels.buttonNext"),
+        buttonStop: this.$t("tour.labels.buttonStop"),
+      },
+    };
   }
   onTourStop() {
     localStorage.setItem("tour.builde", "1.4");
   }
   onMounted() {
-    if (localStorage.getItem("tour.builde") != "1.4") this.$tours["baseTour"].start();
+    const tour = this.$tours?.["baseTour"];
+    if (localStorage.getItem("tour.builde") != "1.4" && this.steps.length && tour) tour.start();
   }
 }

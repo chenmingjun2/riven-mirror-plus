@@ -1,5 +1,6 @@
 import raw from "../../../data/dist/arcanes.json";
 import type { Weapon } from "./weapon";
+import { ModularArcaneIdSet } from "./modular";
 
 export type ArcaneSlot = "primary" | "secondary" | "melee";
 
@@ -49,6 +50,8 @@ export const getArcanesForWeapon = (weapon: Weapon, slot?: ArcaneSlot) => {
   return WeaponArcaneDatabase.filter(a => {
     if (!slots.includes(a.slot)) return false;
     if (slot && a.slot !== slot) return false;
+    // Pax / Residual 是组合枪额外的专属赋能槽，不应混入普通副武器赋能池。
+    if (ModularArcaneIdSet.has(a.id)) return false;
     if (!a.equipClasses?.length) return true;
     return a.equipClasses.some(c => {
       if (c === "bow") return weapon.tags.has("Bow") && !weapon.tags.has("Crossbow");

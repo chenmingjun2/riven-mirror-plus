@@ -17,29 +17,12 @@
         />
         <template v-if="mod">
           <div class="prop-picker" v-for="(prop, index) in props" :key="index">
-            <el-popover v-model:visible="prop.visable" @blur="prop.visable = false" placement="bottom" width="400" trigger="click">
-              <div>
-                <div class="prop-button" @click.stop="is21Negative = !is21Negative" v-if="index === 2">
-                  <el-checkbox style="pointer-events: none" :model-value="is21Negative">{{ $t("rivenedit.isNegative") }}</el-checkbox>
-                </div>
-                <div
-                  class="prop-button"
-                  v-for="vprop in index === 3 || (is21Negative && index === 2) ? allProps.filter(v => !v.onlyPositive) : allProps.filter(v => !v.onlyNegative)"
-                  :key="vprop.id"
-                  size="small"
-                  @click="propClick(index, vprop.id)"
-                >
-                  {{ $t("prop.shortName." + vprop.id) }} ({{ index === 0 ? vprop.prefix : index === 1 ? vprop.prefix + " / " + vprop.subfix : vprop.subfix }})
-                </div>
-              </div>
-              <template #reference
-                ><el-button class="prop-select" size="small">
-                  {{ (prop.id && $t("prop.shortName." + prop.id)) || $t("rivenedit.selectProp") }}
-                  <span class="prop-arrow">
-                    <i class="el-icon-arrow-up" :class="{ 'is-reverse': prop.visable }"></i>
-                  </span> </el-button
-              ></template>
-            </el-popover>
+            <el-button class="prop-select" size="small" @click="openPropDialog(index)">
+              {{ (prop.id && $t("prop.shortName." + prop.id)) || $t("rivenedit.selectProp") }}
+              <span class="prop-arrow">
+                <i class="el-icon-arrow-down"></i>
+              </span>
+            </el-button>
             <el-input-number
               v-if="legacyRivenEditor"
               class="prop-number"
@@ -80,6 +63,45 @@
         </template>
       </el-col>
     </el-row>
+
+    <el-dialog v-model="propDialogVisible" class="prop-dialog" width="720px" append-to-body align-center @opened="focusPropSearch">
+      <template #header>
+        <div class="prop-dialog-head">
+          <div class="prop-dialog-title">{{ $t("rivenedit.propDialogTitle") }}</div>
+          <div class="prop-dialog-tip">
+            <span>{{ $t("rivenedit.slotLabel", [editingPropIndex + 1]) }}</span>
+            <span class="prop-dialog-dot">·</span>
+            <span>{{ $t("rivenedit.availableCount", [filteredProps.length]) }}</span>
+            <span v-if="editingPropIndex === 3" class="prop-dialog-negative">{{ $t("rivenedit.isNegative") }}</span>
+          </div>
+        </div>
+      </template>
+      <div class="prop-dialog-toolbar">
+        <el-input ref="propSearchInput" v-model="propSearch" class="prop-search" :placeholder="$t('rivenedit.searchProp')" clearable>
+          <template #prefix><i class="el-icon-search"></i></template>
+        </el-input>
+        <el-checkbox v-if="editingPropIndex === 2" v-model="propDialogNegative" class="prop-negative-check">
+          {{ $t("rivenedit.isNegative") }}
+        </el-checkbox>
+      </div>
+      <div v-if="filteredProps.length" class="prop-dialog-grid">
+        <button
+          v-for="vprop in filteredProps"
+          :key="vprop.id"
+          type="button"
+          class="prop-option"
+          :class="{ 'is-selected': props[editingPropIndex] && props[editingPropIndex].id === vprop.id }"
+          @click="selectProp(vprop.id)"
+        >
+          <span class="prop-option-main">
+            <span class="prop-option-name">{{ $t("prop.shortName." + vprop.id) }}</span>
+            <i v-if="props[editingPropIndex] && props[editingPropIndex].id === vprop.id" class="el-icon-check prop-option-check"></i>
+          </span>
+          <span class="prop-option-code">{{ vprop.prefix }} / {{ vprop.subfix }}</span>
+        </button>
+      </div>
+      <el-empty v-else :image-size="72" :description="$t('rivenedit.noProp')" />
+    </el-dialog>
   </div>
 </template>
 <script lang="ts">
@@ -99,12 +121,11 @@ interface EditorProp {
   id: string;
   prop: RivenProperty;
   value: number;
-  visable: boolean;
   min: number;
   max: number;
 }
 
-const defalutEditorProp = () => ({ id: "", prop: null, value: 0, visable: false, min: -1, max: 1 }) as EditorProp;
+const defalutEditorProp = () => ({ id: "", prop: null, value: 0, min: -1, max: 1 }) as EditorProp;
 
 @Component
 class RivenEditor extends Vue {
@@ -126,14 +147,41 @@ class RivenEditor extends Vue {
   // Vue 3 的 v-model 默认走 modelValue / update:modelValue
   @Model() value;
   @Prop() weapon: Weapon;
+  /** 传入已有裂罅时按它回填，用于修改已装备的裂罅 MOD */
+  @Prop({ default: null }) initialRiven: RivenMod;
   riven: RivenMod = null;
   nameOptions: any[] = [];
   selectWeapon = [];
   mod = "";
   props: EditorProp[] = [];
   is21Negative = false;
-  get allProps() {
-    return RivenPropertyDataBase[this.mod].filter(v => !this.props.some(k => k.id === v.id));
+  propDialogVisible = false;
+  editingPropIndex = -1;
+  propSearch = "";
+  propDialogNegative = false;
+  get candidateProps() {
+    if (this.editingPropIndex < 0 || !this.mod) return [];
+    const negative = this.editingNegative;
+    return RivenPropertyDataBase[this.mod].filter(v => {
+      if (negative ? v.onlyPositive : v.onlyNegative) return false;
+      return !this.props.some((k, i) => i !== this.editingPropIndex && k.id === v.id);
+    });
+  }
+  get filteredProps() {
+    const keyword = this.propSearch.trim().toLowerCase();
+    const candidates = this.candidateProps;
+    if (!keyword) return candidates;
+    return candidates.filter(v => {
+      const shortName = String(this.$t("prop.shortName." + v.id) || "").toLowerCase();
+      const fullName = String(v.name || "").toLowerCase();
+      const enName = String(v.eName || "").toLowerCase();
+      const code = `${v.prefix} ${v.subfix}`.toLowerCase();
+      const initials = `${pinyin.getCamelChars(v.name || "")} ${pinyin.getCamelChars(String(this.$t("prop.shortName." + v.id) || ""))}`.toLowerCase();
+      return [shortName, fullName, enName, code, initials].some(text => text.includes(keyword));
+    });
+  }
+  get editingNegative() {
+    return this.editingPropIndex === 3 || (this.editingPropIndex === 2 && this.propDialogNegative);
   }
 
   // === 事件处理 ===
@@ -141,11 +189,26 @@ class RivenEditor extends Vue {
   @Watch("weapon")
   handleChange() {
     const weapon = this.weapon || WeaponDatabase.getWeaponByName(last(this.selectWeapon));
-    this.riven = new RivenMod();
-    [this.riven.name, this.riven.mod] = [weapon.baseName, MainTag[weapon.mod] as RivenTypes];
     this.mod = weapon.modText;
     this.is21Negative = false;
-    this.props = [defalutEditorProp()];
+    if (this.initialRiven) {
+      this.riven = new RivenMod(this.initialRiven);
+      this.props = this.riven.properties.map(v => {
+        const mid = v.baseValue * v.upLevel;
+        return {
+          id: v.id,
+          prop: v.prop,
+          value: v.value,
+          min: +((mid > 0 ? 0.89 : 1.11) * mid).toFixed(1),
+          max: +((mid > 0 ? 1.11 : 0.89) * mid).toFixed(1),
+        } as EditorProp;
+      });
+      if (this.props.length < 4) this.props.push(defalutEditorProp());
+    } else {
+      this.riven = new RivenMod();
+      [this.riven.name, this.riven.mod] = [weapon.baseName, MainTag[weapon.mod] as RivenTypes];
+      this.props = [defalutEditorProp()];
+    }
     this.updateRiven();
   }
   handleSearch(node: any, keyword: string) {
@@ -163,12 +226,29 @@ class RivenEditor extends Vue {
   handleInput() {
     this.updateRiven();
   }
+  /** 打开词条选择弹框 */
+  openPropDialog(index: number) {
+    this.editingPropIndex = index;
+    this.propSearch = "";
+    const current = this.props[index];
+    const currentIsNegative = !!(current?.prop && current.value >= 0 !== !current.prop.negative);
+    this.propDialogNegative = index === 3 || (index === 2 && (this.is21Negative || currentIsNegative));
+    this.propDialogVisible = true;
+  }
+  focusPropSearch() {
+    (this.$refs.propSearchInput as any)?.focus?.();
+  }
+  selectProp(id: string) {
+    if (this.editingPropIndex < 0) return;
+    if (this.editingPropIndex === 2) this.is21Negative = this.propDialogNegative;
+    this.propClick(this.editingPropIndex, id);
+    this.propDialogVisible = false;
+  }
   /** 选择属性 */
   propClick(index: number, id: string) {
     const weapon = this.weapon || WeaponDatabase.getWeaponByName(last(this.selectWeapon));
     this.props[index].id = id;
     this.props[index].prop = RivenDatabase.getPropByName(id);
-    this.props[index].visable = false;
 
     let props = this.props.filter(v => v.prop);
     let lastProp = last(props),
@@ -209,7 +289,11 @@ class RivenEditor extends Vue {
       props.forEach((v, i) => {
         let base = weapon.getPropBaseValue(v.id);
         let mid = base * (hasNegative && i === props.length - 1 ? -nUpLevel : pUpLevel);
-        this.props[i].value = +mid.toFixed(1);
+        // 保留已填写数值的随机偏差，只按新的槽位倍率换算；这样修改已有裂罅时其余词条不会被打回中间值
+        let oldMid = (v.min + v.max) / 2;
+        let deviation = oldMid ? v.value / oldMid : 1;
+        if (!Number.isFinite(deviation)) deviation = 1;
+        this.props[i].value = +(deviation * mid).toFixed(1);
         this.props[i].min = +((mid > 0 ? 0.89 : 1.11) * mid).toFixed(1);
         this.props[i].max = +((mid > 0 ? 1.11 : 0.89) * mid).toFixed(1);
       });
@@ -287,34 +371,198 @@ export default toNative(RivenEditor);
       }
     }
   }
-  .el-popover {
-    max-width: calc(100vw - 35px);
+}
+.prop-select {
+  min-width: 86px;
+}
+.prop-arrow {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.prop-dialog {
+  max-width: calc(100vw - 24px);
+  padding: 0;
+  border: 1px solid @theme_border;
+  border-radius: 16px;
+  background: @theme_back;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+
+  .el-dialog__header {
+    margin-right: 0;
+    padding: 20px 24px 0;
+  }
+  .el-dialog__headerbtn {
+    top: 18px;
+    right: 18px;
+  }
+  .el-dialog__body {
+    padding: 16px 24px 24px;
   }
 }
-.prop-button {
-  display: inline-block;
-  cursor: pointer;
-  margin: 4px 4px;
-  padding: 7px 0;
+.prop-dialog-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prop-dialog-title {
+  color: @text_main;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.prop-dialog-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: @text_halfgrey;
+  font-size: 12px;
+}
+.prop-dialog-dot {
+  opacity: 0.5;
+}
+.prop-dialog-negative {
+  padding: 1px 8px;
   border: 1px solid @theme_border;
   border-radius: 999px;
-  width: calc(50% - 8px);
-  text-align: center;
   background: @theme_mainback;
-  user-select: none;
-  box-sizing: border-box;
-  transition: 0.3s;
+  color: @text_error;
+  font-size: 12px;
 }
-.prop-button:hover {
+.prop-dialog-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.prop-search {
+  flex: 1;
+  min-width: 0;
+
+  .el-input__wrapper {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: @theme_mainback;
+    box-shadow: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+
+    &:hover {
+      border-color: @theme_border;
+    }
+    &.is-focus {
+      border-color: @theme_main;
+      box-shadow: 0 0 0 2px @theme_leaf;
+    }
+  }
+  .el-input__prefix {
+    color: @text_halfgrey;
+  }
+}
+.prop-negative-check {
+  flex-shrink: 0;
+  margin-right: 0;
+}
+.prop-dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-height: min(56vh, 500px);
+  padding: 2px 4px 2px 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.prop-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+  border: 1px solid @theme_border;
+  border-radius: 12px;
+  background: @theme_mainback;
+  color: @text_main;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    border-color: @theme_main;
+    background: @theme_hover;
+    transform: translateY(-1px);
+  }
+  &:focus-visible {
+    outline: none;
+    border-color: @theme_main;
+    box-shadow: 0 0 0 2px @theme_leaf;
+  }
+  &.is-selected {
+    border-color: @theme_main;
+    background: @theme_hover;
+    box-shadow: 0 0 0 1px @theme_main inset;
+
+    .prop-option-name {
+      color: @theme_main;
+    }
+  }
+}
+.prop-option-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.prop-option-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+.prop-option-check {
   color: @theme_main;
-  border-color: @theme_main;
+  font-size: 14px;
+  font-weight: 700;
 }
-.prop-arrow .el-icon-arrow-up {
-  transition: 0.3s;
-  transform: rotateZ(180deg);
+.prop-option-code {
+  color: @text_halfgrey;
+  font-family: Consolas, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
-.prop-arrow .el-icon-arrow-up.is-reverse {
-  transform: rotateZ(0deg);
+@media (max-width: 640px) {
+  .prop-dialog {
+    max-width: calc(100vw - 16px);
+
+    .el-dialog__header {
+      padding: 16px 16px 0;
+    }
+    .el-dialog__body {
+      padding: 12px 16px 18px;
+    }
+  }
+  .prop-dialog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .prop-dialog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .prop-remove {
   -webkit-appearance: none;

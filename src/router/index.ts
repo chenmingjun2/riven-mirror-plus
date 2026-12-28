@@ -29,6 +29,8 @@ export function createRouter() {
       { path: "/riven", name: "Mod", component: () => import("@/views/Mod.vue") },
       { path: "/riven-v1/:source", name: "ModRedirect", component: () => import("@/views/ModRedirect.vue"), props: true },
       { path: "/riven/:source", name: "ModWithSource", component: () => import("@/views/Mod.vue"), props: true },
+      { path: "/builds", name: "BuildLibrary", component: () => import("@/views/BuildLibrary.vue") },
+      { path: "/rivens", name: "RivenLibrary", component: () => import("@/views/RivenLibrary.vue") },
       { path: "/warframe", name: "WarframeSelector", component: () => import("@/components/WarframeSelector.vue") },
       { path: "/warframe/:id", name: "WarframeEditor", component: () => import("@/views/build/WarframeBuildEditor.vue") },
       { path: "/warframe/:id/:code", name: "WarframeEditorWithCode", component: () => import("@/views/build/WarframeBuildEditor.vue") },
@@ -94,6 +96,12 @@ export function createRouter() {
       case "Mod":
       case "ModWithSource":
         document.title = i18n.t("title.sub", [i18n.t("navigate.riven")]);
+        break;
+      case "BuildLibrary":
+        document.title = i18n.t("title.sub", [i18n.t("navigate.buildLibrary")]);
+        break;
+      case "RivenLibrary":
+        document.title = i18n.t("title.sub", [i18n.t("navigate.rivenLibrary")]);
         break;
       default:
         document.title = i18n.t("title.main");

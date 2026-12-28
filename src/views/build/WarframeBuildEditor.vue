@@ -102,6 +102,7 @@
           </el-card>
           <!-- 选项区域 -->
           <el-card class="build-tools">
+            <BuildLibrarySave :build="build" target-type="warframe" :target-id="core.url" />
             <el-button-group class="build-tools-action">
               <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
               <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
@@ -294,8 +295,15 @@
         </el-tabs>
       </el-col>
     </el-row>
-    <el-dialog :title="$t('build.selectMod')" v-model="modDialogVisible" width="600px">
-      <ModSelector :type="selectModType" ref="selector" :build="build" @command="modSelect($event)" />
+    <el-dialog
+      class="mod-select-dialog"
+      :title="$t('build.selectMod')"
+      v-model="modDialogVisible"
+      width="960px"
+      @opened="focusModSelector"
+      @closed="focusModSlotAfterClose"
+    >
+      <ModSelector :type="selectModType" ref="selector" :build="build" :slot-index="selectModIndex" @command="modSelect($event)" />
     </el-dialog>
     <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
       <BuffSelector ref="buffselector" :build="build" @command="buffSelect($event)"></BuffSelector>
@@ -310,6 +318,7 @@ import LeveledModSlot from "@/components/LeveledModSlot.vue";
 import ModSlotList from "@/components/ModSlotList.vue";
 import ModSelector from "@/components/ModSelector.vue";
 import BuffSelector from "@/components/BuffSelector.vue";
+import BuildLibrarySave from "@/components/BuildLibrarySave.vue";
 import PropDiff from "@/components/PropDiff.vue";
 import ShareQR from "@/components/ShareQR.vue";
 import { NormalMod, Buff, Warframe, WarframeDataBase, ValuedProperty, BuffData, RivenDatabase, AbilityPropTypes, WeaponDatabase } from "@/warframe/codex";
@@ -328,7 +337,7 @@ interface BuildSelectorTab {
 }
 
 @Component({
-  components: { PropDiff, LeveledModSlot, ModSlotList, ModSelector, ShareQR, BuffSelector },
+  components: { PropDiff, LeveledModSlot, ModSlotList, ModSelector, ShareQR, BuffSelector, BuildLibrarySave },
   options: {
     beforeRouteEnter(to, from, next) {
       const core = WarframeDataBase.getWarframeById(String(to.params.id).replace(/_/g, " "));
@@ -474,15 +483,38 @@ class WarframeEditor extends Vue {
 
   pushState() {
     let code = this.build.miniCode;
+    const query = Object.keys(this.$route.query || {}).length ? { query: this.$route.query } : {};
     if (code) {
-      this.$router.push({ name: "WarframeEditorWithCode", params: { code } });
+      this.$router.push({ name: "WarframeEditorWithCode", params: { id: this.core.url, code }, ...query });
       this.setBuild(this.build);
-    } else this.$router.push({ name: "WarframeEditor" });
+    } else this.$router.push({ name: "WarframeEditor", params: { id: this.core.url }, ...query });
   }
 
   slotClick(modIndex: number) {
     this.selectModIndex = modIndex;
     this.modDialogVisible = true;
+    this.$nextTick(() => {
+      const selector: any = this.$refs.selector;
+      if (selector?.open) selector.open();
+      else selector?.reload?.();
+    });
+  }
+  focusModSelector() {
+    (this.$refs.selector as any)?.focusInitial?.();
+  }
+  focusModSlotAfterClose() {
+    this.$nextTick(() => {
+      const root = this.$el as HTMLElement;
+      let target: HTMLElement;
+      if (this.selectModIndex < 0) {
+        const slots = Array.from(root.querySelectorAll(".mod-slot")).filter(slot => (slot as HTMLElement).offsetParent && !slot.closest(".mod-slot-grid")) as HTMLElement[];
+        target = slots[this.selectModIndex === -2 ? 0 : 1];
+      } else {
+        const slots = Array.from(root.querySelectorAll(".mod-slot-grid .mod-slot")).filter(slot => (slot as HTMLElement).offsetParent) as HTMLElement[];
+        target = slots[this.selectModIndex];
+      }
+      target?.focus();
+    });
   }
   slotRemove(modIndex: number) {
     if (modIndex === -2) this.currentTab.aura = null;

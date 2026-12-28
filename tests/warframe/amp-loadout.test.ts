@@ -183,7 +183,8 @@ describe("工匠使文物、增幅器赋能、指挥官赋能", () => {
   });
 
   test("曲柄的充能延迟与充能速率是独立的基础加点", () => {
-    const brace = (index: number) => new runtime.AmpModBuild(new runtime.Amp(runtime.AmpPrismData[0], runtime.AmpScaffoldData[3], runtime.AmpBraceData[index - 1]), null, null, true);
+    const brace = (index: number) =>
+      new runtime.AmpModBuild(new runtime.Amp(runtime.AmpPrismData[0], runtime.AmpScaffoldData[3], runtime.AmpBraceData[index - 1]), null, null, true);
     expect(brace(1).magazineSize).toBe(140);
     expect(brace(2).ampChargeDelay).toBe(1);
     expect(brace(2).ampChargeRate).toBe(30);
@@ -252,9 +253,19 @@ describe("工匠使文物、增幅器赋能、指挥官赋能", () => {
   test("棱镜与支架各按自己的开火模式计算绝对 DPS，供选择器默认排序", () => {
     const { build } = makeAmp("143");
     const prisms = runtime.AmpPrismData.map(part => [part.name, build.ampPartDps("prism", part.index)] as [string, number]).sort((a, b) => b[1] - a[1]);
-    const scaffolds = runtime.AmpScaffoldData.map(part => [part.name, build.ampPartDps("scaffold", part.index)] as [string, number]).sort((a, b) => b[1] - a[1]);
+    const scaffolds = runtime.AmpScaffoldData.map(part => [part.name, build.ampPartDps("scaffold", part.index)] as [string, number]).sort(
+      (a, b) => b[1] - a[1]
+    );
     expect(prisms.map(([name]) => name)).toEqual(["Raplak Prism", "Cantic Prism", "Rahn Prism", "Shwaak Prism", "Granmu Prism", "Klamora Prism", "Lega Prism"]);
-    expect(scaffolds.map(([name]) => name)).toEqual(["Pencha Scaffold", "Shraksun Scaffold", "Phahd Scaffold", "Propa Scaffold", "Exard Scaffold", "Dissic Scaffold", "Klebrik Scaffold"]);
+    expect(scaffolds.map(([name]) => name)).toEqual([
+      "Pencha Scaffold",
+      "Shraksun Scaffold",
+      "Phahd Scaffold",
+      "Propa Scaffold",
+      "Exard Scaffold",
+      "Dissic Scaffold",
+      "Klebrik Scaffold",
+    ]);
     expect(prisms[0][1]).toBeCloseTo(7280.899, 2);
     expect(scaffolds[0][1]).toBeCloseTo(8301.064, 2);
 
@@ -416,5 +427,29 @@ describe("工匠使文物、增幅器赋能、指挥官赋能", () => {
     expect(cache.size).toBe(0);
     expect(bases.size).toBe(0);
     expect(build.testArtifactMod(0, "ubri_kaneph")).toBeCloseTo(a, 10);
+  });
+
+  test("弹药效率 48% 时仍按原始 20 点消耗检查开火门槛，持续伤害使用修正后的射速", () => {
+    const amp = new runtime.Amp("AMP-146");
+    const build = new runtime.AmpModBuild(amp, null, null, false);
+    build.miniCode = "fmadurai~Mubri_kaneph,hayan_dabor,omn_evi,vikla_safor,vik_anam~QziB:1~AvD:1,vE:1~OmP:7,~Pconfigured";
+    // 法德支架是副开火模式，原始单发消耗 20。
+    build.modeIndex = 1;
+    build.calcMods();
+
+    expect(build.ammoEfficiency).toBeCloseTo(0.48, 8);
+    expect(build.baseAmmoCost).toBe(20);
+    expect(build.ammoCost).toBeCloseTo(10.4, 8);
+    expect(build.magazineSize).toBe(104);
+    // 满能量 104：84 / 10.4 只能再射 8 发，所以总共 9 发；旧算法会算成 10 发。
+    expect(build.shotsPerMagazine).toBe(9);
+    expect(build.effectiveMagazineSize).toBe(9);
+    expect(Math.floor(build.magazineSize / build.ammoCost)).toBe(10);
+
+    const f = build.fireRate;
+    const r = build.reloadTime;
+    expect(build.sustainedFireRate).toBeCloseTo((9 * f) / (8 + Math.max(1, r * f)), 8);
+    expect(build.sustainedFireRate).toBeLessThan((10 * f) / (9 + Math.max(1, r * f)));
+    expect(build.weakPointSustainedDamage).toBeCloseTo(build.weakPointDamage * build.sustainedfirstAmmoMul * build.sustainedFireRate, 8);
   });
 });

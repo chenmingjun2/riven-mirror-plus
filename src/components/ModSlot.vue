@@ -1,5 +1,13 @@
 <template>
-  <div class="mod-slot" :class="[mod && mod.rarity, { active: !mod }]" @click="$emit('change')">
+  <div
+    class="mod-slot"
+    :class="[mod && mod.rarity, { active: !mod }]"
+    tabindex="0"
+    role="button"
+    @click="$emit('change')"
+    @keydown.enter.self="$emit('change')"
+    @keydown.space.self.prevent="$emit('change')"
+  >
     <template v-if="mod">
       <div class="mod-title">
         <div class="mod-polarity" :class="costClass"><WfIcon :type="mod.polarity"/>{{cost}}</div>

@@ -1388,7 +1388,7 @@ export abstract class ModBuild implements CommonBuild {
     for (const [data, rawStacks] of this.equippedArcanes) {
       const stacks = Math.max(0, rawStacks || 0);
       for (const e of data.effects || []) {
-        // 元素触发类赋能：面板没有该异常状态时不可能叠层，收益必须为 0
+        // 本项目按孤立武器计算：武器面板没有对应异常状态时，元素触发类赋能不生效（不引入外部触发来源）
         if (e.trigger && e.trigger.endsWith("_status") && !this.hasStatusProc(e.trigger)) continue;
         if (e.kind === "per_status_damage_bonus" && e.status && !this.hasStatusProc(e.status)) continue;
         this.applyArcaneEffect(e, stacks);
@@ -1748,6 +1748,51 @@ export abstract class ModBuild implements CommonBuild {
     const result = Number.isFinite(newVal) && newVal > 0 ? newVal / baseVal - 1 : -1;
     this._trialCache.set(cacheKey, result);
     return result;
+  }
+
+  /**
+   * 批量计算把单张 MOD 加入当前配卡后的收益。
+   *
+   * 同一批候选共享一份试算副本：只 clone 一次基准状态，然后逐个替换
+   * `_mods` 并重算。逐张调用 `testMod` 时，每张卡都会重新 clone 并先算一遍
+   * 基准配卡；批量入口省掉这些重复工作，结果仍写入同一个 `_trialCache`，
+   * 后续单张查询保持原有行为。
+   */
+  testMods(mods: NormalMod[]): number[] {
+    const results = new Array<number>(mods.length).fill(-1);
+    if (!mods.length) return results;
+
+    const pending: { index: number; mod: NormalMod; cacheKey: string }[] = [];
+    for (let index = 0; index < mods.length; index++) {
+      const mod = mods[index];
+      if (!mod) continue;
+      const cacheKey = `add|${this.modSearchKey(mod)}`;
+      const cached = this._trialCache.get(cacheKey);
+      if (cached !== undefined) {
+        results[index] = cached;
+        continue;
+      }
+      if (!this.isValidMod(mod) || this.isNoNeedMod(mod)) continue;
+      pending.push({ index, mod, cacheKey });
+    }
+    if (!pending.length) return results;
+
+    const baseVal = this.compareDamage;
+    if (!(baseVal > 0) || !Number.isFinite(baseVal)) return results;
+
+    const workspace = this.cloneForCalc() as ModBuild;
+    if (typeof (workspace as any).freezeElementalStatusForBenchmark === "function") (workspace as any).freezeElementalStatusForBenchmark();
+    const baseMods = compact(workspace._mods);
+
+    for (const { index, mod, cacheKey } of pending) {
+      workspace._mods = workspace.mapRankUpMods(baseMods.concat(mod));
+      workspace.calcMods();
+      const newVal = workspace.compareDamage;
+      const result = Number.isFinite(newVal) && newVal > 0 ? newVal / baseVal - 1 : -1;
+      this._trialCache.set(cacheKey, result);
+      results[index] = result;
+    }
+    return results;
   }
 
   /**

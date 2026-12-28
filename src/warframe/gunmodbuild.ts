@@ -114,12 +114,29 @@ export class GunModBuild extends ModBuild {
   }
   /** 子弹消耗速度 */
   get ammoCost() {
-    const base = this.mode.ammoCost || (this.mode.trigger === "Held" ? 0.5 : 1);
-    return base * (1 - this.ammoEfficiency);
+    return this.baseAmmoCost * (1 - this.ammoEfficiency);
+  }
+  /** 开火前引擎检查的是未折算的原始弹药消耗，而不是弹药效率后的实际扣除量。 */
+  get baseAmmoCost() {
+    return this.mode.ammoCost || (this.mode.trigger === "Held" ? 0.5 : 1);
   }
   /** 有效弹药效率（0–0.75）；增幅器与工匠使文物把它作为能量效率使用。 */
   get ammoEfficiency() {
     return Math.max(0, Math.min(75, this._ammoEfficiency)) / 100;
+  }
+  /**
+   * 当前版本引擎 bug：开火前要求当前弹药 >= 原始单发消耗，
+   * 否则即使弹药效率后的实际消耗足够也不能开火。
+   * 因此满弹匣可射次数 = 1 + floor((弹匣 - 原始消耗) / 实际消耗)。
+   */
+  getShotsPerMagazine(magazine: number) {
+    const baseCost = this.baseAmmoCost;
+    if (!(magazine >= baseCost)) return 0;
+    const cost = Math.max(0.0001, this.ammoCost);
+    return 1 + Math.floor((magazine - baseCost) / cost + 1e-9);
+  }
+  get shotsPerMagazine() {
+    return this.getShotsPerMagazine(this.magazineSize);
   }
   /** 距离限制 */
   get rangeLimit() {
@@ -250,7 +267,9 @@ export class GunModBuild extends ModBuild {
           shotAmmoCost
         );
         nextDmgTick +=
-          (remaingMag = remaingMag - shotAmmoCost) > 0 ? ticks : ((remaingMag = this.magazineSize), isCharge ? reloadTicks + ticks : reloadTicks || ticks);
+          (remaingMag = remaingMag - shotAmmoCost) >= this.baseAmmoCost
+            ? ticks
+            : ((remaingMag = this.magazineSize), isCharge ? reloadTicks + ticks : reloadTicks || ticks);
       }
       // DoT
       if (enemy.currentHealth > 0) {
@@ -372,7 +391,7 @@ export class GunModBuild extends ModBuild {
   /** 当前模式是否为范围伤害（冰冻的暴击伤害加成不作用于 AoE） */
   get isAreaDamageMode() {
     const name = this.mode?.name || "";
-    return /\b(AoE|Radial Attack|Explosion|Cloud)\b/i.test(name);
+    return this.mode?.type === "area" || /\b(AoE|Area|Radial Attack|Explosion|Cloud)\b/i.test(name);
   }
   /** 当前选择的是否为灵化形态（含灵化形态的衍生攻击） */
   get isIncarnonForm() {
@@ -485,14 +504,14 @@ export class GunModBuild extends ModBuild {
     const r = this.weapon.reload;
     const magazine = this.baseMagazineSize;
     const f = this.mode.fireRate / 60;
-    const m = Math.max(1, ~~(magazine / this.ammoCost));
+    const m = Math.max(1, this.getShotsPerMagazine(magazine));
     if (this.mode.type === "charge") return 1 / (1 / f + r / m);
     return (m * f) / (m - 1 + Math.max(1, r * f));
   }
 
   /** 有效弹匣容量 */
   get effectiveMagazineSize() {
-    return Math.max(1, ~~(this.magazineSize / this.ammoCost));
+    return Math.max(1, this.shotsPerMagazine);
   }
   /**
    * [overwrite] 平均射速
@@ -572,7 +591,7 @@ export class GunModBuild extends ModBuild {
     const f = this.mode.fireRate / 60;
     const b = this.burstSampleSize;
     if (!b) return f;
-    const m = Math.max(1, ~~(magazine / this.ammoCost));
+    const m = Math.max(1, this.getShotsPerMagazine(magazine));
     const isCharge = this.mode.type === "charge";
     let ar = isCharge ? m / f : (m - 1) / f, // 射完子弹需要的时间
       rt = isCharge ? m / f + r : (m - 1) / f + r; // 整个周期需要的时间

@@ -242,11 +242,13 @@ export class Weapon {
   }
   /** 是否是Zaw */
   get isZaw() {
-    return this.mod === MainTag.Zaw;
+    return this.mod === MainTag.Zaw || !!this.tags?.has("ZAW");
   }
   /** 是否是Kitgun */
   get isKitgun() {
-    return this.mod === MainTag.Kitgun;
+    // 主武器组合枪会按枪膛归类为 Rifle / Shotgun，副武器组合枪归类为 Secondary；
+    // 因此不能用 mod 判断组合枪身份，否则主武器形态会被漏判。
+    return this.mod === MainTag.Kitgun || !!this.tags?.has("Kitgun");
   }
   /** 是否是Amp */
   get isAmp() {
@@ -288,8 +290,12 @@ export class Weapon {
   }
 
   /** 获取武器对应紫卡属性范围 */
+  get rivenBaseType() {
+    // 组合枪的主/副武器只影响普通 MOD 池；Riven 基准值统一走副武器/手枪表。
+    return this.isKitgun ? "Secondary" : this.modText;
+  }
   getPropBaseValue(prop: string) {
-    return RivenDatabase.getPropBaseValue(this.disposition, this.modText, prop);
+    return RivenDatabase.getPropBaseValue(this.disposition, this.rivenBaseType, prop);
   }
 
   /** 获取全部变种 */

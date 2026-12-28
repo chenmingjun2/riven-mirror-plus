@@ -1,81 +1,582 @@
 <template>
-  <el-tabs class="mod-tabs" v-model="selectTab">
-    <!-- 快速选择 -->
-    <el-tab-pane name="fast" v-if="fast">
-      <template #label
-        ><span class="mod-tablabel">{{ $t("modselector.fastSelect") }}</span></template
-      >
-      <div class="mod-select">
-        <div class="mod-item-container" v-for="(mod, index) in fast" :key="index">
-          <div class="mod-item" @click="handleClick(mod.id)">
-            {{ $t(`modselector.fast.${mod.name}`) }}
-          </div>
-        </div>
+  <div class="mod-selector">
+    <div class="mod-selector-context">
+      <div class="mod-selector-target">
+        <span class="mod-selector-target-name">{{ targetName }}</span>
+        <span v-if="slotLabel" class="mod-selector-context-sep">·</span>
+        <span v-if="slotLabel">{{ slotLabel }}</span>
+        <span v-if="capacityRemaining != null" class="mod-selector-context-sep">·</span>
+        <span v-if="capacityRemaining != null" class="mod-selector-capacity">
+          {{ $t("modselector.capacityLeft", [capacityRemaining]) }}
+        </span>
       </div>
-    </el-tab-pane>
-    <!-- 普通MOD -->
-    <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id">
-      <template #label
-        ><span class="mod-tablabel">{{ tab.name }}</span></template
-      >
-      <div class="mod-select">
-        <div class="mod-item-container" v-for="(mod, index) in tab.mods" :key="index">
-          <div class="mod-item" :class="[mod.rarity]" @click="handleClick(mod.id)">
-            <WfIcon v-if="mod.elemType" :type="mod.elemType.toLowerCase()" />
-            {{ mod.name }}
-            <span v-if="tab.gains && tab.gains[index] != null" class="mod-gain">+{{ (tab.gains[index] * 100).toFixed(1) }}%</span>
+      <el-button v-if="rivenAvailable" size="small" :type="mode === 'riven' ? 'primary' : 'default'" plain @click="toggleRiven">
+        {{ mode === "riven" ? $t("modselector.backToMods") : $t("modselector.rivenMod") }}
+      </el-button>
+    </div>
+
+    <div v-show="mode === 'browse'" class="mod-selector-browse">
+      <div class="mod-selector-toolbar">
+        <el-input
+          ref="searchInput"
+          v-model="searchQuery"
+          class="mod-selector-search"
+          size="small"
+          clearable
+          :placeholder="$t('modselector.searchPlaceholder')"
+          @keydown="onSearchKeydown"
+        >
+          <template #prefix><i class="el-icon-search"></i></template>
+        </el-input>
+
+        <el-dropdown v-if="fastOptions.length" trigger="click" @command="handleClick">
+          <el-button size="small" class="mod-selector-presets">
+            {{ $t("modselector.presets") }}
+            <i class="el-icon-arrow-down mod-selector-presets-arrow"></i>
+          </el-button>
+          <template #dropdown>
+            <el-dropdown-menu class="mod-selector-preset-menu">
+              <el-dropdown-item v-for="preset in fastOptions" :key="preset.name" :command="preset.id">
+                {{ $t(`modselector.fast.${preset.name}`) }}
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+
+        <el-select v-model="sortBy" class="mod-selector-sort" size="small" :placeholder="$t('modselector.sort')">
+          <el-option v-for="option in sortOptions" :key="option.value" :label="option.label" :value="option.value" />
+        </el-select>
+
+        <el-popover placement="bottom-end" :width="292" trigger="click" popper-class="mod-selector-filter-popper">
+          <template #reference>
+            <el-button size="small" :type="advancedFilterCount ? 'primary' : 'default'" plain>
+              <i class="el-icon-setting"></i>
+              {{ $t("modselector.filters") }}
+              <span v-if="advancedFilterCount" class="mod-selector-filter-count">{{ advancedFilterCount }}</span>
+            </el-button>
+          </template>
+          <div class="mod-selector-filter-panel">
+            <div class="mod-selector-filter-row">
+              <span>{{ $t("modselector.polarity") }}</span>
+              <el-select v-model="polarityFilter" size="small">
+                <el-option value="all" :label="$t('modselector.allOption')" />
+                <el-option v-for="p in polarityOptions" :key="p" :value="p" :label="polarityLabel(p)" />
+              </el-select>
+            </div>
+            <div class="mod-selector-filter-row">
+              <span>{{ $t("modselector.rarity") }}</span>
+              <el-select v-model="rarityFilter" size="small">
+                <el-option value="all" :label="$t('modselector.allOption')" />
+                <el-option v-for="r in rarityOptions" :key="r" :value="r" :label="rarityLabel(r)" />
+              </el-select>
+            </div>
+            <div class="mod-selector-filter-row">
+              <span>{{ $t("modselector.series") }}</span>
+              <el-select v-model="seriesFilter" size="small">
+                <el-option value="all" :label="$t('modselector.allOption')" />
+                <el-option v-for="s in seriesOptions" :key="s" :value="s" :label="seriesLabel(s)" />
+              </el-select>
+            </div>
+            <el-checkbox v-if="supportsGain" v-model="onlyPositive" class="mod-selector-filter-check">
+              {{ $t("modselector.onlyPositive") }}
+            </el-checkbox>
+            <el-checkbox v-model="onlyFits" class="mod-selector-filter-check">
+              {{ $t("modselector.onlyFit") }}
+            </el-checkbox>
           </div>
-        </div>
+        </el-popover>
       </div>
-    </el-tab-pane>
-    <!-- 紫卡 -->
-    <el-tab-pane name="riven" v-if="isWeaponBuild && !isCompanion && (isVirtual || !isExalted)">
-      <template #label
-        ><span class="mod-tablabel">{{ $t("modselector.rivenMod") }}</span></template
-      >
-      <div class="mod-select">
-        <div class="mod-item-container" v-for="(hiRiven, index) in modHistoty" :key="index">
-          <div class="mod-item" @click="newRiven(hiRiven.qrCodeBase64)">
-            {{ hiRiven.fullLocName }}
+
+      <div class="mod-selector-tags" role="tablist">
+        <button
+          v-for="tag in visibleTags"
+          :key="tag"
+          type="button"
+          class="mod-selector-tag"
+          :class="{ 'is-active': currentTag === tag }"
+          role="tab"
+          :aria-selected="currentTag === tag"
+          @click="currentTag = tag"
+        >
+          <span>{{ tagLabel(tag) }}</span>
+          <span class="mod-selector-tag-count">{{ tagCounts[tag] || 0 }}</span>
+        </button>
+      </div>
+
+      <div class="mod-selector-status">
+        <span>{{ $t("modselector.resultCount", [filteredMods.length]) }}</span>
+        <span v-if="searchQuery.trim()" class="mod-selector-status-query">
+          {{ $t("modselector.searchActive", [searchQuery.trim()]) }}
+        </span>
+        <span v-if="advancedFilterCount">{{ $t("modselector.activeFilterCount", [advancedFilterCount]) }}</span>
+        <el-button v-if="hasActiveFilters" link type="primary" size="small" @click="clearFilters">
+          {{ $t("modselector.clearFilters") }}
+        </el-button>
+      </div>
+
+      <div class="mod-selector-main">
+        <div class="mod-selector-results">
+          <div v-if="filteredMods.length" ref="resultsList" class="mod-selector-list" role="listbox" :aria-label="$t('build.selectMod')">
+            <button
+              v-for="(meta, index) in visibleMods"
+              :key="meta.key"
+              type="button"
+              class="mod-pick-card"
+              :class="[meta.rarity, { 'is-active': activeMeta && activeMeta.key === meta.key, 'is-unfit': meta.fit === false, 'is-installed': meta.installed }]"
+              role="option"
+              tabindex="-1"
+              :aria-selected="!!activeMeta && activeMeta.key === meta.key"
+              :data-mod-index="index"
+              @mouseenter="setActive(meta)"
+              @focus="setActive(meta)"
+              @click="selectMod(meta)"
+            >
+              <div class="mod-pick-title-row">
+                <WfIcon v-if="meta.mod.elemType" class="mod-pick-element" :type="meta.mod.elemType.toLowerCase()" />
+                <span class="mod-pick-name">{{ meta.name }}</span>
+                <span v-if="supportsGain && !meta.installed" class="mod-pick-gain" :class="gainClass(meta)">
+                  {{ formatGain(meta) }}
+                </span>
+              </div>
+              <div class="mod-pick-summary">{{ meta.cardSummary }}</div>
+              <div class="mod-pick-meta">
+                <span class="mod-pick-stat"><WfIcon :type="meta.polarity" />{{ meta.cost }}</span>
+                <span class="mod-pick-rarity">{{ rarityLabel(meta.rarity) }}</span>
+                <span v-if="meta.installed" class="mod-pick-badge is-installed">{{ $t("modselector.current") }}</span>
+                <span v-if="meta.fit === false" class="mod-pick-badge is-warning">{{ $t("modselector.insufficientCapacity") }}</span>
+              </div>
+            </button>
+            <div v-if="remainingCount > 0" class="mod-selector-more">
+              <el-button link type="primary" size="small" @click="showMore">
+                {{ $t("modselector.showMore", [remainingCount]) }}
+              </el-button>
+            </div>
           </div>
+          <el-empty v-else :image-size="72" :description="$t('modselector.empty')">
+            <div class="mod-selector-empty-hint">{{ $t("modselector.emptyHint") }}</div>
+            <el-button v-if="hasActiveFilters" size="small" @click="clearFilters">{{ $t("modselector.clearFilters") }}</el-button>
+          </el-empty>
         </div>
+
+        <aside v-if="activeMeta" class="mod-selector-detail">
+          <div class="mod-selector-detail-head">
+            <div class="mod-selector-detail-title">
+              <WfIcon v-if="activeMeta.mod.elemType" class="mod-selector-detail-element" :type="activeMeta.mod.elemType.toLowerCase()" />
+              <span>{{ activeMeta.name }}</span>
+            </div>
+            <div class="mod-selector-detail-sub">
+              <span class="mod-selector-detail-stat"><WfIcon :type="activeMeta.polarity" />{{ activeMeta.cost }}</span>
+              <span>{{ rarityLabel(activeMeta.rarity) }}</span>
+            </div>
+          </div>
+          <div v-if="activeMeta.installed" class="mod-selector-detail-current">{{ $t("modselector.current") }}</div>
+          <div v-if="supportsGain && !activeMeta.installed" class="mod-selector-detail-gain" :class="gainClass(activeMeta)">
+            {{ $t("modselector.gain") }} {{ formatGain(activeMeta) }}
+          </div>
+          <div v-if="activeMeta.propLines.length" class="mod-selector-detail-props">
+            <div v-for="(line, index) in activeMeta.propLines" :key="index">{{ line }}</div>
+          </div>
+          <div v-if="activeMeta.desc" class="mod-selector-detail-section">
+            <div class="mod-selector-detail-label">{{ $t("modselector.description") }}</div>
+            <div class="mod-selector-detail-desc">{{ activeMeta.desc }}</div>
+          </div>
+          <div class="mod-selector-detail-section">
+            <div class="mod-selector-detail-label">{{ $t("modselector.capacityCost", [activeMeta.cost]) }}</div>
+            <div v-if="activeMeta.remaining != null" class="mod-selector-detail-capacity" :class="{ 'is-warning': activeMeta.fit === false }">
+              {{ $t("modselector.remainingAfter", [activeMeta.remaining]) }}
+              <span v-if="activeMeta.fit === false"> · {{ $t("modselector.insufficientCapacity") }}</span>
+            </div>
+          </div>
+        </aside>
       </div>
-      <div style="margin: 8px">{{ $t("modselector.createRiven") }}</div>
-      <RivenEditor style="margin: 8px" v-model="editorRivenCode" :weapon="!isVirtual && isWeaponBuild"></RivenEditor>
-      <div style="text-align: right; margin: 0">
+
+      <div class="mod-selector-foot">{{ $t("modselector.keyboardHint") }}</div>
+    </div>
+
+    <div v-if="rivenAvailable" v-show="mode === 'riven'" class="mod-selector-riven">
+      <div class="mod-selector-riven-head">
+        <span>{{ $t("modselector.rivenHistory") }}</span>
+      </div>
+      <div v-if="modHistoty.length" class="mod-selector-riven-history">
+        <button v-for="(hiRiven, index) in modHistoty" :key="index" type="button" class="mod-selector-riven-item" @click="newRiven(hiRiven.qrCodeBase64)">
+          {{ hiRiven.fullLocName }}
+        </button>
+      </div>
+      <div class="mod-selector-riven-label">{{ editingRiven ? $t("modselector.editRiven") : $t("modselector.createRiven") }}</div>
+      <RivenEditor
+        :key="rivenEditorKey"
+        class="mod-selector-riven-editor"
+        v-model="editorRivenCode"
+        :weapon="!isVirtual && isWeaponBuild"
+        :initial-riven="editingRiven"
+      ></RivenEditor>
+      <div class="mod-selector-riven-actions">
         <el-button type="primary" size="default" @click="newRiven()">{{ $t("modselector.ok") }}</el-button>
       </div>
-    </el-tab-pane>
-  </el-tabs>
+    </div>
+  </div>
 </template>
 
 <script lang="ts">
 import { compact, map } from "lodash-es";
+import { markRaw } from "vue";
 import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";
 import RivenEditor from "@/components/RivenEditor.vue";
-import { NormalMod, NormalModDatabase, VirtualMeleeMods, Codex, AcolyteModsList, MainTag, CommonPropertyDataBase } from "@/warframe/codex";
+import { i18n } from "@/i18n";
+import enMessages from "@/i18n/lang/en.json";
+import pinyin from "@/search/pinyin";
+import { NormalMod, NormalModDatabase, VirtualMeleeMods, Codex, AcolyteModsList } from "@/warframe/codex";
 import { RivenMod } from "@/warframe/rivenmod";
 import { CommonBuild } from "@/warframe/commonbuild";
 
-declare interface ModSelectorTab {
-  id: string;
+type ModSort = "gain" | "name" | "cost" | "polarity" | "rarity";
+
+interface ModStaticMeta {
+  key: string;
   name: string;
-  mods: NormalMod[];
-  /** 「收益排序」页签中与 mods 一一对应的实际收益（小数） */
-  gains?: number[];
+  cardSummary: string;
+  desc: string;
+  propLines: string[];
+  propShortLines: string[];
+  tags: string[];
+  series: string[];
+  searchText: string;
+  pinyinTokens: string[];
+  rarity: string;
+  polarity: string;
+  cost: number;
+}
+
+interface ModMeta extends ModStaticMeta {
+  mod: NormalMod;
+  gain: number | null;
+  fit: boolean | null;
+  remaining: number | null;
+  installed: boolean;
+}
+
+interface CapacityState {
+  fits: boolean | null;
+  remaining: number | null;
+}
+
+const PAGE_SIZE = 48;
+const SORT_OPTION_IDS: ModSort[] = ["gain", "name", "cost", "polarity", "rarity"];
+const POLARITY_OPTIONS = ["r", "-", "d", "=", "w"];
+const RARITY_OPTIONS = ["n", "c", "r", "g", "l", "x"];
+const SERIES_OPTIONS = ["prime", "galvanized", "umbral", "sacrificial", "archon", "amalgam"];
+
+const WEAPON_TAGS = ["all", "baseDamage", "multishot", "crit", "status", "element", "fireRate", "reload", "range", "other"];
+const WARFRAME_TAGS = ["all", "strength", "duration", "efficiency", "abilityRange", "survival", "mobility", "other"];
+const COMPANION_TAGS = ["all", "survival", "utility", "other"];
+const ARCHWING_TAGS = ["all", "ability", "survival", "other"];
+const EXILUS_TAGS = ["all", "strength", "abilityRange", "duration", "survival", "mobility", "other"];
+const AURA_TAGS = ["all", "common", "other"];
+
+const WEAPON_ELEMENT_IDS = [
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "A",
+  "ecd",
+  "erd",
+  "emg",
+  "evr",
+  "egs",
+  "ebl",
+  "etau",
+  "evd",
+  "eed",
+  "efd",
+  "etd",
+  "eid",
+  "d",
+  "p4",
+  "p5",
+  "p6",
+  "p7",
+  "b4",
+  "b5",
+  "b6",
+  "b7",
+  "b8",
+  "b9",
+  "bA",
+  "bM",
+  "bR",
+  "e4",
+  "e5",
+  "e6",
+  "e7",
+];
+const WEAPON_MULTISHOT_IDS = ["S", "iS"];
+const WEAPON_CRIT_IDS = ["0", "1", "E", "i0", "i1", "cda", "bldr", "cd"];
+const WEAPON_STATUS_IDS = ["2", "3", "i2", "i3", "sccm", "ccws", "ga"];
+const WEAPON_FIRE_RATE_IDS = ["R", "J", "bsk", "iR"];
+const WEAPON_RELOAD_IDS = ["F", "L", "bL", "iF", "iL", "M", "lal"];
+const WEAPON_RANGE_IDS = ["T", "V", "P", "brad", "fs"];
+const WEAPON_BASE_DAMAGE_IDS = ["D", "K", "iD", "iK"];
+
+const ELEMENT_FAMILIES: { [key: string]: string[] } = {
+  heat: ["4", "efd", "p4", "b4", "e4"],
+  cold: ["5", "p5", "b5", "e5"],
+  toxin: ["6", "etd", "p6", "b6", "e6"],
+  electricity: ["7", "eed", "p7", "b7", "e7"],
+};
+const ELEMENT_COMBINATIONS: { id: string; families: string[] }[] = [
+  { id: "ecd", families: ["toxin", "electricity"] },
+  { id: "evr", families: ["cold", "toxin"] },
+  { id: "erd", families: ["heat", "electricity"] },
+  { id: "emg", families: ["cold", "electricity"] },
+  { id: "egs", families: ["heat", "toxin"] },
+  { id: "ebl", families: ["heat", "cold"] },
+];
+
+const WARFRAME_ABILITY_IDS = ["t", "u", "x", "g", "rgd", "ovr"];
+const WARFRAME_STRENGTH_IDS = ["t", "as", "ec", "tt", "ovs"];
+const WARFRAME_DURATION_IDS = ["u"];
+const WARFRAME_EFFICIENCY_IDS = ["x"];
+const WARFRAME_RANGE_IDS = ["g", "rgd", "ovr"];
+const WARFRAME_MOBILITY_IDS = ["f", "c", "v", "l", "i", "esp", "dgs", "at", "fl"];
+const WARFRAME_SURVIVAL_IDS = [
+  "h",
+  "s",
+  "a",
+  "k",
+  "y",
+  "res",
+  "ab",
+  "z",
+  "hc",
+  "ea",
+  "fsr",
+  "psr",
+  "phr",
+  "ivb",
+  "ivc",
+  "tr",
+  "rr",
+  "cr",
+  "fr",
+  "ir",
+  "pr",
+  "drk",
+  "cc",
+];
+const AURA_COMMON_KEYS = ["G0", "G3", "G4", "G5", "GG", "GJ", "GN", "GO"];
+
+const TAG_SEARCH_ALIASES: { [key: string]: string } = {
+  all: "全部 all",
+  baseDamage: "基伤 基础伤害 伤害 base damage serration",
+  multishot: "多重 多重射击 multishot split chamber",
+  crit: "暴击 暴击率 暴率 暴伤 暴击伤害 双暴 critical crit cc cd",
+  status: "触发 触发几率 状态 proc status",
+  element: "元素 属性伤害 火伤 冰伤 毒伤 电伤 element elemental heat cold toxin electricity corrosive viral radiation magnetic gas blast",
+  fireRate: "射速 攻速 攻击速度 fire rate attack speed",
+  reload: "装填 装填速度 换弹 弹匣 reload magazine",
+  range: "范围 射程 弹道 投射物 穿透 range projectile punch through",
+  strength: "强度 技能强度 技能威力 ability strength",
+  duration: "持续 持续时间 duration",
+  efficiency: "效率 技能效率 耗蓝 ability efficiency",
+  abilityRange: "范围 技能范围 ability range",
+  survival: "生存 生命 护盾 护甲 抗击倒 survival survivability health shield armor",
+  mobility: "移速 移动速度 跑酷 冲刺 施法速度 mobility sprint parkour cast speed",
+  utility: "功能 辅助 utility",
+  common: "常用 common",
+  ability: "技能 ability",
+  other: "其他 other",
+};
+
+const EN_PROP_SHORT: { [key: string]: string } = (enMessages as any)?.prop?.shortName || {};
+const metaCache = new Map<string, ModStaticMeta>();
+const collatorCache = new Map<string, Intl.Collator>();
+
+function getCollator() {
+  const locale = i18n.locale || "en";
+  if (!collatorCache.has(locale)) {
+    collatorCache.set(locale, new Intl.Collator(locale, { numeric: true, sensitivity: "base" }));
+  }
+  return collatorCache.get(locale);
+}
+
+function tagLabel(tag: string) {
+  return String(i18n.t(`modselector.tag.${tag}`));
+}
+
+function polarityLabel(polarity: string) {
+  return String(i18n.t(`modselector.polarityValues.${polarity}`));
+}
+
+function rarityLabel(rarity: string) {
+  return String(i18n.t(`modselector.rarityValues.${rarity}`));
+}
+
+function seriesLabel(series: string) {
+  return String(i18n.t(`modselector.seriesValues.${series}`));
+}
+
+function hasAny(ids: Set<string>, candidates: string[]) {
+  return candidates.some(id => ids.has(id));
+}
+
+function classifyTags(mod: NormalMod, selectorType: string) {
+  const ids = new Set(mod.props.map(prop => prop[0]));
+  const tags: string[] = [];
+
+  switch (selectorType) {
+    case "Weapon":
+      if (hasAny(ids, WEAPON_BASE_DAMAGE_IDS)) tags.push("baseDamage");
+      if (hasAny(ids, WEAPON_MULTISHOT_IDS)) tags.push("multishot");
+      if (hasAny(ids, WEAPON_CRIT_IDS)) tags.push("crit");
+      if (hasAny(ids, WEAPON_STATUS_IDS)) tags.push("status");
+      if (hasAny(ids, WEAPON_ELEMENT_IDS)) tags.push("element");
+      if (hasAny(ids, WEAPON_FIRE_RATE_IDS)) tags.push("fireRate");
+      if (hasAny(ids, WEAPON_RELOAD_IDS)) tags.push("reload");
+      if (hasAny(ids, WEAPON_RANGE_IDS)) tags.push("range");
+      break;
+    case "Aura":
+      tags.push(AURA_COMMON_KEYS.includes(mod.key) ? "common" : "other");
+      return ["all", ...tags];
+    case "Companion": {
+      const survival = hasAny(ids, WARFRAME_SURVIVAL_IDS);
+      const utility = [...ids].some(id => !WARFRAME_SURVIVAL_IDS.includes(id));
+      if (survival) tags.push("survival");
+      if (utility) tags.push("utility");
+      break;
+    }
+    case "Archwing":
+      if (hasAny(ids, WARFRAME_ABILITY_IDS)) tags.push("ability");
+      if (hasAny(ids, WARFRAME_SURVIVAL_IDS)) tags.push("survival");
+      break;
+    case "Exilus":
+      if (hasAny(ids, WARFRAME_STRENGTH_IDS)) tags.push("strength");
+      if (hasAny(ids, WARFRAME_RANGE_IDS)) tags.push("abilityRange");
+      if (hasAny(ids, WARFRAME_DURATION_IDS)) tags.push("duration");
+      if (hasAny(ids, WARFRAME_SURVIVAL_IDS)) tags.push("survival");
+      if (hasAny(ids, WARFRAME_MOBILITY_IDS)) tags.push("mobility");
+      break;
+    default:
+      if (hasAny(ids, WARFRAME_STRENGTH_IDS)) tags.push("strength");
+      if (hasAny(ids, WARFRAME_DURATION_IDS)) tags.push("duration");
+      if (hasAny(ids, WARFRAME_EFFICIENCY_IDS)) tags.push("efficiency");
+      if (hasAny(ids, WARFRAME_RANGE_IDS)) tags.push("abilityRange");
+      if (hasAny(ids, WARFRAME_SURVIVAL_IDS)) tags.push("survival");
+      if (hasAny(ids, WARFRAME_MOBILITY_IDS)) tags.push("mobility");
+      break;
+  }
+
+  if (!tags.length) tags.push("other");
+  return ["all", ...tags];
+}
+
+function classifySeries(mod: NormalMod) {
+  const id = mod.id || "";
+  const series: string[] = [];
+  if (/^(Primed|Prime)\b/i.test(id) || /\bPrime\b/i.test(id)) series.push("prime");
+  if (/^Galvanized\b/i.test(id)) series.push("galvanized");
+  if (/^Umbral\b/i.test(id)) series.push("umbral");
+  if (/^Sacrificial\b/i.test(id)) series.push("sacrificial");
+  if (/^Archon\b/i.test(id)) series.push("archon");
+  if (/^Amalgam\b/i.test(id)) series.push("amalgam");
+  return series;
+}
+
+function getStaticMeta(mod: NormalMod, selectorType: string): ModStaticMeta {
+  const locale = i18n.locale || "en";
+  const cacheKey = `${selectorType}|${locale}|${mod.key}|${mod.id}|${mod.level}|${mod.name}`;
+  const cached = metaCache.get(cacheKey);
+  if (cached) return cached;
+
+  const vProps = mod.vProps;
+  const propLines = vProps.map(prop => prop.fullName);
+  const propShortLines = vProps.map(prop => prop.shortName);
+  const tags = classifyTags(mod, selectorType);
+  const series = classifySeries(mod);
+  const rawDesc = mod.desc || "";
+  const desc = rawDesc.startsWith("moddesc.") ? "" : rawDesc;
+  const parts: string[] = [mod.name, mod.id, mod.type, desc, ...propLines, ...propShortLines];
+  const pinyinTokens = new Set<string>();
+
+  for (const tag of tags) {
+    parts.push(tagLabel(tag), TAG_SEARCH_ALIASES[tag] || "");
+    pinyinTokens.add(pinyin.getCamelChars(tagLabel(tag)));
+    for (const alias of (TAG_SEARCH_ALIASES[tag] || "").split(/\s+/)) {
+      if (alias) pinyinTokens.add(pinyin.getCamelChars(alias));
+    }
+  }
+  for (const item of series) parts.push(seriesLabel(item));
+  parts.push(polarityLabel(mod.polarity), rarityLabel(mod.rarity));
+
+  for (const prop of vProps) {
+    parts.push(EN_PROP_SHORT[prop.id] || "");
+    pinyinTokens.add(pinyin.getCamelChars(prop.shortName || ""));
+  }
+
+  const ids = new Set(mod.props.map(prop => prop[0]));
+  for (const combination of ELEMENT_COMBINATIONS) {
+    if (combination.families.some(family => hasAny(ids, ELEMENT_FAMILIES[family]))) {
+      parts.push(String(i18n.t(`prop.shortName.${combination.id}`)), EN_PROP_SHORT[combination.id] || "");
+    }
+  }
+  pinyinTokens.add(pinyin.getCamelChars(mod.name || ""));
+
+  const searchText = parts.filter(Boolean).join(" ").toLowerCase();
+  const cardSummary = propShortLines.length ? propShortLines.slice(0, 2).join(" · ") : desc;
+  const meta: ModStaticMeta = {
+    key: `${mod.key}|${mod.id}|${mod.level}`,
+    name: mod.name,
+    cardSummary: cardSummary || mod.id,
+    desc,
+    propLines,
+    propShortLines,
+    tags,
+    series,
+    searchText,
+    pinyinTokens: [...pinyinTokens].map(token => token.toLowerCase()).filter(Boolean),
+    rarity: mod.rarity,
+    polarity: mod.polarity,
+    cost: mod.cost,
+  };
+  metaCache.set(cacheKey, meta);
+  return meta;
+}
+
+function roundCapacity(value: number) {
+  return Math.round(value * 100) / 100;
 }
 
 @Component({ components: { RivenEditor } })
 class ModSelector extends Vue {
+  @Prop({ type: String, default: "Warframe" }) type: "Warframe" | "Aura" | "Exilus" | "Companion" | "Weapon" | "Archwing";
+  @Prop() build: CommonBuild;
+  /** 当前点击的 MOD 槽内容；若为裂罅则进入修改模式 */
+  @Prop({ default: null }) selectedMod: NormalMod;
+  @Prop({ type: Number, default: null }) slotIndex: number;
+
+  mode: "browse" | "riven" = "browse";
+  searchQuery = "";
+  currentTag = "all";
+  sortBy: ModSort = "gain";
+  polarityFilter = "all";
+  rarityFilter = "all";
+  seriesFilter = "all";
+  onlyPositive = false;
+  onlyFits = false;
+  visibleLimit = PAGE_SIZE;
+  activeKey: string = null;
+  metaList: ModMeta[] = [];
+  gainVersion = 0;
+  forceReload = false;
+  editorRivenCode = "";
+  editingRiven: RivenMod = null;
+  rivenEditorKey = 0;
+
   get modHistoty(): RivenMod[] {
     return this.$store.getters.modHistoty;
   }
-  @Prop({ type: String, default: "Warframe" }) type: "Warframe" | "Aura" | "Exilus" | "Companion" | "Weapon" | "Archwing";
-
-  @Prop() build: CommonBuild;
-  tabs: ModSelectorTab[] = [];
-  selectTab = "fast";
-  editorRivenCode = "";
   get isWeaponBuild() {
     return this.build["weapon"];
   }
@@ -186,6 +687,9 @@ class ModSelector extends Vue {
     if (mod === "Zaw") mod = "Melee";
     return this.fastSelect[mod] && map(this.fastSelect[mod], (v, i) => ({ name: i, id: v }));
   }
+  get fastOptions() {
+    return this.fast || [];
+  }
   get allowedTypes() {
     if (this.build.tags.includes("Warframe")) {
       return this.type === "Warframe"
@@ -194,7 +698,339 @@ class ModSelector extends Vue {
     }
     return this.build.tags;
   }
+  get rivenAvailable() {
+    return this.isWeaponBuild && !this.isCompanion && (this.isVirtual || !this.isExalted);
+  }
+  get supportsGain() {
+    const build: any = this.build;
+    return this.type === "Weapon" && !!build && typeof build.testMod === "function" && Number.isFinite(build.compareDamage) && build.compareDamage > 0;
+  }
+  get defaultSort(): ModSort {
+    return this.supportsGain ? "gain" : "name";
+  }
+  get nameCollator() {
+    return getCollator();
+  }
+  get tagIds() {
+    switch (this.type) {
+      case "Weapon":
+        return WEAPON_TAGS;
+      case "Aura":
+        return AURA_TAGS;
+      case "Companion":
+        return COMPANION_TAGS;
+      case "Archwing":
+        return ARCHWING_TAGS;
+      case "Exilus":
+        return EXILUS_TAGS;
+      default:
+        return WARFRAME_TAGS;
+    }
+  }
+  get sortOptions() {
+    return SORT_OPTION_IDS.filter(value => value !== "gain" || this.supportsGain).map(value => ({
+      value,
+      label: this.sortLabel(value),
+    }));
+  }
+  get polarityOptions() {
+    return POLARITY_OPTIONS;
+  }
+  get rarityOptions() {
+    return RARITY_OPTIONS;
+  }
+  get seriesOptions() {
+    return SERIES_OPTIONS;
+  }
+  get targetName() {
+    const build: any = this.build;
+    const dataName = this.type === "Companion" ? "" : build?.data?.name;
+    return build?.weapon?.locName || build?.weapon?.name || dataName || build?.name || build?.id || build?.baseId || "";
+  }
+  get resolvedSlotIndex() {
+    if (this.type === "Aura") return -2;
+    if (this.type === "Exilus") return -1;
+    return this.slotIndex;
+  }
+  get slotLabel() {
+    if (this.type === "Aura") return this.$t("modselector.auraSlot") as string;
+    if (this.type === "Exilus") return this.$t("modselector.exilusSlot") as string;
+    if (this.resolvedSlotIndex == null) return "";
+    return this.$t("modselector.slot", [this.resolvedSlotIndex + 1]) as string;
+  }
+  get capacityRemaining() {
+    const build: any = this.build;
+    if (!build || !Number.isFinite(build.maxCost) || !Number.isFinite(build.totalCost)) return null;
+    return roundCapacity(build.maxCost - build.totalCost);
+  }
+  get currentSlotMod(): NormalMod {
+    const build: any = this.build;
+    if (!build) return this.selectedMod || null;
+    if (this.type === "Aura") return build.aura || null;
+    if (this.type === "Exilus") return build.exilus || null;
+    const index = this.slotIndex;
+    if (index != null && index >= 0) {
+      if (build.allMods && build.allMods[index + 2]) return build.allMods[index + 2];
+      if (build.mods && build.mods[index]) return build.mods[index];
+    }
+    return this.selectedMod || null;
+  }
+  get searchTokens() {
+    return this.searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  get advancedFilterCount() {
+    let count = 0;
+    if (this.polarityFilter !== "all") count++;
+    if (this.rarityFilter !== "all") count++;
+    if (this.seriesFilter !== "all") count++;
+    if (this.supportsGain && this.onlyPositive) count++;
+    if (this.onlyFits) count++;
+    return count;
+  }
+  get hasActiveFilters() {
+    return this.searchTokens.length > 0 || this.currentTag !== "all" || this.advancedFilterCount > 0;
+  }
+  get filterSignature() {
+    return [this.searchQuery, this.currentTag, this.sortBy, this.polarityFilter, this.rarityFilter, this.seriesFilter, this.onlyPositive, this.onlyFits].join(
+      "\u001f"
+    );
+  }
+  get preTagMods() {
+    if (this.onlyPositive) void this.gainVersion;
+    const tokens = this.searchTokens;
+    return this.metaList.filter(meta => {
+      if (tokens.length && !tokens.every(token => meta.searchText.includes(token) || meta.pinyinTokens.some(pinyinToken => pinyinToken.startsWith(token)))) {
+        return false;
+      }
+      if (this.polarityFilter !== "all" && meta.polarity !== this.polarityFilter) return false;
+      if (this.rarityFilter !== "all" && meta.rarity !== this.rarityFilter) return false;
+      if (this.seriesFilter !== "all" && !meta.series.includes(this.seriesFilter)) return false;
+      if (this.onlyFits && meta.fit !== true) return false;
+      if (this.onlyPositive && (meta.gain == null || meta.gain <= 0)) return false;
+      return true;
+    });
+  }
+  get filteredMods() {
+    // 收益分批完成后，按收益排序的列表和卡片上的百分比都要同步刷新。
+    void this.gainVersion;
+    let list = this.preTagMods;
+    if (this.currentTag !== "all") list = list.filter(meta => meta.tags.includes(this.currentTag));
+    list = list.slice();
+    list.sort((a, b) => this.compareMods(a, b));
+    return list;
+  }
+  get activeIndex() {
+    const index = this.filteredMods.findIndex(meta => meta.key === this.activeKey);
+    return index >= 0 ? index : 0;
+  }
+  get activeMeta(): ModMeta {
+    return this.filteredMods[this.activeIndex] || null;
+  }
+  get visibleMods() {
+    return this.filteredMods.slice(0, this.visibleLimit);
+  }
+  get remainingCount() {
+    return Math.max(0, this.filteredMods.length - this.visibleMods.length);
+  }
+  get tagCounts() {
+    const counts: { [key: string]: number } = {};
+    for (const meta of this.preTagMods) {
+      for (const tag of meta.tags) counts[tag] = (counts[tag] || 0) + 1;
+    }
+    return counts;
+  }
+  get visibleTags() {
+    return this.tagIds.filter(tag => tag === "all" || (this.tagCounts[tag] || 0) > 0 || tag === this.currentTag);
+  }
 
+  sortLabel(value: string) {
+    return this.$t(`modselector.sortOptions.${value}`) as string;
+  }
+  tagLabel(value: string) {
+    return this.$t(`modselector.tag.${value}`) as string;
+  }
+  polarityLabel(value: string) {
+    return this.$t(`modselector.polarityValues.${value}`) as string;
+  }
+  rarityLabel(value: string) {
+    return this.$t(`modselector.rarityValues.${value}`) as string;
+  }
+  seriesLabel(value: string) {
+    return this.$t(`modselector.seriesValues.${value}`) as string;
+  }
+  formatGain(meta: ModMeta) {
+    if (meta.gain == null || !Number.isFinite(meta.gain)) return "…";
+    if (meta.gain <= -1) return this.$t("modselector.noGain") as string;
+    const percent = meta.gain * 100;
+    return `${percent > 0 ? "+" : ""}${percent.toFixed(1)}%`;
+  }
+  gainClass(meta: ModMeta) {
+    if (meta.gain == null || !Number.isFinite(meta.gain)) return "is-pending";
+    if (meta.gain > 0) return "is-positive";
+    if (meta.gain > -1) return "is-negative";
+    return "is-none";
+  }
+  compareMods(a: ModMeta, b: ModMeta) {
+    if (a.installed !== b.installed) return a.installed ? -1 : 1;
+    let result = 0;
+    switch (this.sortBy) {
+      case "gain": {
+        const gainA = a.gain == null ? -Infinity : a.gain;
+        const gainB = b.gain == null ? -Infinity : b.gain;
+        result = gainB - gainA;
+        break;
+      }
+      case "cost":
+        result = a.cost - b.cost;
+        break;
+      case "polarity":
+        result = POLARITY_OPTIONS.indexOf(a.polarity) - POLARITY_OPTIONS.indexOf(b.polarity);
+        break;
+      case "rarity":
+        result = RARITY_OPTIONS.indexOf(a.rarity) - RARITY_OPTIONS.indexOf(b.rarity);
+        break;
+      default:
+        break;
+    }
+    if (result === 0) result = this.nameCollator.compare(a.name, b.name);
+    if (result === 0) result = a.key.localeCompare(b.key);
+    return result;
+  }
+  setActive(meta: ModMeta) {
+    this.activeKey = meta.key;
+  }
+  moveActive(delta: number) {
+    const list = this.filteredMods;
+    if (!list.length) return;
+    const next = (this.activeIndex + delta + list.length) % list.length;
+    this.activeKey = list[next].key;
+    if (next >= this.visibleLimit) this.visibleLimit = Math.ceil((next + 1) / PAGE_SIZE) * PAGE_SIZE;
+    this.$nextTick(() => this.scrollActiveIntoView());
+  }
+  scrollActiveIntoView() {
+    const list = this.$refs.resultsList as HTMLElement;
+    if (!list) return;
+    const item = list.querySelector(`[data-mod-index="${this.activeIndex}"]`) as HTMLElement;
+    item?.scrollIntoView({ block: "nearest" });
+  }
+  showMore() {
+    this.visibleLimit += PAGE_SIZE;
+  }
+  resetListScroll() {
+    this.$nextTick(() => {
+      const list = this.$refs.resultsList as HTMLElement;
+      if (list) list.scrollTop = 0;
+    });
+  }
+  onSearchKeydown(event: KeyboardEvent) {
+    if (event.isComposing) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      this.moveActive(1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      this.moveActive(-1);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      this.installActive();
+    }
+  }
+  installActive() {
+    const meta = this.activeMeta;
+    if (meta) this.selectMod(meta);
+  }
+  selectMod(meta: ModMeta) {
+    this.$emit("command", meta.mod);
+  }
+  clearFilters() {
+    this.searchQuery = "";
+    this.currentTag = "all";
+    this.polarityFilter = "all";
+    this.rarityFilter = "all";
+    this.seriesFilter = "all";
+    this.onlyPositive = false;
+    this.onlyFits = false;
+  }
+  focusSearch() {
+    const input = this.$refs.searchInput as any;
+    input?.focus?.();
+  }
+  focusInitial() {
+    if (this.mode === "browse") this.focusSearch();
+  }
+  toggleRiven() {
+    this.mode = this.mode === "riven" ? "browse" : "riven";
+    if (this.mode === "browse") this.$nextTick(() => this.focusSearch());
+  }
+  isSelectorVisible() {
+    const el = this.$el as HTMLElement;
+    return !!el && el.getClientRects().length > 0;
+  }
+  capacityFor(mod: NormalMod): CapacityState {
+    const build: any = this.build;
+    if (!build || !Number.isFinite(build.maxCost) || !Number.isFinite(build.totalCost)) {
+      return { fits: null, remaining: null };
+    }
+    if (this.type === "Aura") {
+      const polarity = build.auraPol || build.data?.aura || "";
+      const cost = mod.calcCost(polarity);
+      const currentAuraCost = typeof build.getCost === "function" ? build.getCost(-2) : 0;
+      const maxAfter = build.maxCost + currentAuraCost - cost;
+      const remaining = maxAfter - build.totalCost;
+      return { fits: build.totalCost <= maxAfter, remaining: roundCapacity(remaining) };
+    }
+    const slotIndex = this.resolvedSlotIndex;
+    const currentCost = typeof build.getCost === "function" && slotIndex != null ? build.getCost(slotIndex) : 0;
+    const polarity = this.type === "Exilus" ? build.exilusPol || "" : build.polarizations?.[slotIndex] || "";
+    const cost = mod.calcCost(polarity);
+    const totalAfter = build.totalCost - currentCost + cost;
+    return { fits: build.maxCost >= totalAfter, remaining: roundCapacity(build.maxCost - totalAfter) };
+  }
+  computeGains() {
+    if (!this.supportsGain) return;
+    const pending = this.metaList.filter(meta => !meta.installed && meta.gain == null);
+    if (!pending.length) return;
+    let values: number[] = null;
+    try {
+      values = this.build.testMods ? this.build.testMods(pending.map(meta => meta.mod)) : pending.map(meta => this.build.testMod(meta.mod));
+    } catch {
+      values = pending.map(meta => {
+        try {
+          return this.build.testMod(meta.mod);
+        } catch {
+          return -1;
+        }
+      });
+    }
+    for (let index = 0; index < pending.length; index++) {
+      pending[index].gain = Number.isFinite(values?.[index]) ? values[index] : -1;
+    }
+    this.gainVersion++;
+  }
+  open() {
+    this.mode = "browse";
+    this.searchQuery = "";
+    this.currentTag = "all";
+    this.sortBy = this.defaultSort;
+    this.polarityFilter = "all";
+    this.rarityFilter = "all";
+    this.seriesFilter = "all";
+    this.onlyPositive = false;
+    this.onlyFits = false;
+    this.visibleLimit = PAGE_SIZE;
+    this.activeKey = null;
+    // 打开时先刷新筛选项和收益任务，等弹框真正可见再聚焦。
+    this.forceReload = true;
+    try {
+      this.reload();
+    } finally {
+      this.forceReload = false;
+    }
+    this.$nextTick(() => {
+      if (this.mode === "browse") this.focusSearch();
+      this.resetListScroll();
+    });
+  }
   newRiven(code?: string) {
     let riven = new RivenMod();
     riven.qrCodeBase64 = code || this.editorRivenCode;
@@ -209,138 +1045,88 @@ class ModSelector extends Vue {
     }
   }
 
+  /** 已装备裂罅被点击时，回填它的词条与数值并自动切到裂罅页 */
+  refreshEditingRiven() {
+    const mod = this.selectedMod;
+    this.editingRiven = mod && mod.key === "01" && mod.riven ? new RivenMod(mod.riven) : null;
+    this.editorRivenCode = this.editingRiven ? this.editingRiven.qrCodeBase64 : "";
+    if (this.editingRiven && this.rivenAvailable) this.mode = "riven";
+    this.rivenEditorKey++;
+  }
+
+  @Watch("selectedMod")
+  onSelectedModChange() {
+    this.refreshEditingRiven();
+  }
+
   @Watch("build")
+  onBuildChange() {
+    this.reload();
+  }
   @Watch("build.damageModel")
+  onBuildDamageModelChange() {
+    this.reload();
+  }
   @Watch("type")
+  onTypeChange() {
+    this.reload();
+  }
+  @Watch("filterSignature")
+  onFilterSignatureChange() {
+    this.visibleLimit = PAGE_SIZE;
+    this.activeKey = null;
+    this.resetListScroll();
+  }
+
   reload() {
-    console.log("fast", this.build.type, (this.build as any).weapon);
+    if (!this.build) return;
+    if (!this.forceReload && !this.isSelectorVisible()) return;
+    this.metaList = [];
+    this.gainVersion++;
 
     let selected = compact(this.build.allMods || this.build.mods);
-    let mods = [];
+    let mods: NormalMod[] = [];
     if (this.type === "Weapon") {
       const { isVirtual, isExalted } = this;
       const AcolyteMods = AcolyteModsList.slice(0, 5); // 近战追随者MOD
-      // 是否虚拟技能武器
+      // 虚拟技能武器接受对应MOD；显赫近战不接受追随者MOD
       mods = NormalModDatabase.filter(
         v =>
-          (isVirtual && VirtualMeleeMods.includes(v.key)) || // 虚拟技能武器接受所有mod
+          (isVirtual && VirtualMeleeMods.includes(v.key)) ||
           (this.build.tags.concat([this.build.id, this.build.baseId]).includes(v.type) &&
             this.build.isValidMod(v) &&
-            (!(!isVirtual && isExalted) || !AcolyteMods.includes(v.id))) // 近战显赫武器不接受追随者MOD
+            (!(!isVirtual && isExalted) || !AcolyteMods.includes(v.id)))
       );
     } else {
       mods = NormalModDatabase.filter(v => this.allowedTypes.includes(v.type) && !selected.some(k => k.id === v.id || k.primed === v.id || v.primed === k.id));
     }
-    switch (this.type) {
-      case "Companion":
-        {
-          const cat_tank = "hsaz".split("").concat(["hl", "sl", "al", "bl"]);
-          this.tabs = [
-            {
-              id: "tank",
-              name: this.$t("modselector.tank") as string,
-              mods: mods.filter(v => v.props.some(k => cat_tank.includes(k[0]))),
-            },
-            {
-              id: "other",
-              name: this.$t("modselector.other") as string,
-              mods: mods.filter(v => v.props.every(k => !cat_tank.includes(k[0]))),
-            },
-          ];
-          if (!"tank,other".split(",").includes(this.selectTab)) this.selectTab = "tank";
-        }
-        break;
-      case "Aura":
-        {
-          const commonAura = ["G0", "G3", "G4", "G5", "GG", "GJ", "GN", "GO"];
-          this.tabs = [
-            {
-              id: "common",
-              name: this.$t("modselector.common") as string,
-              mods: mods.filter(v => commonAura.includes(v.key)),
-            },
-            { id: "other", name: this.$t("modselector.other") as string, mods: mods.filter(v => !commonAura.includes(v.key)) },
-          ];
-          if (!"common,other".split(",").includes(this.selectTab)) this.selectTab = "common";
-        }
-        break;
-      case "Weapon":
-        {
-          const cat_elements = "456789A".split("").concat(["etau", "evd", "ebl", "ecd", "egs", "emg", "erd", "evr", "b", "d", "j", "n", "o", "p"]);
-          const cat_speed = "RLFJ".split("").concat(["bsk", "ca", "rc", "wu", "$"]);
-          const isDamageProp = (id: string) => !!CommonPropertyDataBase[id]?.dmg;
-          const isElementMod = (v: NormalMod) => v.props.some(k => cat_elements.includes(k[0]));
-          const isSpeedMod = (v: NormalMod) => v.props.some(k => cat_speed.includes(k[0]));
-          const isDamageMod = (v: NormalMod) => v.props.some(k => isDamageProp(k[0]) && !cat_elements.includes(k[0]) && !cat_speed.includes(k[0]));
-          // 不再用属性白名单筛选收益列表：所有可用 MOD 都按实际引擎重算后的收益排序
-          let benefitSorted = mods
-            .map(v => [v, this.build.testMod(v)] as [NormalMod, number])
-            .filter(([, gain]) => gain > 0)
-            .sort((a, b) => b[1] - a[1]);
-          this.tabs = [
-            {
-              id: "benefit",
-              name: this.$t("modselector.sorted") as string,
-              mods: benefitSorted.map(([v]) => v),
-              gains: benefitSorted.map(([, gain]) => gain),
-            },
-            {
-              id: "damage",
-              name: this.$t("modselector.damage") as string,
-              mods: mods.filter(isDamageMod),
-            },
-            { id: "elements", name: this.$t("modselector.element") as string, mods: mods.filter(isElementMod) },
-            {
-              id: "speed",
-              name: this.$t("modselector.speed") as string,
-              mods: mods.filter(isSpeedMod),
-            },
-            {
-              id: "other",
-              name: this.$t("modselector.other") as string,
-              mods: mods.filter(v => !isDamageMod(v) && !isElementMod(v) && !isSpeedMod(v)),
-            },
-          ];
-          if (!["benefit", "damage", "elements", "speed", "other"].includes(this.selectTab)) this.selectTab = "fast";
-        }
-        break;
-      default:
-      case "Warframe":
-        {
-          const cat_ability = "tuxge".split("").concat(["ec"]),
-            cat_tank = "hsaz".split("").concat(["res", "hc"]),
-            cat_speed = "fcliv".split("").concat(["fl"]),
-            cat_all = [...cat_ability, ...cat_tank, ...cat_speed];
-          this.tabs = [
-            {
-              id: "ability",
-              name: this.$t("modselector.ability") as string,
-              mods: mods.filter(v => v.props.some(k => cat_ability.includes(k[0]))),
-            },
-            {
-              id: "tank",
-              name: this.$t("modselector.tank") as string,
-              mods: mods.filter(v => v.props.some(k => cat_tank.includes(k[0]))),
-            },
-            {
-              id: "speed",
-              name: this.$t("modselector.speed") as string,
-              mods: mods.filter(v => v.props.some(k => cat_speed.includes(k[0]))),
-            },
-            {
-              id: "other",
-              name: this.$t("modselector.other") as string,
-              mods: mods.filter(v => v.props.every(k => !cat_all.includes(k[0]))),
-            },
-          ];
-          if (!"ability,tank,speed,other".split(",").includes(this.selectTab)) this.selectTab = this.type === "Warframe" ? "fast" : "ability";
-        }
-        break;
+
+    const current = this.currentSlotMod;
+    if (current && current.rarity !== "x" && !mods.some(mod => mod.key === current.key)) mods = [current, ...mods];
+
+    this.metaList = mods.map((mod, index) => {
+      const info = getStaticMeta(mod, this.type);
+      const capacity = this.capacityFor(mod);
+      return markRaw({
+        ...info,
+        key: `${info.key}#${index}`,
+        mod,
+        gain: null,
+        fit: capacity.fits,
+        remaining: capacity.remaining,
+        installed: !!current && current.key === mod.key && current.id === mod.id,
+      });
+    });
+
+    if (!this.supportsGain) {
+      this.onlyPositive = false;
+      if (this.sortBy === "gain") this.sortBy = "name";
     }
+    if (!this.tagIds.includes(this.currentTag)) this.currentTag = "all";
+    this.computeGains();
+    this.refreshEditingRiven();
   }
-  beforeMount() {
-    this.reload();
-  }
+
   handleClick(id: string | string[]) {
     if (typeof id === "string") this.$emit("command", Codex.getNormalMod(id));
     else {
@@ -363,45 +1149,639 @@ class ModSelector extends Vue {
         .filter(Boolean);
       this.$emit("command", found);
     }
-    this.reload();
   }
 }
 
 export default toNative(ModSelector);
 </script>
+
 <style lang="less">
 @import "../less/common.less";
-.mod-item-container {
-  display: inline-block;
+
+.mod-select-dialog {
+  display: flex;
+  flex-direction: column;
+  width: ~"min(960px, calc(100vw - 24px))" !important;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 32px);
+  margin-top: 16px !important;
+  margin-bottom: 16px !important;
+  overflow: hidden;
+
+  .el-dialog__header {
+    flex: none;
+  }
+
+  .el-dialog__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 20px 16px;
+    overflow: hidden;
+  }
 }
-.mod-tablabel {
-  font-size: 16px;
-  padding: 0 8px;
+
+.mod-selector {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  color: @text_main;
 }
-.mod-item {
-  display: inline-block;
-  margin: 8px;
-  padding: 8px 20px;
-  border: 1px solid #ccc;
-  background: #fefefe;
-  cursor: pointer;
-  user-select: none;
-  box-sizing: content-box;
-  transition: 0.3s;
-  .mod-rarity();
+
+.mod-selector-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid @theme_border;
 }
-.mod-item:hover {
-  background: #6199ff;
-  color: white;
-  box-shadow: 0 0 0 4px #a8c7ff80;
-  border-color: transparent;
+
+.mod-selector-target {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  color: @text_halfgrey;
 }
-.mod-gain {
-  margin-left: 6px;
-  font-size: 12px;
-  color: #2e9d52;
+
+.mod-selector-target-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: @text_main;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.mod-item:hover .mod-gain {
+
+.mod-selector-context-sep {
+  color: @text_sliver;
+}
+
+.mod-selector-capacity {
+  color: @theme_main;
+  white-space: nowrap;
+}
+
+.mod-selector-browse {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 10px;
+}
+
+.mod-selector-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mod-selector-search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.mod-selector-sort {
+  width: 152px;
+  flex: none;
+}
+
+.mod-selector-presets {
+  flex: none;
+}
+
+.mod-selector-presets-arrow {
+  margin-left: 4px;
+}
+
+.mod-selector-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: @theme_main;
   color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.mod-selector-tags {
+  display: flex;
+  gap: 6px;
+  padding: 10px 2px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.mod-selector-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid @theme_border;
+  border-radius: 14px;
+  background: transparent;
+  color: @text_grey;
+  cursor: pointer;
+  font-size: 12px;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+
+  &:hover {
+    border-color: @theme_main;
+    color: @theme_main;
+  }
+
+  &.is-active {
+    border-color: @theme_main;
+    background: @theme_main;
+    color: #fff;
+  }
+}
+
+.mod-selector-tag-count {
+  opacity: 0.65;
+  font-size: 11px;
+}
+
+.mod-selector-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 26px;
+  color: @text_halfgrey;
+  font-size: 12px;
+}
+
+.mod-selector-status-query {
+  color: @text_grey;
+}
+
+.mod-selector-main {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-height: 0;
+  border-top: 1px solid @theme_border;
+  padding-top: 10px;
+}
+
+.mod-selector-results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mod-selector-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
+  align-content: start;
+  gap: 8px;
+  max-height: ~"min(56vh, 560px)";
+  min-height: 128px;
+  padding: 2px 4px 4px 2px;
+  overflow-y: auto;
+}
+
+.mod-pick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px 8px;
+  border: 1px solid @theme_border;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  background: @theme_back;
+  color: @text_main;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s;
+
+  .mod-rarity();
+
+  &:hover,
+  &.is-active {
+    border-color: @theme_main;
+    background: @theme_hover;
+    box-shadow: 0 0 0 2px rgba(97, 153, 255, 0.18);
+  }
+
+  &.is-unfit {
+    background: @theme_hover;
+  }
+
+  &.is-installed {
+    border-color: @theme_main;
+    box-shadow: inset 0 0 0 1px rgba(97, 153, 255, 0.3);
+  }
+}
+
+.mod-pick-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mod-pick-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mod-pick-element {
+  flex: none;
+  font-size: 14px;
+}
+
+.mod-pick-gain {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &.is-positive {
+    color: #2e9d52;
+  }
+  &.is-negative {
+    color: @theme_primary;
+  }
+  &.is-none,
+  &.is-pending {
+    color: @text_halfgrey;
+  }
+}
+
+.mod-pick-summary {
+  min-height: 17px;
+  overflow: hidden;
+  color: @text_halfgrey;
+  font-size: 11px;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mod-pick-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 18px;
+  color: @text_halfgrey;
+  font-size: 11px;
+}
+
+.mod-pick-stat,
+.mod-selector-detail-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: @text_grey;
+  font-variant-numeric: tabular-nums;
+}
+
+.mod-pick-rarity {
+  margin-right: auto;
+}
+
+.mod-pick-badge {
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 17px;
+  white-space: nowrap;
+
+  &.is-installed {
+    background: @theme_hover;
+    color: @theme_main;
+  }
+  &.is-warning {
+    background: @delete_hover;
+    color: @text_error;
+  }
+}
+
+.mod-selector-more {
+  grid-column: 1 / -1;
+  padding: 2px 0;
+}
+
+.mod-selector-empty-hint {
+  margin-bottom: 10px;
+  color: @text_halfgrey;
+  font-size: 12px;
+}
+
+.mod-selector-detail {
+  flex: 0 0 268px;
+  max-height: ~"min(56vh, 560px)";
+  padding: 2px 2px 4px 16px;
+  overflow-y: auto;
+  border-left: 1px solid @theme_border;
+}
+
+.mod-selector-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mod-selector-detail-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  color: @text_main;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.mod-selector-detail-element {
+  flex: none;
+  margin-top: 2px;
+}
+
+.mod-selector-detail-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  color: @text_halfgrey;
+  font-size: 12px;
+}
+
+.mod-selector-detail-current {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: @theme_hover;
+  color: @theme_main;
+  font-size: 11px;
+}
+
+.mod-selector-detail-gain {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+
+  &.is-positive {
+    color: #2e9d52;
+  }
+  &.is-negative {
+    color: @theme_primary;
+  }
+  &.is-none,
+  &.is-pending {
+    color: @text_halfgrey;
+  }
+}
+
+.mod-selector-detail-props {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 12px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: @theme_hover;
+  color: @text_main;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.mod-selector-detail-section {
+  margin-top: 14px;
+}
+
+.mod-selector-detail-label {
+  margin-bottom: 4px;
+  color: @text_grey;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mod-selector-detail-desc {
+  color: @text_grey;
+  font-size: 12px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.mod-selector-detail-capacity {
+  color: @text_grey;
+  font-size: 12px;
+
+  &.is-warning {
+    color: @text_error;
+  }
+}
+
+.mod-selector-foot {
+  margin-top: 8px;
+  color: @text_sliver;
+  font-size: 11px;
+  text-align: right;
+}
+
+.mod-selector-riven {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding-top: 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.mod-selector-riven-head {
+  color: @text_main;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mod-selector-riven-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mod-selector-riven-item {
+  padding: 6px 10px;
+  border: 1px solid @theme_border;
+  border-radius: 6px;
+  background: @theme_back;
+  color: @text_main;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+
+  &:hover {
+    border-color: @theme_main;
+    color: @theme_main;
+  }
+}
+
+.mod-selector-riven-label {
+  color: @text_grey;
+  font-size: 13px;
+}
+
+.mod-selector-riven-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+}
+
+.mod-selector-filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mod-selector-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: @text_grey;
+  font-size: 12px;
+
+  .el-select {
+    width: 164px;
+  }
+}
+
+.mod-selector-filter-check {
+  margin-right: 0;
+}
+
+.mod-selector-filter-popper {
+  .el-checkbox {
+    height: 26px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mod-selector-main {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mod-selector-detail {
+    flex: none;
+    width: 100%;
+    max-height: 24vh;
+    padding: 10px 2px 0;
+    border-top: 1px solid @theme_border;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .mod-select-dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100vw !important;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 !important;
+    border-radius: 0;
+    overflow: hidden;
+
+    .el-dialog__header {
+      flex: none;
+      padding: 12px 16px;
+      margin: 0;
+    }
+
+    .el-dialog__body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0 12px 10px;
+      overflow: hidden;
+    }
+  }
+
+  .mod-selector {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .mod-selector-browse {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .mod-selector-main {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .mod-selector-results {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .mod-selector-list {
+    flex: 1;
+    max-height: none;
+    min-height: 0;
+  }
+
+  .mod-selector-detail {
+    max-height: 22vh;
+  }
+
+  .mod-selector-sort {
+    flex: 1 1 130px;
+  }
+
+  .mod-selector-toolbar > .el-button,
+  .mod-selector-toolbar > .el-dropdown {
+    flex: none;
+  }
+
+  .mod-selector-foot {
+    display: none;
+  }
 }
 </style>

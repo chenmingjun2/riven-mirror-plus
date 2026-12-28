@@ -1,5 +1,13 @@
 <template>
-  <div class="mod-slot leveled" :class="[mod && mod.rarity, { active: !mod, leveled }]" @click="mod || $emit('change')">
+  <div
+    class="mod-slot leveled"
+    :class="[mod && mod.rarity, { active: !mod, leveled }]"
+    tabindex="0"
+    role="button"
+    @click="mod || $emit('change')"
+    @keydown.enter.self="$emit('change')"
+    @keydown.space.self.prevent="$emit('change')"
+  >
     <div v-if="icon" class="mod-header-icon">
       <WfIcon :type="icon" />
     </div>

@@ -1,58 +1,45 @@
 <template>
-  <el-tabs class="weapon-tabs" v-model="modType">
-    <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id">
-      <template #label
-        ><span class="weapon-tablabel">{{ $t(`weaponselector.${tab.name}`) }}</span></template
-      >
-      <div class="weapon-select">
-        <template v-for="(weapon, index) in tab.weapons" :key="weapon.name">
-          <div class="weapon-group-header" v-if="!tab.weapons[index - 1] || tab.weapons[index - 1].star != weapon.star">
-            {{ weapon.starText }}
-          </div>
-          <div class="weapon-item-container">
-            <el-dropdown v-if="weapon.variants.length > 1" trigger="click" @command="handleCommand" placement="bottom-start">
-              <div class="weapon-item">{{ weapon.locName }} {{ weapon.disposition }}</div>
-              <template #dropdown
-                ><el-dropdown-menu>
-                  <el-dropdown-item v-for="variant in weapon.variants" :key="variant.name" :command="variant.name"
-                    >{{ variant.displayName }} {{ variant.disposition }}</el-dropdown-item
-                  >
-                </el-dropdown-menu></template
-              >
-            </el-dropdown>
-            <div v-else class="weapon-item el-dropdown" @click="handleClick(weapon.name)">{{ weapon.locName }} {{ weapon.disposition }}</div>
-          </div>
-        </template>
-      </div>
-    </el-tab-pane>
-    <el-tab-pane name="KITGUN" lazy>
-      <template #label
-        ><span class="weapon-tablabel">{{ $t("kitgun.title") }}</span></template
-      >
-      <KitgunBuilder @finish="newKITGUN"> </KitgunBuilder>
-    </el-tab-pane>
-    <el-tab-pane name="ZAW" lazy>
-      <template #label
-        ><span class="weapon-tablabel">{{ $t("zaw.title") }}</span></template
-      >
-      <ZawBuilder @finish="newZAW"> </ZawBuilder>
-    </el-tab-pane>
-    <el-tab-pane name="AMP" lazy>
-      <template #label
-        ><span class="weapon-tablabel">{{ $t("amp.title") }}</span></template
-      >
-      <AmpBuilder @finish="newAMP"> </AmpBuilder>
-    </el-tab-pane>
-  </el-tabs>
+  <div class="weapon-selector">
+    <el-tabs class="weapon-tabs" v-model="modType">
+      <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id" lazy>
+        <template #label
+          ><span class="weapon-tablabel">{{ $t(`weaponselector.${tab.name}`) }}</span></template
+        >
+        <div class="weapon-select">
+          <template v-for="(weapon, index) in tab.weapons" :key="weapon.name">
+            <div class="weapon-group-header" v-if="!tab.weapons[index - 1] || tab.weapons[index - 1].star != weapon.star">
+              {{ weapon.starText }}
+            </div>
+            <div class="weapon-item-container">
+              <div class="weapon-item" @click="handleWeaponClick(weapon)">{{ weapon.locName }} {{ weapon.disposition }}</div>
+            </div>
+          </template>
+        </div>
+      </el-tab-pane>
+      <el-tab-pane name="MODULAR" lazy>
+        <template #label
+          ><span class="weapon-tablabel">{{ $t("weaponselector.modular") }}</span></template
+        >
+        <ModularWeaponBuilder @finish="newMODULAR"> </ModularWeaponBuilder>
+      </el-tab-pane>
+      <el-tab-pane name="AMP" lazy>
+        <template #label
+          ><span class="weapon-tablabel">{{ $t("amp.title") }}</span></template
+        >
+        <AmpBuilder @finish="newAMP"> </AmpBuilder>
+      </el-tab-pane>
+    </el-tabs>
+    <SelectorVariantDialog v-model="variantDialogVisible" :title="variantDialogTitle" :items="variantDialogItems" @select="onVariantSelected" />
+  </div>
 </template>
 
 <script lang="ts">
 import { map } from "lodash-es";
 import { Vue, Component, toNative } from "vue-facing-decorator";
-import ZawBuilder from "@/components/ZawBuilder.vue";
-import KitgunBuilder from "@/components/KitgunBuilder.vue";
+import ModularWeaponBuilder from "@/components/ModularWeaponBuilder.vue";
 import AmpBuilder from "@/components/AmpBuilder.vue";
-import { ModTypeTable, RivenDatabase, Zaw, Kitgun, Amp, Weapon, WeaponDatabase } from "@/warframe/codex";
+import SelectorVariantDialog from "@/components/SelectorVariantDialog.vue";
+import { ModTypeTable, Amp, Weapon, WeaponDatabase } from "@/warframe/codex";
 
 declare interface WeaponSelectorTab {
   id: string;
@@ -60,19 +47,24 @@ declare interface WeaponSelectorTab {
   weapons: Weapon[];
 }
 
-const AllTabs = Object.assign({}, ModTypeTable, { KITGUN: "KITGUN", ZAW: "ZAW", AMP: "AMP" });
+const AllTabs = Object.assign({}, ModTypeTable, { MODULAR: "MODULAR", AMP: "AMP", KITGUN: "MODULAR", ZAW: "MODULAR" });
 
-@Component({ components: { ZawBuilder, KitgunBuilder, AmpBuilder } })
+@Component({ components: { ModularWeaponBuilder, AmpBuilder, SelectorVariantDialog } })
 class WeaponSelector extends Vue {
   // modType = "Rifle";
   get modType() {
     let val = location.hash && location.hash.split("#")[1].trim();
+    // 兼容旧的 #KITGUN / #ZAW 入口，统一落到新的组合武器页签。
+    if (val === "KITGUN" || val === "ZAW") return "MODULAR";
     return val in AllTabs ? val : "Rifle";
   }
   set modType(value) {
     location.hash = value;
   }
   tabs: WeaponSelectorTab[] = [];
+  variantDialogVisible = false;
+  variantDialogTitle = "";
+  variantDialogItems: { id: string; label: string; meta?: string }[] = [];
   beforeMount() {
     this.tabs = map(ModTypeTable, ({ name, include }, id) => ({
       id,
@@ -83,8 +75,24 @@ class WeaponSelector extends Vue {
         .sort((a, b) => b.disposition - a.disposition),
     }));
   }
+  handleWeaponClick(weapon: Weapon) {
+    if (weapon.variants.length > 1) {
+      this.variantDialogTitle = weapon.locName;
+      this.variantDialogItems = weapon.variants.map(variant => ({
+        id: variant.name,
+        label: variant.displayName,
+        meta: String(variant.disposition),
+      }));
+      this.variantDialogVisible = true;
+    } else {
+      this.handleClick(weapon.name);
+    }
+  }
+  onVariantSelected(item: { id: string }) {
+    this.handleCommand(item.id);
+  }
   handleCommand(id: string) {
-    console.log("BuildEditor->", id);
+    this.variantDialogVisible = false;
     this.$router.push({ name: "BuildEditor", params: { id: id.replace(/ /g, "_") } });
   }
   handleClick(id: string) {
@@ -97,13 +105,9 @@ class WeaponSelector extends Vue {
       this.handleCommand(id);
     }
   }
-  newZAW(zaw: Zaw) {
-    console.log("newZAW->", zaw.url);
-    this.$router.push({ name: "BuildEditor", params: { id: zaw.url } });
-  }
-  newKITGUN(kitgun: Kitgun) {
-    console.log("newKITGUN->", kitgun.url);
-    this.$router.push({ name: "BuildEditor", params: { id: kitgun.url } });
+  newMODULAR(weapon: Weapon) {
+    console.log("newMODULAR->", weapon.url);
+    this.$router.push({ name: "BuildEditor", params: { id: weapon.url } });
   }
   newAMP(amp: Amp) {
     console.log("newAMP->", amp.url);

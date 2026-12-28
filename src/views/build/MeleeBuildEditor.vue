@@ -165,6 +165,7 @@
           </template>
           <!-- 选项区域 -->
           <el-card class="build-tools">
+            <BuildLibrarySave :build="build" target-type="weapon" :target-id="weapon.url" :mode-index="build.modeIndex" />
             <el-button-group class="build-tools-action">
               <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
               <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
@@ -258,6 +259,7 @@
       <el-col :sm="24" :md="12" :lg="18">
         <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
           <el-tab-pane :key="index" v-for="(item, index) in tabs" :label="item.title" :name="item.name">
+            <ModularWeaponLoadoutPanel v-if="weapon.isZaw" :build="build" @change="zawLoadoutChange" />
             <!-- MOD区域 -->
             <el-row type="flex" class="mod-slot-container autozoom" :gutter="12">
               <ModSlotList
@@ -342,13 +344,27 @@
         </el-tabs>
       </el-col>
     </el-row>
-    <el-dialog :title="$t('build.selectMod')" v-model="dialogVisible" width="600px">
-      <ModSelector type="Weapon" ref="selector" :build="build" @command="modSelect($event)"></ModSelector>
+    <el-dialog
+      class="mod-select-dialog"
+      :title="$t('build.selectMod')"
+      v-model="dialogVisible"
+      width="960px"
+      @opened="focusModSelector"
+      @closed="focusModSlotAfterClose"
+    >
+      <ModSelector
+        type="Weapon"
+        ref="selector"
+        :build="build"
+        :selected-mod="selectedMod"
+        :slot-index="selectModIndex"
+        @command="modSelect($event)"
+      ></ModSelector>
     </el-dialog>
     <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
       <BuffSelector ref="buffselector" :build="build" @command="buffSelect($event)"></BuffSelector>
     </el-dialog>
-    <v-tour name="baseTour" :steps="steps" :options="{ labels: $t('tour.labels') }" :callbacks="{ onStop: onTourStop }"></v-tour>
+    <v-tour name="baseTour" :steps="steps" :options="tourOptions" :callbacks="{ onStop: onTourStop }"></v-tour>
   </div>
 </template>
 <script lang="ts">
@@ -356,6 +372,7 @@ import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";
 import PropDiff from "@/components/PropDiff.vue";
 import ModSelector from "@/components/ModSelector.vue";
 import BuffSelector from "@/components/BuffSelector.vue";
+import BuildLibrarySave from "@/components/BuildLibrarySave.vue";
 import StatusInfoDisplay from "@/components/StatusInfoDisplay.vue";
 import ProbabilityVisualization from "@/components/ProbabilityVisualization";
 import OtherInfoDisplay from "@/components/OtherInfoDisplay.vue";
@@ -366,10 +383,12 @@ import LeveledModSlot from "@/components/LeveledModSlot.vue";
 import ModSlotList from "@/components/ModSlotList.vue";
 import IncarnonPanel from "@/components/IncarnonPanel.vue";
 import ArcanePanel from "@/components/ArcanePanel.vue";
+import ModularWeaponLoadoutPanel from "@/components/ModularWeaponLoadoutPanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
 import { ModBuild, ProgenitorElementList } from "@/warframe/modbuild";
 import { NormalMod, Weapon, Codex } from "@/warframe/codex";
 import { MeleeModBuild, MeleeCompareMode } from "@/warframe/meleemodbuild";
+import { ZawModBuild } from "@/warframe/modularbuild";
 import "@/less/builder.less";
 
 declare interface BuildSelectorTab {
@@ -382,6 +401,7 @@ declare interface BuildSelectorTab {
 @Component({
   components: {
     ModSelector,
+    BuildLibrarySave,
     LeveledModSlot,
     PropDiff,
     BuffSelector,
@@ -394,6 +414,7 @@ declare interface BuildSelectorTab {
     BuildMinimap,
     IncarnonPanel,
     ArcanePanel,
+    ModularWeaponLoadoutPanel,
   },
 })
 class MeleeBuildEditor extends BaseBuildEditor {
@@ -460,7 +481,7 @@ class MeleeBuildEditor extends BaseBuildEditor {
 
   newBuild(weapon: Weapon) {
     if (weapon.tags.has("Virtual")) this.comboMul = 1;
-    let b = new MeleeModBuild(weapon, null, this.options);
+    let b = weapon.isZaw ? new ZawModBuild(weapon, null, this.options) : new MeleeModBuild(weapon, null, this.options);
     b.fastMode = false;
     b.compareMode = this.defalutMode;
     const pickedMode = this.weapon?.modes?.[this.modeIndex];
@@ -471,6 +492,9 @@ class MeleeBuildEditor extends BaseBuildEditor {
     return b;
   }
   // === 事件处理 ===
+  zawLoadoutChange() {
+    this.syncWeaponIdentity();
+  }
   optionChange() {
     if (!this.weapon) return;
     this.build.options = this.options;

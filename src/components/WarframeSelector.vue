@@ -1,46 +1,39 @@
 <template>
-  <el-tabs class="warframe-tabs" v-model="classType">
-    <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id">
-      <template #label><span class="warframe-tablabel">{{ $t(`warframeselector.${tab.name}`) }}</span></template>
-      <div class="warframe-select">
-        <div v-for="wfClass in tab.warframes" class="warframe-item-container" :key="wfClass.id">
-          <el-dropdown v-if="wfClass.warframes.length > 1" trigger="click" @command="handleCommand" placement="bottom-start">
-            <div class="warframe-item">
+  <div class="warframe-selector">
+    <el-tabs class="warframe-tabs" v-model="classType">
+      <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id" lazy>
+        <template #label
+          ><span class="warframe-tablabel">{{ $t(`warframeselector.${tab.name}`) }}</span></template
+        >
+        <div class="warframe-select">
+          <div v-for="wfClass in tab.warframes" class="warframe-item-container" :key="wfClass.id">
+            <div class="warframe-item" @click="handleWarframeClick(wfClass)">
               {{ wfClass.name }}
             </div>
-            <template #dropdown><el-dropdown-menu>
-              <el-dropdown-item v-for="warframe in wfClass.warframes" :key="warframe.id" :command="warframe.id">{{ warframe.name }}</el-dropdown-item>
-            </el-dropdown-menu></template>
-          </el-dropdown>
-          <div v-else class="warframe-item el-dropdown" @click="handleClick(wfClass.id)">
-            {{ wfClass.name }}
           </div>
         </div>
-      </div>
-    </el-tab-pane>
-    <el-tab-pane name="Companion">
-      <template #label><span class="warframe-tablabel">{{ $t(`warframeselector.companion`) }}</span></template>
-      <div class="warframe-select">
-        <div v-for="wfClass in companions" class="warframe-item-container" :key="wfClass.id">
-          <el-dropdown v-if="wfClass.companions.length > 1" trigger="click" @command="handleCommandCompanion" placement="bottom-start">
-            <div class="warframe-item">
+      </el-tab-pane>
+      <el-tab-pane name="Companion" lazy>
+        <template #label
+          ><span class="warframe-tablabel">{{ $t(`warframeselector.companion`) }}</span></template
+        >
+        <div class="warframe-select">
+          <div v-for="wfClass in companions" class="warframe-item-container" :key="wfClass.id">
+            <div class="warframe-item" @click="handleCompanionClick(wfClass)">
               {{ wfClass.name }}
             </div>
-            <template #dropdown><el-dropdown-menu>
-              <el-dropdown-item v-for="warframe in wfClass.companions" :key="warframe.id" :command="warframe.id">{{ warframe.name }}</el-dropdown-item>
-            </el-dropdown-menu></template>
-          </el-dropdown>
-          <div v-else class="warframe-item el-dropdown" @click="handleClickCompanion(wfClass.id)">
-            {{ wfClass.name }}
           </div>
         </div>
-      </div>
-    </el-tab-pane>
-    <el-tab-pane name="MOA" lazy>
-      <template #label><span class="warframe-tablabel">{{ $t("moa.title") }}</span></template>
-      <MoaBuilder @finish="newMOA" />
-    </el-tab-pane>
-  </el-tabs>
+      </el-tab-pane>
+      <el-tab-pane name="MOA" lazy>
+        <template #label
+          ><span class="warframe-tablabel">{{ $t("moa.title") }}</span></template
+        >
+        <MoaBuilder @finish="newMOA" />
+      </el-tab-pane>
+    </el-tabs>
+    <SelectorVariantDialog v-model="variantDialogVisible" :title="variantDialogTitle" :items="variantDialogItems" @select="onVariantSelected" />
+  </div>
 </template>
 
 <script lang="ts">
@@ -49,6 +42,7 @@ import { Vue, Component, toNative } from "vue-facing-decorator";
 import { Warframe, WarframeDataBase } from "@/warframe/codex";
 import { CompanionDataBase, Companion } from "@/warframe/companionbuild";
 import MoaBuilder from "@/components/MoaBuilder.vue";
+import SelectorVariantDialog from "@/components/SelectorVariantDialog.vue";
 import { Moa } from "@/warframe/codex/moa";
 
 declare interface WarframeSelectorTab {
@@ -68,29 +62,67 @@ const AllTabs = {
   // Companion: "companion", // 同伴
 };
 
-@Component({ components: { MoaBuilder } })
-class WarframeSelector extends Vue  {
+@Component({ components: { MoaBuilder, SelectorVariantDialog } })
+class WarframeSelector extends Vue {
   // classType = "All";
   get classType() {
     let val = location.hash && location.hash.split("#")[1].trim();
-    return val in AllTabs ? val : "All";
+    return val in AllTabs || ["Companion", "MOA"].includes(val) ? val : "All";
   }
   set classType(value) {
     location.hash = value;
   }
   tabs: WarframeSelectorTab[] = [];
   companions: Companion[] = [];
+  variantDialogVisible = false;
+  variantDialogTitle = "";
+  variantDialogItems: { id: string; label: string; meta?: string }[] = [];
+  variantDialogMode: "warframe" | "companion" = "warframe";
 
   beforeMount() {
     this.tabs = map(AllTabs, (name, id) => ({ id, name, warframes: WarframeDataBase[id] }));
     this.companions = CompanionDataBase.All;
   }
+  openVariantPicker(title: string, items: { id: string; label: string; meta?: string }[], mode: "warframe" | "companion") {
+    this.variantDialogTitle = title;
+    this.variantDialogItems = items;
+    this.variantDialogMode = mode;
+    this.variantDialogVisible = true;
+  }
+  handleWarframeClick(wfClass: any) {
+    const warframes = wfClass.warframes || [];
+    if (warframes.length > 1) {
+      this.openVariantPicker(
+        wfClass.name,
+        warframes.map((warframe: any) => ({ id: warframe.id, label: warframe.name })),
+        "warframe"
+      );
+    } else {
+      this.handleClick(wfClass.id);
+    }
+  }
+  handleCompanionClick(wfClass: any) {
+    const companions = wfClass.companions || [];
+    if (companions.length > 1) {
+      this.openVariantPicker(
+        wfClass.name,
+        companions.map((companion: any) => ({ id: companion.id, label: companion.name })),
+        "companion"
+      );
+    } else {
+      this.handleClickCompanion(wfClass.id);
+    }
+  }
+  onVariantSelected(item: { id: string }) {
+    if (this.variantDialogMode === "companion") this.handleCommandCompanion(item.id);
+    else this.handleCommand(item.id);
+  }
   handleCommand(id: string) {
-    console.log("WarframeEditor->", id);
+    this.variantDialogVisible = false;
     this.$router.push({ name: "WarframeEditor", params: { id: id.replace(/ /g, "_") } });
   }
   handleCommandCompanion(id: string) {
-    console.log("CompanionEditor->", id);
+    this.variantDialogVisible = false;
     this.$router.push({ name: "CompanionEditor", params: { id: id.replace(/ /g, "_") } });
   }
   handleClick(id: string) {

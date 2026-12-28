@@ -190,7 +190,7 @@ public/instruments/<inst>/<note>.mp3 乐器采样（piano / shawzin / lotus）
 
 | 文件 | 用途 |
 | --- | --- |
-| `src/components/{Amp,Moa,Kitgun,Zaw}Builder.vue` | 部件图标，按数据表 `name`/`id` 拼 URL |
+| `src/components/{Amp,Moa,ModularWeapon}Builder.vue` | 部件图标，按数据表 `name`/`id` 拼 URL（组合枪与 ZAW 已合并到组合武器入口） |
 | `src/less/alert.less`、`src/components/MiniClock.vue` | 星球背景 / 通知图标 |
 | `src/views/music/MusicEdit.vue` | `instrumentResource` 的采样目录 |
 

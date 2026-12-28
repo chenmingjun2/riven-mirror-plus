@@ -221,14 +221,16 @@ export class Zaw extends Weapon {
   }
   recalc() {
     this.name = this.strike.name;
+    this.mod = MainTag.Zaw;
     // 2026 年 10 月起官方移除了裂罅倾向差异
     this.disposition = 1.2;
-    this.slideAttack = (this.grip.twoHand ? this.strike.twoHand : this.strike.oneHand).slide;
-    this.tags = new WeaponTag(["Melee", "ZAW", this.stance]);
 
     let modify = this.grip.twoHand ? this.strike.twoHand : this.strike.oneHand;
     this.stance = modify.type;
     this.meleeRange = modify.range;
+    this.slideAttack = modify.slide;
+    // 握柄决定单/双手姿态，标签必须使用本次计算后的姿态，不能沿用上一次的 stance。
+    this.tags = new WeaponTag(["Melee", "ZAW", this.stance]);
 
     //  ZAW 计算方法
 

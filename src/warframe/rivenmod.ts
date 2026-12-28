@@ -72,10 +72,10 @@ export class RivenMod {
   level: number = 8;
   /** 极性 */
   polarity: Polarity;
-  /** 根据卡面所带来的位置值 一共4种 0.755 | 1 | 0.942 | 1.243 分别代表 3+; 2+; 3+1-; 2+1- */
+  /** 根据卡面所带来的位置值 一共4种：3+ = 0.75，2+ = 0.99，3+1- = 0.9375，2+1- = 1.2375 */
   upLevel = 1;
   /** 负面位置值 */
-  negativeUpLevel = -0.755;
+  negativeUpLevel = -0.75;
   /** 属性列表 */
   properties: ValuedRivenProperty[] = [];
   /** 是否有负面属性 */
@@ -490,8 +490,8 @@ A段位12023
 }
 
 export function toUpLevel(len: number, nega: boolean) {
-  return [1.243, 0.942, 1, 0.755][len - (nega ? 3 : 0)];
+  return [1.2375, 0.9375, 0.99, 0.75][len - (nega ? 3 : 0)];
 }
 export function toNegaUpLevel(len: number, nega: boolean) {
-  return [0.5, 0.755, 1, 1][len - (nega ? 3 : 0)];
+  return [0.495, 0.75, 1, 1][len - (nega ? 3 : 0)];
 }

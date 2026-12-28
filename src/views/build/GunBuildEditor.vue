@@ -230,6 +230,7 @@
           </template>
           <!-- 选项区域 -->
           <el-card class="build-tools">
+            <BuildLibrarySave :build="build" target-type="weapon" :target-id="weapon.url" :mode-index="build.modeIndex" />
             <el-button-group class="build-tools-action" v-if="!weapon.isAmp">
               <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
               <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
@@ -304,6 +305,7 @@
       <el-col :sm="24" :md="12" :lg="18">
         <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
           <el-tab-pane :key="index" v-for="(item, index) in tabs" :label="item.title" :name="item.name">
+            <ModularWeaponLoadoutPanel v-if="weapon.isKitgun" :build="build" @change="kitgunLoadoutChange" @mode-change="kitgunModeChange" />
             <!-- MOD区域 -->
             <el-row type="flex" class="mod-slot-container autozoom" :gutter="12" v-if="!weapon.isAmp">
               <ModSlotList
@@ -398,19 +400,34 @@
         </el-tabs>
       </el-col>
     </el-row>
-    <el-dialog :title="$t('build.selectMod')" v-model="dialogVisible" width="600px">
-      <ModSelector type="Weapon" ref="selector" :build="build" @command="modSelect($event)"></ModSelector>
+    <el-dialog
+      class="mod-select-dialog"
+      :title="$t('build.selectMod')"
+      v-model="dialogVisible"
+      width="960px"
+      @opened="focusModSelector"
+      @closed="focusModSlotAfterClose"
+    >
+      <ModSelector
+        type="Weapon"
+        ref="selector"
+        :build="build"
+        :selected-mod="selectedMod"
+        :slot-index="selectModIndex"
+        @command="modSelect($event)"
+      ></ModSelector>
     </el-dialog>
     <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
       <BuffSelector ref="buffselector" :build="build" @command="buffSelect($event)"></BuffSelector>
     </el-dialog>
-    <v-tour name="baseTour" :steps="steps" :options="{ labels: $t('tour.labels') }" :callbacks="{ onStop: onTourStop }"></v-tour>
+    <v-tour name="baseTour" :steps="steps" :options="tourOptions" :callbacks="{ onStop: onTourStop }"></v-tour>
   </div>
 </template>
 <script lang="ts">
 import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";
 import ModSelector from "@/components/ModSelector.vue";
 import BuffSelector from "@/components/BuffSelector.vue";
+import BuildLibrarySave from "@/components/BuildLibrarySave.vue";
 import PropDiff from "@/components/PropDiff.vue";
 import Simulacrum from "./Simulacrum.vue";
 import StatusInfoDisplay from "@/components/StatusInfoDisplay.vue";
@@ -424,10 +441,12 @@ import ModSlotList from "@/components/ModSlotList.vue";
 import IncarnonPanel from "@/components/IncarnonPanel.vue";
 import ArcanePanel from "@/components/ArcanePanel.vue";
 import AmpLoadoutPanel from "@/components/AmpLoadoutPanel.vue";
+import ModularWeaponLoadoutPanel from "@/components/ModularWeaponLoadoutPanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
 import { Weapon, EnemyData, Codex, Enemy, WeaponBuildMode } from "@/warframe/codex";
 import { GunModBuild, GunCompareMode } from "@/warframe/gunmodbuild";
 import { AmpModBuild } from "@/warframe/ampbuild";
+import { KitgunModBuild } from "@/warframe/modularbuild";
 import { ProgenitorElementList } from "@/warframe/modbuild";
 import { i18n } from "@/i18n";
 import "@/less/builder.less";
@@ -436,6 +455,7 @@ import "@/less/builder.less";
   components: {
     ModSelector,
     BuffSelector,
+    BuildLibrarySave,
     PropDiff,
     Simulacrum,
     StatusInfoDisplay,
@@ -449,6 +469,7 @@ import "@/less/builder.less";
     IncarnonPanel,
     ArcanePanel,
     AmpLoadoutPanel,
+    ModularWeaponLoadoutPanel,
   },
 })
 class GunBuildEditor extends BaseBuildEditor {
@@ -538,7 +559,11 @@ class GunBuildEditor extends BaseBuildEditor {
   }
 
   newBuild(weapon: Weapon) {
-    let b: GunModBuild = weapon.isAmp ? new AmpModBuild(weapon, null, this.options) : new GunModBuild(weapon, null, this.options);
+    let b: GunModBuild = weapon.isAmp
+      ? new AmpModBuild(weapon, null, this.options)
+      : weapon.isKitgun
+        ? new KitgunModBuild(weapon, null, this.options)
+        : new GunModBuild(weapon, null, this.options);
     b.fastMode = false;
     b.compareMode = this.defalutMode;
     if (this.modeIndex) {
@@ -549,21 +574,21 @@ class GunBuildEditor extends BaseBuildEditor {
     return b;
   }
   ampLoadoutChange() {
-    this.build.calcMods();
-    // 更换棱镜/支架/曲柄会改变 AMP 武器 id，分享链接的路径必须一起更新。
-    const code = this.build.miniCode;
-    const id = this.build.weapon.url;
-    const mode = this.build.modeIndex.toString();
-    if (code) {
-      if (this.build.modeIndex) this.$router.replace({ name: "BuildEditorWithCodeMode", params: { id, mode, code } });
-      else this.$router.replace({ name: "BuildEditorWithCode", params: { id, code } });
-      this.setBuild(this.build);
-    } else if (this.build.modeIndex) {
-      this.$router.replace({ name: "BuildEditorMode", params: { id, mode } });
-    } else {
-      this.$router.replace({ name: "BuildEditor", params: { id } });
-    }
-    document.title = i18n.t("title.sub", [i18n.t("title.weapon", [this.build.weapon.displayName])]);
+    this.syncWeaponIdentity();
+  }
+  kitgunLoadoutChange() {
+    this.syncWeaponIdentity();
+  }
+  kitgunModeChange() {
+    // 主/副武器组合枪的 MOD 与普通赋能池不同，切换后清空当前配置中不兼容的选择。
+    if (!this.currentTab) return;
+    this.currentTab.mods = Array(8);
+    this.currentTab.arcane = null;
+    this.currentTab.arcaneStacks = 0;
+    this.currentTab.build.mods = Array(8);
+    this.currentTab.build.arcane = null;
+    this.currentTab.build.arcaneStacks = 0;
+    this.kitgunLoadoutChange();
   }
   /** 灵化形态下持续类伤害不适用，若当前选中持续类指标则切到对应爆发指标 */
   applyIncarnonCompareFallback(build: GunModBuild) {
