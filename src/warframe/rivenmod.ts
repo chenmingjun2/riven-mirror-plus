@@ -334,7 +334,7 @@ A段位12023
    * 随机化所有
    */
   random(stype: string = "") {
-    let db = WeaponDatabase.protos.filter(v => v.disposition > 0);
+    let db = WeaponDatabase.protos.filter(v => v.supportsRiven && v.disposition > 0);
     let data = stype ? db.filter(v => v.mod === MainTag[stype]) : db;
     let { name, mod } = data[~~(Math.random() * data.length)];
     let rank = ~~(Math.random() * 8) + 9;

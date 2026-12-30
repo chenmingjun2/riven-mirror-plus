@@ -372,6 +372,33 @@ export async function updateRiven(id: string, patch: Partial<Pick<RivenRecord, "
   return next;
 }
 
+/** 从配装/分析器保存紫卡：指定记录时更新原记录，否则同一张紫卡（相同二维码）重复保存时更新原记录 */
+export async function saveRivenToLibrary(input: { id?: string; weaponName: string; qrCode: string }) {
+  await ensureLibraryReady();
+  if (input.id) {
+    const existingById = await rivenTable().get(input.id);
+    if (existingById) {
+      const record = await updateRiven(existingById.id, {
+        weaponName: input.weaponName,
+        qrCode: input.qrCode,
+        lastUsedAt: Date.now(),
+      });
+      return { record, created: false };
+    }
+  }
+  const existing = await rivenTable().filter(record => record.qrCode === input.qrCode).first();
+  if (existing) {
+    const record = await updateRiven(existing.id, {
+      weaponName: input.weaponName,
+      qrCode: input.qrCode,
+      lastUsedAt: Date.now(),
+    });
+    return { record, created: false };
+  }
+  const record = await createRiven(input);
+  return { record, created: true };
+}
+
 export async function deleteRiven(id: string) {
   await ensureLibraryReady();
   await rivenTable().delete(id);

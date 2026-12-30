@@ -48,7 +48,7 @@
               <PropDiff :name="$t('build.critMul')" :ori="mode.critMul" :val="build.critMul" subfix="x"></PropDiff>
               <PropDiff :name="$t('build.critChance')" :ori="mode.critChance" :val="build.critChance" percent></PropDiff>
               <PropDiff :name="$t('build.pellets')" v-if="mode.pellets != 1 || build.pellets != 1" :ori="mode.pellets" :val="build.pellets"></PropDiff>
-              <div v-if="weapon.disposition > 0">
+              <div v-if="weapon.supportsRiven && weapon.disposition > 0">
                 <el-row :gutter="4" class="prop-diff">
                   <el-col :span="8" class="title">
                     {{ $t("build.ratio") }}
@@ -202,35 +202,8 @@
               </div>
             </div>
           </el-card>
-          <template v-if="currentTab">
-            <template v-if="!weapon.isAmp">
-            <IncarnonPanel :weapon="weapon" :build="build" :selection="currentTab.incarnon" @update:selection="incarnonChange" />
-            <ArcanePanel
-              :weapon="weapon"
-              :build="build"
-              :slot="weapon.isArchgun ? 'primary' : null"
-              :title="weapon.isArchgun ? $t('build.arcanePrimary') : ''"
-              :arcane="currentTab.arcane"
-              :stacks="currentTab.arcaneStacks"
-              @update:arcane="arcaneChange"
-              @update:stacks="arcaneStacksChange"
-            />
-            <ArcanePanel
-              v-if="weapon.isArchgun"
-              :weapon="weapon"
-              :build="build"
-              slot="secondary"
-              :title="$t('build.arcaneSecondary')"
-              :arcane="currentTab.secondaryArcane"
-              :stacks="currentTab.secondaryArcaneStacks"
-              @update:arcane="secondaryArcaneChange"
-              @update:stacks="secondaryArcaneStacksChange"
-            />
-            </template>
-          </template>
           <!-- 选项区域 -->
           <el-card class="build-tools">
-            <BuildLibrarySave :build="build" target-type="weapon" :target-id="weapon.url" :mode-index="build.modeIndex" />
             <el-button-group class="build-tools-action" v-if="!weapon.isAmp">
               <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
               <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
@@ -303,9 +276,47 @@
       </el-col>
       <!-- MOD编辑器区域 -->
       <el-col :sm="24" :md="12" :lg="18">
-        <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
-          <el-tab-pane :key="index" v-for="(item, index) in tabs" :label="item.title" :name="item.name">
+        <div class="build-tabs-shell">
+          <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
+          <el-tab-pane
+            :key="index"
+            v-for="(item, index) in tabs"
+            :label="item.title"
+            :name="item.name"
+            :closable="item.isNew && tabs.filter(tab => tab.isNew).length > 1"
+          >
             <ModularWeaponLoadoutPanel v-if="weapon.isKitgun" :build="build" @change="kitgunLoadoutChange" @mode-change="kitgunModeChange" />
+            <div v-if="hasEnhancements && item.name === tabValue" class="weapon-enhancements">
+              <div class="weapon-enhancements-head">
+                <span class="title">{{ $t("build.enhancements") }}</span>
+                <span class="hint">{{ $t("build.enhancementsHint") }}</span>
+              </div>
+              <div class="weapon-enhancements-grid">
+                <IncarnonPanel v-if="hasIncarnonData" :weapon="weapon" :build="build" :selection="currentTab.incarnon" @update:selection="incarnonChange" />
+                <ArcanePanel
+                  v-if="hasArcanePrimary"
+                  :weapon="weapon"
+                  :build="build"
+                  :slot="weapon.isArchgun ? 'primary' : null"
+                  :title="weapon.isArchgun ? $t('build.arcanePrimary') : ''"
+                  :arcane="currentTab.arcane"
+                  :stacks="currentTab.arcaneStacks"
+                  @update:arcane="arcaneChange"
+                  @update:stacks="arcaneStacksChange"
+                />
+                <ArcanePanel
+                  v-if="hasArcaneSecondary"
+                  :weapon="weapon"
+                  :build="build"
+                  slot="secondary"
+                  :title="$t('build.arcaneSecondary')"
+                  :arcane="currentTab.secondaryArcane"
+                  :stacks="currentTab.secondaryArcaneStacks"
+                  @update:arcane="secondaryArcaneChange"
+                  @update:stacks="secondaryArcaneStacksChange"
+                />
+              </div>
+            </div>
             <!-- MOD区域 -->
             <el-row type="flex" class="mod-slot-container autozoom" :gutter="12" v-if="!weapon.isAmp">
               <ModSlotList
@@ -317,6 +328,24 @@
                 @change="slotClick($event)"
                 @remove="slotRemove($event)"
               />
+            </el-row>
+            <el-row
+              v-if="!weapon.isAmp && weapon.supportsExilus"
+              type="flex"
+              class="mod-slot-container weapon-exilus-slot autozoom"
+              :gutter="12"
+            >
+              <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
+                <LeveledModSlot
+                  icon="exilus"
+                  @level="refleshMods()"
+                  @change="slotClick(8)"
+                  @remove="slotRemove(8)"
+                  :mod="item.exilus"
+                  :build="item.build"
+                  :polarization="item.build.exilusPol"
+                />
+              </el-col>
             </el-row>
             <AmpLoadoutPanel v-if="weapon.isAmp" :build="build" @change="ampLoadoutChange" />
             <template v-if="!weapon.isAmp">
@@ -361,7 +390,18 @@
             </el-row>
             </template>
           </el-tab-pane>
-        </el-tabs>
+          </el-tabs>
+          <div class="build-tabs-save">
+            <BuildLibrarySave
+              v-if="currentTab"
+              :build="build"
+              target-type="weapon"
+              :target-id="weapon.url"
+              :mode-index="build.modeIndex"
+              @saved="onLibrarySaved"
+            />
+          </div>
+        </div>
         <!-- 扩展功能区 -->
         <el-tabs value="minimap" class="external-area" data-v-step="4">
           <!-- 缩略图 -->
@@ -402,7 +442,7 @@
     </el-row>
     <el-dialog
       class="mod-select-dialog"
-      :title="$t('build.selectMod')"
+      :title="modDialogTitle"
       v-model="dialogVisible"
       width="960px"
       @opened="focusModSelector"
@@ -415,6 +455,7 @@
         :selected-mod="selectedMod"
         :slot-index="selectModIndex"
         @command="modSelect($event)"
+        @dialog-title="setModDialogTitle"
       ></ModSelector>
     </el-dialog>
     <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
@@ -443,7 +484,7 @@ import ArcanePanel from "@/components/ArcanePanel.vue";
 import AmpLoadoutPanel from "@/components/AmpLoadoutPanel.vue";
 import ModularWeaponLoadoutPanel from "@/components/ModularWeaponLoadoutPanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
-import { Weapon, EnemyData, Codex, Enemy, WeaponBuildMode } from "@/warframe/codex";
+import { Weapon, EnemyData, Codex, Enemy, WeaponBuildMode, IncarnonDatabase, getArcanesForWeapon } from "@/warframe/codex";
 import { GunModBuild, GunCompareMode } from "@/warframe/gunmodbuild";
 import { AmpModBuild } from "@/warframe/ampbuild";
 import { KitgunModBuild } from "@/warframe/modularbuild";
@@ -480,6 +521,18 @@ class GunBuildEditor extends BaseBuildEditor {
   }
   get isIncarnonForm() {
     return this.build?.isIncarnonForm;
+  }
+  get hasIncarnonData() {
+    return !!IncarnonDatabase.get(this.weapon?.name);
+  }
+  get hasArcanePrimary() {
+    return getArcanesForWeapon(this.weapon, this.weapon?.isArchgun ? "primary" : undefined).length > 0;
+  }
+  get hasArcaneSecondary() {
+    return !!this.weapon?.isArchgun && getArcanesForWeapon(this.weapon, "secondary").length > 0;
+  }
+  get hasEnhancements() {
+    return !this.weapon?.isAmp && (this.hasIncarnonData || this.hasArcanePrimary || this.hasArcaneSecondary);
   }
 
   get headShotChance() {
@@ -583,9 +636,11 @@ class GunBuildEditor extends BaseBuildEditor {
     // 主/副武器组合枪的 MOD 与普通赋能池不同，切换后清空当前配置中不兼容的选择。
     if (!this.currentTab) return;
     this.currentTab.mods = Array(8);
+    this.currentTab.exilus = null;
     this.currentTab.arcane = null;
     this.currentTab.arcaneStacks = 0;
     this.currentTab.build.mods = Array(8);
+    this.currentTab.build.exilus = null;
     this.currentTab.build.arcane = null;
     this.currentTab.build.arcaneStacks = 0;
     this.kitgunLoadoutChange();

@@ -11,7 +11,7 @@ import {
   WarframeProperty,
 } from "./codex";
 import { i18n } from "@/i18n";
-import { NormalMod, NormalModDatabase } from "./codex/mod";
+import { NormalMod, NormalModDatabase, modsConflict } from "./codex/mod";
 import { hAccSum } from "./util";
 import { Buff, BuffList } from "./codex/buff";
 import { base62, debase62 } from "./lib/base62";
@@ -313,10 +313,10 @@ export class WarframeBuild implements CommonBuild {
     if (!data) return;
     if ((this.data = data)) {
       if (data.tags.includes("Archwing")) {
-        this.avaliableMods = NormalModDatabase.filter(v => this.data.tags.concat(["Archwing", this.baseId]).includes(v.type));
+        this.avaliableMods = NormalModDatabase.filter(v => !v.exilus && this.data.tags.concat(["Archwing", this.id, this.baseId]).includes(v.type));
       } else {
         this.avaliableMods = NormalModDatabase.filter(v =>
-          this.data.tags.concat(["Warframe", "Exilus", this.baseId, this.baseId + ",Exilus"]).includes(v.type)
+          !v.exilus && this.data.tags.concat(["Warframe", this.id, this.baseId]).includes(v.type)
         );
       }
     }
@@ -549,10 +549,11 @@ export class WarframeBuild implements CommonBuild {
    * @returns {boolean}
    * @memberof WarframeBuild
    */
-  isValidMod(mod: NormalMod): boolean {
-    let mods = compact(this._mods);
-    // 如果相应的P卡已经存在则不使用
-    if (mods.some(v => v.id === mod.primed || v.primed === mod.id || (v.primed && v.primed === mod.primed))) return false;
+  isValidMod(mod: NormalMod, replacing: NormalMod = null): boolean {
+    if (!mod) return false;
+    const mods = compact(this.allMods).filter(v => !replacing || v.key !== replacing.key);
+    // 同卡 / P卡替代关系与 Wiki Incompatible 统一由领域层判断。
+    if (mods.some(v => modsConflict(v, mod))) return false;
     return true;
   }
 

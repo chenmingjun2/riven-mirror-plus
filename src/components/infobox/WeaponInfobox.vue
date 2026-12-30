@@ -40,7 +40,7 @@
             <div class="title">{{$t('build.proc')}}</div>
             <div class="value">{{toPercent(mode.procChance)}}%{{mode.pellets > 1 ? ` / ${toFixed(mode.pellets, 1)}` : ''}}</div>
           </div>
-          <div class="prop" v-if="weapon.disposition > 0">
+          <div class="prop" v-if="weapon.supportsRiven && weapon.disposition > 0">
             <div class="title">{{$t('build.ratio')}}</div>
             <div class="value">{{weapon.starText}} {{weapon.disposition}}</div>
           </div>
@@ -249,4 +249,3 @@ export default toNative(WeaponInfobox);
   }
 }
 </style>
-

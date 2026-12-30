@@ -7,11 +7,11 @@
         >
         <div class="weapon-select">
           <template v-for="(weapon, index) in tab.weapons" :key="weapon.name">
-            <div class="weapon-group-header" v-if="!tab.weapons[index - 1] || tab.weapons[index - 1].star != weapon.star">
+            <div class="weapon-group-header" v-if="weapon.supportsRiven && (!tab.weapons[index - 1] || !tab.weapons[index - 1].supportsRiven || tab.weapons[index - 1].star != weapon.star)">
               {{ weapon.starText }}
             </div>
             <div class="weapon-item-container">
-              <div class="weapon-item" @click="handleWeaponClick(weapon)">{{ weapon.locName }} {{ weapon.disposition }}</div>
+              <div class="weapon-item" @click="handleWeaponClick(weapon)">{{ weapon.locName }} <template v-if="weapon.supportsRiven">{{ weapon.disposition }}</template></div>
             </div>
           </template>
         </div>
@@ -47,7 +47,13 @@ declare interface WeaponSelectorTab {
   weapons: Weapon[];
 }
 
-const AllTabs = Object.assign({}, ModTypeTable, { MODULAR: "MODULAR", AMP: "AMP", KITGUN: "MODULAR", ZAW: "MODULAR" });
+const AllTabs = Object.assign({}, ModTypeTable, {
+  COMPANION_WEAPON: "companionWeapon",
+  MODULAR: "MODULAR",
+  AMP: "AMP",
+  KITGUN: "MODULAR",
+  ZAW: "MODULAR",
+});
 
 @Component({ components: { ModularWeaponBuilder, AmpBuilder, SelectorVariantDialog } })
 class WeaponSelector extends Vue {
@@ -74,6 +80,11 @@ class WeaponSelector extends Vue {
         .filter(v => v.modes) // 给ZAW KITGUN加个链接
         .sort((a, b) => b.disposition - a.disposition),
     }));
+    this.tabs.push({
+      id: "COMPANION_WEAPON",
+      name: "companionWeapon",
+      weapons: WeaponDatabase.weapons.filter(weapon => weapon.isCompanionWeapon && weapon.modes).sort((a, b) => b.disposition - a.disposition),
+    });
   }
   handleWeaponClick(weapon: Weapon) {
     if (weapon.variants.length > 1) {
@@ -81,7 +92,7 @@ class WeaponSelector extends Vue {
       this.variantDialogItems = weapon.variants.map(variant => ({
         id: variant.name,
         label: variant.displayName,
-        meta: String(variant.disposition),
+        meta: variant.supportsRiven ? String(variant.disposition) : "",
       }));
       this.variantDialogVisible = true;
     } else {

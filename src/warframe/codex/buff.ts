@@ -885,7 +885,7 @@ export const BuffList: BuffData[] = [
     target: "Primary",
     multiLayer: {
       maxStack: 6,
-      stackableProps: [["ce", 15]],
+      stackableProps: [["ce", 5]],
     },
   },
   {

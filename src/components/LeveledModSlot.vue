@@ -2,6 +2,7 @@
   <div
     class="mod-slot leveled"
     :class="[mod && mod.rarity, { active: !mod, leveled }]"
+    :title="mod?.set ? `${mod.setLabel} · ${mod.setEffectLabel}` : undefined"
     tabindex="0"
     role="button"
     @click="mod || $emit('change')"

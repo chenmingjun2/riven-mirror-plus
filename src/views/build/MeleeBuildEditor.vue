@@ -46,7 +46,7 @@
               <PropDiff :name="$t('build.critChance')" :ori="mode.critChance" :val="build.critChance" percent></PropDiff>
               <PropDiff :name="$t('build.slideDmg')" v-if="weapon.slideDmg" :ori="weapon.slideDmg" :val="build.panelSlideDamage"></PropDiff>
               <PropDiff :name="$t('build.pellets')" v-if="mode.pellets != 1 || build.pellets != 1" :ori="mode.pellets" :val="build.pellets"></PropDiff>
-              <div v-if="weapon.disposition > 0">
+              <div v-if="weapon.supportsRiven && weapon.disposition > 0">
                 <el-row :gutter="4" class="prop-diff">
                   <el-col :span="8" class="title">
                     {{ $t("build.ratio") }}
@@ -152,20 +152,8 @@
               </el-tooltip>
             </div>
           </el-card>
-          <template v-if="currentTab">
-            <IncarnonPanel :weapon="weapon" :build="build" :selection="currentTab.incarnon" @update:selection="incarnonChange" />
-            <ArcanePanel
-              :weapon="weapon"
-              :build="build"
-              :arcane="currentTab.arcane"
-              :stacks="currentTab.arcaneStacks"
-              @update:arcane="arcaneChange"
-              @update:stacks="arcaneStacksChange"
-            />
-          </template>
           <!-- 选项区域 -->
           <el-card class="build-tools">
-            <BuildLibrarySave :build="build" target-type="weapon" :target-id="weapon.url" :mode-index="build.modeIndex" />
             <el-button-group class="build-tools-action">
               <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
               <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
@@ -257,9 +245,47 @@
       </el-col>
       <!-- MOD编辑器区域 -->
       <el-col :sm="24" :md="12" :lg="18">
-        <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
-          <el-tab-pane :key="index" v-for="(item, index) in tabs" :label="item.title" :name="item.name">
+        <div class="build-tabs-shell">
+          <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
+          <el-tab-pane
+            :key="index"
+            v-for="(item, index) in tabs"
+            :label="item.title"
+            :name="item.name"
+            :closable="item.isNew && tabs.filter(tab => tab.isNew).length > 1"
+          >
             <ModularWeaponLoadoutPanel v-if="weapon.isZaw" :build="build" @change="zawLoadoutChange" />
+            <div v-if="hasEnhancements && item.name === tabValue" class="weapon-enhancements">
+              <div class="weapon-enhancements-head">
+                <span class="title">{{ $t("build.enhancements") }}</span>
+                <span class="hint">{{ $t("build.enhancementsHint") }}</span>
+              </div>
+              <div class="weapon-enhancements-grid">
+                <IncarnonPanel v-if="hasIncarnonData" :weapon="weapon" :build="build" :selection="currentTab.incarnon" @update:selection="incarnonChange" />
+                <ArcanePanel
+                  v-if="hasArcanePrimary"
+                  :weapon="weapon"
+                  :build="build"
+                  :arcane="currentTab.arcane"
+                  :stacks="currentTab.arcaneStacks"
+                  @update:arcane="arcaneChange"
+                  @update:stacks="arcaneStacksChange"
+                />
+              </div>
+            </div>
+            <el-row v-if="weapon.supportsStance" type="flex" class="mod-slot-container weapon-stance-slot autozoom" :gutter="12">
+              <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
+                <LeveledModSlot
+                  :icon="item.build.stancePol || 'penjaga'"
+                  @level="refleshMods()"
+                  @change="slotClick(9)"
+                  @remove="slotRemove(9)"
+                  :mod="item.stance"
+                  :build="item.build"
+                  :polarization="item.build.stancePol"
+                />
+              </el-col>
+            </el-row>
             <!-- MOD区域 -->
             <el-row type="flex" class="mod-slot-container autozoom" :gutter="12">
               <ModSlotList
@@ -271,6 +297,19 @@
                 @change="slotClick($event)"
                 @remove="slotRemove($event)"
               />
+            </el-row>
+            <el-row v-if="weapon.supportsExilus" type="flex" class="mod-slot-container weapon-exilus-slot autozoom" :gutter="12">
+              <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
+                <LeveledModSlot
+                  icon="exilus"
+                  @level="refleshMods()"
+                  @change="slotClick(8)"
+                  @remove="slotRemove(8)"
+                  :mod="item.exilus"
+                  :build="item.build"
+                  :polarization="item.build.exilusPol"
+                />
+              </el-col>
             </el-row>
             <div class="buff-head">{{ $t("build.buff") }}</div>
             <!-- Buff区域 -->
@@ -312,7 +351,18 @@
               </div>
             </el-row>
           </el-tab-pane>
-        </el-tabs>
+          </el-tabs>
+          <div class="build-tabs-save">
+            <BuildLibrarySave
+              v-if="currentTab"
+              :build="build"
+              target-type="weapon"
+              :target-id="weapon.url"
+              :mode-index="build.modeIndex"
+              @saved="onLibrarySaved"
+            />
+          </div>
+        </div>
         <!-- 扩展功能区 -->
         <el-tabs value="minimap" class="external-area" data-v-step="4">
           <!-- 缩略图 -->
@@ -346,7 +396,7 @@
     </el-row>
     <el-dialog
       class="mod-select-dialog"
-      :title="$t('build.selectMod')"
+      :title="modDialogTitle"
       v-model="dialogVisible"
       width="960px"
       @opened="focusModSelector"
@@ -359,6 +409,7 @@
         :selected-mod="selectedMod"
         :slot-index="selectModIndex"
         @command="modSelect($event)"
+        @dialog-title="setModDialogTitle"
       ></ModSelector>
     </el-dialog>
     <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
@@ -386,7 +437,7 @@ import ArcanePanel from "@/components/ArcanePanel.vue";
 import ModularWeaponLoadoutPanel from "@/components/ModularWeaponLoadoutPanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
 import { ModBuild, ProgenitorElementList } from "@/warframe/modbuild";
-import { NormalMod, Weapon, Codex } from "@/warframe/codex";
+import { NormalMod, Weapon, Codex, IncarnonDatabase, getArcanesForWeapon } from "@/warframe/codex";
 import { MeleeModBuild, MeleeCompareMode } from "@/warframe/meleemodbuild";
 import { ZawModBuild } from "@/warframe/modularbuild";
 import "@/less/builder.less";
@@ -429,6 +480,15 @@ class MeleeBuildEditor extends BaseBuildEditor {
     return (this.weapon?.modes || [])
       .map((mode, index) => ({ name: mode.name || "", locName: mode.locName, index }))
       .filter(mode => !/slam attack$/i.test(mode.name));
+  }
+  get hasIncarnonData() {
+    return !!IncarnonDatabase.get(this.weapon?.name);
+  }
+  get hasArcanePrimary() {
+    return getArcanesForWeapon(this.weapon).length > 0;
+  }
+  get hasEnhancements() {
+    return this.hasIncarnonData || this.hasArcanePrimary;
   }
 
   get headShotChance() {

@@ -27,7 +27,11 @@ export class WeaponTag {
   mainTag: MainTag;
   constructor(init?: string[]) {
     this._set = new Set(init || []);
-    this.mainTag = MainTag[init.find(v => v != "Primary" && v != "Robotic Weapon")];
+    const tags = init || [];
+    // 找到第一个真正的武器主类型；同伴武器会带 Companion Weapon / Hound Weapon / Beast Weapon 等扩展标签
+    this.mainTag = MainTag[tags.find(v => typeof (MainTag as any)[v] === "number")];
+    // 野兽利爪没有 Melee 标签，但使用近战配卡引擎
+    if (tags.includes("Beast Weapon") || tags.includes("Claws (Beast)")) this.mainTag = MainTag.Melee;
   }
   has(...tags: string[]) {
     return tags.every(v => {
@@ -60,6 +64,8 @@ export class Weapon {
   mastery?: number;
   /** 极性 */
   polarities?: string;
+  /** 武器 Exilus 槽默认极性 */
+  exilusPolarity?: string;
   /** 裂罅倾向 */
   disposition: number = 1.2;
   /** 主Tag Rifle/Melee 等 */
@@ -124,6 +130,10 @@ export class Weapon {
         if (this.traits?.includes("Technocyte Coda") && !resolvedTags.includes("Coda Weapon")) resolvedTags.push("Coda Weapon");
         this.tags = new WeaponTag(resolvedTags);
         this.mod = this.tags.mainTag;
+      }
+      if (this.tags && this.isBeastClaw && this.meleeRange == null) {
+        // 野兽利爪的基类数据没有 meleeRange 字段，Wiki / Overframe 的基础攻击范围为 2m。
+        this.meleeRange = 2;
       }
       if (modes) {
         const defaultMode = modes[0];
@@ -224,6 +234,14 @@ export class Weapon {
   get isGun() {
     return this.mod !== MainTag.Melee && this.mod !== MainTag.Zaw && this.mod !== MainTag["Arch-Melee"];
   }
+  /**
+   * 所有攻击模式是否都是半自动。
+   * Wiki 只把根节点 Trigger 写在主模式上，数据构建时已补全到各模式；
+   * 灵化、点射、充能、连发等任一模式不满足，就不能装备 SEMI_AUTO 类 MOD。
+   */
+  get isSemiAuto() {
+    return !!this.modes?.length && this.modes.every(mode => /^(semi-auto|semi)$/i.test(String(mode.trigger || "").trim()));
+  }
   /** 是否是Melee */
   get isMelee() {
     return this.mod === MainTag.Melee || this.mod === MainTag.Zaw;
@@ -262,6 +280,30 @@ export class Weapon {
   get isExalted() {
     return this.tags.has("Exalted");
   }
+  /** 是否为野兽利爪（Kavat / Kubrow / Vulpaphyla / Predasite / Helminth / Venari） */
+  get isBeastClaw() {
+    return this.tags.has("Beast Weapon") || this.tags.has("Claws (Beast)") || (this.tags.has("Beast") && this.tags.has("Claws"));
+  }
+  /** 是否拥有 Stance / Posture 槽（当前接入 Claws 系列；野兽利爪使用姿势卡） */
+  get supportsStance() {
+    return this.tags.has("Claws");
+  }
+  /** 是否为 Hound 专属近战武器（Akaten / Batoten / Lacerten / Stena-Zix） */
+  get isHoundWeapon() {
+    return this.tags.has("Hound Weapon") || (this.tags.has("Hound") && this.tags.has("Melee"));
+  }
+  /** 是否为同伴武器（机械 / Hound / 野兽利爪） */
+  get isCompanionWeapon() {
+    return this.tags.has("Companion Weapon") || this.tags.has("Robotic Weapon") || this.isBeastClaw || this.isHoundWeapon;
+  }
+  /** 是否可安装武器 Exilus 适配器（同伴武器、显赫/虚拟武器、增幅器除外） */
+  get supportsExilus() {
+    return !this.isAmp && !this.isExalted && !this.isVirtual && !this.isCompanionWeapon;
+  }
+  /** 是否可装备裂罅：机械/Hound 同伴武器有同伴武器裂罅，野兽利爪暂未加入裂罅系统 */
+  get supportsRiven() {
+    return !this.isBeastClaw;
+  }
   /** 可装备的武器赋能槽（Exalted 武器跟随其主/副/近战分类） */
   get arcaneSlot(): ArcaneSlot | null {
     switch (this.mod) {
@@ -284,6 +326,7 @@ export class Weapon {
   }
   /** 可装备的武器赋能槽；Archgun 同时拥有主武器、副武器两个赋能槽 */
   get arcaneSlots(): ArcaneSlot[] {
+    if (this.isCompanionWeapon) return [];
     if (this.isArchgun) return ["primary", "secondary"];
     const slot = this.arcaneSlot;
     return slot ? [slot] : [];

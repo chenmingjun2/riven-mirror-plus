@@ -117,21 +117,19 @@ class BuildLibrarySave extends Vue {
         code,
       };
       let record: BuildRecord;
-      if (this.existingRecord && !asNew) {
+      const created = !(this.existingRecord && !asNew);
+      if (!created) {
         record = await updateBuild(this.existingRecord.id, payload);
         this.$message.success(this.$t("library.buildUpdated") as string);
       } else {
         record = await createBuild(payload);
         this.$message.success(this.$t("library.buildSaved") as string);
-        await this.$router.replace({
-          path: this.$route.path,
-          query: { ...this.$route.query, record: record.id },
-          hash: this.$route.hash,
-        });
       }
       this.existingRecord = record;
       this.recordName = record.name;
       this.dialogVisible = false;
+      // 由编辑器同步页签与地址栏：草稿保存后转为记录页签，另存为时新增一个记录页签。
+      this.$emit("saved", { record, created });
     } catch (error) {
       console.error("[library] failed to save build", error);
       this.$message.error(this.$t("library.saveFailed") as string);

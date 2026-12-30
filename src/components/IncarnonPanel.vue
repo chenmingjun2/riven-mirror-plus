@@ -8,7 +8,7 @@
             {{ data.genesis ? $t("build.incarnonGenesis") : $t("build.incarnonInnate") }}
           </el-tag>
         </div>
-        <el-button size="small" type="primary" plain @click="openDialog">{{ $t("build.incarnonChoose") }}</el-button>
+        <el-button size="small" type="primary" @click="openDialog">{{ $t("build.incarnonChoose") }}</el-button>
       </div>
       <div v-if="selectedOptions.length" class="enhance-chips">
         <el-tag v-for="opt in selectedOptions" :key="opt.id" size="small" effect="plain" class="enhance-chip">{{ optionName(opt) }}</el-tag>

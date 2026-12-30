@@ -31,7 +31,6 @@ const data = [
     "Vigilante Armaments",
     [
       ["S", 10],
-      ["!ce", 5],
     ],
     Primary,
     "-",
@@ -43,7 +42,6 @@ const data = [
     "Vigilante Fervor",
     [
       ["R", 7.5],
-      ["!ce", 5],
     ],
     Primary,
     "r",
@@ -55,7 +53,6 @@ const data = [
     "Vigilante Offense",
     [
       ["P", 0.3],
-      ["!ce", 5],
     ],
     Primary,
     "-",

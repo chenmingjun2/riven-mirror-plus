@@ -4,6 +4,7 @@ import { i18n } from "@/i18n";
 
 export type Polarity = "r" | "-" | "d" | "=" | "w";
 export type Rarity = "n" | "c" | "r" | "g" | "l" | "x";
+export type NormalModStanceKind = "melee" | "beast";
 
 export interface NormalModData {
   /** 索引 */
@@ -32,6 +33,31 @@ export interface NormalModData {
   primed?: string;
   /** 紫卡元数据 */
   riven?: string;
+  /** 是否只能装备在 Exilus（延展）槽 */
+  exilus?: boolean;
+  /** Wiki Incompatible：不能同时装备的 MOD 名称 */
+  incompatible?: string[];
+  /** Wiki CompatibilityTags：需要武器具备的特性 */
+  compatibilityTags?: string[];
+  /** Wiki IncompatibilityTags：不能用于具备这些特性的武器 */
+  incompatibilityTags?: string[];
+  /** 装备后锁定武器射速，不能修改 */
+  fireRateLock?: boolean;
+  /** Wiki Set：所属组合（套装）ID */
+  set?: string;
+  /** Stance / Posture 所属的武器体系 */
+  stance?: NormalModStanceKind;
+  /** 将全部元素伤害转换为指定元素（利爪转换卡） */
+  elementalConversion?: "Heat" | "Cold" | "Toxin" | "Electricity";
+  /** 将全部基础物理伤害转换为指定物理类型（精准调控等） */
+  physicalConversion?: "Impact" | "Puncture" | "Slash";
+}
+
+export interface NormalModSetInfo {
+  name: string;
+  size: number;
+  effect?: string;
+  effectPlain?: string;
 }
 
 const elems = {
@@ -70,6 +96,15 @@ export class NormalMod implements NormalModData {
   canReplaceBy?: string[];
   primed?: string;
   riven?: string;
+  exilus?: boolean;
+  incompatible: string[] = [];
+  compatibilityTags: string[] = [];
+  incompatibilityTags: string[] = [];
+  fireRateLock = false;
+  set: string = null;
+  stance: NormalModStanceKind = null;
+  elementalConversion: "Heat" | "Cold" | "Toxin" | "Electricity" = null;
+  physicalConversion: "Impact" | "Puncture" | "Slash" = null;
   setMul: number = 1;
   /** 套装内按属性区分的独立倍率（未列出的属性沿用 setMul） */
   setMulByProp: { [key: string]: number } = null;
@@ -154,6 +189,30 @@ export class NormalMod implements NormalModData {
     return desc || "";
   }
 
+  /** 是否为架势 / 姿势卡 */
+  get isStance() {
+    return !!this.stance;
+  }
+
+  /** Wiki 组合（套装）资料 */
+  get setInfo(): NormalModSetInfo {
+    return this.set ? NormalModSetDatabase[this.set] : null;
+  }
+  /** 组合名称 */
+  get setLabel() {
+    if (!this.set) return "";
+    const key = `modselector.setLabels.${camelCase(this.set.replace(/ Set$/, ""))}`;
+    if (i18n.te(key)) return String(i18n.t(key));
+    return this.setInfo?.name || this.set;
+  }
+  /** 组合效果说明 */
+  get setEffectLabel() {
+    if (!this.set) return "";
+    const key = `modselector.setEffects.${camelCase(this.set.replace(/ Set$/, ""))}`;
+    if (i18n.te(key)) return String(i18n.t(key));
+    return this.setInfo?.effectPlain || this.setInfo?.effect || "";
+  }
+
   /** 是否银元素卡 */
   get isElement() {
     return this.props.every(v => ["4", "5", "6", "7"].includes(v[0]));
@@ -162,7 +221,7 @@ export class NormalMod implements NormalModData {
   /** 计算实际容量消耗 */
   calcCost(polarity: string) {
     if (polarity)
-      return this.type === "Aura"
+      return this.type === "Aura" || this.isStance
         ? Math.ceil(polarity === "o" || polarity === this.polarity ? this.cost * 2 : this.cost / 1.25)
         : Math.round(polarity === "o" || polarity === this.polarity ? this.cost / 2 : this.cost * 1.25);
     else return this.cost;
@@ -171,7 +230,27 @@ export class NormalMod implements NormalModData {
   /** 调整等级 */
   scaleLevel(level: number) {
     if (level >= this.maxLevel) return this;
-    let { key, id, customName, type, polarity, rarity, maxLevel, canReplaceBy, primed, riven } = this;
+    let {
+      key,
+      id,
+      customName,
+      type,
+      polarity,
+      rarity,
+      maxLevel,
+      canReplaceBy,
+      primed,
+      riven,
+      exilus,
+      incompatible,
+      compatibilityTags,
+      incompatibilityTags,
+      fireRateLock,
+      set,
+      stance,
+      elementalConversion,
+      physicalConversion,
+    } = this;
     return new NormalMod(
       {
         key,
@@ -182,6 +261,15 @@ export class NormalMod implements NormalModData {
         canReplaceBy,
         primed,
         riven,
+        exilus,
+        incompatible,
+        compatibilityTags,
+        incompatibilityTags,
+        fireRateLock,
+        set,
+        stance,
+        elementalConversion,
+        physicalConversion,
         props: this._props,
         name: customName,
         level: maxLevel,
@@ -209,12 +297,33 @@ export class NormalMod implements NormalModData {
     this.canReplaceBy = data.canReplaceBy;
     this.primed = data.primed;
     this.riven = data.riven;
+    this.exilus = data.exilus;
+    this.incompatible = data.incompatible || [];
+    this.compatibilityTags = data.compatibilityTags || [];
+    this.incompatibilityTags = data.incompatibilityTags || [];
+    this.fireRateLock = !!data.fireRateLock;
+    this.set = data.set || null;
+    this.stance = data.stance || null;
+    this.elementalConversion = data.elementalConversion || null;
+    this.physicalConversion = data.physicalConversion || null;
   }
 }
 
 import _normalModSource from "./mod.data";
 // 由 riven-mirror-data 从 DE Public Export 生成：静态 mod.data.ts 未收录的新 MOD
 import _extraModSource from "../../../data/dist/mods-extra.json";
+// 官方 ExportUpgrades 的 isUtility 标记：覆盖 Warframe / 武器 Exilus MOD 的类别
+import _exilusModSource from "../../../data/dist/mods-exilus.json";
+// 官方 ExportUpgrades 的 compatName：修正同伴/同伴武器 MOD 的旧分类（如 Maul/Bite 现在属于 Claws）
+import _companionModCompatSource from "../../../data/dist/mods-compat.json";
+// Wiki Incompatible：MOD 之间的互斥关系
+import _modIncompatibleSource from "../../../data/dist/mods-incompatible.json";
+// Wiki CompatibilityTags / IncompatibilityTags 与射速锁定标记
+import _modCompatTagsSource from "../../../data/dist/mods-compat-tags.json";
+// Wiki Set：组合（套装）名称、数量与效果
+import _modSetSource from "../../../data/dist/mods-sets.json";
+// Claw 架势 / 野兽利爪姿势卡：Stance 卡必须进入独立槽位，不能混入普通 MOD 池
+import _modStanceSource from "../../../data/dist/mods-stances.json";
 
 const linkedMods = [
   ["Sacrificial Pressure", "Primed Pressure Point"], // 压迫点 (TODO: 好像会导致压迫点和牺牲一起装备)
@@ -241,40 +350,93 @@ const combinedElementProps: { [key: string]: string } = {
   Gas: "egs",
   Blast: "ebl",
 };
+const exilusModNames = new Set<string>(_exilusModSource as string[]);
+const companionModCompat = _companionModCompatSource as { [name: string]: string };
+const modIncompatible = _modIncompatibleSource as { [name: string]: string[] };
+const modCompatTagSource = _modCompatTagsSource as {
+  [name: string]: { compatibilityTags?: string[]; incompatibilityTags?: string[]; fireRateLock?: boolean };
+};
+const modSetSource = _modSetSource as {
+  sets?: { [id: string]: NormalModSetInfo };
+  mods?: { [name: string]: string };
+};
+const modStanceSource = _modStanceSource as { [name: string]: NormalModStanceKind };
+/** Wiki 组合（套装）效果资料，键为 Wiki 的 Set ID。 */
+export const NormalModSetDatabase: { [id: string]: NormalModSetInfo } = modSetSource.sets || {};
+const modSetNames = modSetSource.mods || {};
+const conversionFromProps = (props: any[]) => {
+  let elementalConversion: "Heat" | "Cold" | "Toxin" | "Electricity" = null;
+  let physicalConversion: "Impact" | "Puncture" | "Slash" = null;
+  for (const prop of props || []) {
+    const text = typeof prop?.[0] === "string" ? prop[0] : "";
+    const elemental = text.match(/Converts all elemental damage .*? to (Heat|Cold|Toxin|Electricity) damage/i);
+    if (elemental) elementalConversion = elemental[1] as "Heat" | "Cold" | "Toxin" | "Electricity";
+    const physical = text.match(/Convert all base Physical Damage to (Impact|Puncture|Slash) Damage/i);
+    if (physical) physicalConversion = physical[1] as "Impact" | "Puncture" | "Slash";
+  }
+  return { elementalConversion, physicalConversion };
+};
 /** 旧静态表里合并元素卡仍存成 "+60% Magnetic" 字符串，统一转成可参与计算的属性码 */
 const normalizeModProps = (props: any[], maxLevel: number) =>
-  (props || []).map(prop => {
+  (props || []).flatMap(prop => {
     if (typeof prop?.[0] === "string" && prop[1] == null) {
+      const swipe = prop[0].match(/^Strikes (\d+) additional enemies and increases Attack Range by ([\d.]+)m\.$/i);
+      if (swipe) {
+        // 挥击的两项数值都随等级线性增长，用一个 swp 属性驱动卡面文案和实际攻击范围。
+        return [["swp", +swipe[1]]];
+      }
       const m = prop[0].match(/^([+-]?\d+(?:\.\d+)?)%\s*(Corrosive|Radiation|Magnetic|Viral|Gas|Blast)$/i);
       if (m) {
         // 旧静态表存的是满级面板文案（如 "+60% Magnetic"），转成每级基础值
         const key = combinedElementProps[m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase()];
-        return [key, +m[1] / (maxLevel + 1)];
+        return [[key, +m[1] / (maxLevel + 1)]];
       }
       const weakPointDamage = prop[0].match(/^\+\s*(\d+(?:\.\d+)?)%\s*Weak\s*Point\s*Damage$/i);
       if (weakPointDamage) {
         // 官方导出中部分新 MOD 的弱点伤害仍是每级文案（Focus Fire 等），转为可计算的 Y 属性
-        return ["Y", +weakPointDamage[1]];
+        return [["Y", +weakPointDamage[1]]];
       }
     }
-    return prop;
+    return [prop];
   });
 export const NormalModDatabase = _allModSource.map(v => {
   const prefixs = ["Primed ", "Galvanized ", "Amalgam "];
   let linked = linkedMods.find(k => v[1] === k[0]);
   let pr = _normalModSource.find(k => (linked ? k[1] === linked[1] : prefixs.some(p => p + k[1] === v[1])));
+  const type = companionModCompat[v[1]] || v[3];
   return new NormalMod({
     key: v[0],
     id: v[1],
     props: normalizeModProps(v[2], v[7] || 5),
-    type: v[3],
+    type,
     cost: v[6] || 0,
     level: v[7] || 5,
     polarity: v[4],
     rarity: v[5],
     primed: pr && pr[1],
+    exilus: exilusModNames.has(v[1]) || String(type).split(",").includes("Exilus"),
+    incompatible: modIncompatible[v[1]] || [],
+    compatibilityTags: modCompatTagSource[v[1]]?.compatibilityTags || [],
+    incompatibilityTags: modCompatTagSource[v[1]]?.incompatibilityTags || [],
+    fireRateLock: modCompatTagSource[v[1]]?.fireRateLock || false,
+    set: modSetNames[v[1]] || null,
+    stance: modStanceSource[v[1]] || null,
+    ...conversionFromProps(v[2]),
   } as NormalModData);
 });
+
+/**
+ * 判断两张 MOD 是否互斥。
+ * 包含游戏原本的同卡 / P 卡替代关系，以及 Wiki 的 Incompatible 双向关系。
+ */
+export function modsConflict(a: NormalMod, b: NormalMod) {
+  if (!a || !b) return false;
+  if (a.id === b.id && a.id !== "RIVENFAKE") return true;
+  if (a.id === b.primed || b.id === a.primed) return true;
+  if (a.primed && b.primed && a.primed === b.primed) return true;
+  if (a.incompatible?.includes(b.id) || b.incompatible?.includes(a.id)) return true;
+  return false;
+}
 
 export const NormalCardDependTable: { [key: string]: string } = {
   "Bladed Rounds": "Vital Sense", // 尖刃弹头 -> 致命一击

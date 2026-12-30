@@ -14,6 +14,80 @@
   }
 }
 
+.weapon-enhancements {
+  margin-bottom: 14px;
+  padding: 10px 12px 12px;
+  border-radius: 8px;
+  background: var(--el-fill-color-lighter);
+}
+
+.weapon-enhancements-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+
+  .title {
+    color: @text_main;
+    font-size: 14px;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 13px;
+      margin-right: 6px;
+      border-radius: 2px;
+      background: @theme_main;
+      vertical-align: -1px;
+    }
+  }
+
+  .hint {
+    color: @text_grey;
+    font-size: 12px;
+  }
+}
+
+.weapon-enhancements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+
+  .enhance-card {
+    margin-top: 0;
+  }
+}
+
+.build-tabs-shell {
+  position: relative;
+
+  > .el-tabs > .el-tabs__header {
+    padding-right: 112px;
+  }
+
+  .build-tabs-save {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: 40px;
+  }
+
+  .build-tabs-save .build-library-save {
+    flex-wrap: nowrap;
+    margin-bottom: 0;
+  }
+
+  .build-tabs-save .build-library-save-name {
+    display: none;
+  }
+}
+
 .enemy-info {
   position: relative;
   overflow: hidden;

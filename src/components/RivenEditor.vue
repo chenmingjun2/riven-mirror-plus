@@ -67,12 +67,23 @@
     <el-dialog v-model="propDialogVisible" class="prop-dialog" width="720px" append-to-body align-center @opened="focusPropSearch">
       <template #header>
         <div class="prop-dialog-head">
-          <div class="prop-dialog-title">{{ $t("rivenedit.propDialogTitle") }}</div>
+          <div class="prop-dialog-headline">
+            <div class="prop-dialog-title">{{ $t("rivenedit.propDialogTitle") }}</div>
+            <el-radio-group v-model="propDialogNegative" class="prop-dialog-sign" size="small">
+              <el-radio-button :value="false" :disabled="!canChoosePositive" :title="canChoosePositive ? '' : $t('rivenedit.positiveUnavailable')">
+                {{ $t("rivenedit.isPositive") }}
+              </el-radio-button>
+              <el-radio-button :value="true" :disabled="!canChooseNegative" :title="canChooseNegative ? '' : $t('rivenedit.negativeUnavailable')">
+                {{ $t("rivenedit.isNegative") }}
+              </el-radio-button>
+            </el-radio-group>
+          </div>
           <div class="prop-dialog-tip">
             <span>{{ $t("rivenedit.slotLabel", [editingPropIndex + 1]) }}</span>
             <span class="prop-dialog-dot">·</span>
             <span>{{ $t("rivenedit.availableCount", [filteredProps.length]) }}</span>
-            <span v-if="editingPropIndex === 3" class="prop-dialog-negative">{{ $t("rivenedit.isNegative") }}</span>
+            <span class="prop-dialog-dot">·</span>
+            <span class="prop-dialog-rule">{{ $t("rivenedit.compositionRule") }}</span>
           </div>
         </div>
       </template>
@@ -80,9 +91,6 @@
         <el-input ref="propSearchInput" v-model="propSearch" class="prop-search" :placeholder="$t('rivenedit.searchProp')" clearable>
           <template #prefix><i class="el-icon-search"></i></template>
         </el-input>
-        <el-checkbox v-if="editingPropIndex === 2" v-model="propDialogNegative" class="prop-negative-check">
-          {{ $t("rivenedit.isNegative") }}
-        </el-checkbox>
       </div>
       <div v-if="filteredProps.length" class="prop-dialog-grid">
         <button
@@ -183,6 +191,23 @@ class RivenEditor extends Vue {
   get editingNegative() {
     return this.editingPropIndex === 3 || (this.editingPropIndex === 2 && this.propDialogNegative);
   }
+  /** 当前词条行是否代表负面词条 */
+  isPropNegative(prop: EditorProp) {
+    return !!(prop?.id && prop?.prop && (prop.value >= 0) !== !prop.prop.negative);
+  }
+  /** 当前行是否可以选择正面（最多 3 条正面，负面之后不能再放正面） */
+  get canChoosePositive() {
+    if (this.editingPropIndex < 0 || this.editingPropIndex >= 3) return false;
+    return !this.props.some((prop, index) => index < this.editingPropIndex && this.isPropNegative(prop));
+  }
+  /** 当前行是否可以选择负面（负面只能 1 条、必须最后，且前面至少有 2 条正面） */
+  get canChooseNegative() {
+    if (this.editingPropIndex < 2) return false;
+    if (this.props.some((prop, index) => index > this.editingPropIndex && prop.id)) return false;
+    if (this.props.some((prop, index) => index !== this.editingPropIndex && this.isPropNegative(prop))) return false;
+    const positivesBefore = this.props.slice(0, this.editingPropIndex).filter(prop => prop.id && !this.isPropNegative(prop)).length;
+    return positivesBefore >= 2;
+  }
 
   // === 事件处理 ===
   /** 武器变更 */
@@ -231,8 +256,13 @@ class RivenEditor extends Vue {
     this.editingPropIndex = index;
     this.propSearch = "";
     const current = this.props[index];
-    const currentIsNegative = !!(current?.prop && current.value >= 0 !== !current.prop.negative);
+    const currentIsNegative = this.isPropNegative(current);
     this.propDialogNegative = index === 3 || (index === 2 && (this.is21Negative || currentIsNegative));
+    if (!this.canChoosePositive && !this.canChooseNegative) {
+      this.editingPropIndex = -1;
+      this.$message.warning(this.$t("rivenedit.noSignAvailable") as string);
+      return;
+    }
     this.propDialogVisible = true;
   }
   focusPropSearch() {
@@ -240,22 +270,24 @@ class RivenEditor extends Vue {
   }
   selectProp(id: string) {
     if (this.editingPropIndex < 0) return;
+    if (this.propDialogNegative ? !this.canChooseNegative : !this.canChoosePositive) return;
     if (this.editingPropIndex === 2) this.is21Negative = this.propDialogNegative;
-    this.propClick(this.editingPropIndex, id);
+    this.propClick(this.editingPropIndex, id, this.propDialogNegative);
     this.propDialogVisible = false;
   }
   /** 选择属性 */
-  propClick(index: number, id: string) {
+  propClick(index: number, id: string, negativeOverride?: boolean) {
     const weapon = this.weapon || WeaponDatabase.getWeaponByName(last(this.selectWeapon));
     this.props[index].id = id;
     this.props[index].prop = RivenDatabase.getPropByName(id);
 
     let props = this.props.filter(v => v.prop);
-    let lastProp = last(props),
-      hasNegative = !lastProp.prop.negative !== lastProp.value >= 0;
+    const negative = typeof negativeOverride === "boolean" ? negativeOverride : this.editingNegative;
+    const hasOtherNegative = this.props.some((v, i) => i !== index && this.isPropNegative(v));
+    let hasNegative = negative || hasOtherNegative;
     let pUpLevel = toUpLevel(props.length, hasNegative),
       nUpLevel = toNegaUpLevel(props.length, hasNegative);
-    let mid = (hasNegative && index === props.length - 1 ? -nUpLevel : pUpLevel) * weapon.getPropBaseValue(id);
+    let mid = (negative && index === props.length - 1 ? -nUpLevel : pUpLevel) * weapon.getPropBaseValue(id);
     if (this.props[index].min != +((mid > 0 ? 0.89 : 1.11) * mid).toFixed(1)) {
       this.props[index].min = +((mid > 0 ? 0.89 : 1.11) * mid).toFixed(1);
       this.props[index].max = +((mid > 0 ? 1.11 : 0.89) * mid).toFixed(1);
@@ -311,7 +343,7 @@ class RivenEditor extends Vue {
   beforeMount() {
     forEach(ModTypeTable, ({ name, include }, id) => {
       let protos = WeaponDatabase.protos
-        .filter(v => include.includes(v.mod) && v.disposition > 0)
+        .filter(v => include.includes(v.mod) && v.supportsRiven && v.disposition > 0)
         .map(v => ({
           value: v.name,
           label: this.$t(v.id) as string,
@@ -409,6 +441,16 @@ export default toNative(RivenEditor);
   flex-direction: column;
   gap: 6px;
 }
+.prop-dialog-headline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 30px;
+}
+.prop-dialog-sign {
+  flex-shrink: 0;
+}
 .prop-dialog-title {
   color: @text_main;
   font-size: 18px;
@@ -426,13 +468,8 @@ export default toNative(RivenEditor);
 .prop-dialog-dot {
   opacity: 0.5;
 }
-.prop-dialog-negative {
-  padding: 1px 8px;
-  border: 1px solid @theme_border;
-  border-radius: 999px;
-  background: @theme_mainback;
-  color: @text_error;
-  font-size: 12px;
+.prop-dialog-rule {
+  opacity: 0.8;
 }
 .prop-dialog-toolbar {
   display: flex;
@@ -464,10 +501,6 @@ export default toNative(RivenEditor);
   .el-input__prefix {
     color: @text_halfgrey;
   }
-}
-.prop-negative-check {
-  flex-shrink: 0;
-  margin-right: 0;
 }
 .prop-dialog-grid {
   display: grid;
@@ -557,6 +590,10 @@ export default toNative(RivenEditor);
   }
   .prop-dialog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prop-dialog-headline {
+    flex-wrap: wrap;
+    padding-right: 26px;
   }
 }
 @media (max-width: 420px) {

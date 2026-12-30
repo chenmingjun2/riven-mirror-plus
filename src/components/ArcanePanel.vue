@@ -6,7 +6,7 @@
           <span>{{ title || $t("build.arcane") }}</span>
           <el-tag v-if="arcane" size="small">{{ arcaneName(arcane) }}</el-tag>
         </div>
-        <el-button size="small" type="primary" plain @click="openDialog">{{ $t("build.arcaneChoose") }}</el-button>
+        <el-button size="small" type="primary" @click="openDialog">{{ $t("build.arcaneChoose") }}</el-button>
       </div>
       <template v-if="arcane">
         <div class="arcane-compact-desc">{{ arcaneDesc(arcane) }}</div>

@@ -102,7 +102,6 @@
           </el-card>
           <!-- 选项区域 -->
           <el-card class="build-tools">
-            <BuildLibrarySave :build="build" target-type="warframe" :target-id="core.url" />
             <el-button-group class="build-tools-action">
               <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
               <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
@@ -123,9 +122,16 @@
       </el-col>
       <!-- MOD编辑器区域 -->
       <el-col :xs="24" :sm="12" :lg="18">
+        <div class="build-tabs-shell">
         <!-- MOD区域 -->
         <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
-          <el-tab-pane :key="index" v-for="(item, index) in tabs" :label="item.title" :name="item.name">
+          <el-tab-pane
+            :key="index"
+            v-for="(item, index) in tabs"
+            :label="item.title"
+            :name="item.name"
+            :closable="item.isNew && tabs.filter(tab => tab.isNew).length > 1"
+          >
             <el-row v-if="!isArchwing" type="flex" class="mod-slot-container autozoom" :gutter="12">
               <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
                 <LeveledModSlot
@@ -204,6 +210,10 @@
             </el-row>
           </el-tab-pane>
         </el-tabs>
+        <div class="build-tabs-save">
+          <BuildLibrarySave v-if="currentTab" :build="build" target-type="warframe" :target-id="core.url" @saved="onLibrarySaved" />
+        </div>
+        </div>
         <!-- 技能区域 -->
         <el-tabs v-model="currentAbility">
           <el-tab-pane :key="index" v-for="(abi, index) in build.Abilities" :label="abi.name" :name="String(index)">
@@ -297,13 +307,20 @@
     </el-row>
     <el-dialog
       class="mod-select-dialog"
-      :title="$t('build.selectMod')"
+      :title="modDialogTitle"
       v-model="modDialogVisible"
       width="960px"
       @opened="focusModSelector"
       @closed="focusModSlotAfterClose"
     >
-      <ModSelector :type="selectModType" ref="selector" :build="build" :slot-index="selectModIndex" @command="modSelect($event)" />
+      <ModSelector
+        :type="selectModType"
+        ref="selector"
+        :build="build"
+        :slot-index="selectModIndex"
+        @command="modSelect($event)"
+        @dialog-title="setModDialogTitle"
+      />
     </el-dialog>
     <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
       <BuffSelector ref="buffselector" :build="build" @command="buffSelect($event)"></BuffSelector>
@@ -325,6 +342,7 @@ import { NormalMod, Buff, Warframe, WarframeDataBase, ValuedProperty, BuffData, 
 import "@/less/builder.less";
 import { i18n } from "@/i18n";
 import { base62 } from "@/warframe/lib/base62";
+import { BuildRecord, getBuild, listBuildsByTarget } from "@/service/library";
 
 interface BuildSelectorTab {
   title: string;
@@ -334,6 +352,10 @@ interface BuildSelectorTab {
   exilus: NormalMod;
   mods: NormalMod[];
   buffs: Buff[];
+  recordId?: string;
+  recordCode?: string;
+  isNew?: boolean;
+  blankCode?: string;
 }
 
 @Component({
@@ -354,11 +376,12 @@ class WarframeEditor extends Vue {
   }
   modDialogVisible = false;
   buffDialogVisible = false;
-  get savedBuilds(): { [key: string]: string } {
-    return this.$store.getters.savedBuilds;
+  modSelectorTitle = "";
+  get modDialogTitle() {
+    return this.modSelectorTitle || String(this.$t("build.selectMod"));
   }
-  setBuild(build: WarframeBuild): any {
-    return this.$store.dispatch("setBuild", build);
+  setModDialogTitle(title: string) {
+    this.modSelectorTitle = title || "";
   }
 
   get id() {
@@ -367,11 +390,24 @@ class WarframeEditor extends Vue {
   }
   get code() {
     const code = this.$route.params.code;
-    return (Array.isArray(code) ? code[0] : code) || this.savedBuilds[this.core.id];
+    return (Array.isArray(code) ? code[0] : code) || "";
+  }
+  get routeTargetId() {
+    return this.id;
+  }
+  get routeRecordId() {
+    const record = this.$route.query.record;
+    return (Array.isArray(record) ? record[0] : record) || "";
+  }
+  get libraryRouteQuery() {
+    const query: Record<string, any> = { ...(this.$route.query || {}) };
+    if (this.currentTab?.recordId) query.record = this.currentTab.recordId;
+    else delete query.record;
+    return Object.keys(query).length ? { query } : {};
   }
 
   tabs: BuildSelectorTab[] = [];
-  tabValue = "SET A";
+  tabValue = "";
   currentAbility = "0";
   private _lastid = "";
   private _core: Warframe = null;
@@ -413,18 +449,6 @@ class WarframeEditor extends Vue {
     this.build.compareMode = mode;
     this.reloadSelector();
   }
-  onCodeChange() {
-    if (this.code && this.build.miniCode != this.code) {
-      this.build.miniCode = this.code;
-      let { mods, buffs, aura, exilus } = this.build;
-      while (mods.length < 8) mods.push(null);
-      buffs.push(null);
-      this.currentTab.mods = mods;
-      this.currentTab.buffs = buffs;
-      this.currentTab.aura = aura;
-      this.currentTab.exilus = exilus;
-    }
-  }
   get currentTab() {
     return this.tabs.find(v => v.name === this.tabValue);
   }
@@ -433,28 +457,243 @@ class WarframeEditor extends Vue {
   }
 
   @Watch("id")
-  @Watch("code")
+  onTargetChange() {
+    this.reload();
+  }
+  @Watch("$route.fullPath")
+  onRouteChange() {
+    void this.syncFromRoute();
+  }
+
+  private _loadedTarget = "";
+  private _libraryTarget = "";
+  private _libraryToken = 0;
+  private _libraryLoadPromise: Promise<void> = null;
+  private _routeToken = 0;
+  private _draftSerial = 0;
+  private _skipTabRefresh = false;
+
+  get newBuildTabTitle() {
+    return String(this.$t("library.newBuildTab"));
+  }
+  private createTab(title: string, name: string, isNew: boolean): BuildSelectorTab {
+    const build = new WarframeBuild(this.core);
+    const tab: BuildSelectorTab = {
+      title,
+      name,
+      build,
+      aura: null,
+      exilus: null,
+      mods: Array(8),
+      buffs: [null],
+      isNew,
+    };
+    tab.blankCode = build.miniCode;
+    return tab;
+  }
+  private newDraftTab() {
+    return this.createTab(this.newBuildTabTitle, `draft:${++this._draftSerial}`, true);
+  }
+  private createRecordTab(record: BuildRecord) {
+    const tab = this.createTab(record.name, `record:${record.id}`, false);
+    tab.recordId = record.id;
+    tab.recordCode = record.code;
+    this.applyCodeToTab(tab, record.code);
+    return tab;
+  }
+  private applyCodeToTab(tab: BuildSelectorTab, code: string) {
+    if (!code) return;
+    try {
+      tab.build.miniCode = code;
+    } catch (error) {
+      console.error("[build] failed to load warframe build code", error);
+      return;
+    }
+    let { mods, buffs, aura, exilus } = tab.build;
+    while (mods.length < 8) mods.push(null);
+    buffs.push(null);
+    tab.mods = mods;
+    tab.buffs = buffs;
+    tab.aura = aura;
+    tab.exilus = exilus;
+  }
+  private renumberDrafts() {
+    let index = 0;
+    const base = this.newBuildTabTitle;
+    this.tabs.filter(tab => tab.isNew).forEach(tab => {
+      tab.title = index === 0 ? base : `${base} ${index + 1}`;
+      index++;
+    });
+  }
+  private insertDraftTab(tab: BuildSelectorTab) {
+    this.tabs = [...this.tabs.filter(item => item.isNew), tab, ...this.tabs.filter(item => !item.isNew)];
+    this.renumberDrafts();
+  }
+  private insertRecordTab(tab: BuildSelectorTab) {
+    this.tabs = [
+      ...this.tabs.filter(item => item.isNew),
+      tab,
+      ...this.tabs.filter(item => !item.isNew && item.recordId !== tab.recordId),
+    ];
+    this.renumberDrafts();
+  }
+  private ensureDraftTab() {
+    if (this.tabs.some(tab => tab.isNew)) return;
+    this.tabs = [this.newDraftTab(), ...this.tabs];
+    this.renumberDrafts();
+  }
+  private mergeRecordTabs(records: BuildRecord[]) {
+    const drafts = this.tabs.filter(tab => tab.isNew);
+    const existing = new Map(this.tabs.filter(tab => tab.recordId).map(tab => [tab.recordId, tab] as const));
+    const sorted = [...records].sort((a, b) => b.updatedAt - a.updatedAt);
+    const recordTabs = sorted.map(record => {
+      const tab = existing.get(record.id);
+      if (tab) {
+        tab.title = record.name;
+        tab.recordCode = record.code;
+        return tab;
+      }
+      return this.createRecordTab(record);
+    });
+    const activeExists = this.tabs.some(tab => tab.name === this.tabValue);
+    this.tabs = [...drafts, ...recordTabs];
+    if (!drafts.length) this.tabs = [this.newDraftTab(), ...this.tabs];
+    this.renumberDrafts();
+    if (!activeExists || !this.currentTab) {
+      this.tabValue = (this.tabs.find(tab => tab.isNew) || this.tabs[0])?.name || "";
+    }
+  }
+  private async refreshLibraryRecords() {
+    const targetId = this.core?.url;
+    if (!targetId) return;
+    const token = ++this._libraryToken;
+    this._libraryTarget = targetId;
+    const load = (async () => {
+      try {
+        const records = await listBuildsByTarget("warframe", targetId);
+        if (token !== this._libraryToken || this.core?.url !== targetId) return;
+        this.mergeRecordTabs(records);
+      } catch (error) {
+        console.error("[library] failed to load warframe builds", error);
+      }
+    })();
+    this._libraryLoadPromise = load;
+    await load;
+  }
+  private async ensureLibraryRecords(targetId: string) {
+    if (this._libraryTarget !== targetId || !this._libraryLoadPromise) {
+      await this.refreshLibraryRecords();
+      return;
+    }
+    await this._libraryLoadPromise;
+  }
+  private activateTab(tab: BuildSelectorTab) {
+    const changed = this.tabValue !== tab.name;
+    this.tabValue = tab.name;
+    if (!changed) this.refleshMods();
+  }
+  private async syncFromRoute() {
+    const targetId = this.core?.url;
+    if (!targetId || this.routeTargetId !== targetId) return;
+    const token = ++this._routeToken;
+    await this.ensureLibraryRecords(targetId);
+    if (token !== this._routeToken || this.core?.url !== targetId || this.routeTargetId !== targetId) return;
+
+    const recordId = this.routeRecordId;
+    let missingRecord = false;
+    if (recordId) {
+      let tab = this.tabs.find(item => item.recordId === recordId);
+      if (!tab) {
+        let record: BuildRecord = null;
+        try {
+          record = await getBuild(recordId);
+        } catch (error) {
+          console.error("[library] failed to load warframe build record", error);
+        }
+        if (token !== this._routeToken || this.core?.url !== targetId || this.routeTargetId !== targetId) return;
+        if (record && record.targetType === "warframe" && record.targetId === targetId) {
+          tab = this.createRecordTab(record);
+          this.insertRecordTab(tab);
+        }
+      }
+      if (tab) {
+        const routeCode = this.code;
+        if (routeCode && tab.build.miniCode !== routeCode) this.applyCodeToTab(tab, routeCode);
+        this.activateTab(tab);
+        return;
+      }
+      missingRecord = true;
+    }
+
+    const routeCode = this.code;
+    if (routeCode) {
+      const current = this.currentTab;
+      if (current?.isNew && current.build.miniCode === routeCode) {
+        if (missingRecord) this.replaceState();
+        return;
+      }
+      let draft = this.tabs.find(item => item.isNew);
+      if (!draft) {
+        draft = this.newDraftTab();
+        this.insertDraftTab(draft);
+      }
+      this.applyCodeToTab(draft, routeCode);
+      this.activateTab(draft);
+      if (missingRecord) this.replaceState();
+      return;
+    }
+
+    const current = this.currentTab;
+    if (current?.isNew && current.build.miniCode === current.blankCode) {
+      if (missingRecord) this.replaceState();
+      return;
+    }
+    let draft = this.tabs.find(item => item.isNew);
+    if (!draft || draft.build.miniCode !== draft.blankCode) {
+      draft = this.newDraftTab();
+      this.insertDraftTab(draft);
+    }
+    this.activateTab(draft);
+    if (missingRecord) this.replaceState();
+  }
   reload() {
     if (this.$route.name !== "WarframeEditor" && this.$route.name !== "WarframeEditorWithCode") return;
-    if (this.id && this._lastid !== this.id) {
-      this._lastid = this.id;
-      this._core = WarframeDataBase.getWarframeById(this.id.replace(/_/g, " "));
-      if (this.core) {
-        this.tabs = "ABC".split("").map(v => ({
-          title: this.$t("zh") ? `配置${v}` : `SET ${v}`,
-          name: `SET ${v}`,
-          build: new WarframeBuild(this.core),
-          aura: null,
-          exilus: null,
-          mods: Array(8),
-          buffs: [null],
-        }));
-        this.tabValue = "SET A";
-      }
+    if (!this.id || this._lastid === this.id) return;
+    this._lastid = this.id;
+    this._core = WarframeDataBase.getWarframeById(this.id.replace(/_/g, " "));
+    if (!this.core) {
+      this.tabs = [];
+      return;
     }
-    if (this.code) {
-      this.onCodeChange();
+    this._loadedTarget = this.core.url;
+    this._draftSerial = 0;
+    this._routeToken++;
+    const recordId = this.routeRecordId;
+    const draft = this.newDraftTab();
+    if (!recordId && this.code) this.applyCodeToTab(draft, this.code);
+    this.tabs = [draft];
+    this.renumberDrafts();
+    if (this.tabValue !== draft.name) {
+      this._skipTabRefresh = true;
+      this.tabValue = draft.name;
+      this.$nextTick(() => {
+        this._skipTabRefresh = false;
+      });
     }
+    const loading = this.refreshLibraryRecords();
+    if (recordId) void loading.then(() => this.syncFromRoute());
+  }
+  beforeMount() {
+    this.reload();
+  }
+  async activated() {
+    if (!this.core) return;
+    if (this._loadedTarget !== this.core.url) {
+      this.reload();
+      return;
+    }
+    await this.refreshLibraryRecords();
+    await this.syncFromRoute();
   }
   reloadSelector() {
     this.$refs.selector && (this.$refs.selector as any).reload();
@@ -464,7 +703,16 @@ class WarframeEditor extends Vue {
     let n = +num.toFixed(preci);
     return n < 0 ? n.toString() : "+" + n;
   }
+  get currentTabCode() {
+    const tab = this.currentTab;
+    if (!tab) return "";
+    const code = tab.build.miniCode;
+    if (tab.isNew && tab.blankCode != null && code === tab.blankCode) return "";
+    return code;
+  }
+  @Watch("tabValue")
   refleshMods() {
+    if (this._skipTabRefresh) return;
     this.build.clear();
     let { mods, aura, exilus } = this.currentTab;
     let buffs = compact(this.currentTab.buffs);
@@ -474,24 +722,31 @@ class WarframeEditor extends Vue {
     this.build.buffs = buffs;
     this.currentTab.mods = this.build.mods;
     this.build.recalcPolarizations();
-    this.pushState();
+    this.replaceState();
   }
   onModsUpdate(item: any, mods: NormalMod[]) {
     item.mods = mods;
     this.refleshMods();
   }
 
+  private writeRoute(method: "replace" | "push") {
+    const code = this.currentTabCode;
+    const query = this.libraryRouteQuery;
+    const target = code
+      ? { name: "WarframeEditorWithCode", params: { id: this.core.url, code }, ...query }
+      : { name: "WarframeEditor", params: { id: this.core.url }, ...query };
+    this.$router[method](target);
+  }
+  replaceState() {
+    this.writeRoute("replace");
+  }
   pushState() {
-    let code = this.build.miniCode;
-    const query = Object.keys(this.$route.query || {}).length ? { query: this.$route.query } : {};
-    if (code) {
-      this.$router.push({ name: "WarframeEditorWithCode", params: { id: this.core.url, code }, ...query });
-      this.setBuild(this.build);
-    } else this.$router.push({ name: "WarframeEditor", params: { id: this.core.url }, ...query });
+    this.writeRoute("push");
   }
 
   slotClick(modIndex: number) {
     this.selectModIndex = modIndex;
+    this.modSelectorTitle = "";
     this.modDialogVisible = true;
     this.$nextTick(() => {
       const selector: any = this.$refs.selector;
@@ -572,45 +827,73 @@ class WarframeEditor extends Vue {
   }
   handleTabsEdit(targetName, action: "add" | "remove") {
     if (action === "add") {
-      let newTabName = "SET " + (1 + (+this.tabs[this.tabs.length - 1].name.split(" ")[1] || 0));
-      this.tabs.push({
-        title: this.$t("zh") ? newTabName.replace("SET", "配置") : newTabName,
-        name: newTabName,
-        build: new WarframeBuild(this.core),
-        aura: this.currentTab.aura,
-        exilus: this.currentTab.exilus,
-        mods: this.currentTab.mods,
-        buffs: this.currentTab.buffs,
-      });
-      this.tabValue = newTabName;
-      this.refleshMods();
+      const blank = this.tabs.find(tab => tab.isNew && tab.build.miniCode === tab.blankCode);
+      if (blank) {
+        this.tabValue = blank.name;
+        return;
+      }
+      const tab = this.newDraftTab();
+      this.insertDraftTab(tab);
+      this.tabValue = tab.name;
     }
     if (action === "remove") {
-      let tabs = this.tabs;
-      let activeName = this.tabValue;
-      if (activeName === targetName) {
-        tabs.forEach((tab, index) => {
-          if (tab.name === targetName) {
-            let nextTab = tabs[index + 1] || tabs[index - 1];
-            if (nextTab) {
-              activeName = nextTab.name;
-            }
-          }
-        });
-      }
-      this.tabValue = activeName;
-      this.tabs = tabs.filter(tab => tab.name !== targetName);
+      const target = this.tabs.find(tab => tab.name === targetName);
+      if (!target?.isNew || this.tabs.filter(tab => tab.isNew).length <= 1) return;
+      const index = this.tabs.findIndex(tab => tab.name === targetName);
+      const nextTab = this.tabs[index + 1] || this.tabs[index - 1];
+      const tabs = this.tabs.filter(tab => tab.name !== targetName);
+      if (this.tabValue === targetName) this.tabValue = nextTab?.name || tabs[0]?.name || "";
+      this.tabs = tabs;
+      this.renumberDrafts();
     }
+  }
+  onLibrarySaved(payload: { record?: BuildRecord; created?: boolean } = {}) {
+    const record = payload.record;
+    if (!record) return;
+    const active = this.currentTab;
+    if (!payload.created) {
+      const tab = this.tabs.find(item => item.recordId === record.id);
+      if (tab) {
+        tab.title = record.name;
+        tab.recordCode = record.code;
+      }
+      this.ensureDraftTab();
+      this.renumberDrafts();
+      this.replaceState();
+      return;
+    }
+    if (active?.isNew) {
+      active.recordId = record.id;
+      active.recordCode = record.code;
+      active.title = record.name;
+      active.isNew = false;
+      active.blankCode = undefined;
+      this.ensureDraftTab();
+      this.renumberDrafts();
+      this.replaceState();
+      return;
+    }
+    let tab = this.tabs.find(item => item.recordId === record.id);
+    if (!tab) {
+      tab = this.createRecordTab(record);
+      this.insertRecordTab(tab);
+    }
+    this.activateTab(tab);
+    this.replaceState();
   }
   fill() {
     this.build.fill(8, 0);
     this.currentTab.mods = this.build.mods;
+    this.currentTab.aura = this.build.aura;
+    this.currentTab.exilus = this.build.exilus;
     this.reloadSelector();
     this.pushState();
   }
   fillEmpty() {
     this.build.fillEmpty(8, 0);
     this.currentTab.mods = this.build.mods;
+    this.currentTab.aura = this.build.aura;
+    this.currentTab.exilus = this.build.exilus;
     this.reloadSelector();
     this.pushState();
   }

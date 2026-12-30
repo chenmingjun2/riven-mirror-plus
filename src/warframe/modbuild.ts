@@ -5,6 +5,7 @@ import { procDurationMap, SpecialStatusInfo } from "./status";
 import {
   Weapon,
   NormalMod,
+  NormalModStanceKind,
   RivenDatabase,
   Buff,
   Enemy,
@@ -25,6 +26,7 @@ import {
   getWeaponArcane,
   getArcaneMaxStacks,
   enemyFactionDamageCode,
+  modsConflict,
 } from "./codex";
 import { RivenMod, toUpLevel, toNegaUpLevel, ValuedRivenProperty } from "./rivenmod";
 import { HH } from "@/var";
@@ -90,6 +92,11 @@ export abstract class ModBuild implements CommonBuild {
   protected avaliableMods: NormalMod[] = [];
   protected _rawmods: NormalMod[] = [];
   protected _mods: NormalMod[] = [];
+  /** 武器 Exilus（延展）槽 */
+  protected _exilus: NormalMod = null;
+  /** 近战架势 / 野兽利爪姿势槽 */
+  protected _stance: NormalMod = null;
+  protected _stancePol: string = null;
   protected _buffs: Buff[] = [];
 
   /** 配置id */
@@ -126,6 +133,30 @@ export abstract class ModBuild implements CommonBuild {
     this.calcMods();
     this.fastMode || this.recalcPolarizations();
   }
+  get exilus() {
+    return this._exilus;
+  }
+  set exilus(value) {
+    this._exilus = value;
+    this.calcMods();
+    this.fastMode || this.recalcPolarizations();
+  }
+  get stance() {
+    return this._stance;
+  }
+  set stance(value) {
+    this._stance = value;
+    this.calcMods();
+    this.fastMode || this.recalcPolarizations();
+  }
+  get stancePol() {
+    return this._stancePol;
+  }
+  /** 当前武器是否拥有架势/姿势槽，以及对应哪类卡 */
+  get stanceKind(): NormalModStanceKind {
+    if (!this.weapon?.supportsStance) return null;
+    return this.weapon.isBeastClaw ? "beast" : "melee";
+  }
   /** 加成列表 */
   get buffs() {
     return cloneDeep(this._buffs);
@@ -147,6 +178,18 @@ export abstract class ModBuild implements CommonBuild {
     if (this.arcane) result.push([this.arcane, this.arcaneStacks]);
     if (this.secondaryArcane && this.weapon?.arcaneSlots?.includes("secondary")) result.push([this.secondaryArcane, this.secondaryArcaneStacks]);
     return result;
+  }
+  /** 当前配卡中参与规则判断的 MOD（普通、Exilus 与架势槽） */
+  protected get equippedModsForRules(): NormalMod[] {
+    return compact([...(this._mods || []), this._exilus, this._stance]);
+  }
+  /** 是否有 MOD 将武器射速锁定为默认值 */
+  get hasFireRateLock() {
+    return this.equippedModsForRules.some(mod => !!mod?.fireRateLock);
+  }
+  /** 当前配卡中某个组合（套装）的已装备数量 */
+  getSetCount(setId: string) {
+    return this.equippedModsForRules.filter(mod => mod?.set === setId).length;
   }
   /** 灵化词条选择：tier -> evolution id */
   incarnon: Record<number, string> = {};
@@ -354,6 +397,8 @@ export abstract class ModBuild implements CommonBuild {
   _relExtra: [string, number][] = [];
   // 物理转伤
   _physicalConv: [string, number][] = [];
+  /** 全部元素伤害转换为指定元素（例如灼热之爪将所有元素转为火焰） */
+  protected _elementalConv: string = null;
   // 虚空转伤
   _voidConvs: [string, number][] = [];
 
@@ -417,6 +462,12 @@ export abstract class ModBuild implements CommonBuild {
     if (this.arcane) extras.push(`a${this.arcane.id}:${Math.max(0, this.arcaneStacks || 0)}`);
     if (this.secondaryArcane && this.weapon?.arcaneSlots?.includes("secondary")) {
       extras.push(`s${this.secondaryArcane.id}:${Math.max(0, this.secondaryArcaneStacks || 0)}`);
+    }
+    if (this._exilus) {
+      extras.push(`x${this._exilus.key}${this._exilus.level !== this._exilus.maxLevel ? "@" + base62(this._exilus.level) : ""}`);
+    }
+    if (this._stance) {
+      extras.push(`z${this._stance.key}${this._stance.level !== this._stance.maxLevel ? "@" + base62(this._stance.level) : ""}`);
     }
     const incarnonData = IncarnonDatabase.get(this.weapon?.name);
     if (incarnonData) {
@@ -482,6 +533,8 @@ export abstract class ModBuild implements CommonBuild {
     this.arcaneStacks = 0;
     this.secondaryArcane = null;
     this.secondaryArcaneStacks = 0;
+    this._exilus = null;
+    this._stance = null;
     const incarnonData = IncarnonDatabase.get(this.weapon?.name);
     const hasIncarnonToken = enhancePart.split("~").some(token => token.startsWith("i"));
     this.incarnon = incarnonData ? (hasIncarnonToken ? {} : IncarnonDatabase.getDefaultSelection(incarnonData)) : {};
@@ -527,6 +580,20 @@ export abstract class ModBuild implements CommonBuild {
         if (ProgenitorElementList.includes(element as ProgenitorElement)) {
           this.progenitorElement = element;
           this.progenitorPercent = Math.max(0, Math.min(60, Number(percentText) || 0));
+        }
+      } else if (token.startsWith("x")) {
+        const [key, levelText] = token.slice(1).split("@");
+        const mod = key ? cloneDeep(Codex.getNormalMod(key)) : null;
+        if (mod?.exilus) {
+          if (levelText) mod.level = debase62(levelText);
+          this._exilus = mod;
+        }
+      } else if (token.startsWith("z")) {
+        const [key, levelText] = token.slice(1).split("@");
+        const mod = key ? cloneDeep(Codex.getNormalMod(key)) : null;
+        if (mod?.stance) {
+          if (levelText) mod.level = debase62(levelText);
+          this._stance = mod;
         }
       }
     }
@@ -742,13 +809,25 @@ export abstract class ModBuild implements CommonBuild {
       });
       oridmg = oridmg.filter(v => v[1]);
     }
+    const basePhysicalTotal = oridmg.filter(([name]) => ["Impact", "Puncture", "Slash"].includes(name)).reduce((sum, [, value]) => sum + value, 0);
+    // 野兽姿态的“+冲击伤害”在没有基础冲击时，同样属于 MOD 新增的物理伤害，需要参与 Tau 融合。
+    const stanceImpact = this._stance?.props?.find(([key]) => key === "8")?.[1] || 0;
+    const stanceImpactFraction =
+      stanceImpact > 0 && !oridmg.some(([name, value]) => name === "Impact" && value > 0)
+        ? (oridmg.reduce((sum, [, value]) => sum + value, 0) * stanceImpact) / 100 / this.originalDamage
+        : 0;
+    if (stanceImpactFraction > 0) {
+      this._extraDmgMul = this._extraDmgMul + stanceImpactFraction * 100;
+    }
     // Tau 只和「通过 MOD 添加的物理伤害」组合，不消耗武器本身的物理伤害
     let tauTarget: string = null;
     if (tauFrac > 0 && this._physicalModOrder.length > 0) {
       for (const pn of this._physicalModOrder) {
         const base = oridmg.find(v => v[0] === pn);
         const modFrac = pn in eleMul ? eleMul[pn] : 0;
-        if (base && base[1] > 0 && modFrac > 0) {
+        const hasBase = base && base[1] > 0;
+        const hasStanceImpact = pn === "Impact" && stanceImpactFraction > 0;
+        if ((hasBase && modFrac > 0) || (basePhysicalTotal > 0 && hasStanceImpact)) {
           tauTarget = pn;
           break;
         }
@@ -764,8 +843,18 @@ export abstract class ModBuild implements CommonBuild {
         // 单元素组合
         case "Heat":
         case "Cold":
-        case "Toxin":
         case "Electricity":
+          this._extraDmgMul = this._extraDmgMul + totalMul * 100;
+          eleMul[vn] = eleMul[vn] + totalMul;
+          eleOrder.includes(vn) || eleOrder.push(vn);
+          break;
+        case "Toxin":
+          if (this.weapon?.url === "Helminth_Claws") {
+            // Helminth 利爪特性的毒液注射是独立伤害：不参与元素组合，也不会被燃烧/冰冻等转换卡转换。
+            this._extraDmgMul = this._extraDmgMul + totalMul * 100;
+            otherOrder.push([vn, totalMul]);
+            break;
+          }
           this._extraDmgMul = this._extraDmgMul + totalMul * 100;
           eleMul[vn] = eleMul[vn] + totalMul;
           eleOrder.includes(vn) || eleOrder.push(vn);
@@ -794,6 +883,13 @@ export abstract class ModBuild implements CommonBuild {
           break;
       }
     });
+    if (stanceImpactFraction > 0) {
+      if (tauFrac > 0 && tauTarget === "Impact") {
+        tauCombos.push([tauCombType, stanceImpactFraction + tauFrac]);
+      } else {
+        otherOrder.push(["Impact", stanceImpactFraction]);
+      }
+    }
     if (tauFrac > 0 && !tauTarget) tauCombos.push(["Tau", tauFrac]);
     let combs = chunk(eleOrder, 2);
     // 复合元素合成
@@ -806,6 +902,10 @@ export abstract class ModBuild implements CommonBuild {
         return [comb[0], eleMul[comb[0]]] as [string, number];
       }
     });
+    // 元素转换只作用于基础元素及由它们合成的复合元素；独立加入的副元素不参与转换。
+    this._combElementsOrder = tmpCombs;
+    this.applyElementalConversion();
+    tmpCombs = this._combElementsOrder;
     // 将独立元素合并或加入到元素列表中
     this.standaloneElements.forEach(([vn, vv]) => {
       this._extraDmgMul = this._extraDmgMul + vv * 100;
@@ -818,6 +918,35 @@ export abstract class ModBuild implements CommonBuild {
     });
     this._combElementsOrder = tmpCombs.concat(tauCombos, otherOrder);
   }
+
+  /**
+   * 将基础元素伤害转换为指定元素。
+   * 物理伤害、独立加入的副元素（如磁化利爪/辐能利爪）不转换；
+   * 由基础元素合成的 Viral/Corrosive/Radiation/Magnetic/Gas/Blast 会随基础元素一起归并。
+   */
+  protected applyElementalConversion() {
+    if (!this._elementalConv) return;
+    const target = this._elementalConv;
+    const elemental = new Set(["Heat", "Cold", "Toxin", "Electricity", "Viral", "Corrosive", "Radiation", "Magnetic", "Gas", "Blast"]);
+    let converted = 0;
+    const result: [string, number][] = [];
+    for (const [name, value] of this._combElementsOrder) {
+      if (name === target) {
+        result.push([name, value]);
+      } else if (elemental.has(name)) {
+        converted += value;
+      } else {
+        result.push([name, value]);
+      }
+    }
+    if (converted > 0) {
+      const existing = result.find(v => v[0] === target);
+      if (existing) existing[1] += converted;
+      else result.push([target, converted]);
+    }
+    this._combElementsOrder = result;
+  }
+
   /** 重新计算触发信息 */
   recalcStatusInfo() {
     let dotMap = new Map(this.dotBaseDamageMap as [string, number][]);
@@ -1222,7 +1351,7 @@ export abstract class ModBuild implements CommonBuild {
   }
   /** 攻速 */
   get fireRate() {
-    let fr = (this.mode.fireRate * this.fireRateMul * this.finalSpeedMul) / 60;
+    let fr = this.hasFireRateLock ? this.mode.fireRate / 60 : (this.mode.fireRate * this.fireRateMul * this.finalSpeedMul) / 60;
     // 攻速下限
     return fr < 0.05 ? 0.05 : fr;
   }
@@ -1504,11 +1633,22 @@ export abstract class ModBuild implements CommonBuild {
     this._mods.forEach(mod => {
       // 后者优先 主要用于紫卡有多个元素词条时
       mod && forEachRight(mod.props, prop => this.applyProp(mod, prop[0], prop[1]));
+      this.applyModConversion(mod);
     });
+    if (this._exilus) {
+      forEachRight(this._exilus.props, prop => this.applyProp(this._exilus, prop[0], prop[1]));
+      this.applyModConversion(this._exilus);
+    }
+    if (this._stance) {
+      forEachRight(this._stance.props, prop => this.applyProp(this._stance, prop[0], prop[1]));
+      this.applyModConversion(this._stance);
+    }
     // 加载Buff
     this._buffs.forEach(buff => {
       buff && buff.props.forEach(prop => this.applyProp(null, prop[0], prop[1]));
     });
+    // 组合（套装）效果由当前装备的 MOD 数量自动得出；Exilus MOD 同样计数。
+    this.applySetBonuses();
     // 工匠使文物、专属赋能等非普通 Mod 槽的静态贡献。子类按需覆盖；必须在元素合成前结算。
     this.applyAdditionalModifiers();
     this.recalcElements();
@@ -1521,6 +1661,16 @@ export abstract class ModBuild implements CommonBuild {
 
   /** 给子类添加不占普通容量/Mod 槽的装备加成；默认没有。 */
   protected applyAdditionalModifiers() {}
+
+  /** 读取 MOD 上的转换效果；当前用于利爪转换卡。 */
+  protected applyModConversion(mod: NormalMod) {
+    if (!mod) return;
+    if (mod.elementalConversion) this._elementalConv = mod.elementalConversion;
+    if (mod.physicalConversion) this._physicalConv.push([mod.physicalConversion, 100]);
+  }
+
+  /** 给子类结算组合（套装）效果；默认没有。 */
+  protected applySetBonuses() {}
 
   /** 重置所有属性增幅器 */
   reset() {
@@ -1568,6 +1718,7 @@ export abstract class ModBuild implements CommonBuild {
     this._absExtra = [];
     this._relExtra = [];
     this._physicalConv = [];
+    this._elementalConv = null;
     this._incarnonBaseDamageAdd = 0;
     this._incarnonBaseCritChanceAdd = 0;
     this._incarnonBaseCritMulAdd = 0;
@@ -1585,15 +1736,32 @@ export abstract class ModBuild implements CommonBuild {
   /** 清除所有MOD并重置属性增幅器 */
   clear() {
     this._mods = [];
+    this._exilus = null;
+    this._stance = null;
     this.calcMods();
   }
 
-  /** 检测当前MOD是否可用 */
-  isValidMod(mod: NormalMod) {
-    let mods = compact(this._mods);
-    // 如果相应的P卡已经存在则不使用
-    if (mods.some(v => (mod.id !== "RIVENFAKE" && v.id === mod.id) || v.id === mod.primed || v.primed === mod.id || (v.primed && v.primed === mod.primed)))
-      return false;
+  /**
+   * 检测当前MOD是否可用。
+   * 传入 replacing 时按“替换该槽位已有 MOD”处理，例如弹头扩散可以直接换成镀层弹头扩散。
+   */
+  isValidMod(mod: NormalMod, replacing: NormalMod = null) {
+    if (mod?.stance) return false;
+    return this.validateMod(mod, replacing);
+  }
+
+  /** 架势/姿势卡只能放入专属槽位，且需要与武器体系匹配。 */
+  isValidStance(mod: NormalMod, replacing: NormalMod = null) {
+    if (!mod?.stance || !this.stanceKind || mod.stance !== this.stanceKind) return false;
+    return this.validateMod(mod, replacing);
+  }
+
+  protected validateMod(mod: NormalMod, replacing: NormalMod = null) {
+    if (!mod) return false;
+    const mods = this.equippedModsForRules.filter(v => !replacing || v.key !== replacing.key);
+    if (mods.some(v => modsConflict(v, mod))) return false;
+    if (mod.compatibilityTags?.includes("SEMI_AUTO") && !this.weapon?.isSemiAuto) return false;
+    if (mod.incompatibilityTags?.includes("MODULAR_GUN") && this.weapon?.isKitgun) return false;
     // 只允许选择的元素
     if (this.allowElementTypes) if (mod.props.some(v => ExtraDmgSet.has(v[0]))) if (!mod.props.some(v => this.allowElementTypes.includes(v[0]))) return false;
     // 过滤一些需要前置MOD的MOD
@@ -1692,7 +1860,27 @@ export abstract class ModBuild implements CommonBuild {
    * @param index 也可以是 mod.id
    */
   modValue(index: number | string) {
-    if (typeof index === "string") index = this._mods.findIndex(v => v && v.id === index);
+    if (typeof index === "string") {
+      const modIndex = this._mods.findIndex(v => v && v.id === index);
+      if (modIndex < 0) {
+        const target = this._exilus;
+        if (!target || target.id !== index) return 0;
+        const cacheKey = `removex|${this.modSearchKey(target)}`;
+        const cached = this._trialCache.get(cacheKey);
+        if (cached !== undefined) return cached;
+        const baseVal = this.compareDamage;
+        if (!(baseVal > 0)) return 0;
+        const nb = this.cloneForCalc();
+        if (typeof (nb as any).freezeElementalStatusForBenchmark === "function") (nb as any).freezeElementalStatusForBenchmark();
+        nb._exilus = null;
+        nb.calcMods();
+        const withoutVal = nb.compareDamage;
+        const result = withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
+        this._trialCache.set(cacheKey, result);
+        return result;
+      }
+      index = modIndex;
+    }
     if (typeof index !== "number" || !this._mods[index]) return 0;
     const cacheKey = `remove|${this.modSearchKey(this._mods[index])}`;
     const cached = this._trialCache.get(cacheKey);
@@ -1726,23 +1914,48 @@ export abstract class ModBuild implements CommonBuild {
     return withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
   }
 
+  protected removeTrialMod(build: ModBuild, replacing: NormalMod) {
+    if (!replacing) return;
+    if (build._exilus && build._exilus.key === replacing.key) {
+      build._exilus = null;
+      return;
+    }
+    const index = build._mods.findIndex(v => v && v.key === replacing.key);
+    if (index >= 0) build._mods.splice(index, 1);
+  }
+
+  /** 试算时把新 MOD 放入正确的槽位；Exilus MOD 不占用普通 MOD 槽。 */
+  protected addTrialMods(build: ModBuild, mods: NormalMod[]) {
+    for (const mod of mods) {
+      if (!mod) continue;
+      if (mod.exilus) build._exilus = mod;
+      else build._mods.push(mod);
+    }
+    build._mods = build.mapRankUpMods(compact(build._mods));
+  }
+
   /**
    * 返回把 MOD（或元素组合）加入当前配卡后的实际伤害提升（小数）。
    * 不再使用按属性写死的近似公式，所有情况都走完整重算，保证排序与引擎结果一致。
    * @param mod NormalMod 或用于元素组合的 NormalMod[]
+   * @param replacing 当前槽位将被替换的 MOD；收益以替换前的完整配卡为基准
    */
-  testMod(mod: NormalMod | NormalMod[]) {
+  testMod(mod: NormalMod | NormalMod[], replacing: NormalMod = null) {
     const added = (Array.isArray(mod) ? mod : [mod]).filter(Boolean);
     if (added.length === 0) return -1;
-    const cacheKey = `add|${added.map(item => this.modSearchKey(item)).join("\u001f")}`;
+    const cacheKey = `add|${added.map(item => this.modSearchKey(item)).join("\u001f")}${replacing ? `|replace:${this.modSearchKey(replacing)}` : ""}`;
     const cached = this._trialCache.get(cacheKey);
     if (cached !== undefined) return cached;
-    if (added.some(m => !this.isValidMod(m) || this.isNoNeedMod(m))) return -1;
+    const validation = this.cloneForCalc() as ModBuild;
+    this.removeTrialMod(validation, replacing);
+    validation.calcMods();
+    if (added.some(m => !validation.isValidMod(m) || validation.isNoNeedMod(m))) return -1;
     const baseVal = this.compareDamage;
     if (!(baseVal > 0) || !Number.isFinite(baseVal)) return -1;
-    const nb = this.cloneForCalc();
+    const nb = this.cloneForCalc() as ModBuild;
     if (typeof (nb as any).freezeElementalStatusForBenchmark === "function") (nb as any).freezeElementalStatusForBenchmark();
-    nb._mods = nb.mapRankUpMods(compact(nb._mods).concat(added));
+    this.removeTrialMod(nb, replacing);
+    this.addTrialMods(nb, added);
     nb.calcMods();
     const newVal = nb.compareDamage;
     const result = Number.isFinite(newVal) && newVal > 0 ? newVal / baseVal - 1 : -1;
@@ -1758,7 +1971,7 @@ export abstract class ModBuild implements CommonBuild {
    * 基准配卡；批量入口省掉这些重复工作，结果仍写入同一个 `_trialCache`，
    * 后续单张查询保持原有行为。
    */
-  testMods(mods: NormalMod[]): number[] {
+  testMods(mods: NormalMod[], replacing: NormalMod = null): number[] {
     const results = new Array<number>(mods.length).fill(-1);
     if (!mods.length) return results;
 
@@ -1766,26 +1979,35 @@ export abstract class ModBuild implements CommonBuild {
     for (let index = 0; index < mods.length; index++) {
       const mod = mods[index];
       if (!mod) continue;
-      const cacheKey = `add|${this.modSearchKey(mod)}`;
+      const cacheKey = `add|${this.modSearchKey(mod)}${replacing ? `|replace:${this.modSearchKey(replacing)}` : ""}`;
       const cached = this._trialCache.get(cacheKey);
       if (cached !== undefined) {
         results[index] = cached;
         continue;
       }
-      if (!this.isValidMod(mod) || this.isNoNeedMod(mod)) continue;
       pending.push({ index, mod, cacheKey });
     }
     if (!pending.length) return results;
+
+    const validation = this.cloneForCalc() as ModBuild;
+    this.removeTrialMod(validation, replacing);
+    validation.calcMods();
+    const validPending = pending.filter(({ mod }) => validation.isValidMod(mod) && !validation.isNoNeedMod(mod));
+    if (!validPending.length) return results;
 
     const baseVal = this.compareDamage;
     if (!(baseVal > 0) || !Number.isFinite(baseVal)) return results;
 
     const workspace = this.cloneForCalc() as ModBuild;
     if (typeof (workspace as any).freezeElementalStatusForBenchmark === "function") (workspace as any).freezeElementalStatusForBenchmark();
+    this.removeTrialMod(workspace, replacing);
     const baseMods = compact(workspace._mods);
+    const baseExilus = workspace._exilus;
 
-    for (const { index, mod, cacheKey } of pending) {
-      workspace._mods = workspace.mapRankUpMods(baseMods.concat(mod));
+    for (const { index, mod, cacheKey } of validPending) {
+      workspace._mods = baseMods.slice();
+      workspace._exilus = baseExilus;
+      this.addTrialMods(workspace, [mod]);
       workspace.calcMods();
       const newVal = workspace.compareDamage;
       const result = Number.isFinite(newVal) && newVal > 0 ? newVal / baseVal - 1 : -1;
@@ -2452,14 +2674,21 @@ export abstract class ModBuild implements CommonBuild {
   get polarizations() {
     return this._polarizations;
   }
+  protected _exilusPol: string = null;
+  get exilusPol() {
+    return this._exilusPol;
+  }
   /** 容量 */
   get totalCost() {
     let total = this._mods.reduce((a, _, i) => (a += this.getCost(i)), 0);
+    total += this.getCost(8);
     return total;
   }
 
   /** 获取指定位置MOD的容量 */
   getCost(modIndex: number) {
+    if (modIndex === 8) return this._exilus ? this._exilus.calcCost(this._exilusPol) : 0;
+    if (modIndex === 9) return this._stance ? this._stance.calcCost(this._stancePol) : 0;
     let mod = this._mods[modIndex];
     if (mod) return mod.calcCost(this._polarizations[modIndex]);
     return 0;
@@ -2474,7 +2703,9 @@ export abstract class ModBuild implements CommonBuild {
     if (this.weapon.tags.has("Exalted") || this.weapon.tags.has("Virtual") || this.weapon.tags.has("Robotic Weapon") || this.weapon.tags.has("Arch-Melee"))
       return 60;
     const baseCost = this.isExtendCost ? Math.min(5, this.formaCount + this.umbraCount) * 4 + 60 : 60;
-    const auraCost = this.weapon.tags.has("Melee") ? 10 : 0;
+    // 架势卡与光环一样反向提供容量：
+    // 未装备时沿用原有的 +10 估算；装备后按架势卡实际容量（含极性匹配）计算。
+    const auraCost = this.weapon.isMelee ? (this._stance ? -this.getCost(9) : 10) : 0;
     return baseCost + auraCost;
   }
   _formaCount = 0;
@@ -2492,6 +2723,9 @@ export abstract class ModBuild implements CommonBuild {
     // 自带的极性
     let defaultPolarities = (this.weapon.polarities || "").split("");
     this._polarizations = Array(8).fill(null);
+    this._exilusPol = this.weapon.exilusPolarity || null;
+    // Claw 的架势槽：普通 Claw 使用武器自带架势极性，野兽利爪姿势槽固定 Penjaga。
+    this._stancePol = this.stanceKind ? (this.weapon.isBeastClaw ? "y" : this.weapon.stancePolarity || null) : null;
     this._formaCount = 0;
     this._umbraCount = 0;
     // 匹配自带槽位
@@ -2532,7 +2766,7 @@ export abstract class ModBuild implements CommonBuild {
     }
 
     // 按容量需求量排序
-    const mods = this.mods;
+    const mods = this.mods.concat([this._exilus]);
     enum polSeq {
       r,
       "-",
@@ -2552,7 +2786,12 @@ export abstract class ModBuild implements CommonBuild {
     for (let i = 0; this.totalCost > this.maxCost && i < delta.length && mods[delta[i][0]]; ++i) {
       const [modIndex] = delta[i];
       const pol = mods[modIndex].polarity;
-      if (pol !== "w") {
+      if (modIndex === 8) {
+        if (pol !== "w" && this._exilusPol !== pol) {
+          this._exilusPol = pol;
+          ++this._formaCount;
+        }
+      } else if (pol !== "w") {
         // console.log(`set pol [[${this._polarizations}]] ${modIndex - 2}: ${this._polarizations[modIndex - 2]} to ${pol}`)
         if (this._polarizations[modIndex] !== pol) {
           this._polarizations[modIndex] = pol;
@@ -2569,7 +2808,12 @@ export abstract class ModBuild implements CommonBuild {
       for (let i = 0; this.totalCost > this.maxCost && i < delta.length && mods[delta[i][0]]; ++i) {
         const [modIndex] = delta[i];
         const pol = mods[modIndex].polarity;
-        if (pol === "w") {
+        if (modIndex === 8) {
+          if (this._exilusPol !== pol) {
+            this._exilusPol = pol;
+            ++this._umbraCount;
+          }
+        } else if (pol === "w") {
           if (this._polarizations[modIndex] !== pol) {
             this._polarizations[modIndex] = pol;
             ++this._umbraCount;

@@ -1,7 +1,7 @@
 import { camelCase, cloneDeep, forEachRight, compact, clone } from "lodash-es";
-import { Codex, Weapon } from "./codex";
+import { Codex, Weapon, WeaponDatabase } from "./codex";
 import { i18n } from "@/i18n";
-import { NormalMod, NormalModDatabase } from "./codex/mod";
+import { NormalMod, NormalModDatabase, modsConflict } from "./codex/mod";
 import { hAccSum } from "./util";
 import { Buff, BuffList } from "./codex/buff";
 import { base62, debase62 } from "./lib/base62";
@@ -155,8 +155,12 @@ export class CompanionBuild implements CommonBuild {
     if (options) {
       this.options = options;
     }
-    // 狗里藏刀
-    if (this.data.damage) {
+    // 野兽/猎犬伙伴的利爪现在是可独立配卡的武器；优先使用 Wiki 关联出的真实武器
+    const clawWeapon = this.data.weapon ? WeaponDatabase.getWeaponByName(this.data.weapon) : null;
+    if (clawWeapon) {
+      this.attackBuild = new MeleeModBuild(clawWeapon, null, null, true);
+      this.attackBuild.compareMode = 0;
+    } else if (this.data.damage) {
       this.attackBuild = new MeleeModBuild(
         new Weapon({
           name: this.id,
@@ -329,10 +333,11 @@ export class CompanionBuild implements CommonBuild {
    * @returns {boolean}
    * @memberof companionBuild
    */
-  isValidMod(mod: NormalMod): boolean {
-    let mods = compact(this._mods);
-    // 如果相应的P卡已经存在则不使用
-    if (mods.some(v => v.id === mod.primed || v.primed === mod.id || (v.primed && v.primed === mod.primed))) return false;
+  isValidMod(mod: NormalMod, replacing: NormalMod = null): boolean {
+    if (!mod) return false;
+    const mods = compact(this._mods).filter(v => !replacing || v.key !== replacing.key);
+    // 同卡 / P卡替代关系与 Wiki Incompatible 统一由领域层判断。
+    if (mods.some(v => modsConflict(v, mod))) return false;
     return true;
   }
 

@@ -12,6 +12,7 @@
               <RivenEditor v-model="editorRivenCode"></RivenEditor>
               <div style="text-align: right; margin: 0">
                 <el-button size="default" @click="editorVisible = false">{{ $t("riven.cancel") }}</el-button>
+                <RivenLibrarySave :code="editorRivenCode" />
                 <el-button type="primary" size="default" @click="newRiven">{{ $t("riven.confirm") }}</el-button>
               </div>
               <template #reference
@@ -127,6 +128,7 @@ import localStorage from "universal-localstorage";
 
 // import jsQR from "jsqr";
 import RivenEditor from "@/components/RivenEditor.vue";
+import RivenLibrarySave from "@/components/RivenLibrarySave.vue";
 import { RivenMod } from "@/warframe/rivenmod";
 import { RivenDatabase } from "@/warframe/codex";
 import { WeeklyRivenInfo } from "@/warframe/weeklyriven";
@@ -136,7 +138,7 @@ interface OCRResult {
   success: number;
 }
 @Component({
-  components: { GunModBuildView, MeleeModBuildView, RivenEditor, ShareQR, RivenPrice },
+  components: { GunModBuildView, MeleeModBuildView, RivenEditor, RivenLibrarySave, ShareQR, RivenPrice },
 })
 class Mod extends Vue {
   // prop

@@ -10,6 +10,8 @@ export interface CommonProperty {
   dmg?: boolean;
   noplus?: boolean;
   negative?: boolean;
+  /** 简称也使用 format 的动态文本（例如挥击的整句卡面说明） */
+  shortUsesFormat?: boolean;
   format?: (v: number) => string;
 }
 
@@ -94,6 +96,14 @@ export const CommonPropertyDataBase: { [key: string]: CommonProperty } = [
   { id: "Z" }, // 后坐
   { id: "K", dmg: true }, // 近战伤害
   { id: "T", nopercent: true }, // 范围 Range
+  {
+    id: "swp",
+    nopercent: true,
+    noplus: true,
+    shortUsesFormat: true,
+    // 挥击：基础值为 1 名额外敌人，等级 +1 时同时变为 +0.5m 攻击范围。
+    format: v => i18n.t("prop.fullName.swipeSummary", [v, +(v / 2).toFixed(2)]),
+  },
   { id: "J", dmg: true }, // 攻速 Attack Speed
   { id: "B", nopercent: true }, // 初始连击 Initial Combo
   { id: "U" }, // 连击效率 Combo Efficiency
@@ -396,16 +406,15 @@ export class ValuedProperty {
       id: vn,
       displayValue: String(vv),
       get fullString() {
-        let rn = pn;
         if (vn.endsWith(" Augment")) {
           const skillName = "skill." + camelCase(vn.substr(0, vn.length - 8));
           return i18n.t("prop.fullName.augment", [i18n.te(skillName) ? i18n.t(skillName) : vn.substr(0, vn.length - 8)]);
         }
-        const ikey = `prop.fullName.${camelCase(pn)}`;
-        if (i18n.te(ikey)) rn = i18n.t(ikey, [vv]);
-        if (vn.startsWith("+")) rn = i18n.t("prop.fullName.teamPlus", [rn]);
-        if (vn.startsWith("-")) rn = i18n.t("prop.fullName.companionPlus", [rn]);
-        return rn;
+        // 未知属性只有在完整 id（含 +/-）能命中翻译时才使用译文。
+        // "+"/"-" 前缀只在 CommonPropertyDataBase 已识别的属性上表示队友/同伴加成；
+        // 纯文本属性恰好以正负号开头时，不能套用 teamPlus/companionPlus 包装。
+        const ikey = `prop.fullName.${camelCase(vn)}`;
+        return i18n.te(ikey) ? i18n.t(ikey, [vv]) : vn;
       },
       get shortString() {
         if (vn.endsWith(" Augment")) {
@@ -455,6 +464,7 @@ export class ValuedProperty {
    * 属性简称
    */
   get shortString() {
+    if (this.prop.shortUsesFormat) return this.displayValue;
     return (i18n.te("prop.shortName." + this.prop.id) && i18n.t("prop.shortName." + this.prop.id)) || this.prop.id;
   }
 }

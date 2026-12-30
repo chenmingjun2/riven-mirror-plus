@@ -180,7 +180,11 @@ export class GunModBuild extends ModBuild {
     if ((this.weapon = weapon)) {
       this._mode = this.weapon.defaultMode;
       this.avaliableMods = NormalModDatabase.filter(
-        v => this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) && !v.props[0]?.[0]?.startsWith("on")
+        v =>
+          !v.exilus &&
+          !v.stance &&
+          this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) &&
+          !v.props[0]?.[0]?.startsWith("on")
       );
     }
     const chargemodeindex = weapon.modes.findIndex(v => v.type === "charge");
@@ -192,6 +196,8 @@ export class GunModBuild extends ModBuild {
     if (options) {
       this.options = options;
     }
+    // 初始化默认槽位极性（未安装 MOD 时也需要显示武器自带极性）
+    this.recalcPolarizations();
   }
 
   set options(options: GunModBuildOptions) {
@@ -647,8 +653,8 @@ export class GunModBuild extends ModBuild {
   // ### 基类方法 ###
 
   /** [overwrite] 检测当前MOD是否可用 */
-  isValidMod(mod: NormalMod) {
-    if (!super.isValidMod(mod)) return false;
+  isValidMod(mod: NormalMod, replacing: NormalMod = null) {
+    if (!super.isValidMod(mod, replacing)) return false;
     if (!this.useAcolyteMods && AcolyteModsList.some(v => v === mod.id)) return false;
     if (!this.useHunterMunitions && "Hunter Munitions" === mod.id) return false;
     if (i18n.locale !== "zh-CY" && "Primed Charged Chamber" === mod.id) return false;
@@ -663,6 +669,13 @@ export class GunModBuild extends ModBuild {
     if (!this.usePrimedChamber && ("Primed Chamber" === mod.id || "Primed Charged Chamber" === mod.id)) return true;
     if (!this.useDeadlyEfficiency && "Deadly Efficiency" === mod.id) return true;
     return false;
+  }
+
+  /** [overwrite] 私法组合：每张私法 MOD（含 Exilus 的私法补给）提供 5% 暴击强化 */
+  protected applySetBonuses() {
+    super.applySetBonuses();
+    const count = this.getSetCount("Vigilante Set");
+    if (count > 0) this._critLevelUpChance = hAccSum(this._critLevelUpChance, count * 5);
   }
 
   /** 重置所有属性增幅器 */

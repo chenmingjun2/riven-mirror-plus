@@ -129,7 +129,11 @@ export class MeleeModBuild extends ModBuild {
     if ((this.weapon = weapon)) {
       this._mode = this.weapon.defaultMode;
       this.avaliableMods = NormalModDatabase.filter(
-        v => this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) && !v.props[0]?.[0]?.startsWith("on")
+        v =>
+          !v.exilus &&
+          !v.stance &&
+          this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) &&
+          !v.props[0]?.[0]?.startsWith("on")
       );
     }
     // 自动配卡优化
@@ -138,6 +142,8 @@ export class MeleeModBuild extends ModBuild {
     if (options) {
       this.options = options;
     }
+    // 初始化默认槽位极性（未安装 MOD 时也需要显示武器自带极性）
+    this.recalcPolarizations();
   }
 
   set options(options: MeleeModBuildOptions) {
@@ -558,17 +564,19 @@ export class MeleeModBuild extends ModBuild {
   }
 
   /** [overwrite] 检测当前MOD是否可用 */
-  isValidMod(mod: NormalMod) {
-    if (!super.isValidMod(mod)) return false;
-    if (
-      ("Sacrificial Pressure" === mod.id && this._mods.some(v => v && v.id === "Primed Pressure Point")) ||
-      ("Primed Pressure Point" === mod.id && this._mods.some(v => v && v.id === "Sacrificial Pressure"))
-    )
-      return false;
+  isValidMod(mod: NormalMod, replacing: NormalMod = null) {
+    if (!super.isValidMod(mod, replacing)) return false;
     if (this.weapon.tags.has("Exalted") && !this.weapon.tags.has("Virtual")) {
       return !["Weeping Wounds", "Blood Rush", "Maiming Strike", "Focused Defense"].includes(mod.id);
     }
     return true;
+  }
+
+  /** [overwrite] 角斗士组合：每张角斗士 MOD 提供 10% 连击暴击率 */
+  protected applySetBonuses() {
+    super.applySetBonuses();
+    const count = this.getSetCount("Gladiator Set");
+    if (count > 0) this._comboCritChanceMul += count * 10;
   }
 
   /** [overwrite] 重置所有属性增幅器 */
@@ -617,6 +625,10 @@ export class MeleeModBuild extends ModBuild {
     switch (pName) {
       case "T":
         /* 攻击范围 range */ this._rangeAdd += pValue;
+        break;
+      case "swp":
+        /* 挥击：额外敌人数量与攻击范围线性对应，每名额外敌人 +0.5m */
+        this._rangeAdd += pValue / 2;
         break;
       case "ar":
         /* 固定米数范围（新版合并元素/范围卡） */ this._rangeAdd += pValue;

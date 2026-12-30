@@ -10,8 +10,8 @@
           {{ $t("modselector.capacityLeft", [capacityRemaining]) }}
         </span>
       </div>
-      <el-button v-if="rivenAvailable" size="small" :type="mode === 'riven' ? 'primary' : 'default'" plain @click="toggleRiven">
-        {{ mode === "riven" ? $t("modselector.backToMods") : $t("modselector.rivenMod") }}
+      <el-button v-if="rivenAvailable && mode === 'riven'" size="small" type="primary" plain @click="toggleRiven">
+        {{ $t("modselector.backToMods") }}
       </el-button>
     </div>
 
@@ -104,7 +104,7 @@
       </div>
 
       <div class="mod-selector-status">
-        <span>{{ $t("modselector.resultCount", [filteredMods.length]) }}</span>
+        <span>{{ $t("modselector.resultCount", [resultCount]) }}</span>
         <span v-if="searchQuery.trim()" class="mod-selector-status-query">
           {{ $t("modselector.searchActive", [searchQuery.trim()]) }}
         </span>
@@ -116,13 +116,60 @@
 
       <div class="mod-selector-main">
         <div class="mod-selector-results">
-          <div v-if="filteredMods.length" ref="resultsList" class="mod-selector-list" role="listbox" :aria-label="$t('build.selectMod')">
+          <div
+            v-if="rivenAvailable || filteredMods.length || filteredSavedRivens.length"
+            ref="resultsList"
+            class="mod-selector-list"
+            role="listbox"
+            :aria-label="$t('build.selectMod')"
+          >
+            <button
+              v-if="rivenAvailable && currentTag === 'riven'"
+              type="button"
+              class="mod-selector-add-riven-card"
+              @click="createNewRiven"
+            >
+              <i class="el-icon-plus"></i>
+              <span>{{ $t("modselector.addRiven") }}</span>
+            </button>
+            <div
+              v-for="item in filteredSavedRivens"
+              :key="item.id"
+              class="mod-pick-card x mod-selector-pinned-card"
+              :class="{ 'is-installed': item.riven.qrCode === currentRivenQrCode }"
+              role="button"
+              tabindex="0"
+              @click="newRiven(item.code)"
+              @keydown.enter.self.prevent="newRiven(item.code)"
+              @keydown.space.self.prevent="newRiven(item.code)"
+            >
+              <div class="mod-pick-title-row">
+                <span class="mod-pick-name">{{ item.riven.fullLocName }}</span>
+                <span
+                  v-if="supportsGain && item.riven.qrCode !== currentRivenQrCode && item.gain != null"
+                  class="mod-pick-gain"
+                  :class="gainClass(item)"
+                >
+                  {{ formatGain(item) }}
+                </span>
+              </div>
+              <div class="mod-pick-summary" :title="item.statsText">{{ item.statsText }}</div>
+              <div class="mod-pick-meta">
+                <span class="mod-pick-stat"><WfIcon :type="item.riven.polarity || 'r'" />10</span>
+                <span class="mod-pick-rarity">{{ rarityLabel("x") }}</span>
+                <span v-if="item.riven.qrCode === currentRivenQrCode" class="mod-pick-badge is-installed">{{ $t("modselector.current") }}</span>
+                <span class="mod-selector-riven-card-actions">
+                  <button type="button" class="mod-selector-riven-card-action" @click.stop="editSavedRiven(item)">{{ $t("library.edit") }}</button>
+                  <button type="button" class="mod-selector-riven-card-action is-danger" @click.stop="removeSavedRiven(item)">{{ $t("library.delete") }}</button>
+                </span>
+              </div>
+            </div>
             <button
               v-for="(meta, index) in visibleMods"
               :key="meta.key"
               type="button"
               class="mod-pick-card"
-              :class="[meta.rarity, { 'is-active': activeMeta && activeMeta.key === meta.key, 'is-unfit': meta.fit === false, 'is-installed': meta.installed }]"
+              :class="[meta.rarity, { 'is-active': activeMeta && activeMeta.key === meta.key, 'is-installed': meta.installed }]"
               role="option"
               tabindex="-1"
               :aria-selected="!!activeMeta && activeMeta.key === meta.key"
@@ -142,8 +189,8 @@
               <div class="mod-pick-meta">
                 <span class="mod-pick-stat"><WfIcon :type="meta.polarity" />{{ meta.cost }}</span>
                 <span class="mod-pick-rarity">{{ rarityLabel(meta.rarity) }}</span>
+                <span v-if="meta.setLabel" class="mod-pick-badge is-set">{{ meta.setLabel }}</span>
                 <span v-if="meta.installed" class="mod-pick-badge is-installed">{{ $t("modselector.current") }}</span>
-                <span v-if="meta.fit === false" class="mod-pick-badge is-warning">{{ $t("modselector.insufficientCapacity") }}</span>
               </div>
             </button>
             <div v-if="remainingCount > 0" class="mod-selector-more">
@@ -176,15 +223,21 @@
           <div v-if="activeMeta.propLines.length" class="mod-selector-detail-props">
             <div v-for="(line, index) in activeMeta.propLines" :key="index">{{ line }}</div>
           </div>
+          <div v-if="activeMeta.setLabel" class="mod-selector-detail-section mod-selector-set">
+            <div class="mod-selector-detail-label">
+              {{ activeMeta.setLabel }}
+              <span class="mod-selector-set-count">{{ activeSetCount(activeMeta) }}/{{ activeMeta.setSize }}</span>
+            </div>
+            <div class="mod-selector-detail-desc">{{ activeMeta.setEffect }}</div>
+          </div>
           <div v-if="activeMeta.desc" class="mod-selector-detail-section">
             <div class="mod-selector-detail-label">{{ $t("modselector.description") }}</div>
             <div class="mod-selector-detail-desc">{{ activeMeta.desc }}</div>
           </div>
           <div class="mod-selector-detail-section">
             <div class="mod-selector-detail-label">{{ $t("modselector.capacityCost", [activeMeta.cost]) }}</div>
-            <div v-if="activeMeta.remaining != null" class="mod-selector-detail-capacity" :class="{ 'is-warning': activeMeta.fit === false }">
+            <div v-if="activeMeta.remaining != null" class="mod-selector-detail-capacity">
               {{ $t("modselector.remainingAfter", [activeMeta.remaining]) }}
-              <span v-if="activeMeta.fit === false"> · {{ $t("modselector.insufficientCapacity") }}</span>
             </div>
           </div>
         </aside>
@@ -194,13 +247,13 @@
     </div>
 
     <div v-if="rivenAvailable" v-show="mode === 'riven'" class="mod-selector-riven">
-      <div class="mod-selector-riven-head">
-        <span>{{ $t("modselector.rivenHistory") }}</span>
-      </div>
-      <div v-if="modHistoty.length" class="mod-selector-riven-history">
-        <button v-for="(hiRiven, index) in modHistoty" :key="index" type="button" class="mod-selector-riven-item" @click="newRiven(hiRiven.qrCodeBase64)">
-          {{ hiRiven.fullLocName }}
-        </button>
+      <div v-if="recentRivens.length" class="mod-selector-riven-section">
+        <div class="mod-selector-riven-head">{{ $t("modselector.recentRivens") }}</div>
+        <div class="mod-selector-riven-history">
+          <button v-for="(hiRiven, index) in recentRivens" :key="index" type="button" class="mod-selector-riven-item" @click="newRiven(hiRiven.qrCodeBase64)">
+            {{ hiRiven.fullLocName }}
+          </button>
+        </div>
       </div>
       <div class="mod-selector-riven-label">{{ editingRiven ? $t("modselector.editRiven") : $t("modselector.createRiven") }}</div>
       <RivenEditor
@@ -211,25 +264,37 @@
         :initial-riven="editingRiven"
       ></RivenEditor>
       <div class="mod-selector-riven-actions">
-        <el-button type="primary" size="default" @click="newRiven()">{{ $t("modselector.ok") }}</el-button>
+        <RivenLibrarySave :code="editorRivenCode" :record-id="editingSavedRivenId" @saved="onRivenSaved" />
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { compact, map } from "lodash-es";
+import { camelCase, compact, map } from "lodash-es";
 import { markRaw } from "vue";
 import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";
 import RivenEditor from "@/components/RivenEditor.vue";
+import RivenLibrarySave from "@/components/RivenLibrarySave.vue";
 import { i18n } from "@/i18n";
 import enMessages from "@/i18n/lang/en.json";
 import pinyin from "@/search/pinyin";
-import { NormalMod, NormalModDatabase, VirtualMeleeMods, Codex, AcolyteModsList } from "@/warframe/codex";
+import { NormalMod, NormalModDatabase, NormalModSetDatabase, VirtualMeleeMods, Codex, AcolyteModsList } from "@/warframe/codex";
 import { RivenMod } from "@/warframe/rivenmod";
 import { CommonBuild } from "@/warframe/commonbuild";
+import { deleteRiven, listRivens } from "@/service/library";
 
 type ModSort = "gain" | "name" | "cost" | "polarity" | "rarity";
+
+interface SavedRivenItem {
+  id: string;
+  riven: RivenMod;
+  code: string;
+  statsText: string;
+  gain?: number | null;
+  mod: NormalMod;
+  meta: ModStaticMeta;
+}
 
 interface ModStaticMeta {
   key: string;
@@ -245,6 +310,10 @@ interface ModStaticMeta {
   rarity: string;
   polarity: string;
   cost: number;
+  setId: string;
+  setLabel: string;
+  setSize: number;
+  setEffect: string;
 }
 
 interface ModMeta extends ModStaticMeta {
@@ -266,7 +335,7 @@ const POLARITY_OPTIONS = ["r", "-", "d", "=", "w"];
 const RARITY_OPTIONS = ["n", "c", "r", "g", "l", "x"];
 const SERIES_OPTIONS = ["prime", "galvanized", "umbral", "sacrificial", "archon", "amalgam"];
 
-const WEAPON_TAGS = ["all", "baseDamage", "multishot", "crit", "status", "element", "fireRate", "reload", "range", "other"];
+const WEAPON_TAGS = ["all", "stance", "baseDamage", "multishot", "crit", "status", "element", "fireRate", "reload", "range", "other"];
 const WARFRAME_TAGS = ["all", "strength", "duration", "efficiency", "abilityRange", "survival", "mobility", "other"];
 const COMPANION_TAGS = ["all", "survival", "utility", "other"];
 const ARCHWING_TAGS = ["all", "ability", "survival", "other"];
@@ -370,6 +439,7 @@ const AURA_COMMON_KEYS = ["G0", "G3", "G4", "G5", "GG", "GJ", "GN", "GO"];
 
 const TAG_SEARCH_ALIASES: { [key: string]: string } = {
   all: "全部 all",
+  stance: "姿势 架势 姿态 posture stance",
   baseDamage: "基伤 基础伤害 伤害 base damage serration",
   multishot: "多重 多重射击 multishot split chamber",
   crit: "暴击 暴击率 暴率 暴伤 暴击伤害 双暴 critical crit cc cd",
@@ -428,6 +498,7 @@ function classifyTags(mod: NormalMod, selectorType: string) {
 
   switch (selectorType) {
     case "Weapon":
+      if (mod.stance) tags.push("stance");
       if (hasAny(ids, WEAPON_BASE_DAMAGE_IDS)) tags.push("baseDamage");
       if (hasAny(ids, WEAPON_MULTISHOT_IDS)) tags.push("multishot");
       if (hasAny(ids, WEAPON_CRIT_IDS)) tags.push("crit");
@@ -484,6 +555,22 @@ function classifySeries(mod: NormalMod) {
   return series;
 }
 
+const setI18nKey = (setId: string) => (setId ? camelCase(setId.replace(/ Set$/, "")) : "");
+
+function setDisplayLabel(setId: string) {
+  if (!setId) return "";
+  const key = `modselector.setLabels.${setI18nKey(setId)}`;
+  if (i18n.te(key)) return String(i18n.t(key));
+  return NormalModSetDatabase[setId]?.name || setId;
+}
+
+function setEffectText(setId: string, effect: string) {
+  if (!setId) return effect || "";
+  const key = `modselector.setEffects.${setI18nKey(setId)}`;
+  if (i18n.te(key)) return String(i18n.t(key));
+  return effect || "";
+}
+
 function getStaticMeta(mod: NormalMod, selectorType: string): ModStaticMeta {
   const locale = i18n.locale || "en";
   const cacheKey = `${selectorType}|${locale}|${mod.key}|${mod.id}|${mod.level}|${mod.name}`;
@@ -495,6 +582,9 @@ function getStaticMeta(mod: NormalMod, selectorType: string): ModStaticMeta {
   const propShortLines = vProps.map(prop => prop.shortName);
   const tags = classifyTags(mod, selectorType);
   const series = classifySeries(mod);
+  const setInfo = mod.set ? NormalModSetDatabase[mod.set] : null;
+  const setLabel = setDisplayLabel(mod.set);
+  const setEffect = setEffectText(mod.set, setInfo?.effectPlain || setInfo?.effect || "");
   const rawDesc = mod.desc || "";
   const desc = rawDesc.startsWith("moddesc.") ? "" : rawDesc;
   const parts: string[] = [mod.name, mod.id, mod.type, desc, ...propLines, ...propShortLines];
@@ -508,6 +598,7 @@ function getStaticMeta(mod: NormalMod, selectorType: string): ModStaticMeta {
     }
   }
   for (const item of series) parts.push(seriesLabel(item));
+  if (setLabel) parts.push(setLabel, setEffect);
   parts.push(polarityLabel(mod.polarity), rarityLabel(mod.rarity));
 
   for (const prop of vProps) {
@@ -539,6 +630,10 @@ function getStaticMeta(mod: NormalMod, selectorType: string): ModStaticMeta {
     rarity: mod.rarity,
     polarity: mod.polarity,
     cost: mod.cost,
+    setId: mod.set || "",
+    setLabel,
+    setSize: setInfo?.size || 0,
+    setEffect,
   };
   metaCache.set(cacheKey, meta);
   return meta;
@@ -548,7 +643,7 @@ function roundCapacity(value: number) {
   return Math.round(value * 100) / 100;
 }
 
-@Component({ components: { RivenEditor } })
+@Component({ components: { RivenEditor, RivenLibrarySave } })
 class ModSelector extends Vue {
   @Prop({ type: String, default: "Warframe" }) type: "Warframe" | "Aura" | "Exilus" | "Companion" | "Weapon" | "Archwing";
   @Prop() build: CommonBuild;
@@ -572,10 +667,40 @@ class ModSelector extends Vue {
   forceReload = false;
   editorRivenCode = "";
   editingRiven: RivenMod = null;
+  editingSavedRivenId = "";
   rivenEditorKey = 0;
+  savedRivens: SavedRivenItem[] = [];
+  private _savedRivenToken = 0;
+  private _savedRivensWeapon = "";
 
   get modHistoty(): RivenMod[] {
     return this.$store.getters.modHistoty;
+  }
+  get dialogTitle() {
+    if (this.mode === "riven") {
+      return String(this.$t(this.editingRiven ? "library.editRiven" : "modselector.addRiven"));
+    }
+    return String(this.$t("build.selectMod"));
+  }
+  notifyDialogTitle() {
+    this.$emit("dialog-title", this.dialogTitle);
+  }
+  get recentRivens(): RivenMod[] {
+    const savedCodes = new Set(this.savedRivens.map(item => item.riven.qrCode));
+    return this.modHistoty.filter(riven => !savedCodes.has(riven.qrCode));
+  }
+  get sortedSavedRivens(): SavedRivenItem[] {
+    return [...this.savedRivens].sort((a, b) => {
+      const aValid = a.gain != null && Number.isFinite(a.gain);
+      const bValid = b.gain != null && Number.isFinite(b.gain);
+      if (aValid && bValid && a.gain !== b.gain) return b.gain - a.gain;
+      if (aValid !== bValid) return aValid ? -1 : 1;
+      return 0;
+    });
+  }
+  get currentRivenQrCode() {
+    const mod = this.selectedMod;
+    return mod && mod.key === "01" && mod.riven ? mod.riven : "";
   }
   get isWeaponBuild() {
     return this.build["weapon"];
@@ -688,22 +813,41 @@ class ModSelector extends Vue {
     return this.fastSelect[mod] && map(this.fastSelect[mod], (v, i) => ({ name: i, id: v }));
   }
   get fastOptions() {
-    return this.fast || [];
+    const weapon = (this.build as any)?.weapon;
+    return this.isWeaponExilus || this.isWeaponStance || weapon?.isBeastClaw ? [] : this.fast || [];
+  }
+  get isWeaponExilus() {
+    return this.type === "Weapon" && this.slotIndex === 8;
+  }
+  get isWeaponStance() {
+    return this.type === "Weapon" && this.slotIndex === 9;
   }
   get allowedTypes() {
     if (this.build.tags.includes("Warframe")) {
-      return this.type === "Warframe"
-        ? ["Warframe", `${this.build.baseId}`, "Exilus", `${this.build.baseId},Exilus`]
-        : [this.type, `${this.build.baseId},${this.type}`];
+      const id = this.build.id;
+      const baseId = this.build.baseId;
+      if (this.type === "Warframe") return ["Warframe", id, baseId];
+      if (this.type === "Exilus") return ["Warframe", "Exilus", id, baseId, `${id},Exilus`, `${baseId},Exilus`];
+      return [this.type, `${id},${this.type}`, `${baseId},${this.type}`];
     }
     return this.build.tags;
   }
   get rivenAvailable() {
-    return this.isWeaponBuild && !this.isCompanion && (this.isVirtual || !this.isExalted);
+    const weapon = (this.build as any)?.weapon;
+    return (
+      !this.isWeaponExilus && !this.isWeaponStance && this.isWeaponBuild && !this.isCompanion && (this.isVirtual || !this.isExalted) && weapon?.supportsRiven !== false
+    );
   }
   get supportsGain() {
     const build: any = this.build;
-    return this.type === "Weapon" && !!build && typeof build.testMod === "function" && Number.isFinite(build.compareDamage) && build.compareDamage > 0;
+    return (
+      this.type === "Weapon" &&
+      !this.isWeaponStance &&
+      !!build &&
+      typeof build.testMod === "function" &&
+      Number.isFinite(build.compareDamage) &&
+      build.compareDamage > 0
+    );
   }
   get defaultSort(): ModSort {
     return this.supportsGain ? "gain" : "name";
@@ -712,20 +856,28 @@ class ModSelector extends Vue {
     return getCollator();
   }
   get tagIds() {
+    let tags: string[];
     switch (this.type) {
       case "Weapon":
-        return WEAPON_TAGS;
+        tags = WEAPON_TAGS;
+        break;
       case "Aura":
-        return AURA_TAGS;
+        tags = AURA_TAGS;
+        break;
       case "Companion":
-        return COMPANION_TAGS;
+        tags = COMPANION_TAGS;
+        break;
       case "Archwing":
-        return ARCHWING_TAGS;
+        tags = ARCHWING_TAGS;
+        break;
       case "Exilus":
-        return EXILUS_TAGS;
+        tags = EXILUS_TAGS;
+        break;
       default:
-        return WARFRAME_TAGS;
+        tags = WARFRAME_TAGS;
+        break;
     }
+    return this.rivenAvailable ? ["all", "riven", ...tags.slice(1)] : tags;
   }
   get sortOptions() {
     return SORT_OPTION_IDS.filter(value => value !== "gain" || this.supportsGain).map(value => ({
@@ -744,7 +896,9 @@ class ModSelector extends Vue {
   }
   get targetName() {
     const build: any = this.build;
-    const dataName = this.type === "Companion" ? "" : build?.data?.name;
+    // 同伴身体的 MOD 选择器显示同伴名；它的 attackBuild.weapon 是专属利爪，不能拿来当标题
+    if (this.type === "Companion") return build?.data?.name || build?.name || build?.id || "";
+    const dataName = build?.data?.name;
     return build?.weapon?.locName || build?.weapon?.name || dataName || build?.name || build?.id || build?.baseId || "";
   }
   get resolvedSlotIndex() {
@@ -755,6 +909,8 @@ class ModSelector extends Vue {
   get slotLabel() {
     if (this.type === "Aura") return this.$t("modselector.auraSlot") as string;
     if (this.type === "Exilus") return this.$t("modselector.exilusSlot") as string;
+    if (this.isWeaponExilus) return this.$t("modselector.exilusSlot") as string;
+    if (this.isWeaponStance) return this.$t("modselector.stanceSlot") as string;
     if (this.resolvedSlotIndex == null) return "";
     return this.$t("modselector.slot", [this.resolvedSlotIndex + 1]) as string;
   }
@@ -768,6 +924,8 @@ class ModSelector extends Vue {
     if (!build) return this.selectedMod || null;
     if (this.type === "Aura") return build.aura || null;
     if (this.type === "Exilus") return build.exilus || null;
+    if (this.isWeaponExilus) return build.exilus || this.selectedMod || null;
+    if (this.isWeaponStance) return build.stance || this.selectedMod || null;
     const index = this.slotIndex;
     if (index != null && index >= 0) {
       if (build.allMods && build.allMods[index + 2]) return build.allMods[index + 2];
@@ -819,6 +977,31 @@ class ModSelector extends Vue {
     list.sort((a, b) => this.compareMods(a, b));
     return list;
   }
+  /** 与普通 MOD 使用相同的搜索和高级筛选，但保留裂罅自身的收益率排序。 */
+  get preTagRivens() {
+    if (!this.rivenAvailable) return [];
+    if (this.onlyPositive) void this.gainVersion;
+    const tokens = this.searchTokens;
+    return this.sortedSavedRivens.filter(item => {
+      const meta = item.meta;
+      if (tokens.length && !tokens.every(token => meta.searchText.includes(token) || meta.pinyinTokens.some(pinyinToken => pinyinToken.startsWith(token)))) {
+        return false;
+      }
+      if (this.polarityFilter !== "all" && meta.polarity !== this.polarityFilter) return false;
+      if (this.rarityFilter !== "all" && meta.rarity !== this.rarityFilter) return false;
+      if (this.seriesFilter !== "all" && !meta.series.includes(this.seriesFilter)) return false;
+      if (this.onlyFits && this.capacityFor(item.mod).fits !== true) return false;
+      if (this.onlyPositive && (item.gain == null || item.gain <= 0)) return false;
+      return true;
+    });
+  }
+  get filteredSavedRivens() {
+    if (this.currentTag === "all" || this.currentTag === "riven") return this.preTagRivens;
+    return this.preTagRivens.filter(item => item.meta.tags.includes(this.currentTag));
+  }
+  get resultCount() {
+    return this.filteredMods.length + this.filteredSavedRivens.length;
+  }
   get activeIndex() {
     const index = this.filteredMods.findIndex(meta => meta.key === this.activeKey);
     return index >= 0 ? index : 0;
@@ -837,10 +1020,14 @@ class ModSelector extends Vue {
     for (const meta of this.preTagMods) {
       for (const tag of meta.tags) counts[tag] = (counts[tag] || 0) + 1;
     }
+    for (const item of this.preTagRivens) {
+      for (const tag of item.meta.tags) counts[tag] = (counts[tag] || 0) + 1;
+      counts.riven = (counts.riven || 0) + 1;
+    }
     return counts;
   }
   get visibleTags() {
-    return this.tagIds.filter(tag => tag === "all" || (this.tagCounts[tag] || 0) > 0 || tag === this.currentTag);
+    return this.tagIds.filter(tag => tag === "all" || tag === "riven" || (this.tagCounts[tag] || 0) > 0 || tag === this.currentTag);
   }
 
   sortLabel(value: string) {
@@ -858,13 +1045,22 @@ class ModSelector extends Vue {
   seriesLabel(value: string) {
     return this.$t(`modselector.seriesValues.${value}`) as string;
   }
-  formatGain(meta: ModMeta) {
+  formatGain(meta: { gain?: number | null }) {
     if (meta.gain == null || !Number.isFinite(meta.gain)) return "…";
     if (meta.gain <= -1) return this.$t("modselector.noGain") as string;
     const percent = meta.gain * 100;
     return `${percent > 0 ? "+" : ""}${percent.toFixed(1)}%`;
   }
-  gainClass(meta: ModMeta) {
+  activeSetCount(meta: { setId?: string }) {
+    if (!meta.setId || !this.build) return 0;
+    let mods = compact(this.build.allMods || this.build.mods || []);
+    if (!this.build.allMods) {
+      const exilus = (this.build as any).exilus;
+      if (exilus) mods = mods.concat([exilus]);
+    }
+    return mods.filter(mod => mod?.set === meta.setId).length;
+  }
+  gainClass(meta: { gain?: number | null }) {
     if (meta.gain == null || !Number.isFinite(meta.gain)) return "is-pending";
     if (meta.gain > 0) return "is-positive";
     if (meta.gain > -1) return "is-negative";
@@ -961,6 +1157,122 @@ class ModSelector extends Vue {
   toggleRiven() {
     this.mode = this.mode === "riven" ? "browse" : "riven";
     if (this.mode === "browse") this.$nextTick(() => this.focusSearch());
+    else void this.loadSavedRivens();
+  }
+  /** 进入裂罅编辑器并创建一张属于当前武器的新紫卡。 */
+  createNewRiven() {
+    this.mode = "riven";
+    this.editingRiven = null;
+    this.editorRivenCode = "";
+    this.editingSavedRivenId = "";
+    this.rivenEditorKey++;
+    void this.loadSavedRivens();
+  }
+  /** 修改紫卡库中的已保存记录，而不是把它当成新建紫卡处理 */
+  editSavedRiven(item: SavedRivenItem) {
+    this.mode = "riven";
+    this.editingRiven = new RivenMod(item.riven);
+    this.editorRivenCode = item.code;
+    this.editingSavedRivenId = item.id;
+    this.rivenEditorKey++;
+  }
+  async removeSavedRiven(item: SavedRivenItem) {
+    const confirmed = await (this as any)
+      .$confirm(this.$t("library.deleteRivenConfirm", [item.riven.fullLocName]), this.$t("library.deleteRivenTitle"), {
+        type: "warning",
+        confirmButtonText: this.$t("library.delete"),
+        cancelButtonText: this.$t("library.cancel"),
+      })
+      .then(() => true)
+      .catch(() => false);
+    if (!confirmed) return;
+    try {
+      await deleteRiven(item.id);
+      if (this.editingSavedRivenId === item.id) this.editingSavedRivenId = "";
+      await this.loadSavedRivens();
+    } catch (error) {
+      console.error("[library] failed to delete Riven from mod selector", error);
+      this.$message.error(this.$t("library.saveFailed") as string);
+    }
+  }
+  async onRivenSaved(result?: { record?: { id?: string } }) {
+    if (result?.record?.id) this.editingSavedRivenId = result.record.id;
+    this.mode = "browse";
+    await this.loadSavedRivens();
+    this.$nextTick(() => this.focusSearch());
+  }
+  /** 按当前配装计算已保存紫卡的边际收益，用于置顶显示和排序。 */
+  computeSavedRivenGains(items: SavedRivenItem[] = this.savedRivens) {
+    if (!items?.length) return;
+    if (!this.supportsGain) {
+      items.forEach(item => {
+        item.gain = null;
+      });
+      return;
+    }
+    let values: number[] = null;
+    const replacing = this.currentSlotMod;
+    try {
+      const mods = items.map(item => item.mod || item.riven.normalMod(this.build["weapon"]));
+      values = this.build.testMods ? this.build.testMods(mods, replacing) : mods.map(mod => this.build.testMod(mod, replacing));
+    } catch {
+      values = items.map(item => {
+        try {
+          return this.build.testMod(item.mod || item.riven.normalMod(this.build["weapon"]), replacing);
+        } catch {
+          return -1;
+        }
+      });
+    }
+    items.forEach((item, index) => {
+      item.gain = Number.isFinite(values?.[index]) ? values[index] : -1;
+    });
+    this.gainVersion++;
+  }
+  /** 读取当前武器在紫卡库中的记录；不依赖本次会话的紫卡历史。 */
+  async loadSavedRivens() {
+    const token = ++this._savedRivenToken;
+    if (!this.rivenAvailable || !this.build?.baseId) {
+      this.savedRivens = [];
+      this._savedRivensWeapon = "";
+      return;
+    }
+    const weaponName = this.build.baseId;
+    if (this._savedRivensWeapon !== weaponName) {
+      this.savedRivens = [];
+      this._savedRivensWeapon = weaponName;
+    }
+    try {
+      const records = await listRivens();
+      if (token !== this._savedRivenToken || this.build?.baseId !== weaponName) return;
+      const saved: SavedRivenItem[] = [];
+      const seen = new Set<string>();
+      const weapon = this.build["weapon"];
+      for (const record of records) {
+        try {
+          const riven = new RivenMod(record.qrCode);
+          if (riven.name !== weaponName || seen.has(riven.qrCode)) continue;
+          seen.add(riven.qrCode);
+          const mod = riven.normalMod(weapon);
+          saved.push({
+            id: record.id,
+            riven: markRaw(riven),
+            code: riven.qrCodeBase64,
+            statsText: riven.properties.map(prop => `${prop.displayValue} ${this.$t("prop.shortName." + prop.id)}`).join(" · "),
+            mod,
+            meta: getStaticMeta(mod, this.type),
+          });
+        } catch {}
+      }
+      this.computeSavedRivenGains(saved);
+      this.savedRivens = saved;
+      if (this.editingRiven) {
+        const matched = saved.find(item => item.riven.qrCode === this.editingRiven.qrCode);
+        if (matched) this.editingSavedRivenId = matched.id;
+      }
+    } catch (error) {
+      console.error("[library] failed to load Rivens for mod selector", error);
+    }
   }
   isSelectorVisible() {
     const el = this.$el as HTMLElement;
@@ -979,9 +1291,19 @@ class ModSelector extends Vue {
       const remaining = maxAfter - build.totalCost;
       return { fits: build.totalCost <= maxAfter, remaining: roundCapacity(remaining) };
     }
+    if (this.isWeaponStance) {
+      const currentStance = build.stance;
+      const currentCost = typeof build.getCost === "function" ? build.getCost(9) : 0;
+      const cost = mod.calcCost(build.stancePol || "");
+      const totalAfter = build.totalCost;
+      // 架势槽按 Aura 的方式反算容量：架势卡不进入消耗合计，而是加到容量上限。
+      // 没有当前架势时，build.maxCost 仍按旧的“满级架势 +10”估算，需要先扣掉再换入当前卡的实际容量。
+      const maxAfter = build.maxCost - (currentStance ? 0 : 10) + currentCost - cost;
+      return { fits: maxAfter >= totalAfter, remaining: roundCapacity(maxAfter - totalAfter) };
+    }
     const slotIndex = this.resolvedSlotIndex;
     const currentCost = typeof build.getCost === "function" && slotIndex != null ? build.getCost(slotIndex) : 0;
-    const polarity = this.type === "Exilus" ? build.exilusPol || "" : build.polarizations?.[slotIndex] || "";
+    const polarity = this.type === "Exilus" || this.isWeaponExilus ? build.exilusPol || "" : build.polarizations?.[slotIndex] || "";
     const cost = mod.calcCost(polarity);
     const totalAfter = build.totalCost - currentCost + cost;
     return { fits: build.maxCost >= totalAfter, remaining: roundCapacity(build.maxCost - totalAfter) };
@@ -991,12 +1313,18 @@ class ModSelector extends Vue {
     const pending = this.metaList.filter(meta => !meta.installed && meta.gain == null);
     if (!pending.length) return;
     let values: number[] = null;
+    const replacing = this.currentSlotMod;
     try {
-      values = this.build.testMods ? this.build.testMods(pending.map(meta => meta.mod)) : pending.map(meta => this.build.testMod(meta.mod));
+      values = this.build.testMods
+        ? this.build.testMods(
+            pending.map(meta => meta.mod),
+            replacing
+          )
+        : pending.map(meta => this.build.testMod(meta.mod, replacing));
     } catch {
       values = pending.map(meta => {
         try {
-          return this.build.testMod(meta.mod);
+          return this.build.testMod(meta.mod, replacing);
         } catch {
           return -1;
         }
@@ -1019,6 +1347,7 @@ class ModSelector extends Vue {
     this.onlyFits = false;
     this.visibleLimit = PAGE_SIZE;
     this.activeKey = null;
+    void this.loadSavedRivens();
     // 打开时先刷新筛选项和收益任务，等弹框真正可见再聚焦。
     this.forceReload = true;
     try {
@@ -1027,6 +1356,7 @@ class ModSelector extends Vue {
       this.forceReload = false;
     }
     this.$nextTick(() => {
+      this.notifyDialogTitle();
       if (this.mode === "browse") this.focusSearch();
       this.resetListScroll();
     });
@@ -1050,6 +1380,7 @@ class ModSelector extends Vue {
     const mod = this.selectedMod;
     this.editingRiven = mod && mod.key === "01" && mod.riven ? new RivenMod(mod.riven) : null;
     this.editorRivenCode = this.editingRiven ? this.editingRiven.qrCodeBase64 : "";
+    this.editingSavedRivenId = this.editingRiven ? this.savedRivens.find(item => item.riven.qrCode === this.editingRiven.qrCode)?.id || "" : "";
     if (this.editingRiven && this.rivenAvailable) this.mode = "riven";
     this.rivenEditorKey++;
   }
@@ -1058,10 +1389,19 @@ class ModSelector extends Vue {
   onSelectedModChange() {
     this.refreshEditingRiven();
   }
+  @Watch("mode")
+  onModeChange() {
+    this.notifyDialogTitle();
+  }
+  @Watch("editingRiven")
+  onEditingRivenChange() {
+    this.notifyDialogTitle();
+  }
 
   @Watch("build")
   onBuildChange() {
     this.reload();
+    if (this.isSelectorVisible()) void this.loadSavedRivens();
   }
   @Watch("build.damageModel")
   onBuildDamageModelChange() {
@@ -1084,24 +1424,37 @@ class ModSelector extends Vue {
     this.metaList = [];
     this.gainVersion++;
 
-    let selected = compact(this.build.allMods || this.build.mods);
+    const current = this.currentSlotMod;
     let mods: NormalMod[] = [];
     if (this.type === "Weapon") {
       const { isVirtual, isExalted } = this;
       const AcolyteMods = AcolyteModsList.slice(0, 5); // 近战追随者MOD
       // 虚拟技能武器接受对应MOD；显赫近战不接受追随者MOD
+      if (this.isWeaponStance) {
+        const stanceKind = (this.build as any).stanceKind;
+        mods = NormalModDatabase.filter(v => v.stance && v.stance === stanceKind && (this.build.isValidStance ? this.build.isValidStance(v, current) : true));
+      } else {
+        mods = NormalModDatabase.filter(v => {
+          if (this.isWeaponExilus ? !v.exilus || v.stance : v.exilus || v.stance) return false;
+          if (this.isWeaponExilus) return this.build.tags.concat([this.build.id, this.build.baseId]).includes(v.type) && this.build.isValidMod(v, current);
+          if (isVirtual && VirtualMeleeMods.includes(v.key)) return this.build.isValidMod(v, current);
+          return (
+            this.build.tags.concat([this.build.id, this.build.baseId]).includes(v.type) &&
+            this.build.isValidMod(v, current) &&
+            (!isExalted || isVirtual || !AcolyteMods.includes(v.id))
+          );
+        });
+      }
+    } else {
       mods = NormalModDatabase.filter(
         v =>
-          (isVirtual && VirtualMeleeMods.includes(v.key)) ||
-          (this.build.tags.concat([this.build.id, this.build.baseId]).includes(v.type) &&
-            this.build.isValidMod(v) &&
-            (!(!isVirtual && isExalted) || !AcolyteMods.includes(v.id)))
+          !v.stance &&
+          this.allowedTypes.includes(v.type) &&
+          (this.type === "Exilus" ? !!v.exilus : this.type === "Warframe" || this.type === "Aura" ? !v.exilus : true) &&
+          this.build.isValidMod(v, current)
       );
-    } else {
-      mods = NormalModDatabase.filter(v => this.allowedTypes.includes(v.type) && !selected.some(k => k.id === v.id || k.primed === v.id || v.primed === k.id));
     }
 
-    const current = this.currentSlotMod;
     if (current && current.rarity !== "x" && !mods.some(mod => mod.key === current.key)) mods = [current, ...mods];
 
     this.metaList = mods.map((mod, index) => {
@@ -1124,21 +1477,32 @@ class ModSelector extends Vue {
     }
     if (!this.tagIds.includes(this.currentTag)) this.currentTag = "all";
     this.computeGains();
+    if (this._savedRivensWeapon === this.build.baseId) this.computeSavedRivenGains();
     this.refreshEditingRiven();
   }
 
   handleClick(id: string | string[]) {
     if (typeof id === "string") this.$emit("command", Codex.getNormalMod(id));
     else {
-      let selected = compact(this.build.allMods || this.build.mods);
+      const current = this.currentSlotMod;
       let mods =
         this.type === "Weapon"
           ? NormalModDatabase.filter(
               v =>
+                !v.exilus &&
+                !v.stance &&
+                !this.isWeaponExilus &&
+                !this.isWeaponStance &&
                 this.build.tags.concat([this.build.id, this.build.baseId]).includes(v.type) &&
-                !selected.some(k => k.id === v.id || k.primed === v.id || v.primed === k.id)
+                this.build.isValidMod(v, current)
             )
-          : NormalModDatabase.filter(v => this.allowedTypes.includes(v.type) && !selected.some(k => k.id === v.id || k.primed === v.id || v.primed === k.id));
+          : NormalModDatabase.filter(
+              v =>
+                !v.stance &&
+                this.allowedTypes.includes(v.type) &&
+                (this.type === "Exilus" ? !!v.exilus : this.type === "Warframe" || this.type === "Aura" ? !v.exilus : true) &&
+                this.build.isValidMod(v, current)
+            );
       let found = id
         .map(v => {
           let name = v.split("@")[0],
@@ -1207,6 +1571,52 @@ export default toNative(ModSelector);
   min-width: 0;
   font-size: 13px;
   color: @text_halfgrey;
+}
+
+.mod-selector-add-riven-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 74px;
+  padding: 8px 10px;
+  border: 1px dashed @theme_border;
+  border-radius: 8px;
+  background: transparent;
+  color: @text_grey;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background-color 0.15s;
+
+  i {
+    font-size: 18px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: @theme_main;
+    background: @theme_hover;
+    color: @theme_main;
+    outline: none;
+  }
+}
+
+.mod-selector-pinned-card {
+  .mod-pick-summary {
+    display: -webkit-box;
+    min-height: 32px;
+    max-height: 32px;
+    overflow: hidden;
+    line-height: 16px;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
 }
 
 .mod-selector-target-name {
@@ -1391,10 +1801,6 @@ export default toNative(ModSelector);
     box-shadow: 0 0 0 2px rgba(97, 153, 255, 0.18);
   }
 
-  &.is-unfit {
-    background: @theme_hover;
-  }
-
   &.is-installed {
     border-color: @theme_main;
     box-shadow: inset 0 0 0 1px rgba(97, 153, 255, 0.3);
@@ -1485,9 +1891,10 @@ export default toNative(ModSelector);
     background: @theme_hover;
     color: @theme_main;
   }
-  &.is-warning {
-    background: @delete_hover;
-    color: @text_error;
+  &.is-set {
+    border: 1px solid @theme_border;
+    background: transparent;
+    color: @text_grey;
   }
 }
 
@@ -1603,13 +2010,16 @@ export default toNative(ModSelector);
   word-break: break-word;
 }
 
+.mod-selector-set-count {
+  margin-left: 6px;
+  color: @text_halfgrey;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
 .mod-selector-detail-capacity {
   color: @text_grey;
   font-size: 12px;
-
-  &.is-warning {
-    color: @text_error;
-  }
 }
 
 .mod-selector-foot {
@@ -1629,10 +2039,44 @@ export default toNative(ModSelector);
   overflow-y: auto;
 }
 
+.mod-selector-riven-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .mod-selector-riven-head {
   color: @text_main;
   font-size: 14px;
   font-weight: 600;
+}
+
+.mod-selector-riven-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mod-selector-riven-card-action {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: @text_halfgrey;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+
+  &:hover,
+  &:focus-visible {
+    color: @theme_main;
+    outline: none;
+  }
+
+  &.is-danger:hover,
+  &.is-danger:focus-visible {
+    color: @text_error;
+  }
 }
 
 .mod-selector-riven-history {
@@ -1665,6 +2109,7 @@ export default toNative(ModSelector);
 .mod-selector-riven-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
   padding-bottom: 2px;
 }
 
