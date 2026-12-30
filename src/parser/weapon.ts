@@ -63,6 +63,9 @@ const polarityMap = {
   Umbra: "w",
   Zenurik: "=",
   Unairu: "t",
+  Aura: "o",
+  Omni: "o",
+  Universal: "o",
 };
 
 const toAttackWiki = (attack: WikiWeapons.Attack): WeaponMode => {
@@ -130,6 +133,8 @@ const tagsMap = {
 
 const toTags = (type: string, clas: string): string[] => {
   if (type === "Robotic") type = "Robotic Weapon";
+  if (type === "Hound") type = "Hound Weapon";
+  if (type === "Beast") type = "Beast Weapon";
   if (clas === "Crossbow" && type === "Secondary") return [type, "Pistol", "Crossbow"];
   if (clas === "Glaive" && type === "Robotic Weapon") return [type, "Melee", clas];
   if (clas === "Exalted Weapon" && type === "Primary") return [type, "Rifle", "Assault Rifle", "Exalted"];
@@ -145,6 +150,24 @@ const toTags = (type: string, clas: string): string[] => {
   if (lowerType === "archgun (atmosphere)") return ["Arch-Gun", "Atmosphere", ...(tagsMap[clas] || [clas])];
   if (lowerType === "archmelee (atmosphere)") return ["Arch-Melee", "Atmosphere", ...(tagsMap[clas] || [clas])];
   return clas ? _.uniq([type, ...(tagsMap[clas] || [clas])]) : [type];
+};
+
+/**
+ * 同伴武器兼容标签：
+ * - 所有同伴武器统一带 Companion Weapon，供选择器归类；
+ * - Robotic 武器继续沿用 Robotic Weapon（远程步枪/霰弹/近战由 Class 展开）；
+ * - 野兽利爪的 CompatibilityTags 决定能使用哪一类爪子 MOD（通用 Claws / Kavat Claws / ...）。
+ */
+const toCompanionTags = (raw: WikiWeapons.Weapon): string[] => {
+  if (raw.Slot === "Robotic" || raw.Slot === "Hound") return ["Companion Weapon"];
+  if (raw.Slot !== "Beast") return [];
+  const tags = ["Companion Weapon", "Claws"];
+  for (const compat of raw.CompatibilityTags || []) {
+    if (compat === "KAVAT_WEAPON") tags.push("Kavat Claws");
+    else if (compat === "KUBROW_WEAPON") tags.push("Kubrow Claws");
+    else if (compat === "HELMINTH_WEAPON") tags.push("Helminth Claws");
+  }
+  return tags;
 };
 
 const toZoom = (src: string) => {
@@ -209,11 +232,15 @@ const toWeaponWiki = (raw: WikiWeapons.Weapon, noproto = false): ProtoWeapon => 
   } as WeaponMode;
   const alterNamePrefixs = ["Kuva", "Tenet"];
   const tags = toTags(raw.Slot, raw.Class);
+  tags.push(...toCompanionTags(raw));
   const alterNamePrefix = alterNamePrefixs.find(tag => raw.Name.startsWith(tag));
   if (alterNamePrefix) {
     tags.push(alterNamePrefix + " Weapon");
   }
   const modes = raw.Attacks.map(toAttackWiki).filter(v => Boolean(v) && Object.keys(v).length);
+  // Wiki 把基础武器的 Trigger 放在武器根节点上，只在特殊形态上重复填写。
+  // 把根节点扳机补到没有独立扳机的攻击模式，运行时才能判断所有模式是否都满足半自动限制。
+  if (raw.Trigger) for (const mode of modes) if (!mode.trigger) mode.trigger = raw.Trigger;
   // 部分灵化攻击（AoE / 径向 / 嵌入）在 Wiki 数据中不重复携带 IncarnonCharges，
   // 继承同武器主灵化形态的独立弹匣，避免子攻击退回到普通弹匣吃 MOD。
   const incarnonMagazine = modes.find(v => /incarnon/i.test(v.name || "") && v.magazine)?.magazine;
@@ -231,6 +258,7 @@ const toWeaponWiki = (raw: WikiWeapons.Weapon, noproto = false): ProtoWeapon => 
     disposition: 1.2,
     // fireRate: raw.FireRate && +(raw.FireRate * 60).toFixed(0),
     polarities: (raw.Polarities && raw.Polarities.map(v => polarityMap[v]).join("")) || undefined,
+    exilusPolarity: raw.ExilusPolarity && raw.ExilusPolarity !== "None" ? polarityMap[raw.ExilusPolarity] || undefined : undefined,
     reload: reloadStyle === ReloadStyle.Regenerate ? raw.Magazine / raw.Reload : raw.Reload,
     magazine: raw.Magazine,
     maxAmmo: raw.MaxAmmo || undefined,

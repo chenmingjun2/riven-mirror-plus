@@ -15,9 +15,11 @@
         "critMul": 2.4,
         "procChance": 0.18,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Acceltra",
@@ -36,6 +38,7 @@
         "critMul": 2.8,
         "procChance": 0.06,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70
       }
     ],
@@ -58,6 +61,7 @@
             "critMul": 3,
             "procChance": 0.18,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 70
           },
           {
@@ -68,11 +72,14 @@
             "critMul": 3,
             "procChance": 0.18,
             "range": 5,
+            "trigger": "Auto",
             "falloff": [0, 5, 0.5]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Ack & Brunt",
@@ -152,13 +159,21 @@
         "critMul": 2,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 65
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Adarza Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -188,6 +203,7 @@
         "critMul": 1.9,
         "procChance": 0.19,
         "ammoCost": 1,
+        "trigger": "Active",
         "prjSpeed": 30
       },
       {
@@ -198,9 +214,11 @@
         "critMul": 2,
         "procChance": 0.19,
         "range": 9,
+        "trigger": "Active",
         "falloff": [0, 9, 0.7]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Aeolak",
@@ -243,6 +261,7 @@
         "critMul": 2.3,
         "procChance": 0.33,
         "range": 7,
+        "trigger": "Auto / Charge",
         "falloff": [0, 7, 0.5]
       }
     ]
@@ -265,6 +284,7 @@
         "critMul": 2.2,
         "procChance": 0.24,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 90
       },
       {
@@ -275,6 +295,7 @@
         "critMul": 2.2,
         "procChance": 0.1,
         "range": 3,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3, 0.2]
       },
       {
@@ -307,6 +328,7 @@
             "critMul": 2.6,
             "procChance": 0.3,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 90
           },
           {
@@ -317,6 +339,7 @@
             "critMul": 2.6,
             "procChance": 0.1,
             "range": 5.5,
+            "trigger": "Semi-Auto",
             "falloff": [0, 5.5, 0.5]
           },
           {
@@ -329,9 +352,11 @@
             "trigger": "Semi-Auto",
             "prjSpeed": 90
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Afuris",
@@ -350,7 +375,8 @@
         "critMul": 2,
         "procChance": 0.12,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -371,9 +397,11 @@
             "critMul": 2,
             "procChance": 0.3,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Dex Furis",
@@ -392,11 +420,14 @@
             "critMul": 2,
             "procChance": 0.28,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Agkuza",
@@ -433,6 +464,7 @@
         "critMul": 1.8,
         "procChance": 0.28,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 2,
         "prjSpeed": 80
       }
@@ -456,6 +488,7 @@
             "critMul": 2,
             "procChance": 0.34,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 2,
             "prjSpeed": 80
           },
@@ -467,16 +500,19 @@
             "critMul": 2,
             "procChance": 0.34,
             "range": 7.8,
+            "trigger": "Burst",
             "burstCount": 2,
             "falloff": [0, 7.8, 0.7]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Akaten",
-    "tags": ["Hound", "Melee"],
+    "tags": ["Hound Weapon", "Melee", "Companion Weapon"],
     "disposition": 1.2,
     "magazine": 6,
     "modes": [
@@ -506,6 +542,7 @@
         "critMul": 2.4,
         "procChance": 0.022,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 75
       }
     ],
@@ -527,9 +564,11 @@
             "critMul": 2.8,
             "procChance": 0.14,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 100
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Telos Akbolto",
@@ -548,11 +587,14 @@
             "critMul": 2,
             "procChance": 0.29,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 75
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Akbronco",
@@ -573,6 +615,7 @@
         "pellets": 7,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [7, 14, 0.75]
       }
     ],
@@ -596,11 +639,14 @@
             "pellets": 7,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [9, 18, 0.75]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Akjagara",
@@ -620,6 +666,7 @@
         "procChance": 0.28,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 2
       }
     ],
@@ -643,11 +690,14 @@
             "punchThrough": 0.2,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 2
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Aklato",
@@ -664,9 +714,11 @@
         "critMul": 1.8,
         "procChance": 0.06,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Aklex",
@@ -684,7 +736,8 @@
         "critMul": 2,
         "procChance": 0.1,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ],
     "variants": [
@@ -704,11 +757,14 @@
             "critMul": 2,
             "procChance": 0.25,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Akmagnus",
@@ -726,7 +782,8 @@
         "critMul": 2,
         "procChance": 0.22,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ],
     "variants": [
@@ -747,11 +804,14 @@
             "critMul": 2.8,
             "procChance": 0.28,
             "range": 1000,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Aksomati",
@@ -771,7 +831,8 @@
         "critMul": 3,
         "procChance": 0.08,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto-Spool"
       }
     ],
     "variants": [
@@ -793,11 +854,14 @@
             "critMul": 3,
             "procChance": 0.18,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto-Spool"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Aksondol",
@@ -817,9 +881,11 @@
         "procChance": 0.22,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 110
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Akstiletto",
@@ -838,7 +904,8 @@
         "critMul": 1.8,
         "procChance": 0.18,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -859,11 +926,14 @@
             "critMul": 2,
             "procChance": 0.3,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Akvasto",
@@ -881,7 +951,8 @@
         "critMul": 1.8,
         "procChance": 0.12,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ],
     "variants": [
@@ -902,11 +973,14 @@
             "critMul": 2.4,
             "procChance": 0.22,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Akzani",
@@ -925,9 +999,11 @@
         "critMul": 2,
         "procChance": 0.14,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Alternox",
@@ -1037,9 +1113,11 @@
             "trigger": "Active",
             "falloff": [0, 6, 0.6]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Amanata",
@@ -1052,6 +1130,7 @@
     "comboDur": 5,
     "followThrough": 0.6,
     "meleeRange": 3,
+    "heavyAttack": 6,
     "windUp": 0.9,
     "slideAttack": 2,
     "modes": [
@@ -1126,9 +1205,11 @@
         "procChance": 0.32,
         "range": 6,
         "chargeTime": 0.65,
+        "trigger": "Auto / Charge",
         "falloff": [0, 6, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Amphis",
@@ -1176,7 +1257,7 @@
   },
   {
     "name": "Amprex",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "traits": ["Corpus"],
     "mastery": 10,
     "disposition": 1.2,
@@ -1190,9 +1271,11 @@
         "critMul": 2.2,
         "procChance": 0.22,
         "range": 18,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Angstrum",
@@ -1213,6 +1296,7 @@
         "procChance": 0.22,
         "ammoCost": 1,
         "chargeTime": 0.5,
+        "trigger": "Charge",
         "prjSpeed": 150
       },
       {
@@ -1224,6 +1308,7 @@
         "procChance": 0.22,
         "range": 3.6,
         "chargeTime": 0.5,
+        "trigger": "Charge",
         "falloff": [0, 3.6, 0.4]
       },
       {
@@ -1260,6 +1345,7 @@
             "procChance": 0.26,
             "ammoCost": 1,
             "chargeTime": 0.2,
+            "trigger": "Charge",
             "prjSpeed": 150
           },
           {
@@ -1271,6 +1357,7 @@
             "procChance": 0.26,
             "range": 3.6,
             "chargeTime": 0.2,
+            "trigger": "Charge",
             "falloff": [0, 3.6, 0.4]
           },
           {
@@ -1444,6 +1531,7 @@
         "critChance": 0.1,
         "critMul": 2.9,
         "procChance": 0.349,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1454,6 +1542,7 @@
         "critMul": 2.9,
         "procChance": 0.349,
         "range": 4,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1463,6 +1552,7 @@
         "critChance": 0.1,
         "critMul": 2.9,
         "procChance": 0.349,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1473,6 +1563,7 @@
         "critMul": 2.9,
         "procChance": 0.349,
         "range": 4,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1482,6 +1573,7 @@
         "critChance": 0.1,
         "critMul": 2.9,
         "procChance": 0.349,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1492,6 +1584,7 @@
         "critMul": 2.9,
         "procChance": 0.349,
         "range": 4,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1501,6 +1594,7 @@
         "critChance": 0.1,
         "critMul": 2.9,
         "procChance": 0.349,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1511,6 +1605,7 @@
         "critMul": 2.9,
         "procChance": 0.349,
         "range": 4,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1520,6 +1615,7 @@
         "critChance": 0.1,
         "critMul": 2.9,
         "procChance": 0.349,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1530,6 +1626,7 @@
         "critMul": 2.9,
         "procChance": 0.349,
         "range": 4,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1539,6 +1636,7 @@
         "critChance": 0.1,
         "critMul": 2.9,
         "procChance": 0.349,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       },
       {
@@ -1549,6 +1647,7 @@
         "critMul": 2.9,
         "procChance": 0.349,
         "range": 4,
+        "trigger": "Auto",
         "falloff": [1500, 2003, 1]
       }
     ],
@@ -1576,6 +1675,7 @@
             "critChance": 0.1,
             "critMul": 2.9,
             "procChance": 0.349,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1586,6 +1686,7 @@
             "critMul": 2.9,
             "procChance": 0.349,
             "range": 4,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1595,6 +1696,7 @@
             "critChance": 0.1,
             "critMul": 2.9,
             "procChance": 0.349,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1605,6 +1707,7 @@
             "critMul": 2.9,
             "procChance": 0.349,
             "range": 4,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1614,6 +1717,7 @@
             "critChance": 0.1,
             "critMul": 2.9,
             "procChance": 0.349,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1624,6 +1728,7 @@
             "critMul": 2.9,
             "procChance": 0.349,
             "range": 4,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1633,6 +1738,7 @@
             "critChance": 0.1,
             "critMul": 2.9,
             "procChance": 0.349,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1643,6 +1749,7 @@
             "critMul": 2.9,
             "procChance": 0.349,
             "range": 4,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1652,6 +1759,7 @@
             "critChance": 0.1,
             "critMul": 2.9,
             "procChance": 0.349,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1662,6 +1770,7 @@
             "critMul": 2.9,
             "procChance": 0.349,
             "range": 4,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1671,6 +1780,7 @@
             "critChance": 0.1,
             "critMul": 2.9,
             "procChance": 0.349,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           },
           {
@@ -1681,6 +1791,7 @@
             "critMul": 2.9,
             "procChance": 0.349,
             "range": 4,
+            "trigger": "Auto",
             "falloff": [200, 270, 1]
           }
         ]
@@ -1705,10 +1816,12 @@
         "procChance": 0.28,
         "range": 30,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 60,
         "falloff": [10, 20, 0.6667]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Arca Scisco",
@@ -1729,9 +1842,11 @@
         "critMul": 1.6,
         "procChance": 0.26,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Arca Titron",
@@ -1886,7 +2001,8 @@
         "ammoCost": 1,
         "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Arquebex",
@@ -1917,7 +2033,14 @@
   },
   {
     "name": "Artax",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon",
+      "Continuous"
+    ],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "reload": 1.5,
@@ -1930,7 +2053,8 @@
         "critMul": 1.5,
         "procChance": 0.35,
         "range": 24,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
     ]
   },
@@ -1953,6 +2077,7 @@
         "punchThrough": 1,
         "pellets": 7,
         "ammoCost": 15,
+        "trigger": "Charge",
         "prjSpeed": 100
       },
       {
@@ -1989,6 +2114,7 @@
         "procChance": 0,
         "range": 7,
         "chargeTime": 1,
+        "trigger": "Charge",
         "falloff": [0, 7, 0]
       },
       {
@@ -2011,6 +2137,7 @@
         "procChance": 0,
         "range": 7,
         "chargeTime": 1,
+        "trigger": "Charge",
         "falloff": [0, 7, 0]
       }
     ],
@@ -2034,6 +2161,7 @@
             "punchThrough": 1,
             "pellets": 7,
             "ammoCost": 15,
+            "trigger": "Charge",
             "prjSpeed": 100
           },
           {
@@ -2070,6 +2198,7 @@
             "procChance": 0,
             "range": 7,
             "chargeTime": 1,
+            "trigger": "Charge",
             "falloff": [0, 7, 0]
           },
           {
@@ -2092,6 +2221,7 @@
             "procChance": 0,
             "range": 7,
             "chargeTime": 1,
+            "trigger": "Charge",
             "falloff": [0, 7, 0]
           }
         ]
@@ -2222,6 +2352,7 @@
             "critMul": 1.9,
             "procChance": 0.37,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 120,
             "falloff": [60, 100, 0.5]
           },
@@ -2233,11 +2364,14 @@
             "critMul": 1.9,
             "procChance": 0.37,
             "range": 2.4,
+            "trigger": "Auto",
             "falloff": [0, 2.4, 0.3]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Athodai",
@@ -2307,13 +2441,15 @@
             "range": 16,
             "trigger": "Burst"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Atomos",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Grineer"],
     "mastery": 5,
     "disposition": 1.2,
@@ -2328,7 +2464,8 @@
         "critMul": 1.7,
         "procChance": 0.21,
         "range": 15,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Held"
       },
       {
         "name": "Incarnon Form",
@@ -2355,7 +2492,8 @@
         "falloff": [0, 7.9, 0.8],
         "magazine": 21
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Atterax",
@@ -2417,9 +2555,11 @@
         "critMul": 3,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 90
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Azima",
@@ -2438,7 +2578,8 @@
         "critMul": 2,
         "procChance": 0.16,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       },
       {
         "name": "Turret Expiry",
@@ -2447,9 +2588,11 @@
         "critChance": 0.16,
         "critMul": 2,
         "procChance": 0.16,
-        "ammoCost": 75
+        "ammoCost": 75,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Azothane",
@@ -2512,6 +2655,7 @@
         "procChance": 0.1,
         "range": 3,
         "ammoCost": 100,
+        "trigger": "Charge",
         "prjSpeed": 80,
         "falloff": [0, 3, 0]
       },
@@ -2523,6 +2667,7 @@
         "procChance": 0.1,
         "range": 3,
         "chargeTime": 2,
+        "trigger": "Charge",
         "prjSpeed": 80,
         "falloff": [0, 3, 0]
       },
@@ -2559,6 +2704,7 @@
             "procChance": 0.1,
             "range": 3,
             "ammoCost": 100,
+            "trigger": "Charge",
             "prjSpeed": 80,
             "falloff": [0, 3, 0]
           },
@@ -2570,6 +2716,7 @@
             "procChance": 0.1,
             "range": 3,
             "chargeTime": 2,
+            "trigger": "Charge",
             "prjSpeed": 80,
             "falloff": [0, 3, 0]
           },
@@ -2658,6 +2805,7 @@
             "procChance": 0.15,
             "pellets": 4,
             "ammoCost": 4,
+            "trigger": "Charge",
             "prjSpeed": 70
           },
           {
@@ -2670,6 +2818,7 @@
             "pellets": 4,
             "ammoCost": 4,
             "chargeTime": 0.8,
+            "trigger": "Charge",
             "prjSpeed": 140
           },
           {
@@ -2686,7 +2835,8 @@
             "prjSpeed": 80,
             "magazine": 18
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Rakta Ballistica",
@@ -2735,9 +2885,11 @@
             "prjSpeed": 80,
             "magazine": 18
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Basmu",
@@ -2769,6 +2921,7 @@
         "critMul": 2,
         "procChance": 0.29,
         "range": 1.7,
+        "trigger": "Auto / Held",
         "falloff": [0, 1.7, 0.2]
       },
       {
@@ -2780,13 +2933,15 @@
         "procChance": 0.3,
         "accuracy": 3,
         "pellets": 2,
+        "range": 9,
         "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Batoten",
-    "tags": ["Hound", "Melee"],
+    "tags": ["Hound Weapon", "Melee", "Companion Weapon"],
     "disposition": 1.2,
     "magazine": 6,
     "modes": [
@@ -2841,9 +2996,11 @@
         "critMul": 3,
         "procChance": 0.5,
         "range": 3.4,
+        "trigger": "Auto-Burst / Charge",
         "falloff": [0, 3.4, 0.4]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Baza",
@@ -2863,6 +3020,7 @@
         "procChance": 0.1,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto",
         "falloff": [22, 34, 0.5]
       }
     ],
@@ -2885,11 +3043,14 @@
             "procChance": 0.14,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Auto",
             "falloff": [30, 60, 0.5]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Bo",
@@ -2998,6 +3159,7 @@
         "pellets": 8,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto",
         "falloff": [15, 25, 0.5]
       },
       {
@@ -3033,6 +3195,7 @@
             "pellets": 8,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Auto",
             "falloff": [18, 25, 0.7]
           },
           {
@@ -3048,9 +3211,11 @@
             "trigger": "Held",
             "magazine": 150
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Boltace",
@@ -3166,9 +3331,11 @@
         "critMul": 2.4,
         "procChance": 0.022,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 75
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Boltor",
@@ -3187,6 +3354,7 @@
         "critMul": 1.8,
         "procChance": 0.14,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 85
       },
       {
@@ -3222,6 +3390,7 @@
             "critMul": 2,
             "procChance": 0.34,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 120
           },
           {
@@ -3237,7 +3406,8 @@
             "prjSpeed": 85,
             "magazine": 160
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Telos Boltor",
@@ -3256,6 +3426,7 @@
             "critMul": 2.4,
             "procChance": 0.16,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 90
           },
           {
@@ -3272,9 +3443,11 @@
             "prjSpeed": 85,
             "magazine": 160
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Brakk",
@@ -3295,6 +3468,7 @@
         "pellets": 10,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [11, 22, 0.6]
       }
     ],
@@ -3319,11 +3493,14 @@
             "pellets": 10,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [10, 20, 0.96]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Braton",
@@ -3340,7 +3517,8 @@
         "critMul": 1.6,
         "procChance": 0.06,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       },
       {
         "name": "Incarnon Form",
@@ -3362,6 +3540,7 @@
         "critMul": 3,
         "procChance": 0.12,
         "range": 3,
+        "trigger": "Auto",
         "falloff": [0, 3, 0.1],
         "magazine": 200
       }
@@ -3383,7 +3562,8 @@
             "critMul": 2,
             "procChance": 0.26,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           },
           {
             "name": "Incarnon Form",
@@ -3405,10 +3585,12 @@
             "critMul": 3,
             "procChance": 0.3,
             "range": 3,
+            "trigger": "Auto",
             "falloff": [0, 3, 0.1],
             "magazine": 200
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Braton Vandal",
@@ -3427,7 +3609,8 @@
             "critMul": 2,
             "procChance": 0.16,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           },
           {
             "name": "Incarnon Form",
@@ -3449,12 +3632,15 @@
             "critMul": 3.2,
             "procChance": 0.22,
             "range": 3,
+            "trigger": "Auto",
             "falloff": [0, 3, 0.1],
             "magazine": 200
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Broken Scepter",
@@ -3560,6 +3746,7 @@
         "pellets": 7,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [7, 14, 0.75]
       },
       {
@@ -3572,6 +3759,7 @@
         "pellets": 7,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [14, 28, 0.5455],
         "magazine": 20
       }
@@ -3595,6 +3783,7 @@
             "pellets": 7,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [9, 18, 0.74]
           },
           {
@@ -3607,12 +3796,15 @@
             "pellets": 7,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [18, 36, 0.5588],
             "magazine": 20
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Bubonico",
@@ -3659,13 +3851,15 @@
         "procChance": 0.57,
         "range": 7,
         "ammoCost": 3,
+        "trigger": "Auto / Burst",
         "falloff": [0, 7, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Burst Laser",
-    "tags": ["Secondary", "Robotic Weapon", "Pistol"],
+    "tags": ["Secondary", "Robotic Weapon", "Pistol", "Companion Weapon"],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "reload": 0.01,
@@ -3678,6 +3872,7 @@
         "critMul": 1.25,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 3,
         "prjSpeed": 40
       }
@@ -3685,7 +3880,7 @@
     "variants": [
       {
         "name": "Burst Laser Prime",
-        "tags": ["Secondary", "Robotic Weapon", "Pistol"],
+        "tags": ["Secondary", "Robotic Weapon", "Pistol", "Companion Weapon"],
         "traits": ["Tenno"],
         "disposition": 1.2,
         "reload": 0.01,
@@ -3698,6 +3893,7 @@
             "critMul": 2.3,
             "procChance": 0.15,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 5,
             "prjSpeed": 40
           }
@@ -3705,7 +3901,7 @@
       },
       {
         "name": "Prisma Burst Laser",
-        "tags": ["Secondary", "Robotic Weapon", "Pistol"],
+        "tags": ["Secondary", "Robotic Weapon", "Pistol", "Companion Weapon"],
         "traits": ["Tenno", "Prisma"],
         "disposition": 1.2,
         "reload": 0.01,
@@ -3718,6 +3914,7 @@
             "critMul": 2.15,
             "procChance": 0.1,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 4,
             "prjSpeed": 40
           }
@@ -3816,9 +4013,11 @@
             "falloff": [0, 2, 1],
             "magazine": 600
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Buzlok",
@@ -3850,7 +4049,8 @@
         "trigger": "Semi-Auto",
         "prjSpeed": 200
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Cadus",
@@ -3914,9 +4114,11 @@
         "procChance": 0.22,
         "punchThrough": 1.4,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Cassowar",
@@ -3981,6 +4183,7 @@
         "procChance": 0.22,
         "range": 3.6,
         "ammoCost": 1,
+        "trigger": "Active",
         "prjSpeed": 60,
         "falloff": [0, 3.6, 0.4]
       },
@@ -3992,6 +4195,7 @@
         "critMul": 1.5,
         "procChance": 0.22,
         "range": 3.6,
+        "trigger": "Active",
         "falloff": [0, 3.6, 0.4]
       }
     ],
@@ -4015,6 +4219,7 @@
             "procChance": 0.34,
             "range": 3.6,
             "ammoCost": 1,
+            "trigger": "Active",
             "prjSpeed": 60,
             "falloff": [0, 3.6, 0.4]
           },
@@ -4026,11 +4231,14 @@
             "critMul": 2,
             "procChance": 0.1,
             "range": 3.6,
+            "trigger": "Active",
             "falloff": [0, 3.6, 0.4]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Catabolyst",
@@ -4061,7 +4269,8 @@
         "fireRate": 720,
         "critChance": 0.11,
         "critMul": 2.9,
-        "procChance": 0.43
+        "procChance": 0.43,
+        "trigger": "Held"
       },
       {
         "name": "Partial Reload Explosion",
@@ -4071,6 +4280,7 @@
         "critMul": 2.9,
         "procChance": 0.43,
         "range": 5,
+        "trigger": "Held",
         "falloff": [0, 5, 0.5]
       },
       {
@@ -4079,7 +4289,8 @@
         "fireRate": 720,
         "critChance": 0.31,
         "critMul": 2.9,
-        "procChance": 0.59
+        "procChance": 0.59,
+        "trigger": "Held"
       },
       {
         "name": "Reload From Empty Explosion",
@@ -4089,9 +4300,11 @@
         "critMul": 2.9,
         "procChance": 0.59,
         "range": 7,
+        "trigger": "Held",
         "falloff": [0, 7, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Catchmoon (Primary)",
@@ -4108,10 +4321,12 @@
         "procChance": 0,
         "range": 42,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 100,
         "falloff": [20, 40, 0.9416]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Catchmoon (Secondary)",
@@ -4128,10 +4343,12 @@
         "procChance": 0,
         "range": 20,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 100,
         "falloff": [8, 16, 0.9375]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Caustacyst",
@@ -4248,6 +4465,7 @@
         "procChance": 0.5,
         "range": 6,
         "ammoCost": 0,
+        "trigger": "Auto / Semi",
         "falloff": [0, 6, 0]
       }
     ],
@@ -4296,11 +4514,14 @@
             "procChance": 0.5,
             "range": 6,
             "ammoCost": 0,
+            "trigger": "Auto / Semi",
             "falloff": [0, 6, 0]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Centaur",
@@ -4561,7 +4782,8 @@
             "trigger": "Charge",
             "prjSpeed": 95
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Rakta Cernos",
@@ -4595,9 +4817,11 @@
             "trigger": "Charge",
             "prjSpeed": 100
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Cestra",
@@ -4615,6 +4839,7 @@
         "critMul": 1.6,
         "procChance": 0.2,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "prjSpeed": 100
       },
       {
@@ -4629,11 +4854,18 @@
         "prjSpeed": 100,
         "magazine": 150
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Chesa Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -4688,7 +4920,8 @@
         "trigger": "Charge",
         "prjSpeed": 50
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Cobra & Crane",
@@ -4796,6 +5029,7 @@
         "procChance": 0.4,
         "range": 49.6,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 62,
         "falloff": [35, 60, 0.6745]
       },
@@ -4809,9 +5043,11 @@
         "pellets": 6,
         "range": 25,
         "ammoCost": 4,
+        "trigger": "Semi-Auto",
         "prjSpeed": 40
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Coda Bubonico",
@@ -4834,7 +5070,7 @@
         "punchThrough": 1.9,
         "pellets": 7,
         "ammoCost": 1,
-        "trigger": "Auto",
+        "trigger": "Auto-Spool",
         "prjSpeed": 57,
         "falloff": [19, 41, 0.5]
       },
@@ -4859,9 +5095,11 @@
         "procChance": 0.57,
         "range": 7,
         "ammoCost": 3,
+        "trigger": "Auto-Spool / Burst",
         "falloff": [0, 7, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Coda Catabolyst",
@@ -4893,7 +5131,8 @@
         "critChance": 0.11,
         "critMul": 2.9,
         "procChance": 0.43,
-        "pellets": 3
+        "pellets": 3,
+        "trigger": "Held"
       },
       {
         "name": "Partial Reload Explosion",
@@ -4904,6 +5143,7 @@
         "procChance": 0.43,
         "pellets": 3,
         "range": 3,
+        "trigger": "Held",
         "falloff": [0, 3, 0.5]
       },
       {
@@ -4913,7 +5153,8 @@
         "critChance": 0.31,
         "critMul": 2.9,
         "procChance": 0.59,
-        "pellets": 3
+        "pellets": 3,
+        "trigger": "Held"
       },
       {
         "name": "Reload From Empty Explosion",
@@ -4924,9 +5165,11 @@
         "procChance": 0.59,
         "pellets": 3,
         "range": 5,
+        "trigger": "Held",
         "falloff": [0, 5, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Coda Caustacyst",
@@ -5016,10 +5259,12 @@
         "critMul": 2.3,
         "procChance": 0.3,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 3,
         "prjSpeed": 150
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Coda Hirudo",
@@ -5283,6 +5528,7 @@
         "critMul": 2.2,
         "procChance": 0.45,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 30
       },
       {
@@ -5293,9 +5539,11 @@
         "critMul": 2.2,
         "procChance": 0.45,
         "range": 2.8,
+        "trigger": "Auto",
         "falloff": [0, 2.8, 0]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Coda Sporothrix",
@@ -5329,13 +5577,15 @@
         "critMul": 3,
         "procChance": 0.55,
         "range": 2,
+        "trigger": "Semi-Auto",
         "falloff": [0, 2, 0.1]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Coda Synapse",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "traits": ["Infested", "Technocyte Coda"],
     "mastery": 17,
     "disposition": 1.2,
@@ -5351,9 +5601,11 @@
         "procChance": 0.15,
         "punchThrough": 1.2,
         "range": 32,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Coda Tysis",
@@ -5372,6 +5624,7 @@
         "critMul": 2,
         "procChance": 0.5,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 75
       },
       {
@@ -5380,13 +5633,15 @@
         "fireRate": 0,
         "critChance": 0.13,
         "critMul": 2,
-        "procChance": 0.5
+        "procChance": 0.5,
+        "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Convectrix",
-    "tags": ["Primary", "Shotgun"],
+    "tags": ["Primary", "Shotgun", "Continuous"],
     "traits": ["Corpus"],
     "mastery": 7,
     "disposition": 1.2,
@@ -5403,7 +5658,8 @@
         "punchThrough": 0.6,
         "pellets": 2,
         "range": 30,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       },
       {
         "name": "Alt-Fire",
@@ -5415,16 +5671,18 @@
         "punchThrough": 0.6,
         "pellets": 2,
         "range": 30,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Corecracker",
     "tags": ["Secondary", "Dual Pistols", "Exalted"],
     "traits": ["Tenno"],
     "disposition": 1.2,
-    "polarities": "-",
+    "polarities": "-o",
     "reload": 2,
     "magazine": 8,
     "modes": [
@@ -5452,11 +5710,13 @@
       {
         "name": "Alt-Fire Radial Attack",
         "damage": { "Impact": 50, "Puncture": 25, "Slash": 25 },
+        "fireRate": 250,
         "critChance": 0.2,
         "critMul": 1.8,
         "procChance": 0.4,
         "range": 4,
         "ammoCost": 0,
+        "trigger": "Semi-Auto / Mag Burst",
         "falloff": [4, 4, 0]
       }
     ]
@@ -5481,6 +5741,7 @@
         "pellets": 6,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [18, 36, 0.6667]
       },
       {
@@ -5491,6 +5752,7 @@
         "critMul": 1.6,
         "procChance": 0.28,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 80
       },
       {
@@ -5501,6 +5763,7 @@
         "critMul": 1.6,
         "procChance": 0.28,
         "range": 9.4,
+        "trigger": "Semi-Auto",
         "falloff": [0, 9.4, 0.9]
       }
     ],
@@ -5536,6 +5799,7 @@
             "critMul": 1.6,
             "procChance": 0.5,
             "ammoCost": 4,
+            "trigger": "Semi-Auto",
             "prjSpeed": 50
           },
           {
@@ -5547,15 +5811,18 @@
             "procChance": 0.5,
             "range": 9.8,
             "ammoCost": 4,
+            "trigger": "Semi-Auto",
             "falloff": [0, 9.8, 0.9]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Cortege",
-    "tags": ["Arch-Gun"],
+    "tags": ["Arch-Gun", "Continuous"],
     "traits": ["Entrati"],
     "mastery": 14,
     "disposition": 1.2,
@@ -5570,7 +5837,8 @@
         "critChance": 0.2,
         "critMul": 1.9,
         "procChance": 0.4,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       },
       {
         "name": "Grenade Impact",
@@ -5592,13 +5860,21 @@
         "procChance": 0.167,
         "pellets": 3,
         "range": 4,
+        "trigger": "Held",
         "falloff": [0, 4, 0.3]
       }
     ],
     "variants": [
       {
         "name": "Cortege (Atmosphere)",
-        "tags": ["Arch-Gun", "Atmosphere", "Primary", "Rifle", "Assault Rifle"],
+        "tags": [
+          "Arch-Gun",
+          "Atmosphere",
+          "Primary",
+          "Rifle",
+          "Assault Rifle",
+          "Continuous"
+        ],
         "traits": ["Entrati"],
         "mastery": 14,
         "disposition": 1.2,
@@ -5613,7 +5889,8 @@
             "critMul": 1.9,
             "procChance": 0.4,
             "range": 28,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           },
           {
             "name": "Grenade Impact",
@@ -5635,6 +5912,7 @@
             "procChance": 0.167,
             "pellets": 3,
             "range": 4,
+            "trigger": "Held",
             "falloff": [0, 4, 0.3]
           }
         ]
@@ -5771,6 +6049,7 @@
         "critMul": 2.6,
         "procChance": 0.13,
         "ammoCost": 1,
+        "trigger": "Charge",
         "prjSpeed": 400
       },
       {
@@ -5781,6 +6060,7 @@
         "procChance": 0.13,
         "ammoCost": 1,
         "chargeTime": 0.5,
+        "trigger": "Charge",
         "prjSpeed": 400,
         "falloff": [600, 1200, null]
       }
@@ -5805,7 +6085,8 @@
             "punchThrough": 2.4,
             "pellets": 11,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Charge"
           },
           {
             "damage": { "Impact": 1408, "Puncture": 176, "Slash": 176 },
@@ -5818,6 +6099,7 @@
             "range": 300,
             "ammoCost": 1,
             "chargeTime": 0.5,
+            "trigger": "Charge",
             "falloff": [60, 120, 0.5]
           }
         ]
@@ -5841,6 +6123,7 @@
             "procChance": 0.2,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Charge",
             "prjSpeed": 400
           },
           {
@@ -5848,10 +6131,11 @@
             "fireRate": 120,
             "critChance": 0.56,
             "critMul": 3,
-            "procChance": 0.2,
+            "procChance": 0.3,
             "range": 300,
             "ammoCost": 1,
             "chargeTime": 0.5,
+            "trigger": "Charge",
             "prjSpeed": 400,
             "falloff": [600, 1200, 0.5]
           }
@@ -5876,6 +6160,7 @@
             "punchThrough": 1.4,
             "range": 60,
             "ammoCost": 1,
+            "trigger": "Charge",
             "prjSpeed": 120
           },
           {
@@ -5883,11 +6168,12 @@
             "fireRate": 120,
             "critChance": 0.56,
             "critMul": 3,
-            "procChance": 0.2,
+            "procChance": 0.3,
             "punchThrough": 1.4,
             "range": 70,
             "ammoCost": 1,
             "chargeTime": 0.5,
+            "trigger": "Charge",
             "prjSpeed": 140,
             "falloff": [100, 200, 0.5]
           }
@@ -5897,7 +6183,13 @@
   },
   {
     "name": "Crescent Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -5954,7 +6246,13 @@
   },
   {
     "name": "Cryotra",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon"
+    ],
     "traits": ["Corpus"],
     "disposition": 1.2,
     "polarities": "r",
@@ -5969,6 +6267,7 @@
         "critMul": 1.75,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 20
       },
       {
@@ -5979,6 +6278,7 @@
         "critMul": 1.75,
         "procChance": 0.3,
         "range": 1.5,
+        "trigger": "Semi-Auto",
         "falloff": [0, 1.5, 0.7]
       }
     ]
@@ -6011,6 +6311,7 @@
         "critMul": 1.4,
         "procChance": 0.32,
         "range": 0.7,
+        "trigger": "Auto / Mag Burst",
         "falloff": [0, 0.7, 0.2]
       },
       {
@@ -6026,11 +6327,12 @@
         "trigger": "Mag Burst",
         "prjSpeed": 60
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Cycron",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Corpus"],
     "mastery": 8,
     "disposition": 1.2,
@@ -6047,9 +6349,11 @@
         "procChance": 0.3,
         "punchThrough": 1,
         "range": 24,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Cyngas",
@@ -6068,6 +6372,7 @@
         "critMul": 2.2,
         "procChance": 0.3,
         "ammoCost": 1,
+        "trigger": "Auto-Burst",
         "burstCount": 3,
         "prjSpeed": 220,
         "falloff": [1500, 3000, 0.8]
@@ -6092,6 +6397,7 @@
             "punchThrough": 1.5,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 3
           }
         ]
@@ -6198,9 +6504,11 @@
             "trigger": "Charge",
             "prjSpeed": 180
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Dakra Prime",
@@ -6265,6 +6573,7 @@
         "critChance": 0,
         "critMul": 0,
         "procChance": 0,
+        "trigger": "Auto",
         "prjSpeed": 300
       }
     ]
@@ -6505,7 +6814,7 @@
   },
   {
     "name": "Deconstructor",
-    "tags": ["Robotic Weapon", "Melee", "Glaive"],
+    "tags": ["Robotic Weapon", "Melee", "Glaive", "Companion Weapon"],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "reload": 3,
@@ -6519,6 +6828,7 @@
         "critMul": 1,
         "procChance": 0.25,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 40
       },
       {
@@ -6529,6 +6839,7 @@
         "critMul": 1,
         "procChance": 0.25,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 40
       },
       {
@@ -6539,13 +6850,14 @@
         "critMul": 1,
         "procChance": 0.25,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 40
       }
     ],
     "variants": [
       {
         "name": "Deconstructor Prime",
-        "tags": ["Robotic Weapon", "Melee", "Glaive"],
+        "tags": ["Robotic Weapon", "Melee", "Glaive", "Companion Weapon"],
         "traits": ["Prime", "Vaulted"],
         "disposition": 1.2,
         "reload": 3,
@@ -6559,6 +6871,7 @@
             "critMul": 1,
             "procChance": 0.25,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 40
           },
           {
@@ -6569,6 +6882,7 @@
             "critMul": 1,
             "procChance": 0.25,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 40
           },
           {
@@ -6579,6 +6893,7 @@
             "critMul": 1,
             "procChance": 0.25,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 40
           }
         ]
@@ -6601,6 +6916,7 @@
         "critMul": 1.6,
         "procChance": 0.22,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 100
       },
       {
@@ -6618,6 +6934,7 @@
         "punchThrough": 3,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto",
         "magazine": 50
       }
     ],
@@ -6638,6 +6955,7 @@
             "critMul": 2,
             "procChance": 0.3,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 100
           },
           {
@@ -6655,11 +6973,14 @@
             "punchThrough": 3,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Auto",
             "magazine": 50
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Desert Wind",
@@ -6766,6 +7087,7 @@
         "critMul": 1.6,
         "procChance": 0.16,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70
       },
       {
@@ -6789,10 +7111,12 @@
         "critMul": 3,
         "procChance": 0.3,
         "range": 4,
+        "trigger": "Auto",
         "falloff": [0, 4, 0.2],
         "magazine": 20
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Destreza",
@@ -6886,7 +7210,13 @@
   },
   {
     "name": "Deth Machine Rifle",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon"
+    ],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "reload": 2,
@@ -6899,13 +7229,20 @@
         "critMul": 2,
         "procChance": 0.01,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto-Spool"
       }
     ],
     "variants": [
       {
         "name": "Deth Machine Rifle Prime",
-        "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+        "tags": [
+          "Robotic Weapon",
+          "Primary",
+          "Rifle",
+          "Assault Rifle",
+          "Companion Weapon"
+        ],
         "traits": ["Prime"],
         "disposition": 1.2,
         "reload": 2,
@@ -6918,7 +7255,8 @@
             "critMul": 2,
             "procChance": 0.04,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto-Spool"
           }
         ]
       }
@@ -6941,6 +7279,7 @@
         "procChance": 0.1286,
         "pellets": 7,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 150,
         "falloff": [13, 22, 0.6231]
       }
@@ -6963,12 +7302,15 @@
             "procChance": 0.1371,
             "pellets": 7,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 150,
             "falloff": [16, 30, 0.625]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Dex Dakra",
@@ -7030,7 +7372,8 @@
         "critMul": 2,
         "procChance": 0.25,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ]
   },
@@ -7188,6 +7531,7 @@
         "punchThrough": 1.5,
         "pellets": 10,
         "ammoCost": 1,
+        "trigger": "Charge",
         "prjSpeed": 100
       },
       {
@@ -7200,6 +7544,7 @@
         "pellets": 10,
         "ammoCost": 1,
         "chargeTime": 0.5,
+        "trigger": "Charge",
         "prjSpeed": 160
       }
     ],
@@ -7221,6 +7566,7 @@
             "procChance": 0.09,
             "pellets": 10,
             "ammoCost": 1,
+            "trigger": "Charge",
             "prjSpeed": 130
           },
           {
@@ -7233,11 +7579,14 @@
             "pellets": 10,
             "ammoCost": 1,
             "chargeTime": 0.3,
+            "trigger": "Charge",
             "prjSpeed": 190
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Dread",
@@ -7284,7 +7633,8 @@
         "prjSpeed": 90,
         "magazine": 20
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Dual Cestra",
@@ -7303,6 +7653,7 @@
         "critMul": 1.6,
         "procChance": 0.2,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 100
       }
     ],
@@ -7324,11 +7675,14 @@
             "critMul": 1.6,
             "procChance": 0.28,
             "ammoCost": 1,
+            "trigger": "Auto-Spool",
             "prjSpeed": 100
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Dual Cleavers",
@@ -7436,9 +7790,11 @@
         "critChance": 0.25,
         "critMul": 2.4,
         "procChance": 0.28,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Dual Decurion",
@@ -7458,6 +7814,7 @@
         "procChance": 0.14,
         "punchThrough": 1.2,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 220,
         "falloff": [1500, 3000, 0.5]
       }
@@ -7480,7 +7837,8 @@
             "procChance": 0.14,
             "punchThrough": 1.2,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
         ]
       }
@@ -7536,6 +7894,7 @@
     "mastery": 3,
     "disposition": 1.2,
     "polarities": "-",
+    "stancePolarity": "o",
     "comboDur": 5,
     "followThrough": 0.5,
     "meleeRange": 2.5,
@@ -7895,7 +8254,8 @@
         "critMul": 2,
         "procChance": 0.37,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       },
       {
         "name": "Incarnon Form",
@@ -7909,7 +8269,8 @@
         "trigger": "Auto",
         "magazine": 270
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Dual Viciss",
@@ -8076,7 +8437,8 @@
         "trigger": "Auto-Charge",
         "falloff": [5, 10, 0.9921]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "EFV-8 Mars",
@@ -8116,9 +8478,11 @@
         "critMul": 2.1,
         "procChance": 0.33,
         "range": 3,
+        "trigger": "Semi-Auto / Charge",
         "falloff": [0, 3, 0.8]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Edun",
@@ -8232,7 +8596,7 @@
   },
   {
     "name": "Embolist",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Infested"],
     "mastery": 9,
     "disposition": 1.2,
@@ -8247,9 +8611,11 @@
         "critMul": 1.5,
         "procChance": 0.41,
         "range": 9,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Endura",
@@ -8340,7 +8706,8 @@
         "trigger": "Semi-Auto",
         "falloff": [0, 8, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Epitaph",
@@ -8384,6 +8751,7 @@
         "critMul": 1.2,
         "procChance": 0.5,
         "range": 8,
+        "trigger": "Semi / Charge",
         "falloff": [0, 8, 0.8]
       }
     ],
@@ -8430,11 +8798,14 @@
             "critMul": 1.8,
             "procChance": 0.5,
             "range": 10,
+            "trigger": "Semi / Charge",
             "falloff": [0, 10, 0.8]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Ether Daggers",
@@ -8584,6 +8955,7 @@
         "critMul": 2.5,
         "procChance": 0.02,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 500
       },
       {
@@ -8596,9 +8968,11 @@
         "pellets": 10,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [6, 12, 0.9886]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Evensong",
@@ -8641,9 +9015,11 @@
         "procChance": 0.38,
         "range": 4,
         "chargeTime": 1.2,
+        "trigger": "Charge",
         "falloff": [0.9, 4, 0.7]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Exalted Blade",
@@ -8803,10 +9179,12 @@
         "punchThrough": 0.5,
         "pellets": 3,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 100,
         "falloff": [30, 60, 0.508]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Falcor",
@@ -9056,7 +9434,8 @@
         "prjSpeed": 100,
         "magazine": 60
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Ferrox",
@@ -9077,7 +9456,8 @@
         "punchThrough": 1.5,
         "range": 300,
         "ammoCost": 1,
-        "chargeTime": 0.5
+        "chargeTime": 0.5,
+        "trigger": "Charge"
       },
       {
         "name": "Radial Attack",
@@ -9087,6 +9467,7 @@
         "critMul": 2.8,
         "procChance": 0.1,
         "range": 3.6,
+        "trigger": "Charge",
         "falloff": [0, 3.6, 0.4]
       },
       {
@@ -9106,9 +9487,11 @@
         "critChance": 0.04,
         "critMul": 2,
         "procChance": 0.5,
-        "range": 10
+        "range": 10,
+        "trigger": "Charge"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Fluctus",
@@ -9130,6 +9513,7 @@
         "punchThrough": 9999,
         "range": 450,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 300,
         "falloff": [800, 1600, 0.5]
       }
@@ -9154,6 +9538,7 @@
             "punchThrough": 9999,
             "range": 54,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 45
           }
         ]
@@ -9162,7 +9547,7 @@
   },
   {
     "name": "Flux Rifle",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "traits": ["Corpus"],
     "mastery": 6,
     "disposition": 1.2,
@@ -9178,9 +9563,11 @@
         "procChance": 0.24,
         "punchThrough": 0.5,
         "range": 30,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Fragor",
@@ -9341,9 +9728,11 @@
             "prjSpeed": 120,
             "falloff": [12, 24, 0.6666]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Furax",
@@ -9437,7 +9826,7 @@
     "name": "Furis",
     "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Tenno"],
-    "mastery": 2,
+    "mastery": 1,
     "disposition": 1.2,
     "polarities": "-",
     "reload": 1.4,
@@ -9450,7 +9839,8 @@
         "critMul": 2,
         "procChance": 0.12,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       },
       {
         "name": "Incarnon Form",
@@ -9466,7 +9856,8 @@
         "falloff": [10, 16, 0.48],
         "magazine": 280
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Fusilai",
@@ -9501,7 +9892,8 @@
         "trigger": "Semi-Auto",
         "prjSpeed": 50
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Galatine",
@@ -9642,7 +10034,7 @@
   },
   {
     "name": "Gammacor",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Cephalon"],
     "mastery": 2,
     "disposition": 1.2,
@@ -9657,7 +10049,8 @@
         "critMul": 1.8,
         "procChance": 0.2,
         "range": 25,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       },
       {
         "name": "Incarnon Form",
@@ -9687,7 +10080,7 @@
     "variants": [
       {
         "name": "Synoid Gammacor",
-        "tags": ["Secondary", "Pistol"],
+        "tags": ["Secondary", "Pistol", "Continuous"],
         "traits": ["Syndicate", "Cephalon Suda"],
         "mastery": 7,
         "disposition": 1.2,
@@ -9702,7 +10095,8 @@
             "critMul": 2,
             "procChance": 0.28,
             "range": 40,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           },
           {
             "name": "Incarnon Form",
@@ -9728,9 +10122,11 @@
             "falloff": [0, 5, 0.3],
             "magazine": 15
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Garuda Prime Talons",
@@ -9866,7 +10262,7 @@
   },
   {
     "name": "Gaze (Primary)",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "disposition": 1.2,
     "reload": 0,
     "magazine": 0,
@@ -9878,7 +10274,8 @@
         "critMul": 0,
         "procChance": 0,
         "range": 0,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       },
       {
         "name": "Area of Effect",
@@ -9888,13 +10285,15 @@
         "critMul": 0,
         "procChance": 0,
         "range": 3,
+        "trigger": "Held",
         "falloff": [0, 3, 0]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Gaze (Secondary)",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "disposition": 1.2,
     "reload": 0,
     "magazine": 0,
@@ -9907,9 +10306,11 @@
         "procChance": 0,
         "punchThrough": 1,
         "range": 0,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Ghoulsaw",
@@ -10220,7 +10621,7 @@
   },
   {
     "name": "Glaxion",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "traits": ["Corpus"],
     "mastery": 8,
     "disposition": 1.2,
@@ -10234,13 +10635,14 @@
         "critMul": 2,
         "procChance": 0.34,
         "range": 24,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
     ],
     "variants": [
       {
         "name": "Glaxion Vandal",
-        "tags": ["Primary", "Rifle", "Assault Rifle"],
+        "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
         "traits": ["Corpus", "Vandal"],
         "mastery": 12,
         "disposition": 1.2,
@@ -10254,11 +10656,14 @@
             "critMul": 2,
             "procChance": 0.38,
             "range": 28,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Glory",
@@ -10276,6 +10681,7 @@
         "critMul": 2,
         "procChance": 0.2,
         "range": 2,
+        "trigger": "Auto",
         "prjSpeed": 100,
         "falloff": [0, 2, 1]
       },
@@ -10286,7 +10692,8 @@
         "critChance": 0.15,
         "critMul": 2,
         "procChance": 0.2,
-        "range": 4
+        "range": 4,
+        "trigger": "Auto"
       }
     ]
   },
@@ -10307,7 +10714,8 @@
         "critMul": 1.5,
         "procChance": 0.09,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto-Spool"
       },
       {
         "name": "Incarnon Form",
@@ -10329,6 +10737,7 @@
         "critMul": 1.9,
         "procChance": 0.19,
         "range": 5,
+        "trigger": "Auto-Spool",
         "falloff": [0, 5, 0.1],
         "magazine": 20
       }
@@ -10351,7 +10760,8 @@
             "critMul": 1.9,
             "procChance": 0.21,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto-Spool"
           },
           {
             "name": "Incarnon Form",
@@ -10373,10 +10783,12 @@
             "critMul": 2.1,
             "procChance": 0.27,
             "range": 5,
+            "trigger": "Auto-Spool",
             "falloff": [0, 5, 0.1],
             "magazine": 20
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       },
       {
         "name": "Prisma Gorgon",
@@ -10395,7 +10807,8 @@
             "critMul": 2.3,
             "procChance": 0.15,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto-Spool"
           },
           {
             "name": "Incarnon Form",
@@ -10417,12 +10830,15 @@
             "critMul": 2.3,
             "procChance": 0.21,
             "range": 5,
+            "trigger": "Auto-Spool",
             "falloff": [0, 5, 0.1],
             "magazine": 20
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Grakata",
@@ -10440,7 +10856,8 @@
         "critMul": 2,
         "procChance": 0.2,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -10460,11 +10877,14 @@
             "critMul": 2.5,
             "procChance": 0.21,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Gram",
@@ -10574,6 +10994,7 @@
         "critMul": 2,
         "procChance": 0.25,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "prjSpeed": 250,
         "falloff": [1000, 2000, null]
       },
@@ -10585,6 +11006,7 @@
         "critMul": 2,
         "procChance": 0.25,
         "range": 9,
+        "trigger": "Auto-Spool",
         "falloff": [0, 9, 0.7]
       }
     ],
@@ -10614,6 +11036,7 @@
             "procChance": 0.25,
             "range": 225,
             "ammoCost": 1,
+            "trigger": "Auto-Spool",
             "prjSpeed": 250
           },
           {
@@ -10624,6 +11047,7 @@
             "critMul": 2,
             "procChance": 0.25,
             "range": 9,
+            "trigger": "Auto-Spool",
             "falloff": [0, 9, 0.7]
           }
         ]
@@ -10647,6 +11071,7 @@
             "critMul": 2.1,
             "procChance": 0.27,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 250,
             "falloff": [1000, 2000, null]
           },
@@ -10658,6 +11083,7 @@
             "critMul": 2.1,
             "procChance": 0.27,
             "range": 9,
+            "trigger": "Auto",
             "falloff": [0, 9, 0.7]
           }
         ]
@@ -10688,6 +11114,7 @@
             "procChance": 0.27,
             "range": 225,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 250
           },
           {
@@ -10698,6 +11125,7 @@
             "critMul": 2,
             "procChance": 0.27,
             "range": 9,
+            "trigger": "Auto",
             "falloff": [0, 9, 0.7]
           }
         ]
@@ -10775,7 +11203,8 @@
         "critMul": 2.5,
         "procChance": 0.35,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ],
     "variants": [
@@ -10796,11 +11225,14 @@
             "critMul": 2.9,
             "procChance": 0.37,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Guandao",
@@ -11000,7 +11432,8 @@
         "critMul": 2.5,
         "procChance": 0.19,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       },
       {
         "name": "Alt-Fire",
@@ -11013,7 +11446,8 @@
         "trigger": "Burst",
         "burstCount": 2
       }
-    ]
+    ],
+    "exilusPolarity": "o"
   },
   {
     "name": "Halikar",
@@ -11049,7 +11483,7 @@
       },
       {
         "name": "Throw Bounce Explosion",
-        "damage": { "Blast": 450 },
+        "damage": { "Blast": 225 },
         "fireRate": 70,
         "critChance": 0.19,
         "critMul": 2.1,
@@ -11147,7 +11581,7 @@
           },
           {
             "name": "Throw",
-            "damage": { "Impact": 87.7, "Puncture": 87.7, "Slash": 87.7 },
+            "damage": { "Impact": 26.3, "Puncture": 210.4, "Slash": 26.3 },
             "fireRate": 70,
             "critChance": 0.21,
             "critMul": 2.3,
@@ -11177,7 +11611,7 @@
           },
           {
             "name": "Charged Throw",
-            "damage": { "Impact": 52.7, "Puncture": 421.6, "Slash": 22.7 },
+            "damage": { "Impact": 52.7, "Puncture": 421.6, "Slash": 52.7 },
             "fireRate": 50,
             "critChance": 0.21,
             "critMul": 2.5,
@@ -11329,7 +11763,8 @@
         "trigger": "Semi-Auto",
         "prjSpeed": 60
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Hate",
@@ -11499,6 +11934,7 @@
         "pellets": 7,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [10, 20, 0.8]
       }
     ],
@@ -11518,9 +11954,11 @@
             "critChance": 0.23,
             "critMul": 2.1,
             "procChance": 0.133,
+            "punchThrough": 0.3,
             "pellets": 7,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [15, 30, 0.828]
           },
           {
@@ -11534,9 +11972,11 @@
             "pellets": 28,
             "range": 1000,
             "ammoCost": 4,
+            "trigger": "Semi-Auto",
             "falloff": [15, 30, 0.989]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Vaykor Hek",
@@ -11557,11 +11997,14 @@
             "pellets": 7,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [10, 25, 0.7333]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Heliocor",
@@ -11653,7 +12096,14 @@
   },
   {
     "name": "Helminth Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws",
+      "Helminth Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -11667,7 +12117,13 @@
   },
   {
     "name": "Helstrum",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon"
+    ],
     "traits": ["Corpus"],
     "disposition": 1.2,
     "polarities": "r",
@@ -11691,7 +12147,8 @@
         "critChance": 0.05,
         "critMul": 1.5,
         "procChance": 0.3,
-        "range": 3
+        "range": 3,
+        "trigger": "Burst"
       }
     ]
   },
@@ -11712,10 +12169,12 @@
         "critMul": 2,
         "procChance": 0.25,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 3,
         "prjSpeed": 150
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Hespar",
@@ -11793,7 +12252,8 @@
         "chargeTime": 1,
         "trigger": "Charge"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Hikou",
@@ -11812,6 +12272,7 @@
         "critMul": 1.6,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70
       }
     ],
@@ -11833,11 +12294,14 @@
             "critMul": 1.8,
             "procChance": 0.28,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 70
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Hind",
@@ -11917,9 +12381,11 @@
             "ammoCost": 1,
             "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Hirudo",
@@ -11967,7 +12433,13 @@
   },
   {
     "name": "Huras Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -11997,6 +12469,7 @@
         "critMul": 2.2,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 80
       },
       {
@@ -12007,6 +12480,7 @@
         "critMul": 2.2,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 80
       },
       {
@@ -12017,6 +12491,7 @@
         "critMul": 2.2,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 80
       },
       {
@@ -12027,6 +12502,7 @@
         "critMul": 2.2,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 80
       }
     ],
@@ -12049,6 +12525,7 @@
             "critMul": 2.2,
             "procChance": 0.2,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 80
           },
           {
@@ -12059,6 +12536,7 @@
             "critMul": 2.2,
             "procChance": 0.2,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 80
           },
           {
@@ -12069,6 +12547,7 @@
             "critMul": 2.2,
             "procChance": 0.2,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 80
           },
           {
@@ -12079,15 +12558,18 @@
             "critMul": 2.2,
             "procChance": 0.2,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 80
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Ignis",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "traits": ["Grineer"],
     "mastery": 5,
     "disposition": 1.2,
@@ -12101,13 +12583,14 @@
         "critMul": 2,
         "procChance": 0.27,
         "range": 20,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
     ],
     "variants": [
       {
         "name": "Ignis Wraith",
-        "tags": ["Primary", "Rifle", "Assault Rifle"],
+        "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
         "traits": ["Wraith", "Grineer"],
         "mastery": 9,
         "disposition": 1.2,
@@ -12121,11 +12604,14 @@
             "critMul": 2.5,
             "procChance": 0.29,
             "range": 27,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Imperator",
@@ -12144,6 +12630,7 @@
         "critMul": 2,
         "procChance": 0.12,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 220,
         "falloff": [1500, 3000, 0.5]
       }
@@ -12167,7 +12654,8 @@
             "procChance": 0.12,
             "punchThrough": 1.2,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
         ]
       },
@@ -12189,6 +12677,7 @@
             "critMul": 2.4,
             "procChance": 0.12,
             "ammoCost": 1,
+            "trigger": "Auto-Spool",
             "prjSpeed": 220,
             "falloff": [1500, 3000, 0.5]
           }
@@ -12211,7 +12700,8 @@
             "procChance": 0.12,
             "punchThrough": 1.2,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto-Spool"
           }
         ]
       }
@@ -12510,6 +13000,7 @@
         "procChance": 0.25,
         "ammoCost": 1,
         "chargeTime": 0.3,
+        "trigger": "Auto-Charge",
         "prjSpeed": 150
       },
       {
@@ -12520,6 +13011,7 @@
         "critMul": 2,
         "procChance": 0.25,
         "range": 2.4,
+        "trigger": "Auto-Charge",
         "falloff": [0, 2.4, 0.3]
       },
       {
@@ -12541,9 +13033,11 @@
         "critMul": 2,
         "procChance": 0.25,
         "range": 6,
+        "trigger": "Auto-Charge",
         "falloff": [0, 6, 0.6]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Jaw Sword",
@@ -12649,7 +13143,8 @@
         "critMul": 1.5,
         "procChance": 0.15,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -12670,9 +13165,11 @@
             "critMul": 2,
             "procChance": 0.25,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Kuva Karak",
@@ -12692,11 +13189,14 @@
             "procChance": 0.31,
             "punchThrough": 0.2,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Karyst",
@@ -13133,7 +13633,8 @@
         "critMul": 1.5,
         "procChance": 0.05,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -13156,11 +13657,14 @@
             "critMul": 2,
             "procChance": 0.1,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Knux",
@@ -13289,6 +13793,7 @@
         "punchThrough": 1.5,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "falloff": [15, 25, 0.46667]
       },
       {
@@ -13302,6 +13807,7 @@
         "pellets": 12,
         "range": 300,
         "ammoCost": 4,
+        "trigger": "Auto-Spool",
         "falloff": [15, 25, 0.46667]
       }
     ],
@@ -13326,6 +13832,7 @@
             "punchThrough": 1.5,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Auto-Spool",
             "falloff": [13, 26, 0.9]
           },
           {
@@ -13339,11 +13846,14 @@
             "pellets": 12,
             "range": 300,
             "ammoCost": 4,
+            "trigger": "Auto-Spool",
             "falloff": [13, 26, 0.9]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Kohmak",
@@ -13365,6 +13875,7 @@
         "punchThrough": 1.5,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "falloff": [12, 24, 0.8333]
       },
       {
@@ -13377,9 +13888,11 @@
         "pellets": 5,
         "range": 300,
         "ammoCost": 1.67,
+        "trigger": "Auto-Spool",
         "falloff": [12, 24, 0.8333]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Komorex",
@@ -13412,9 +13925,11 @@
         "critMul": 2.1,
         "procChance": 0.34,
         "range": 3.6,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3.6, 0.4]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Kompressa",
@@ -13434,6 +13949,7 @@
         "procChance": 0.3,
         "pellets": 4,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 40
       },
       {
@@ -13445,6 +13961,7 @@
         "procChance": 0.3,
         "pellets": 4,
         "range": 2.4,
+        "trigger": "Auto",
         "falloff": [0, 2.4, 0.2]
       }
     ],
@@ -13467,6 +13984,7 @@
             "procChance": 0.36,
             "pellets": 4,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 40
           },
           {
@@ -13478,11 +13996,14 @@
             "procChance": 0.36,
             "pellets": 4,
             "range": 2.8,
+            "trigger": "Auto",
             "falloff": [0, 2.8, 0.2]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Korrudo",
@@ -13597,6 +14118,7 @@
         "procChance": 0.13,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 2
       }
     ],
@@ -13632,9 +14154,11 @@
             "ammoCost": 1,
             "trigger": "Mag Burst"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Kreska",
@@ -13830,6 +14354,7 @@
         "critMul": 2.3,
         "procChance": 0.19,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 100
       },
       {
@@ -13840,6 +14365,7 @@
         "critMul": 2.3,
         "procChance": 0.19,
         "range": 3.9,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3.9, 0.4]
       },
       {
@@ -13850,6 +14376,7 @@
         "critMul": 2.3,
         "procChance": 0.19,
         "pellets": 3,
+        "trigger": "Semi-Auto",
         "prjSpeed": 8
       },
       {
@@ -13861,9 +14388,11 @@
         "procChance": 0.19,
         "pellets": 3,
         "range": 3.9,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3.9, 0.4]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Kunai",
@@ -13881,6 +14410,7 @@
         "critMul": 1.6,
         "procChance": 0.08,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70
       },
       {
@@ -13893,10 +14423,12 @@
         "accuracy": 10,
         "pellets": 2,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70,
         "magazine": 20
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Kuva Ayanga",
@@ -13917,6 +14449,7 @@
         "critMul": 2,
         "procChance": 0.2,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 300,
         "falloff": [1200, 2400, null]
       },
@@ -13928,6 +14461,7 @@
         "critMul": 2,
         "procChance": 0.2,
         "range": 9,
+        "trigger": "Auto",
         "falloff": [0, 9, 0.3]
       }
     ],
@@ -13957,6 +14491,7 @@
             "critMul": 2,
             "procChance": 0.2,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 55
           },
           {
@@ -13967,6 +14502,7 @@
             "critMul": 2,
             "procChance": 0.2,
             "range": 6,
+            "trigger": "Auto",
             "falloff": [0, 6, 0.5]
           }
         ]
@@ -14031,7 +14567,8 @@
         "trigger": "Charge",
         "falloff": [0, 3.5, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Kuva Chakkhurr",
@@ -14050,6 +14587,7 @@
         "critMul": 2.3,
         "procChance": 0.27,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 200
       },
       {
@@ -14060,9 +14598,11 @@
         "critMul": 2.3,
         "procChance": 0.27,
         "range": 2.9,
+        "trigger": "Semi-Auto",
         "falloff": [0, 2.9, 0.3]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Kuva Shildeg",
@@ -14125,9 +14665,11 @@
         "critMul": 1.9,
         "procChance": 0.31,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Lacera",
@@ -14231,7 +14773,7 @@
   },
   {
     "name": "Lacerten",
-    "tags": ["Hound", "Melee"],
+    "tags": ["Hound Weapon", "Melee", "Companion Weapon"],
     "disposition": 1.2,
     "magazine": 6,
     "modes": [
@@ -14285,9 +14827,11 @@
         "critMul": 2.2,
         "procChance": 0.22,
         "range": 2,
+        "trigger": "Semi / Auto",
         "falloff": [0, 2, 0.2]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Landslide",
@@ -14387,6 +14931,7 @@
         "punchThrough": 1.5,
         "ammoCost": 1,
         "chargeTime": 0.33,
+        "trigger": "Charge",
         "prjSpeed": 200,
         "falloff": [400, 600, 0.5]
       },
@@ -14400,14 +14945,16 @@
         "punchThrough": 5,
         "ammoCost": 1,
         "chargeTime": 1,
+        "trigger": "Charge",
         "prjSpeed": 250,
         "falloff": [400, 600, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Larkspur",
-    "tags": ["Arch-Gun"],
+    "tags": ["Arch-Gun", "Continuous"],
     "traits": ["Tenno"],
     "mastery": 8,
     "disposition": 1.2,
@@ -14423,7 +14970,8 @@
         "critMul": 1.4,
         "procChance": 0.5,
         "range": 160,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       },
       {
         "name": "Alt-Fire Projectile Impact",
@@ -14434,6 +14982,7 @@
         "procChance": 0.34,
         "ammoCost": 10,
         "chargeTime": 0.5,
+        "trigger": "Held",
         "prjSpeed": 100
       },
       {
@@ -14444,13 +14993,21 @@
         "critMul": 2.2,
         "procChance": 0.34,
         "range": 9.6,
+        "trigger": "Held",
         "falloff": [0, 9.6, 0.6]
       }
     ],
     "variants": [
       {
         "name": "Larkspur (Atmosphere)",
-        "tags": ["Arch-Gun", "Atmosphere", "Primary", "Rifle", "Assault Rifle"],
+        "tags": [
+          "Arch-Gun",
+          "Atmosphere",
+          "Primary",
+          "Rifle",
+          "Assault Rifle",
+          "Continuous"
+        ],
         "traits": ["Tenno"],
         "mastery": 8,
         "disposition": 1.2,
@@ -14465,7 +15022,8 @@
             "critMul": 1.4,
             "procChance": 0.5,
             "range": 40,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           },
           {
             "name": "Alt-Fire Projectile Impact",
@@ -14477,6 +15035,7 @@
             "range": 100,
             "ammoCost": 10,
             "chargeTime": 0.5,
+            "trigger": "Held",
             "prjSpeed": 100
           },
           {
@@ -14487,13 +15046,14 @@
             "critMul": 2.2,
             "procChance": 0.34,
             "range": 9.6,
+            "trigger": "Held",
             "falloff": [0, 9.6, 0.6]
           }
         ]
       },
       {
         "name": "Larkspur Prime",
-        "tags": ["Arch-Gun"],
+        "tags": ["Arch-Gun", "Continuous"],
         "traits": ["Tenno"],
         "mastery": 8,
         "disposition": 1.2,
@@ -14509,7 +15069,8 @@
             "critMul": 1.6,
             "procChance": 0.5,
             "range": 180,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           },
           {
             "name": "Alt-Fire Projectile Impact",
@@ -14520,6 +15081,7 @@
             "procChance": 0.38,
             "ammoCost": 10,
             "chargeTime": 0.5,
+            "trigger": "Held",
             "prjSpeed": 100
           },
           {
@@ -14530,13 +15092,21 @@
             "critMul": 2.2,
             "procChance": 0.38,
             "range": 9.6,
+            "trigger": "Held",
             "falloff": [0, 9.6, 0.6]
           }
         ]
       },
       {
         "name": "Larkspur Prime (Atmosphere)",
-        "tags": ["Arch-Gun", "Atmosphere", "Primary", "Rifle", "Assault Rifle"],
+        "tags": [
+          "Arch-Gun",
+          "Atmosphere",
+          "Primary",
+          "Rifle",
+          "Assault Rifle",
+          "Continuous"
+        ],
         "traits": ["Tenno"],
         "mastery": 8,
         "disposition": 1.2,
@@ -14551,7 +15121,8 @@
             "critMul": 1.6,
             "procChance": 0.5,
             "range": 50,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           },
           {
             "name": "Alt-Fire Projectile Impact",
@@ -14563,6 +15134,7 @@
             "range": 100,
             "ammoCost": 10,
             "chargeTime": 0.5,
+            "trigger": "Held",
             "prjSpeed": 100
           },
           {
@@ -14573,6 +15145,7 @@
             "critMul": 2.2,
             "procChance": 0.38,
             "range": 9.6,
+            "trigger": "Held",
             "falloff": [0, 9.6, 0.6]
           }
         ]
@@ -14581,7 +15154,13 @@
   },
   {
     "name": "Laser Rifle",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon"
+    ],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "reload": 1,
@@ -14594,13 +15173,20 @@
         "critMul": 1.25,
         "procChance": 0.075,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 40
       }
     ],
     "variants": [
       {
         "name": "Prime Laser Rifle",
-        "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+        "tags": [
+          "Robotic Weapon",
+          "Primary",
+          "Rifle",
+          "Assault Rifle",
+          "Companion Weapon"
+        ],
         "traits": ["Prime", "Vaulted"],
         "disposition": 1.2,
         "reload": 1,
@@ -14613,6 +15199,7 @@
             "critMul": 2,
             "procChance": 0.1,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 40
           }
         ]
@@ -14634,7 +15221,8 @@
         "critMul": 1.8,
         "procChance": 0.06,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       },
       {
         "name": "Incarnon Form",
@@ -14648,6 +15236,7 @@
         "pellets": 2,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "magazine": 24
       }
     ],
@@ -14669,7 +15258,8 @@
             "critMul": 2.6,
             "procChance": 0.2,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           },
           {
             "name": "Incarnon Form",
@@ -14683,9 +15273,11 @@
             "pellets": 2,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "magazine": 24
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       },
       {
         "name": "Lato Vandal",
@@ -14704,7 +15296,8 @@
             "critMul": 2.4,
             "procChance": 0.1,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           },
           {
             "name": "Incarnon Form",
@@ -14718,11 +15311,14 @@
             "pellets": 2,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "magazine": 24
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Latron",
@@ -14740,7 +15336,8 @@
         "critMul": 2,
         "procChance": 0.12,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       },
       {
         "name": "Incarnon Form",
@@ -14762,6 +15359,7 @@
         "critMul": 3,
         "procChance": 0.24,
         "range": 4,
+        "trigger": "Semi-Auto",
         "falloff": [0, 4, 0.2],
         "magazine": 40
       }
@@ -14784,7 +15382,8 @@
             "critMul": 2.8,
             "procChance": 0.26,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           },
           {
             "name": "Incarnon Form",
@@ -14806,10 +15405,12 @@
             "critMul": 3.4,
             "procChance": 0.3,
             "range": 4,
+            "trigger": "Semi-Auto",
             "falloff": [0, 4, 0.2],
             "magazine": 40
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       },
       {
         "name": "Latron Wraith",
@@ -14828,7 +15429,8 @@
             "critMul": 2.8,
             "procChance": 0.14,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           },
           {
             "name": "Incarnon Form",
@@ -14850,10 +15452,12 @@
             "critMul": 3.4,
             "procChance": 0.28,
             "range": 4,
+            "trigger": "Semi-Auto",
             "falloff": [0, 4, 0.2],
             "magazine": 40
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
     ]
   },
@@ -15037,9 +15641,11 @@
             "trigger": "Charge",
             "falloff": [0, 7.2, 0.7]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Lesion",
@@ -15106,7 +15712,8 @@
         "critMul": 2,
         "procChance": 0.1,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       },
       {
         "name": "Incarnon Form",
@@ -15141,7 +15748,8 @@
             "critMul": 2,
             "procChance": 0.25,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           },
           {
             "name": "Incarnon Form",
@@ -15159,13 +15767,15 @@
             "falloff": [10, 18, 0.3333],
             "magazine": 20
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Lizzie",
-    "tags": ["Primary", "Rifle", "Assault Rifle", "Exalted"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Exalted", "Continuous"],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "polarities": "-r",
@@ -15179,7 +15789,8 @@
         "critMul": 2.3,
         "procChance": 0.35,
         "range": 10,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Held"
       },
       {
         "name": "Viral Wave",
@@ -15190,6 +15801,7 @@
         "procChance": 0.25,
         "punchThrough": 1.4,
         "ammoCost": 2,
+        "trigger": "Held",
         "prjSpeed": 60
       },
       {
@@ -15201,6 +15813,7 @@
         "procChance": 0.25,
         "punchThrough": 1.4,
         "ammoCost": 2,
+        "trigger": "Held",
         "prjSpeed": 60
       },
       {
@@ -15212,6 +15825,7 @@
         "procChance": 0.25,
         "punchThrough": 1.4,
         "ammoCost": 2,
+        "trigger": "Held",
         "prjSpeed": 60
       },
       {
@@ -15223,6 +15837,7 @@
         "procChance": 0.25,
         "punchThrough": 1.4,
         "ammoCost": 2,
+        "trigger": "Held",
         "prjSpeed": 60
       }
     ]
@@ -15239,7 +15854,8 @@
         "fireRate": 120,
         "critChance": 0.15,
         "critMul": 2,
-        "procChance": 0
+        "procChance": 0,
+        "trigger": "Semi-Auto"
       }
     ]
   },
@@ -15297,7 +15913,7 @@
         "comboDur": 5,
         "followThrough": 0.7,
         "meleeRange": 2.5,
-        "heavyAttack": 6.01,
+        "heavyAttack": 6,
         "windUp": 0.7,
         "slideAttack": 2,
         "modes": [
@@ -15481,7 +16097,8 @@
         "critMul": 2,
         "procChance": 0.22,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ],
     "variants": [
@@ -15502,11 +16119,14 @@
             "critMul": 2.8,
             "procChance": 0.28,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Mandonel",
@@ -15533,6 +16153,7 @@
         "procChance": 0.15,
         "pellets": 8,
         "ammoCost": 1,
+        "trigger": "Charge",
         "prjSpeed": 125
       },
       {
@@ -15573,6 +16194,7 @@
             "procChance": 0.15,
             "pellets": 8,
             "ammoCost": 1,
+            "trigger": "Charge",
             "prjSpeed": 125
           },
           {
@@ -15608,7 +16230,8 @@
         "critMul": 1.5,
         "procChance": 0.3,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ],
     "variants": [
@@ -15629,11 +16252,14 @@
             "critMul": 1.5,
             "procChance": 0.35,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Masseter",
@@ -15755,6 +16381,7 @@
         "critMul": 2.2,
         "procChance": 0.26,
         "range": 1.8,
+        "trigger": "Auto / Semi",
         "falloff": [0, 1.8, 0.1]
       },
       {
@@ -15766,7 +16393,8 @@
         "procChance": 0.5,
         "range": 300,
         "ammoCost": 0,
-        "chargeTime": 0.8
+        "chargeTime": 0.8,
+        "trigger": "Charge"
       },
       {
         "name": "Charged Shot Explosion",
@@ -15776,6 +16404,7 @@
         "critMul": 3.5,
         "procChance": 0.5,
         "range": 8,
+        "trigger": "Auto / Semi",
         "falloff": [0, 8, 0.4]
       }
     ],
@@ -15809,6 +16438,7 @@
             "critMul": 2.2,
             "procChance": 0.26,
             "range": 1.8,
+            "trigger": "Auto / Semi",
             "falloff": [0, 1.8, 0.2]
           },
           {
@@ -15820,7 +16450,8 @@
             "procChance": 0.5,
             "range": 300,
             "ammoCost": 0,
-            "chargeTime": 0.8
+            "chargeTime": 0.8,
+            "trigger": "Charge"
           },
           {
             "name": "Charged Shot Explosion",
@@ -15838,7 +16469,13 @@
   },
   {
     "name": "Medjay Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -15954,6 +16591,7 @@
         "critMul": 2,
         "procChance": 0.2,
         "ammoCost": 1,
+        "trigger": "Charge",
         "prjSpeed": 60
       },
       {
@@ -15965,6 +16603,7 @@
         "punchThrough": 2.5,
         "ammoCost": 1,
         "chargeTime": 0.75,
+        "trigger": "Charge",
         "prjSpeed": 100
       },
       {
@@ -15988,10 +16627,12 @@
         "critMul": 3.3,
         "procChance": 0.56,
         "range": 3,
+        "trigger": "Charge",
         "falloff": [0, 3, 0.2],
         "magazine": 20
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Mk1-Bo",
@@ -16051,7 +16692,8 @@
         "critMul": 1.5,
         "procChance": 0.05,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       },
       {
         "name": "Incarnon Form",
@@ -16073,10 +16715,12 @@
         "critMul": 2.4,
         "procChance": 0.1,
         "range": 3,
+        "trigger": "Auto",
         "falloff": [0, 3, 0.1],
         "magazine": 200
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Mk1-Furax",
@@ -16136,7 +16780,8 @@
         "critMul": 2,
         "procChance": 0.01,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       },
       {
         "name": "Incarnon Form",
@@ -16152,7 +16797,8 @@
         "falloff": [10, 16, 0.2167],
         "magazine": 280
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Mk1-Kunai",
@@ -16170,6 +16816,7 @@
         "critMul": 2,
         "procChance": 0.025,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70
       },
       {
@@ -16182,10 +16829,12 @@
         "accuracy": 10,
         "pellets": 2,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70,
         "magazine": 20
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Mk1-Paris",
@@ -16231,7 +16880,8 @@
         "prjSpeed": 85,
         "magazine": 20
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Mk1-Strun",
@@ -16252,6 +16902,7 @@
         "pellets": 10,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [15, 25, 0.5]
       },
       {
@@ -16263,6 +16914,7 @@
         "procChance": 0.4,
         "accuracy": 100,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 200,
         "magazine": 40
       },
@@ -16274,10 +16926,12 @@
         "critMul": 3,
         "procChance": 0.4,
         "range": 4,
+        "trigger": "Semi-Auto",
         "falloff": [0, 4, 0.2],
         "magazine": 40
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Morgha",
@@ -16298,6 +16952,7 @@
         "critMul": 2.2,
         "procChance": 0.28,
         "ammoCost": 1,
+        "trigger": "Auto-Burst",
         "burstCount": 2,
         "prjSpeed": 160
       },
@@ -16309,6 +16964,7 @@
         "critMul": 2.2,
         "procChance": 0.28,
         "range": 3,
+        "trigger": "Auto-Burst",
         "falloff": [0, 3, 0.3]
       },
       {
@@ -16362,6 +17018,7 @@
             "critMul": 2.2,
             "procChance": 0.28,
             "ammoCost": 1,
+            "trigger": "Auto-Burst",
             "burstCount": 2,
             "prjSpeed": 60
           },
@@ -16373,6 +17030,7 @@
             "critMul": 2.2,
             "procChance": 0.28,
             "range": 3,
+            "trigger": "Auto-Burst",
             "falloff": [0, 3, 0.3]
           },
           {
@@ -16406,7 +17064,13 @@
   },
   {
     "name": "Multron",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon"
+    ],
     "traits": ["Corpus"],
     "mastery": 3,
     "disposition": 1.2,
@@ -16422,6 +17086,7 @@
         "critMul": 1.75,
         "procChance": 0.22,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 3,
         "prjSpeed": 40
       },
@@ -16433,6 +17098,7 @@
         "critMul": 2,
         "procChance": 0.22,
         "range": 3.5,
+        "trigger": "Burst",
         "falloff": [0, 3.5, 0.5]
       }
     ]
@@ -16477,9 +17143,11 @@
         "critMul": 2,
         "procChance": 0.49,
         "range": 2.5,
+        "trigger": "Charge",
         "falloff": [0, 2.5, 0]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Mutalist Quanta",
@@ -16523,9 +17191,11 @@
         "procChance": 0.39,
         "accuracy": 25,
         "range": 4.4,
+        "trigger": "Auto / Semi",
         "falloff": [0, 4.4, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Nagantaka",
@@ -16599,9 +17269,11 @@
             "burstCount": 11,
             "prjSpeed": 100
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Nami Skyla",
@@ -16778,7 +17450,8 @@
         "trigger": "Charge",
         "prjSpeed": 70
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Nepheri",
@@ -16852,7 +17525,8 @@
         "procChance": 0.1,
         "punchThrough": 2.5,
         "range": 1000,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       },
       {
         "name": "Cryo Grenade",
@@ -16863,6 +17537,7 @@
         "procChance": 0,
         "range": 10,
         "ammoCost": 3,
+        "trigger": "Semi-Auto",
         "prjSpeed": 100
       }
     ]
@@ -17139,13 +17814,14 @@
         "fireRate": 120,
         "critChance": 0.15,
         "critMul": 2,
-        "procChance": 0
+        "procChance": 0,
+        "trigger": "Semi-Auto"
       }
     ]
   },
   {
     "name": "Nukor",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Grineer"],
     "mastery": 4,
     "disposition": 1.2,
@@ -17159,13 +17835,14 @@
         "critMul": 4,
         "procChance": 0.29,
         "range": 25,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
     ],
     "variants": [
       {
         "name": "Kuva Nukor",
-        "tags": ["Secondary", "Pistol", "Kuva Weapon"],
+        "tags": ["Secondary", "Pistol", "Kuva Weapon", "Continuous"],
         "traits": ["Grineer", "Kuva Lich"],
         "mastery": 13,
         "disposition": 1.2,
@@ -17179,11 +17856,14 @@
             "critMul": 5,
             "procChance": 0.5,
             "range": 29,
-            "ammoCost": 1
+            "ammoCost": 0.5,
+            "trigger": "Held"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Nunchasa",
@@ -17220,7 +17900,8 @@
         "trigger": "Charge",
         "prjSpeed": 85
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Obex",
@@ -17312,7 +17993,7 @@
   },
   {
     "name": "Ocucor",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Corpus"],
     "mastery": 8,
     "disposition": 1.2,
@@ -17326,9 +18007,11 @@
         "critMul": 1.8,
         "procChance": 0.24,
         "range": 20,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Ogris",
@@ -17348,6 +18031,7 @@
         "procChance": 0.35,
         "ammoCost": 1,
         "chargeTime": 0.3,
+        "trigger": "Charge",
         "prjSpeed": 60
       },
       {
@@ -17358,6 +18042,7 @@
         "critMul": 2,
         "procChance": 0.35,
         "range": 7.1,
+        "trigger": "Charge",
         "falloff": [0, 7.1, 0.8]
       }
     ],
@@ -17385,6 +18070,7 @@
             "critMul": 2,
             "procChance": 0.47,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 60
           },
           {
@@ -17395,11 +18081,14 @@
             "critMul": 2,
             "procChance": 0.47,
             "range": 7.9,
+            "trigger": "Semi-Auto",
             "falloff": [0, 7.9, 0.8]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Ohma",
@@ -17631,7 +18320,7 @@
         "damage": { "Impact": 123.6, "Puncture": 82.4, "Slash": 206 },
         "fireRate": 60,
         "critChance": 0.15,
-        "critMul": 1.3,
+        "critMul": 1.25,
         "procChance": 0.05
       }
     ]
@@ -17692,7 +18381,8 @@
         "falloff": [0, 3, 0.3],
         "magazine": 350
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Opticor",
@@ -17713,7 +18403,8 @@
         "punchThrough": 1,
         "range": 300,
         "ammoCost": 1,
-        "chargeTime": 2
+        "chargeTime": 2,
+        "trigger": "Charge"
       },
       {
         "name": "Charged Shot AoE",
@@ -17723,6 +18414,7 @@
         "critMul": 2.5,
         "procChance": 0.2,
         "range": 6,
+        "trigger": "Charge",
         "falloff": [0, 6, 0.6]
       },
       {
@@ -17734,7 +18426,8 @@
         "procChance": 0.2,
         "range": 300,
         "ammoCost": 1,
-        "chargeTime": 0.8
+        "chargeTime": 0.8,
+        "trigger": "Charge"
       },
       {
         "name": "Quick Shot AoE",
@@ -17744,6 +18437,7 @@
         "critMul": 2.5,
         "procChance": 0.2,
         "range": 6,
+        "trigger": "Charge",
         "falloff": [0, 6, 0.6]
       }
     ],
@@ -17767,7 +18461,8 @@
             "punchThrough": 1,
             "range": 300,
             "ammoCost": 1,
-            "chargeTime": 0.6
+            "chargeTime": 0.6,
+            "trigger": "Charge"
           },
           {
             "name": "Charged Shot AoE",
@@ -17777,6 +18472,7 @@
             "critMul": 2.6,
             "procChance": 0.3,
             "range": 4.6,
+            "trigger": "Charge",
             "falloff": [0, 4.6, 0.6]
           },
           {
@@ -17788,7 +18484,8 @@
             "procChance": 0.3,
             "range": 300,
             "ammoCost": 1,
-            "chargeTime": 0.24
+            "chargeTime": 0.24,
+            "trigger": "Charge"
           },
           {
             "name": "Quick Shot AoE",
@@ -17798,11 +18495,14 @@
             "critMul": 2.6,
             "procChance": 0.3,
             "range": 4.6,
+            "trigger": "Charge",
             "falloff": [0, 4.6, 0.6]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Orthos",
@@ -18071,9 +18771,11 @@
             "ammoCost": 1,
             "trigger": "Mag Burst"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Pangolin Sword",
@@ -18226,6 +18928,7 @@
             "critMul": 2,
             "procChance": 0.3,
             "range": 1.6,
+            "trigger": "Auto / Held",
             "falloff": [0, 1.6, 0.2]
           },
           {
@@ -18240,13 +18943,21 @@
             "ammoCost": 1,
             "trigger": "Held"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Panzer Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -18341,9 +19052,11 @@
         "fireRate": 60,
         "critChance": 0,
         "critMul": 1,
-        "procChance": 0.3
+        "procChance": 0.3,
+        "trigger": "Burst"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Parazon",
@@ -18452,9 +19165,11 @@
             "prjSpeed": 85,
             "magazine": 20
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Pathocyst",
@@ -18628,6 +19343,7 @@
         "critMul": 2,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Active",
         "prjSpeed": 20
       },
       {
@@ -18638,6 +19354,7 @@
         "critMul": 2,
         "procChance": 0.1,
         "range": 4,
+        "trigger": "Active",
         "falloff": [0, 4, 0.5]
       }
     ],
@@ -18659,6 +19376,7 @@
             "critMul": 2,
             "procChance": 0.1,
             "ammoCost": 1,
+            "trigger": "Active",
             "prjSpeed": 20
           },
           {
@@ -18669,9 +19387,11 @@
             "critMul": 2,
             "procChance": 0.1,
             "range": 4,
+            "trigger": "Active",
             "falloff": [0, 4, 0.5]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       },
       {
         "name": "Secura Penta",
@@ -18691,6 +19411,7 @@
             "critMul": 2,
             "procChance": 0.26,
             "ammoCost": 1,
+            "trigger": "Active",
             "prjSpeed": 25
           },
           {
@@ -18701,11 +19422,14 @@
             "critMul": 2,
             "procChance": 0.26,
             "range": 6,
+            "trigger": "Active",
             "falloff": [0, 6, 0.6]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Perigale",
@@ -18759,9 +19483,11 @@
             "burstCount": 4,
             "falloff": [300, 600, 0.2]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Phaedra",
@@ -18781,6 +19507,7 @@
         "critMul": 2,
         "procChance": 0.3,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "prjSpeed": 220,
         "falloff": [1500, 3000, 0.6786]
       }
@@ -18804,7 +19531,8 @@
             "procChance": 0.3,
             "punchThrough": 1.2,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto-Spool"
           }
         ]
       }
@@ -18812,7 +19540,7 @@
   },
   {
     "name": "Phage",
-    "tags": ["Primary", "Shotgun"],
+    "tags": ["Primary", "Shotgun", "Continuous"],
     "traits": ["Infested"],
     "mastery": 11,
     "disposition": 1.2,
@@ -18828,7 +19556,8 @@
         "procChance": 0.155,
         "pellets": 7,
         "range": 25,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
     ]
   },
@@ -18874,6 +19603,7 @@
         "critMul": 1.5,
         "procChance": 0.37,
         "range": 4.8,
+        "trigger": "Held / Charge",
         "falloff": [0, 4.8, 0.5]
       },
       {
@@ -18884,6 +19614,7 @@
         "critMul": 1.5,
         "procChance": 0.37,
         "pellets": 5,
+        "trigger": "Held / Charge",
         "prjSpeed": 6
       },
       {
@@ -18894,7 +19625,8 @@
         "critMul": 1.5,
         "procChance": 0.37,
         "pellets": 5,
-        "range": 2
+        "range": 2,
+        "trigger": "Held / Charge"
       }
     ],
     "variants": [
@@ -18940,6 +19672,7 @@
             "critMul": 1.5,
             "procChance": 0.37,
             "range": 4.8,
+            "trigger": "Held / Charge",
             "falloff": [0, 4.8, 0.5]
           },
           {
@@ -18950,6 +19683,7 @@
             "critMul": 1.5,
             "procChance": 0.37,
             "pellets": 5,
+            "trigger": "Held / Charge",
             "prjSpeed": 6
           },
           {
@@ -18960,15 +19694,24 @@
             "critMul": 1.5,
             "procChance": 0.37,
             "pellets": 5,
-            "range": 2
+            "range": 2,
+            "trigger": "Held / Charge"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Pharaoh Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -19013,7 +19756,8 @@
         "prjSpeed": 80,
         "magazine": 408
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Plasma Sword",
@@ -19080,9 +19824,11 @@
         "critMul": 3,
         "procChance": 0.04,
         "range": 100,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Pox",
@@ -19102,6 +19848,7 @@
         "critMul": 2,
         "procChance": 0.35,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 30
       },
       {
@@ -19112,9 +19859,11 @@
         "critMul": 2,
         "procChance": 0.35,
         "range": 2.5,
+        "trigger": "Auto",
         "falloff": [0, 2.5, 0]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Praedos",
@@ -19249,7 +19998,8 @@
         "trigger": "Charge",
         "falloff": [0, 7, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Prova",
@@ -19470,9 +20220,11 @@
         "procChance": 0.19,
         "punchThrough": 1.1,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 200
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Pyrana",
@@ -19492,6 +20244,7 @@
         "pellets": 12,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto",
         "falloff": [15, 30, 0.7273]
       }
     ],
@@ -19515,11 +20268,14 @@
             "pellets": 10,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Auto",
             "falloff": [18, 36, 0.75]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Quanta",
@@ -19564,6 +20320,7 @@
         "critMul": 1.5,
         "procChance": 0.26,
         "range": 0.5,
+        "trigger": "Held / Semi",
         "falloff": [0, 0.5, 0]
       },
       {
@@ -19574,6 +20331,7 @@
         "critMul": 1.5,
         "procChance": 0.26,
         "range": 6,
+        "trigger": "Held / Semi",
         "falloff": [0, 6, 0]
       }
     ],
@@ -19621,6 +20379,7 @@
             "critMul": 1.5,
             "procChance": 0.26,
             "range": 0.5,
+            "trigger": "Held / Semi",
             "falloff": [0, 0.5, 0]
           },
           {
@@ -19631,11 +20390,14 @@
             "critMul": 1.5,
             "procChance": 0.26,
             "range": 6,
+            "trigger": "Held / Semi",
             "falloff": [0, 6, 0]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Quartakk",
@@ -19657,6 +20419,7 @@
         "punchThrough": 0.5,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 4
       }
     ],
@@ -19695,9 +20458,11 @@
             "trigger": "Burst",
             "burstCount": 4
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Quassus",
@@ -19875,7 +20640,8 @@
         "trigger": "Burst",
         "burstCount": 4
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Quellor",
@@ -19912,7 +20678,8 @@
         "prjSpeed": 200,
         "falloff": [9, 18, 0.6657]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Rain & Shine",
@@ -19959,7 +20726,13 @@
   },
   {
     "name": "Raksa Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -19986,7 +20759,8 @@
         "critChance": 0,
         "critMul": 0,
         "procChance": 0,
-        "range": 300
+        "range": 300,
+        "trigger": "Auto"
       }
     ]
   },
@@ -20022,9 +20796,11 @@
         "critMul": 0,
         "procChance": 0,
         "range": 0,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Rattleguts (Secondary)",
@@ -20040,9 +20816,11 @@
         "critMul": 0,
         "procChance": 0,
         "range": 0,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Rauta",
@@ -20087,9 +20865,11 @@
             "trigger": "Semi-Auto",
             "falloff": [10, 20, 0.8]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Razorflies",
@@ -20166,9 +20946,11 @@
         "critMul": 2.8,
         "procChance": 0.16,
         "range": 1000,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Redeemer",
@@ -20305,7 +21087,8 @@
         "critMul": 3,
         "procChance": 0.1,
         "range": 50,
-        "ammoCost": 0
+        "ammoCost": 0,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -20325,7 +21108,8 @@
             "critMul": 3,
             "procChance": 0.1,
             "range": 50,
-            "ammoCost": 0
+            "ammoCost": 0,
+            "trigger": "Auto"
           }
         ]
       }
@@ -20348,6 +21132,7 @@
         "critMul": 2.2,
         "procChance": 0.26,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 120
       },
       {
@@ -20358,6 +21143,7 @@
         "critMul": 2.2,
         "procChance": 0.26,
         "range": 1.5,
+        "trigger": "Auto",
         "falloff": [0, 1.5, 0.5]
       }
     ]
@@ -20379,7 +21165,7 @@
     "modes": [
       {
         "damage": { "Impact": 8.65, "Puncture": 17.3, "Slash": 147.05 },
-        "fireRate": 53,
+        "fireRate": 50,
         "critChance": 0.2,
         "critMul": 2,
         "procChance": 0.15
@@ -20427,6 +21213,7 @@
         "punchThrough": 1,
         "range": 1000,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [400, 600, 0.5]
       }
     ],
@@ -20453,11 +21240,14 @@
             "punchThrough": 1,
             "range": 1000,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [400, 600, 0.5]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Rumblejack",
@@ -20544,11 +21334,18 @@
         "range": 9,
         "falloff": [0, 9, 0.3]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sahasa Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -20902,6 +21699,7 @@
         "critMul": 1.5,
         "procChance": 0.3,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 40
       },
       {
@@ -20912,6 +21710,7 @@
         "critMul": 1.5,
         "procChance": 0.3,
         "range": 1.7,
+        "trigger": "Auto",
         "falloff": [0, 1.7, 0.3]
       },
       {
@@ -20933,6 +21732,7 @@
         "critMul": 2,
         "procChance": 0.3,
         "range": 7,
+        "trigger": "Auto",
         "falloff": [0, 7, 0.6]
       }
     ],
@@ -20955,6 +21755,7 @@
             "critMul": 2,
             "procChance": 0.3,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 40
           },
           {
@@ -20965,6 +21766,7 @@
             "critMul": 2,
             "procChance": 0.3,
             "range": 1.7,
+            "trigger": "Auto",
             "falloff": [0, 1.7, 0.3]
           },
           {
@@ -20986,11 +21788,14 @@
             "critMul": 2,
             "procChance": 0.3,
             "range": 7,
+            "trigger": "Auto",
             "falloff": [0, 7, 0.6]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Scyotid",
@@ -21021,9 +21826,11 @@
         "critChance": 0.08,
         "critMul": 2.4,
         "procChance": 0.32,
+        "ammoCost": 4,
         "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Seer",
@@ -21040,6 +21847,7 @@
         "critMul": 1.5,
         "procChance": 0.13,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 200
       }
     ],
@@ -21061,6 +21869,7 @@
             "critMul": 1.9,
             "procChance": 0.33,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 200
           },
           {
@@ -21071,11 +21880,14 @@
             "critMul": 1.9,
             "procChance": 0.33,
             "range": 2.3,
+            "trigger": "Semi-Auto",
             "falloff": [0, 2.3, 0.3]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sepulcrum",
@@ -21094,6 +21906,7 @@
         "critMul": 2.2,
         "procChance": 0.14,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 2,
         "prjSpeed": 200
       },
@@ -21105,6 +21918,7 @@
         "critMul": 2.2,
         "procChance": 0.14,
         "range": 1.6,
+        "trigger": "Burst",
         "burstCount": 2,
         "falloff": [0, 1.6, 0.2]
       },
@@ -21117,6 +21931,7 @@
         "procChance": 0.26,
         "accuracy": 1.8,
         "ammoCost": 0,
+        "trigger": "Burst",
         "prjSpeed": 60
       },
       {
@@ -21127,9 +21942,11 @@
         "critMul": 3,
         "procChance": 0.26,
         "range": 3,
+        "trigger": "Burst",
         "falloff": [0, 3, 0.2]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Serro",
@@ -21455,6 +22272,7 @@
         "critMul": 2.1,
         "procChance": 0.23,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 200
       },
       {
@@ -21465,6 +22283,7 @@
         "critMul": 2.1,
         "procChance": 0.29,
         "range": 6.6,
+        "trigger": "Auto",
         "falloff": [0, 6.6, 0.6]
       }
     ]
@@ -21575,6 +22394,7 @@
         "procChance": 0.06,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 3
       },
       {
@@ -21586,6 +22406,7 @@
         "procChance": 0.2,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 3,
         "magazine": 120
       }
@@ -21609,6 +22430,7 @@
             "procChance": 0.2,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 3
           },
           {
@@ -21620,12 +22442,15 @@
             "procChance": 0.2,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 3,
             "magazine": 120
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Sigma & Octantis",
@@ -21797,6 +22622,7 @@
         "procChance": 0.3,
         "range": 12,
         "ammoCost": 1,
+        "trigger": "Active",
         "prjSpeed": 80
       },
       {
@@ -21806,7 +22632,8 @@
         "critChance": 0.12,
         "critMul": 2,
         "procChance": 0.3,
-        "range": 4
+        "range": 4,
+        "trigger": "Active"
       },
       {
         "name": "Orb Explosion",
@@ -21816,6 +22643,7 @@
         "critMul": 2,
         "procChance": 0.3,
         "range": 5,
+        "trigger": "Active",
         "falloff": [0, 5, 0.6]
       }
     ],
@@ -21838,7 +22666,8 @@
             "critMul": 1,
             "procChance": 0,
             "range": 12,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Active"
           },
           {
             "name": "Orb Merging Damage",
@@ -21848,6 +22677,7 @@
             "critMul": 2,
             "procChance": 0.35,
             "range": 4,
+            "trigger": "Active",
             "falloff": [0, 4, 0]
           },
           {
@@ -21858,6 +22688,7 @@
             "critMul": 2,
             "procChance": 0.35,
             "range": 5,
+            "trigger": "Active",
             "falloff": [0, 5, 1]
           },
           {
@@ -21868,11 +22699,14 @@
             "critMul": 0,
             "procChance": 0,
             "range": 5,
+            "trigger": "Active",
             "falloff": [0, 5, 0]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Skana",
@@ -22095,7 +22929,13 @@
   },
   {
     "name": "Sly Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -22109,7 +22949,13 @@
   },
   {
     "name": "Smeeta Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -22145,6 +22991,7 @@
         "punchThrough": 2.5,
         "range": 1000,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [400, 600, 0.5]
       }
     ],
@@ -22174,11 +23021,14 @@
             "punchThrough": 3,
             "range": 1000,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [400, 600, 0.5]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Soaktron",
@@ -22193,6 +23043,7 @@
         "critChance": 0.15,
         "critMul": 2,
         "procChance": 0.05,
+        "trigger": "Auto",
         "prjSpeed": 50
       }
     ]
@@ -22215,6 +23066,7 @@
         "pellets": 5,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto",
         "falloff": [20, 30, 0.5]
       }
     ],
@@ -22237,11 +23089,14 @@
             "pellets": 5,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Auto",
             "falloff": [25, 40, 0.4805]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Soma",
@@ -22261,7 +23116,8 @@
         "critMul": 3,
         "procChance": 0.07,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto-Spool"
       },
       {
         "name": "Incarnon Form",
@@ -22275,6 +23131,7 @@
         "pellets": 8,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "falloff": [0, 0, 0],
         "magazine": 200
       }
@@ -22298,7 +23155,8 @@
             "critMul": 3,
             "procChance": 0.1,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto-Spool"
           },
           {
             "name": "Incarnon Form",
@@ -22311,12 +23169,15 @@
             "pellets": 8,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Auto-Spool",
             "falloff": [0, 0, 0],
             "magazine": 200
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sonicor",
@@ -22337,6 +23198,7 @@
         "procChance": 0,
         "range": 15,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 80,
         "falloff": [0, 20, 0.8333]
       },
@@ -22347,13 +23209,15 @@
         "critChance": 0.1,
         "critMul": 2,
         "procChance": 0.25,
-        "range": 5
+        "range": 5,
+        "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Spectra",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Corpus"],
     "mastery": 4,
     "disposition": 1.2,
@@ -22368,13 +23232,14 @@
         "procChance": 0.22,
         "punchThrough": 0.5,
         "range": 18,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
     ],
     "variants": [
       {
         "name": "Spectra Vandal",
-        "tags": ["Secondary", "Pistol"],
+        "tags": ["Secondary", "Pistol", "Continuous"],
         "traits": ["Corpus", "Vandal"],
         "mastery": 10,
         "disposition": 1.2,
@@ -22389,11 +23254,14 @@
             "procChance": 0.28,
             "punchThrough": 0.5,
             "range": 22,
-            "ammoCost": 0.5
+            "ammoCost": 0.5,
+            "trigger": "Held"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Spinnerex",
@@ -22455,6 +23323,7 @@
         "critMul": 2,
         "procChance": 0.08,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 70
       }
     ],
@@ -22476,11 +23345,14 @@
             "critMul": 3,
             "procChance": 0.14,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 70
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sporelacer (Primary)",
@@ -22497,6 +23369,7 @@
         "critMul": 0,
         "procChance": 0,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 50,
         "falloff": [8, 16, 0]
       },
@@ -22508,9 +23381,11 @@
         "critMul": 0,
         "procChance": 0,
         "range": 2.1,
+        "trigger": "Auto",
         "falloff": [0, 2.1, 0.2]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sporelacer (Secondary)",
@@ -22527,6 +23402,7 @@
         "critMul": 0,
         "procChance": 0,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 57,
         "falloff": [13, 26, 0]
       },
@@ -22538,6 +23414,7 @@
         "critMul": 0,
         "procChance": 0,
         "range": 4.7,
+        "trigger": "Semi-Auto",
         "falloff": [0, 4.7, 0.5]
       },
       {
@@ -22547,6 +23424,7 @@
         "critChance": 0,
         "critMul": 0,
         "procChance": 0,
+        "trigger": "Semi-Auto",
         "prjSpeed": 3
       },
       {
@@ -22557,9 +23435,11 @@
         "critMul": 0,
         "procChance": 0,
         "range": 2.1,
+        "trigger": "Semi-Auto",
         "falloff": [0, 2.1, 0.8]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sporothrix",
@@ -22593,9 +23473,11 @@
         "critMul": 3,
         "procChance": 0.53,
         "range": 1.7,
+        "trigger": "Semi-Auto",
         "falloff": [0, 1.7, 0.1]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Stahlta",
@@ -22643,7 +23525,8 @@
         "trigger": "Charge",
         "falloff": [0, 7.2, 0.7]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Staticor",
@@ -22663,6 +23546,7 @@
         "critMul": 2.2,
         "procChance": 0.28,
         "ammoCost": 1,
+        "trigger": "Charge",
         "prjSpeed": 60
       },
       {
@@ -22673,6 +23557,7 @@
         "critMul": 1,
         "procChance": 0.28,
         "range": 2.4,
+        "trigger": "Charge",
         "falloff": [0, 2.4, 0.3]
       },
       {
@@ -22684,6 +23569,7 @@
         "procChance": 0.28,
         "ammoCost": 5,
         "chargeTime": 1,
+        "trigger": "Charge",
         "prjSpeed": 40
       },
       {
@@ -22695,9 +23581,11 @@
         "procChance": 0.28,
         "range": 9.6,
         "chargeTime": 1,
+        "trigger": "Charge",
         "falloff": [0, 9.6, 0.9]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Steflos",
@@ -22716,6 +23604,7 @@
         "critMul": 2.2,
         "procChance": 0.22,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 20,
         "falloff": [8, 16, 0.96875]
       }
@@ -22738,18 +23627,21 @@
             "critMul": 2.2,
             "procChance": 0.28,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 20,
             "falloff": [8, 24, 0.625]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Stena-Zix",
-    "tags": ["Hound", "Melee"],
+    "tags": ["Hound Weapon", "Melee", "Companion Weapon"],
     "disposition": 1.2,
-    "polarities": "-",
+    "polarities": "-o",
     "modes": [
       {
         "damage": { "Impact": 75, "Puncture": 75, "Slash": 225 },
@@ -22762,7 +23654,13 @@
   },
   {
     "name": "Stinger",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon"
+    ],
     "traits": ["Infested"],
     "disposition": 1.2,
     "reload": 1.2,
@@ -22775,6 +23673,7 @@
         "critMul": 1.5,
         "procChance": 0.2,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 65
       },
       {
@@ -22783,7 +23682,8 @@
         "fireRate": 60,
         "critChance": 0.025,
         "critMul": 1.5,
-        "procChance": 0.2
+        "procChance": 0.2,
+        "trigger": "Semi-Auto"
       }
     ]
   },
@@ -22858,9 +23758,11 @@
             "ammoCost": 2,
             "trigger": "Semi-Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Stropha",
@@ -22939,6 +23841,7 @@
         "pellets": 12,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [12, 25, 0.4]
       },
       {
@@ -22950,6 +23853,7 @@
         "procChance": 0.4,
         "accuracy": 100,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 200,
         "magazine": 40
       },
@@ -22961,6 +23865,7 @@
         "critMul": 2.8,
         "procChance": 0.4,
         "range": 4,
+        "trigger": "Semi-Auto",
         "falloff": [0, 4, 0.2],
         "magazine": 40
       }
@@ -22987,6 +23892,7 @@
             "pellets": 12,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [26, 52, 0.78]
           },
           {
@@ -22998,6 +23904,7 @@
             "procChance": 0.46,
             "accuracy": 100,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 200,
             "magazine": 40
           },
@@ -23009,10 +23916,12 @@
             "critMul": 3.4,
             "procChance": 0.46,
             "range": 4,
+            "trigger": "Semi-Auto",
             "falloff": [0, 4, 0.2],
             "magazine": 40
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       },
       {
         "name": "Strun Wraith",
@@ -23034,6 +23943,7 @@
             "pellets": 10,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [15, 30, 0.5]
           },
           {
@@ -23045,6 +23955,7 @@
             "procChance": 0.44,
             "accuracy": 100,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 200,
             "magazine": 40
           },
@@ -23056,12 +23967,15 @@
             "critMul": 3.4,
             "procChance": 0.44,
             "range": 4,
+            "trigger": "Semi-Auto",
             "falloff": [0, 4, 0.2],
             "magazine": 40
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Stubba",
@@ -23079,9 +23993,11 @@
         "critMul": 1.9,
         "procChance": 0.13,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Stug",
@@ -23102,6 +24018,7 @@
         "procChance": 0.1,
         "range": 2,
         "ammoCost": 1,
+        "trigger": "Auto / Charge",
         "prjSpeed": 35,
         "falloff": [0, 2, 1]
       },
@@ -23113,6 +24030,7 @@
         "critMul": 1.5,
         "procChance": 0.1,
         "range": 0.3,
+        "trigger": "Auto / Charge",
         "falloff": [0, 0.3, 0.3]
       },
       {
@@ -23124,6 +24042,7 @@
         "procChance": 0.2,
         "range": 2,
         "ammoCost": 1,
+        "trigger": "Auto / Charge",
         "prjSpeed": 35,
         "falloff": [0, 2, 1],
         "magazine": 120
@@ -23136,6 +24055,7 @@
         "critMul": 2,
         "procChance": 0.2,
         "range": 0.3,
+        "trigger": "Auto / Charge",
         "falloff": [0, 0.3, 0.3],
         "magazine": 120
       },
@@ -23147,10 +24067,12 @@
         "critMul": 2,
         "procChance": 0.2,
         "range": 1.5,
+        "trigger": "Auto / Charge",
         "falloff": [0, 1.5, 0],
         "magazine": 120
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sun & Moon",
@@ -23197,7 +24119,13 @@
   },
   {
     "name": "Sunika Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -23226,6 +24154,7 @@
         "critMul": 1.8,
         "procChance": 0.3,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "prjSpeed": 100
       }
     ],
@@ -23248,15 +24177,18 @@
             "critMul": 2,
             "procChance": 0.3,
             "ammoCost": 1,
+            "trigger": "Auto-Spool",
             "prjSpeed": 100
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Sweeper",
-    "tags": ["Robotic Weapon", "Primary", "Shotgun"],
+    "tags": ["Robotic Weapon", "Primary", "Shotgun", "Companion Weapon"],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "polarities": "rr",
@@ -23272,13 +24204,14 @@
         "pellets": 6,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto",
         "falloff": [200, 300, 0]
       }
     ],
     "variants": [
       {
         "name": "Sweeper Prime",
-        "tags": ["Robotic Weapon", "Primary", "Shotgun"],
+        "tags": ["Robotic Weapon", "Primary", "Shotgun", "Companion Weapon"],
         "traits": ["Prime", "Vaulted"],
         "disposition": 1.2,
         "polarities": "rr",
@@ -23294,7 +24227,8 @@
             "pellets": 6,
             "range": 300,
             "ammoCost": 1,
-            "falloff": [200, 300, 0]
+            "trigger": "Auto",
+            "falloff": [20, 30, 0]
           }
         ]
       }
@@ -23376,6 +24310,7 @@
         "procChance": 0.1,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 2
       },
       {
@@ -23387,6 +24322,7 @@
         "procChance": 0.2,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 4,
         "magazine": 200
       }
@@ -23409,6 +24345,7 @@
             "procChance": 0.1,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 2
           },
           {
@@ -23420,10 +24357,12 @@
             "procChance": 0.2,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 4,
             "magazine": 200
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       },
       {
         "name": "Sybaris Prime",
@@ -23443,6 +24382,7 @@
             "procChance": 0.25,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 2
           },
           {
@@ -23454,12 +24394,15 @@
             "procChance": 0.3,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Burst",
             "burstCount": 4,
             "magazine": 200
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Sydon",
@@ -23552,7 +24495,7 @@
   },
   {
     "name": "Synapse",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "traits": ["Infested"],
     "mastery": 11,
     "disposition": 1.2,
@@ -23566,9 +24509,11 @@
         "critMul": 2.7,
         "procChance": 0.13,
         "range": 27,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tak & Lug",
@@ -23633,6 +24578,7 @@
         "procChance": 0.26,
         "range": 4,
         "ammoCost": 1,
+        "trigger": "Active",
         "prjSpeed": 60,
         "falloff": [0, 4, 0.5]
       },
@@ -23645,10 +24591,12 @@
         "procChance": 0.1,
         "range": 4,
         "ammoCost": 1,
+        "trigger": "Active",
         "prjSpeed": 60,
         "falloff": [0, 4, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tatsu",
@@ -23769,7 +24717,14 @@
   },
   {
     "name": "Tazicor",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon",
+      "Continuous"
+    ],
     "traits": ["Corpus"],
     "mastery": 3,
     "disposition": 1.2,
@@ -23783,7 +24738,8 @@
         "critMul": 1.5,
         "procChance": 0.25,
         "range": 20,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
     ]
   },
@@ -23951,14 +24907,16 @@
         "procChance": 0.34,
         "range": 44.4,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 120,
         "falloff": [18, 36, 0.5]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tenet Cycron",
-    "tags": ["Secondary", "Pistol", "Tenet Weapon"],
+    "tags": ["Secondary", "Pistol", "Tenet Weapon", "Continuous"],
     "traits": ["Corpus", "Tenet"],
     "mastery": 14,
     "disposition": 1.2,
@@ -23975,9 +24933,11 @@
         "procChance": 0.4,
         "punchThrough": 1,
         "range": 28,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Tenet Detron",
@@ -24012,7 +24972,8 @@
         "prjSpeed": 150,
         "falloff": [26, 52, 0.3077]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tenet Diplos",
@@ -24047,7 +25008,8 @@
         "trigger": "Burst",
         "prjSpeed": 200
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tenet Envoy",
@@ -24066,6 +25028,7 @@
         "critMul": 2.6,
         "procChance": 0.24,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 40
       },
       {
@@ -24076,9 +25039,11 @@
         "critMul": 2.6,
         "procChance": 0.24,
         "range": 8,
+        "trigger": "Auto",
         "falloff": [0, 8, 0.8]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Tenet Exec",
@@ -24142,7 +25107,8 @@
         "punchThrough": 1.5,
         "range": 300,
         "ammoCost": 1,
-        "chargeTime": 0.4
+        "chargeTime": 0.4,
+        "trigger": "Charged Auto"
       },
       {
         "name": "Radial Attack",
@@ -24152,6 +25118,7 @@
         "critMul": 3,
         "procChance": 0.26,
         "range": 4,
+        "trigger": "Charged Auto",
         "falloff": [0, 4, 0.3]
       },
       {
@@ -24171,9 +25138,11 @@
         "critChance": 0.04,
         "critMul": 2,
         "procChance": 0.5,
-        "range": 10
+        "range": 10,
+        "trigger": "Charged Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Tenet Flux Rifle",
@@ -24191,13 +25160,15 @@
         "critMul": 1.8,
         "procChance": 0.26,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Tenet Glaxion",
-    "tags": ["Primary", "Rifle", "Assault Rifle", "Tenet Weapon"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Tenet Weapon", "Continuous"],
     "traits": ["Corpus", "Tenet"],
     "mastery": 16,
     "disposition": 1.2,
@@ -24211,9 +25182,11 @@
         "critMul": 2.2,
         "procChance": 0.4,
         "range": 30,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tenet Grigori",
@@ -24357,9 +25330,11 @@
         "critMul": 3,
         "procChance": 0.5,
         "range": 6,
+        "trigger": "Semi / Charge",
         "falloff": [0, 6, 0.4]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tenet Quanta",
@@ -24403,6 +25378,7 @@
         "critMul": 1.5,
         "procChance": 0.26,
         "range": 0.5,
+        "trigger": "Held / Semi",
         "falloff": [0, 0.5, 0]
       },
       {
@@ -24413,9 +25389,11 @@
         "critMul": 1.5,
         "procChance": 0.26,
         "range": 6,
+        "trigger": "Held / Semi",
         "falloff": [0, 6, 0]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Tenet Spirex",
@@ -24435,6 +25413,7 @@
         "critMul": 2.4,
         "procChance": 0.4,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 260
       },
       {
@@ -24445,6 +25424,7 @@
         "critMul": 2.4,
         "procChance": 0.4,
         "range": 2,
+        "trigger": "Semi-Auto",
         "falloff": [0, 2, 0.2]
       }
     ]
@@ -24488,9 +25468,11 @@
         "procChance": 0.3,
         "range": 8,
         "ammoCost": 80,
+        "trigger": "Auto / Semi",
         "falloff": [0, 8, 0.6]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tenora",
@@ -24561,9 +25543,11 @@
             "chargeTime": 0.8,
             "trigger": "Charge"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tetra",
@@ -24581,6 +25565,7 @@
         "critMul": 1.5,
         "procChance": 0.2,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 100
       }
     ],
@@ -24601,11 +25586,14 @@
             "critMul": 2,
             "procChance": 0.24,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 100
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Thalys",
@@ -24677,6 +25665,7 @@
         "critMul": 1,
         "procChance": 0,
         "range": 8,
+        "trigger": "Semi-Auto",
         "falloff": [0, 8, 1]
       }
     ]
@@ -24698,6 +25687,7 @@
         "procChance": 0.36,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 4
       }
     ]
@@ -24720,6 +25710,7 @@
         "procChance": 0.16,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Burst",
         "burstCount": 3
       }
     ],
@@ -24767,9 +25758,11 @@
             "ammoCost": 1,
             "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Tigris",
@@ -24789,6 +25782,7 @@
         "pellets": 5,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Duplex",
         "falloff": [10, 20, 0.5238]
       }
     ],
@@ -24812,9 +25806,11 @@
             "pellets": 6,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Duplex",
             "falloff": [8, 20, 0.5714]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       },
       {
         "name": "Tigris Prime",
@@ -24835,11 +25831,14 @@
             "pellets": 8,
             "range": 300,
             "ammoCost": 1,
+            "trigger": "Duplex",
             "falloff": [10, 20, 0.4872]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Tipedo",
@@ -24945,6 +25944,7 @@
         "critMul": 0,
         "procChance": 0,
         "ammoCost": 1,
+        "trigger": "Charge",
         "prjSpeed": 90
       },
       {
@@ -24955,6 +25955,7 @@
         "critMul": 0,
         "procChance": 0,
         "range": 1.7,
+        "trigger": "Charge",
         "falloff": [0, 1.7, 0.25]
       },
       {
@@ -24965,9 +25966,11 @@
         "critMul": 0,
         "procChance": 0,
         "range": 6.2,
+        "trigger": "Charge",
         "falloff": [0, 6.2, 0.7]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tombfinger (Secondary)",
@@ -24983,6 +25986,7 @@
         "critMul": 0,
         "procChance": 0,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 180
       },
       {
@@ -24993,9 +25997,11 @@
         "critMul": 0,
         "procChance": 0,
         "range": 1.9,
+        "trigger": "Semi-Auto",
         "falloff": [0, 1.9, 0.3]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tonbo",
@@ -25102,6 +26108,7 @@
         "critMul": 2.5,
         "procChance": 0.1,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 40
       },
       {
@@ -25112,6 +26119,7 @@
         "critMul": 2.5,
         "procChance": 0.1,
         "range": 7,
+        "trigger": "Semi-Auto",
         "falloff": [0, 7, 0.7]
       }
     ],
@@ -25139,6 +26147,7 @@
             "critMul": 2.5,
             "procChance": 0.17,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 40
           },
           {
@@ -25149,11 +26158,14 @@
             "critMul": 2.5,
             "procChance": 0.17,
             "range": 7,
+            "trigger": "Semi-Auto",
             "falloff": [0, 7, 0.7]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Torid",
@@ -25172,6 +26184,7 @@
         "critMul": 2,
         "procChance": 0.23,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 40
       },
       {
@@ -25182,6 +26195,7 @@
         "critMul": 2,
         "procChance": 0.25,
         "range": 3,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3, 1]
       },
       {
@@ -25197,7 +26211,8 @@
         "trigger": "Held",
         "magazine": 170
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Trumna",
@@ -25227,6 +26242,7 @@
         "critMul": 2.2,
         "procChance": 0.3,
         "range": 1.6,
+        "trigger": "Auto / Semi",
         "falloff": [0, 1.6, 0.15]
       },
       {
@@ -25247,6 +26263,7 @@
         "critMul": 2.4,
         "procChance": 0.5,
         "range": 6,
+        "trigger": "Auto / Semi",
         "falloff": [0, 6, 0.4]
       }
     ],
@@ -25280,6 +26297,7 @@
             "critMul": 2.4,
             "procChance": 0.34,
             "range": 1.6,
+            "trigger": "Auto / Semi",
             "falloff": [0, 1.6, 0.15]
           },
           {
@@ -25300,11 +26318,14 @@
             "critMul": 2.4,
             "procChance": 0.5,
             "range": 6,
+            "trigger": "Auto / Semi",
             "falloff": [0, 6, 0.4]
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Twin Basolk",
@@ -25368,9 +26389,11 @@
         "procChance": 0.165,
         "pellets": 2,
         "range": 300,
-        "ammoCost": 2
+        "ammoCost": 2,
+        "trigger": "Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Twin Gremlins",
@@ -25389,6 +26412,7 @@
         "critMul": 1.5,
         "procChance": 0.15,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 90
       }
     ],
@@ -25410,11 +26434,14 @@
             "critMul": 1.9,
             "procChance": 0.23,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 90
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Twin Kohmak",
@@ -25436,6 +26463,7 @@
         "punchThrough": 1.5,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Auto-Spool",
         "falloff": [12, 24, 0.8333]
       },
       {
@@ -25448,9 +26476,11 @@
         "pellets": 5,
         "range": 300,
         "ammoCost": 1.67,
+        "trigger": "Auto-Spool",
         "falloff": [12, 24, 0.8333]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Twin Krohkur",
@@ -25514,9 +26544,11 @@
         "pellets": 15,
         "range": 300,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [10, 20, 0.7872]
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Twin Vipers",
@@ -25535,7 +26567,8 @@
         "critMul": 1.5,
         "procChance": 0.11,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -25556,11 +26589,14 @@
             "critMul": 2,
             "procChance": 0.09,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Tysis",
@@ -25578,6 +26614,7 @@
         "critMul": 1.5,
         "procChance": 0.5,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 75
       },
       {
@@ -25586,9 +26623,11 @@
         "fireRate": 0,
         "critChance": 0.03,
         "critMul": 1.5,
-        "procChance": 0.5
+        "procChance": 0.5,
+        "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Unarmed",
@@ -25702,7 +26741,13 @@
   },
   {
     "name": "Vasca Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -25789,7 +26834,8 @@
         "critMul": 1.8,
         "procChance": 0.08,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       },
       {
         "name": "Incarnon Form",
@@ -25825,7 +26871,8 @@
             "critMul": 2.4,
             "procChance": 0.22,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Semi-Auto"
           },
           {
             "name": "Incarnon Form",
@@ -25842,9 +26889,11 @@
             "falloff": [16, 32, 0.9857],
             "magazine": 24
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Vectis",
@@ -25871,6 +26920,7 @@
         "punchThrough": 1,
         "range": 1000,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [400, 600, 0.5]
       },
       {
@@ -25881,6 +26931,7 @@
         "critMul": 2.5,
         "procChance": 0.3,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 300,
         "magazine": 45
       },
@@ -25892,6 +26943,7 @@
         "critMul": 2.5,
         "procChance": 0.3,
         "range": 6.7,
+        "trigger": "Semi-Auto",
         "falloff": [0, 6.7, 0],
         "magazine": 45
       },
@@ -25903,6 +26955,7 @@
         "critMul": 2.5,
         "procChance": 0.3,
         "range": 0.15,
+        "trigger": "Semi-Auto",
         "falloff": [0, 0.15, 0],
         "magazine": 45
       }
@@ -25933,6 +26986,7 @@
             "punchThrough": 1,
             "range": 1000,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [400, 600, 0.5]
           },
           {
@@ -25943,6 +26997,7 @@
             "critMul": 3,
             "procChance": 0.3,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 300,
             "magazine": 45
           },
@@ -25954,6 +27009,7 @@
             "critMul": 3,
             "procChance": 0.3,
             "range": 6.7,
+            "trigger": "Semi-Auto",
             "falloff": [0, 6.7, 0],
             "magazine": 45
           },
@@ -25965,12 +27021,15 @@
             "critMul": 3,
             "procChance": 0.3,
             "range": 0.15,
+            "trigger": "Semi-Auto",
             "falloff": [0, 0.15, 0],
             "magazine": 45
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Veldt",
@@ -25988,9 +27047,11 @@
         "critMul": 2.2,
         "procChance": 0.22,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Velocitus",
@@ -26014,6 +27075,7 @@
         "critMul": 2,
         "procChance": 0.25,
         "ammoCost": 1,
+        "trigger": "Charge",
         "prjSpeed": 500
       },
       {
@@ -26030,6 +27092,7 @@
         "punchThrough": 5,
         "ammoCost": 1,
         "chargeTime": 1,
+        "trigger": "Charge",
         "prjSpeed": 500
       }
     ],
@@ -26056,6 +27119,7 @@
             "procChance": 0.25,
             "punchThrough": 5,
             "ammoCost": 1,
+            "trigger": "Charge",
             "prjSpeed": 125
           },
           {
@@ -26072,6 +27136,7 @@
             "punchThrough": 5,
             "ammoCost": 1,
             "chargeTime": 1,
+            "trigger": "Charge",
             "prjSpeed": 125
           }
         ]
@@ -26120,13 +27185,21 @@
             "ammoCost": 1,
             "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Venari Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -26140,7 +27213,13 @@
   },
   {
     "name": "Venari Prime Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kavat Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -26393,7 +27472,14 @@
   },
   {
     "name": "Verglas",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon",
+      "Continuous"
+    ],
     "traits": ["Tenno"],
     "disposition": 1.2,
     "reload": 2.2,
@@ -26406,13 +27492,21 @@
         "critMul": 2,
         "procChance": 0.34,
         "range": 24,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Held"
       }
     ],
     "variants": [
       {
         "name": "Verglas Prime",
-        "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+        "tags": [
+          "Robotic Weapon",
+          "Primary",
+          "Rifle",
+          "Assault Rifle",
+          "Companion Weapon",
+          "Continuous"
+        ],
         "traits": ["Tenno", "Prime"],
         "disposition": 1.2,
         "polarities": "-",
@@ -26426,7 +27520,8 @@
             "critMul": 2.2,
             "procChance": 0.36,
             "range": 24,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Held"
           }
         ]
       }
@@ -26515,7 +27610,7 @@
   },
   {
     "name": "Vermisplicer (Primary)",
-    "tags": ["Primary", "Rifle", "Assault Rifle"],
+    "tags": ["Primary", "Rifle", "Assault Rifle", "Continuous"],
     "traits": ["Infested", "Kitgun"],
     "disposition": 1.2,
     "reload": 0,
@@ -26527,7 +27622,8 @@
         "critChance": 0,
         "critMul": 0,
         "procChance": 0,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       },
       {
         "name": "Tendril",
@@ -26536,13 +27632,15 @@
         "critChance": 0,
         "critMul": 0,
         "procChance": 0,
-        "range": 6
+        "range": 6,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Vermisplicer (Secondary)",
-    "tags": ["Secondary", "Pistol"],
+    "tags": ["Secondary", "Pistol", "Continuous"],
     "traits": ["Infested", "Kitgun"],
     "disposition": 1.2,
     "reload": 0,
@@ -26556,9 +27654,11 @@
         "procChance": 0,
         "punchThrough": 1,
         "pellets": 5,
-        "ammoCost": 0.5
+        "ammoCost": 0.5,
+        "trigger": "Held"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Vesper 77",
@@ -26576,7 +27676,8 @@
         "critMul": 2.6,
         "procChance": 0.26,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ]
   },
@@ -26586,7 +27687,8 @@
     "traits": [""],
     "mastery": 14,
     "disposition": 1.2,
-    "polarities": "r",
+    "polarities": "ro",
+    "stancePolarity": "o",
     "comboDur": 5,
     "followThrough": 0.4,
     "meleeRange": 3,
@@ -26650,7 +27752,7 @@
     "tags": ["Primary", "Rifle", "Assault Rifle"],
     "mastery": 14,
     "disposition": 1.2,
-    "polarities": "r",
+    "polarities": "ro",
     "reload": 3,
     "magazine": 8,
     "modes": [
@@ -26661,7 +27763,8 @@
         "critMul": 3.2,
         "procChance": 0.2,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Semi-Auto"
       }
     ]
   },
@@ -26682,7 +27785,8 @@
         "critMul": 1.5,
         "procChance": 0.11,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Auto"
       }
     ],
     "variants": [
@@ -26703,11 +27807,14 @@
             "critMul": 2,
             "procChance": 0.09,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Auto"
           }
-        ]
+        ],
+        "exilusPolarity": "-"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Vitrica",
@@ -26821,7 +27928,13 @@
   },
   {
     "name": "Vizier Claws",
-    "tags": ["Beast", "Claws (Beast)"],
+    "tags": [
+      "Beast Weapon",
+      "Claws (Beast)",
+      "Companion Weapon",
+      "Claws",
+      "Kubrow Claws"
+    ],
     "disposition": 1.2,
     "modes": [
       {
@@ -26941,6 +28054,7 @@
         "pellets": 6,
         "range": 0,
         "ammoCost": 6,
+        "trigger": "Semi-Auto",
         "prjSpeed": 150,
         "falloff": [20, 30, 0]
       },
@@ -26954,13 +28068,20 @@
         "pellets": 6,
         "range": 0,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 125
       }
     ]
   },
   {
     "name": "Vulcax",
-    "tags": ["Robotic Weapon", "Primary", "Rifle", "Assault Rifle"],
+    "tags": [
+      "Robotic Weapon",
+      "Primary",
+      "Rifle",
+      "Assault Rifle",
+      "Companion Weapon"
+    ],
     "traits": ["Corpus"],
     "mastery": 14,
     "disposition": 1.2,
@@ -26975,7 +28096,8 @@
         "critMul": 2.5,
         "procChance": 0.1,
         "punchThrough": 2,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Charge"
       },
       {
         "name": "Radial Attack",
@@ -26985,6 +28107,7 @@
         "critMul": 2.5,
         "procChance": 0.2,
         "range": 5,
+        "trigger": "Charge",
         "falloff": [0, 5, 0.5]
       }
     ]
@@ -27014,6 +28137,7 @@
         "punchThrough": 1,
         "range": 1000,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "falloff": [400, 600, 0.5]
       }
     ],
@@ -27044,15 +28168,18 @@
             "punchThrough": 1,
             "range": 1000,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "falloff": [400, 600, 0.5]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Vulklok",
-    "tags": ["Robotic Weapon", "Rifle", "Sniper"],
+    "tags": ["Robotic Weapon", "Rifle", "Sniper", "Companion Weapon"],
     "traits": ["Grineer"],
     "disposition": 1.2,
     "reload": 2,
@@ -27066,6 +28193,7 @@
         "procChance": 0.25,
         "punchThrough": 1.5,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 100
       }
     ]
@@ -27084,6 +28212,7 @@
     "slamAttack": 2,
     "heavyAttack": 6,
     "windUp": 1.1,
+    "slideAttack": 2,
     "modes": [
       {
         "damage": { "Impact": 120, "Puncture": 60, "Slash": 70 },
@@ -27128,6 +28257,7 @@
         "slamAttack": 2,
         "heavyAttack": 6,
         "windUp": 1.1,
+        "slideAttack": 2,
         "modes": [
           {
             "damage": { "Impact": 194.4, "Puncture": 32.4, "Slash": 43.2 },
@@ -27462,6 +28592,7 @@
         "critMul": 1.5,
         "procChance": 0.2,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 80
       },
       {
@@ -27472,6 +28603,7 @@
         "critMul": 1.5,
         "procChance": 0.2,
         "range": 3.5,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3.5, 0]
       }
     ],
@@ -27504,11 +28636,14 @@
             "critMul": 1.8,
             "procChance": 0.42,
             "range": 3.8,
+            "trigger": "Semi-Auto",
             "falloff": [0, 3.8, 0]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Zarr",
@@ -27529,6 +28664,7 @@
         "critMul": 2.5,
         "procChance": 0.29,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 40
       },
       {
@@ -27539,6 +28675,7 @@
         "critMul": 2.5,
         "procChance": 0.29,
         "range": 4.9,
+        "trigger": "Semi-Auto",
         "falloff": [0, 4.9, 0.5]
       },
       {
@@ -27549,6 +28686,7 @@
         "critMul": 2,
         "procChance": 0.2,
         "pellets": 6,
+        "trigger": "Semi-Auto",
         "prjSpeed": 8
       },
       {
@@ -27560,6 +28698,7 @@
         "procChance": 0.1,
         "pellets": 6,
         "range": 3,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3, 0.9]
       },
       {
@@ -27574,6 +28713,7 @@
         "pellets": 10,
         "range": 10,
         "ammoCost": 1,
+        "trigger": "Semi-Auto",
         "prjSpeed": 120
       }
     ],
@@ -27603,6 +28743,7 @@
             "critMul": 2.5,
             "procChance": 0.31,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 75
           },
           {
@@ -27613,6 +28754,7 @@
             "critMul": 2.5,
             "procChance": 0.31,
             "range": 7,
+            "trigger": "Semi-Auto",
             "falloff": [0, 7, 0.7]
           },
           {
@@ -27623,6 +28765,7 @@
             "critMul": 2.5,
             "procChance": 0.31,
             "pellets": 3,
+            "trigger": "Semi-Auto",
             "prjSpeed": 8
           },
           {
@@ -27634,6 +28777,7 @@
             "procChance": 0.31,
             "pellets": 3,
             "range": 3,
+            "trigger": "Semi-Auto",
             "falloff": [0, 3, 0.1]
           },
           {
@@ -27647,12 +28791,15 @@
             "punchThrough": 1.6,
             "pellets": 10,
             "ammoCost": 1,
+            "trigger": "Semi-Auto",
             "prjSpeed": 120,
             "falloff": [20, 40, 0.98]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Zenistar",
@@ -27770,7 +28917,8 @@
         "ammoCost": 3,
         "trigger": "Semi-Auto"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Zhuge",
@@ -27788,6 +28936,7 @@
         "critMul": 2,
         "procChance": 0.35,
         "ammoCost": 1,
+        "trigger": "Auto",
         "prjSpeed": 90
       }
     ],
@@ -27810,6 +28959,7 @@
             "critMul": 2,
             "procChance": 0.3,
             "ammoCost": 1,
+            "trigger": "Auto",
             "prjSpeed": 85,
             "silent": true
           },
@@ -27821,11 +28971,14 @@
             "critMul": 2,
             "procChance": 0.3,
             "range": 2.6,
+            "trigger": "Auto",
             "falloff": [0, 2.6, 0.3]
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   },
   {
     "name": "Zylok",
@@ -27838,12 +28991,13 @@
     "modes": [
       {
         "damage": { "Impact": 44.8, "Puncture": 16.8, "Slash": 78.4 },
-        "fireRate": 108,
+        "fireRate": 90,
         "critChance": 0.08,
         "critMul": 2,
         "procChance": 0.26,
         "range": 300,
-        "ammoCost": 1
+        "ammoCost": 1,
+        "trigger": "Duplex"
       },
       {
         "name": "Incarnon Form",
@@ -27866,6 +29020,7 @@
         "critMul": 2,
         "procChance": 0.4,
         "range": 6,
+        "trigger": "Duplex",
         "falloff": [0, 6, 0.6],
         "magazine": 12
       }
@@ -27883,12 +29038,13 @@
         "modes": [
           {
             "damage": { "Impact": 63, "Puncture": 21, "Slash": 126 },
-            "fireRate": 108,
+            "fireRate": 90,
             "critChance": 0.12,
             "critMul": 2.4,
             "procChance": 0.36,
             "range": 300,
-            "ammoCost": 1
+            "ammoCost": 1,
+            "trigger": "Duplex"
           },
           {
             "name": "Incarnon Form",
@@ -27911,12 +29067,15 @@
             "critMul": 2.4,
             "procChance": 0.4,
             "range": 6,
+            "trigger": "Duplex",
             "falloff": [0, 6, 0.6],
             "magazine": 12
           }
-        ]
+        ],
+        "exilusPolarity": "r"
       }
-    ]
+    ],
+    "exilusPolarity": "r"
   },
   {
     "name": "Zymos",
@@ -27946,6 +29105,7 @@
         "critMul": 2.3,
         "procChance": 0.3,
         "range": 3.3,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3.3, 0.3]
       },
       {
@@ -27956,6 +29116,7 @@
         "critMul": 2.3,
         "procChance": 0.5,
         "range": 3.3,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3.3, 0.3]
       },
       {
@@ -27965,7 +29126,8 @@
         "critChance": 0.05,
         "critMul": 2.3,
         "procChance": 0.3,
-        "pellets": 6
+        "pellets": 6,
+        "trigger": "Semi-Auto"
       },
       {
         "name": "Homing Spore Explosion",
@@ -27976,8 +29138,10 @@
         "procChance": 0.3,
         "pellets": 6,
         "range": 3.3,
+        "trigger": "Semi-Auto",
         "falloff": [0, 3.3, 0.3]
       }
-    ]
+    ],
+    "exilusPolarity": "-"
   }
 ]

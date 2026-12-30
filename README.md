@@ -111,13 +111,24 @@ Build outputs added for these categories:
 | --- | --- |
 | `dist/arcanes.json` | weapon arcanes (primary / secondary / melee, with normalized effects) |
 | `dist/incarnon.json` | Incarnon tiers and perks per compatible weapon (innate vs Genesis) |
-| `dist/companions.json` | companions from `Module:Companions/data` |
+| `dist/companions.json` | companions from `Module:Companions/data`, with exclusive beast/Hound weapon names linked through the companion weapon table's `Users` / `Link` fields |
 | `dist/warframes.json` | warframes / archwings / necramechs from `Module:Warframes/data` |
 | `dist/riven-advanced.json` | advanced Riven traits and their merge ingredients |
 | `dist/mods-extra.json` | MODs present in the current DE export but absent from the static app table |
+| `dist/mods-exilus.json` | DE `ExportUpgrades.isUtility` names, used to route Warframe / weapon Exilus MODs |
+| `dist/mods-compat.json` | DE `ExportUpgrades.compatName` for companion / companion-weapon MODs (e.g. `Claws`, `Kavat Claws`, `Kubrow Claws`), used to correct legacy static MOD types |
 | `dist/zh-Hans.json` | official Chinese names for weapons / warframes / MODs / arcanes |
 
 Every weapon's Riven disposition is emitted as `1.2` (the post-disposition-removal
 unified value). Snapshots used when a
 fetch target is unavailable live in `src/patch/` (`arcanes.json`,
 `incarnon.json`, `companions.json`, `warframes.json`, `riven-advanced.json`).
+
+Companion weapons carry `Companion Weapon` in `tags`; Sentinel / MOA weapons also
+carry `Robotic Weapon`, Hound weapons carry `Hound Weapon` + `Melee`, and beast
+claws carry `Beast Weapon` + `Claws` plus the subtype tags from the Wiki
+`CompatibilityTags` (`Kavat Claws`, `Kubrow Claws`, `Helminth Claws`).
+
+Weapon entries also carry `exilusPolarity` from the Wiki `ExilusPolarity` field
+(`None` / empty is omitted). Universal / Omni / Aura polarities are encoded as `o`
+in both `polarities` and `exilusPolarity`.

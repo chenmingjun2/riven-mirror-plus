@@ -267,25 +267,44 @@ export const convertCompanions = async (): Promise<any[] | null> => {
   const file = TMP_PREFIX + "wikia-Companions.json";
   if (!(await fs.pathExists(file))) return null;
   const raw = parseJsonLoose(await fs.readFile(file, "utf-8"));
+  // 同伴的专属武器（野兽利爪 / 薇娜丽利爪 / Laika 的 Stena-Zix）在 Wiki 武器表里用 Users 反向关联
+  const companionWeapons: { [name: string]: any } = {};
+  const weaponFile = TMP_PREFIX + "wikia-Weapons-companion.json";
+  if (await fs.pathExists(weaponFile)) {
+    const weaponText = (await fs.readFile(weaponFile, "utf-8")).replace(/\bInfinity\b/g, "9999");
+    const weapons = parseJsonLoose(weaponText);
+    for (const [key, weapon] of Object.entries(weapons || {}) as [string, any][]) {
+      const name = weapon?.Name || key;
+      // Wiki 个别 Users 拼写有误（如 Crescent Vulpaphyla 写成 Cresent），Link 字段是修正后的同伴名
+      for (const user of [...(weapon?.Users || []), weapon?.Link].filter(Boolean)) {
+        if (!companionWeapons[user]) companionWeapons[user] = { ...weapon, Name: name };
+      }
+    }
+  }
   const list = Object.values(raw?.Companions || {});
   return list
-    .map((w: any) => ({
-      name: w.Name,
-      type: w.Type,
-      category: w.Category,
-      description: w.Description,
-      health: w.Health,
-      shield: w.Shield,
-      armor: w.Armor,
-      energy: w.Energy,
-      stamina: w.Stamina,
-      polarities: w.Polarities,
-      introduced: w.Introduced,
-      internalName: w.InternalName,
-      image: w.Image,
-      icon: w.Icon,
-      attacks: w.Attacks,
-    }))
+    .map((w: any) => {
+      const weapon = companionWeapons[w.Name];
+      return {
+        name: w.Name,
+        type: w.Type,
+        category: w.Category,
+        description: w.Description,
+        health: w.Health,
+        shield: w.Shield,
+        armor: w.Armor,
+        energy: w.Energy,
+        stamina: w.Stamina,
+        polarities: w.Polarities,
+        introduced: w.Introduced,
+        internalName: w.InternalName,
+        image: w.Image,
+        icon: w.Icon,
+        attacks: w.Attacks,
+        weapon: weapon?.Name,
+        weaponInternalName: weapon?.InternalName,
+      };
+    })
     .sort((a: any, b: any) => String(a.name).localeCompare(String(b.name)));
 };
 

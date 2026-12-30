@@ -85,6 +85,8 @@ export interface Weapon {
   mastery?: number;
   /** 极性 */
   polarities?: string;
+  /** 武器 Exilus 槽默认极性 */
+  exilusPolarity?: string;
   /** 裂罅倾向 */
   disposition?: number;
 

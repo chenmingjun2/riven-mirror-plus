@@ -24,6 +24,34 @@
   ],
   [
     "2w",
+    "Assassin Posture",
+    [
+      [
+        "The companion will prioritize Eximus and other high-ranking enemies. +300% Overguard Damage"
+      ]
+    ],
+    "Claws",
+    "y",
+    "n",
+    -2,
+    3
+  ],
+  [
+    "2x",
+    "Balanced Posture",
+    [
+      [
+        "The companion acts freely as they see fit. Staggers enemies within 2m while moving."
+      ]
+    ],
+    "Claws",
+    "y",
+    "n",
+    -2,
+    3
+  ],
+  [
+    "2y",
     "Blazing Glory",
     [
       [
@@ -37,7 +65,7 @@
     3
   ],
   [
-    "2x",
+    "2z",
     "Bomb The Landin'",
     [
       [
@@ -51,7 +79,7 @@
     3
   ],
   [
-    "2y",
+    "33",
     "Brood's Oversurge",
     [
       [
@@ -65,7 +93,7 @@
     3
   ],
   [
-    "2z",
+    "34",
     "Cataclysmic Gate",
     [
       [
@@ -79,7 +107,7 @@
     3
   ],
   [
-    "33",
+    "35",
     "Caustic Barillet",
     [
       ["ecd", 15],
@@ -92,7 +120,7 @@
     3
   ],
   [
-    "34",
+    "36",
     "Caustic Bloodlust",
     [
       ["ecd", 15],
@@ -105,7 +133,7 @@
     3
   ],
   [
-    "35",
+    "37",
     "Caustic Fortuity",
     [
       ["ecd", 15],
@@ -118,7 +146,7 @@
     3
   ],
   [
-    "36",
+    "38",
     "Caustic Induction",
     [
       ["ecd", 15],
@@ -131,7 +159,7 @@
     3
   ],
   [
-    "37",
+    "39",
     "Caustic Ruinate",
     [
       ["ecd", 15],
@@ -144,7 +172,7 @@
     3
   ],
   [
-    "38",
+    "3D",
     "Caustic Severity",
     [
       ["ecd", 15],
@@ -157,7 +185,7 @@
     3
   ],
   [
-    "39",
+    "3E",
     "Caustic Span",
     [
       ["ecd", 15],
@@ -170,7 +198,7 @@
     3
   ],
   [
-    "3D",
+    "3F",
     "Cold Arrival",
     [["Dismounting deals 100 Cold Damage to enemies within 1m."]],
     "K-Drive",
@@ -180,7 +208,7 @@
     3
   ],
   [
-    "3E",
+    "3G",
     "Cold Front",
     [
       [
@@ -194,7 +222,7 @@
     3
   ],
   [
-    "3F",
+    "3H",
     "Conductive Sphere",
     [
       [
@@ -208,7 +236,7 @@
     3
   ],
   [
-    "3G",
+    "3I",
     "Crack Shot",
     [
       ["Y", 30],
@@ -219,9 +247,9 @@
     "r",
     6
   ],
-  ["3H", "Death Sender", [["Y", 75]], "Shotgun", "-", "r", 6, 3],
+  ["3J", "Death Sender", [["Y", 75]], "Shotgun", "-", "r", 6, 3],
   [
-    "3I",
+    "3K",
     "Dreadful Killshot",
     [
       [
@@ -234,7 +262,7 @@
     2
   ],
   [
-    "3J",
+    "3L",
     "Elemental Focus",
     [["Squad Receives +2% Status Chance"]],
     "Aura",
@@ -243,7 +271,17 @@
     -2
   ],
   [
-    "3K",
+    "3M",
+    "Elusive Posture",
+    [["The companion will avoid attacking."], ["ev", 12.5]],
+    "Claws",
+    "y",
+    "n",
+    -2,
+    3
+  ],
+  [
+    "3N",
     "Enduring Bastille",
     [
       [
@@ -257,7 +295,7 @@
     3
   ],
   [
-    "3L",
+    "3O",
     "Evasive Recovery",
     [["+75 Armor and +5 Health Regen for 5s after parkour move"]],
     "Warframe",
@@ -265,10 +303,10 @@
     "c",
     2
   ],
-  ["3M", "Exploitation", [["Y", 75]], "Rifle", "-", "r", 6, 3],
-  ["3N", "Extreme Velocity", [["+5% K-Drive Speed"]], "K-Drive", "d", "r", 4],
+  ["3P", "Exploitation", [["Y", 75]], "Rifle", "-", "r", 6, 3],
+  ["3Q", "Extreme Velocity", [["+5% K-Drive Speed"]], "K-Drive", "d", "r", 4],
   [
-    "3O",
+    "3R",
     "Fass Canticle",
     [
       [
@@ -281,9 +319,9 @@
     4,
     3
   ],
-  ["3P", "Final Mercy", [["Y", 75]], "Secondary", "-", "r", 6, 3],
+  ["3S", "Final Mercy", [["Y", 75]], "Secondary", "-", "r", 6, 3],
   [
-    "3Q",
+    "3T",
     "Fizzbang Flourish",
     [["Fireworks trigger when completing a trick over 500 points."]],
     "K-Drive",
@@ -293,7 +331,7 @@
     3
   ],
   [
-    "3R",
+    "3U",
     "Focus Fire",
     [
       ["Y", 30],
@@ -305,7 +343,30 @@
     6
   ],
   [
-    "3S",
+    "3V",
+    "Four Riders",
+    [["Fast strikes, powerful slams."]],
+    "Claws",
+    "r",
+    "r",
+    -2,
+    3
+  ],
+  [
+    "3W",
+    "Frenzied Posture",
+    [
+      ["The companion prefers to change its target after each attack."],
+      ["3", 20]
+    ],
+    "Claws",
+    "y",
+    "n",
+    -2,
+    3
+  ],
+  [
+    "3X",
     "Fused Crucible",
     [
       [
@@ -319,7 +380,7 @@
     3
   ],
   [
-    "3T",
+    "3Y",
     "Gaseous Quake",
     [
       [
@@ -333,7 +394,7 @@
     3
   ],
   [
-    "3U",
+    "3Z",
     "Gastroparesis",
     [
       [
@@ -347,7 +408,7 @@
     3
   ],
   [
-    "3V",
+    "3a",
     "Harrowed Hook",
     [
       [
@@ -361,7 +422,7 @@
     3
   ],
   [
-    "3W",
+    "3b",
     "Helminth Ferocity",
     [["Allows the Kubrow to use Finisher attacks on an enemy."]],
     "Helminth Charger",
@@ -370,7 +431,7 @@
     0
   ],
   [
-    "3X",
+    "3c",
     "Inertia Dampeners",
     [["+1 Point Multiplier to Trick Score"]],
     "K-Drive",
@@ -380,7 +441,7 @@
     3
   ],
   [
-    "3Y",
+    "3d",
     "Infernum",
     [
       [
@@ -394,7 +455,7 @@
     3
   ],
   [
-    "3Z",
+    "3e",
     "Jade's Judgment",
     [
       [
@@ -408,7 +469,7 @@
     3
   ],
   [
-    "3a",
+    "3f",
     "Jahu Canticle",
     [
       [
@@ -422,7 +483,7 @@
     3
   ],
   [
-    "3b",
+    "3g",
     "Juice",
     [["Executing tricks charges Energy: 5 Energy per 100 Trick Points."]],
     "K-Drive",
@@ -432,7 +493,7 @@
     10
   ],
   [
-    "3c",
+    "3h",
     "Khra Canticle",
     [["Enemies have a 3% chance to drop a Universal Orb on death."]],
     "Tome",
@@ -442,7 +503,7 @@
     3
   ],
   [
-    "3d",
+    "3i",
     "Kinbound Gunslinger",
     [
       ["R", 12],
@@ -455,7 +516,7 @@
     10
   ],
   [
-    "3e",
+    "3j",
     "Kinbound Hornet Strike",
     [
       ["D", 20],
@@ -468,7 +529,7 @@
     10
   ],
   [
-    "3f",
+    "3k",
     "Kinetic Friction",
     [
       [
@@ -482,7 +543,7 @@
     3
   ],
   [
-    "3g",
+    "3l",
     "Kumihimo Loading",
     [
       [
@@ -496,7 +557,7 @@
     3
   ],
   [
-    "3h",
+    "3m",
     "Leaded Gas",
     [["onOnWeakPointHit"], ["+50% Gas Damage and Status Chance for 1s"]],
     "Vesper 77",
@@ -505,7 +566,7 @@
     2
   ],
   [
-    "3i",
+    "3n",
     "Lingering Transmutation",
     [
       [
@@ -519,7 +580,7 @@
     3
   ],
   [
-    "3j",
+    "3o",
     "Lohk Canticle",
     [
       [
@@ -532,9 +593,9 @@
     4,
     3
   ],
-  ["3k", "Mad Stack", [["+20% Velocity when falling"]], "K-Drive", "r", "c", 4],
+  ["3p", "Mad Stack", [["+20% Velocity when falling"]], "K-Drive", "r", "c", 4],
   [
-    "3l",
+    "3q",
     "Mag Locks",
     [["+5% K-Drive Grind Magnetism"]],
     "K-Drive",
@@ -543,7 +604,17 @@
     4
   ],
   [
-    "3m",
+    "3r",
+    "Malicious Raptor",
+    [["Puncturing strikes and quick slashes."]],
+    "Claws",
+    "r",
+    "r",
+    -2,
+    3
+  ],
+  [
+    "3s",
     "Manifold Bond",
     [
       [
@@ -556,7 +627,7 @@
     4
   ],
   [
-    "3n",
+    "3t",
     "Necramech Augur",
     [["40% Energy spent on abilities is converted to Shields."]],
     "Necramech",
@@ -565,7 +636,7 @@
     4
   ],
   [
-    "3o",
+    "3u",
     "Necramech Aviator",
     [["Reduced damage by 10% while airborne"]],
     "Necramech",
@@ -575,7 +646,7 @@
     3
   ],
   [
-    "3p",
+    "3v",
     "Necramech Blitz",
     [["+20% Slide Attack Damage"]],
     "Necramech",
@@ -584,9 +655,9 @@
     6,
     3
   ],
-  ["3q", "Necramech Continuity", [["u", 5]], "Necramech", "r", "c", 4],
+  ["3w", "Necramech Continuity", [["u", 5]], "Necramech", "r", "c", 4],
   [
-    "3r",
+    "3x",
     "Necramech Deflection",
     [["r", 15], ["-7.5% Shield Recharge Delay"]],
     "Necramech",
@@ -595,7 +666,7 @@
     4
   ],
   [
-    "3s",
+    "3y",
     "Necramech Drift",
     [["+10% Hover Efficiency"]],
     "Necramech",
@@ -604,7 +675,7 @@
     6
   ],
   [
-    "3t",
+    "3z",
     "Necramech Efficiency",
     [["+5% Engine Efficiency"]],
     "Necramech",
@@ -613,7 +684,7 @@
     4
   ],
   [
-    "3u",
+    "40",
     "Necramech Enemy Sense",
     [["+5m Enemy Radar"]],
     "Necramech",
@@ -621,9 +692,9 @@
     "n",
     4
   ],
-  ["3v", "Necramech Flow", [["e", 17]], "Necramech", "-", "r", 4],
+  ["41", "Necramech Flow", [["e", 17]], "Necramech", "-", "r", 4],
   [
-    "3w",
+    "42",
     "Necramech Friction",
     [["+10% Slide Efficiency"]],
     "Necramech",
@@ -632,7 +703,7 @@
     6
   ],
   [
-    "3x",
+    "43",
     "Necramech Fury",
     [["+10% Melee Attack Speed"]],
     "Necramech",
@@ -642,7 +713,7 @@
     3
   ],
   [
-    "3y",
+    "44",
     "Necramech Hydraulics",
     [["+30% Jump Height"]],
     "Necramech",
@@ -651,10 +722,10 @@
     6,
     3
   ],
-  ["3z", "Necramech Intensify", [["t", 5]], "Necramech", "r", "r", 6],
-  ["40", "Necramech Pressure Point", [["K", 10]], "Necramech", "r", "r", 4],
+  ["45", "Necramech Intensify", [["t", 5]], "Necramech", "r", "r", 6],
+  ["46", "Necramech Pressure Point", [["K", 10]], "Necramech", "r", "r", 4],
   [
-    "41",
+    "47",
     "Necramech Rage",
     [
       [
@@ -667,7 +738,7 @@
     6
   ],
   [
-    "42",
+    "48",
     "Necramech Reach",
     [["+0.25 Melee Range"]],
     "Necramech",
@@ -677,7 +748,7 @@
     3
   ],
   [
-    "43",
+    "49",
     "Necramech Rebuke",
     [
       [
@@ -691,9 +762,9 @@
     6,
     3
   ],
-  ["44", "Necramech Redirection", [["s", 9]], "Necramech", "d", "n", 4, 10],
+  ["4A", "Necramech Redirection", [["s", 9]], "Necramech", "d", "n", 4, 10],
   [
-    "45",
+    "4B",
     "Necramech Refuel",
     [["+5% Engine Replenish"]],
     "Necramech",
@@ -703,7 +774,7 @@
     3
   ],
   [
-    "46",
+    "4C",
     "Necramech Repair",
     [
       [
@@ -717,7 +788,7 @@
     3
   ],
   [
-    "47",
+    "4D",
     "Necramech Seismic Wave",
     [["+7.5% Slam Attack Damage"]],
     "Necramech",
@@ -725,9 +796,9 @@
     "r",
     6
   ],
-  ["48", "Necramech Slipstream", [["l", 10]], "Necramech", "-", "n", 6],
+  ["4E", "Necramech Slipstream", [["l", 10]], "Necramech", "-", "n", 6],
   [
-    "49",
+    "4F",
     "Necramech Stamina",
     [["-10% Sprint Efficiency"]],
     "Necramech",
@@ -735,11 +806,11 @@
     "c",
     6
   ],
-  ["4A", "Necramech Steel Fiber", [["a", 17]], "Necramech", "d", "c", 6],
-  ["4B", "Necramech Streamline", [["x", 5]], "Necramech", "-", "r", 4],
-  ["4C", "Necramech Stretch", [["g", 7.5]], "Necramech", "-", "c", 4],
+  ["4G", "Necramech Steel Fiber", [["a", 17]], "Necramech", "d", "c", 6],
+  ["4H", "Necramech Streamline", [["x", 5]], "Necramech", "-", "r", 4],
+  ["4I", "Necramech Stretch", [["g", 7.5]], "Necramech", "-", "c", 4],
   [
-    "4D",
+    "4J",
     "Necramech Thrusters",
     [["+25% Engine Max"]],
     "Necramech",
@@ -748,9 +819,9 @@
     6,
     3
   ],
-  ["4E", "Necramech Vitality", [["h", 17]], "Necramech", "d", "n", 6],
+  ["4K", "Necramech Vitality", [["h", 17]], "Necramech", "d", "n", 6],
   [
-    "4F",
+    "4L",
     "Necrophagic Vigor",
     [
       [
@@ -763,7 +834,7 @@
     2
   ],
   [
-    "4G",
+    "4M",
     "Netra Invocation",
     [
       [
@@ -776,9 +847,9 @@
     10,
     3
   ],
-  ["4H", "Nitro Boost", [["+5% K-Drive Boost Speed"]], "K-Drive", "-", "r", 4],
+  ["4N", "Nitro Boost", [["+5% K-Drive Boost Speed"]], "K-Drive", "-", "r", 4],
   [
-    "4I",
+    "4O",
     "Noctua Swarm",
     [
       [
@@ -792,7 +863,7 @@
     3
   ],
   [
-    "4J",
+    "4P",
     "Omikuji's Fortune",
     [
       [
@@ -806,7 +877,7 @@
     3
   ],
   [
-    "4K",
+    "4Q",
     "Overkill",
     [
       ["Y", 30],
@@ -818,7 +889,7 @@
     6
   ],
   [
-    "4L",
+    "4R",
     "Overpressured Rounds",
     [
       [
@@ -831,7 +902,7 @@
     2
   ],
   [
-    "4M",
+    "4S",
     "Pain Points",
     [["onOnWeakPointHitsWithPrimaryFire"], ["Y", 100]],
     "Athodai",
@@ -840,7 +911,7 @@
     2
   ],
   [
-    "4N",
+    "4T",
     "Peculiar End",
     [["Finisher kills have a 50% chance to dissolve enemies in dread."]],
     "Warframe",
@@ -849,7 +920,7 @@
     2
   ],
   [
-    "4O",
+    "4U",
     "Perfect Balance",
     [["+6% Chance to Resist Falls"]],
     "K-Drive",
@@ -859,7 +930,20 @@
     10
   ],
   [
-    "4P",
+    "4V",
+    "Persistent Posture",
+    [
+      ["The companion will pick a target and then attack it relentlessly."],
+      ["8", 10]
+    ],
+    "Claws",
+    "y",
+    "n",
+    -2,
+    3
+  ],
+  [
+    "4W",
     "Point Attraction",
     [["Weak Point hits apply Void Status effect with a duration of 0.5 sec."]],
     "Shotgun",
@@ -868,9 +952,9 @@
     6,
     3
   ],
-  ["4Q", "Pop Top", [["-10% Jump Charge Time"]], "K-Drive", "r", "c", 4],
+  ["4X", "Pop Top", [["-10% Jump Charge Time"]], "K-Drive", "r", "c", 4],
   [
-    "4R",
+    "4Y",
     "Poppin' Vert",
     [["+20% K-Drive Double Jump Height"]],
     "K-Drive",
@@ -879,9 +963,9 @@
     4,
     3
   ],
-  ["4S", "Primed Ammo Chain", [["M", 15]], "Arch-Gun", "-", "l", 0, 10],
+  ["4Z", "Primed Ammo Chain", [["M", 15]], "Arch-Gun", "-", "l", 0, 10],
   [
-    "4T",
+    "4a",
     "Primed Bane of The Murmur",
     [["x1.05 Damage to Murmur"]],
     "Rifle",
@@ -890,9 +974,9 @@
     4,
     10
   ],
-  ["4U", "Primed Blunderbuss", [["0", 15]], "Shotgun", "r", "l", 6, 10],
+  ["4b", "Primed Blunderbuss", [["0", 15]], "Shotgun", "r", "l", 6, 10],
   [
-    "4V",
+    "4c",
     "Primed Cleanse The Murmur",
     [["x1.05 Damage to Murmur"]],
     "Shotgun",
@@ -901,10 +985,10 @@
     4,
     10
   ],
-  ["4W", "Primed Counterbalance", [["Z", -7.7]], "Shotgun", "-", "l", 2, 10],
-  ["4X", "Primed Electrified Barrel", [["7", 17]], "Arch-Gun", "-", "l", 4, 10],
+  ["4d", "Primed Counterbalance", [["Z", -7.7]], "Shotgun", "-", "l", 2, 10],
+  ["4e", "Primed Electrified Barrel", [["7", 17]], "Arch-Gun", "-", "l", 4, 10],
   [
-    "4Y",
+    "4f",
     "Primed Expel The Murmur",
     [["x1.05 Damage to Murmur"]],
     "Secondary",
@@ -914,7 +998,7 @@
     10
   ],
   [
-    "4Z",
+    "4g",
     "Primed Fast Deflection",
     [["r", 15], ["-5% Shield Recharge Delay"]],
     "Warframe",
@@ -924,7 +1008,7 @@
     10
   ],
   [
-    "4a",
+    "4h",
     "Primed Smite The Murmur",
     [["x1.05 Damage to Murmur"]],
     "Melee",
@@ -933,11 +1017,11 @@
     4,
     10
   ],
-  ["4b", "Primed Stabilizer", [["Z", -7.7]], "Rifle", "-", "l", 2, 10],
-  ["4c", "Primed Steady Hands", [["Z", -7.7]], "Secondary", "-", "l", 2, 10],
-  ["4d", "Primed Streamline", [["x", 5]], "Warframe", "-", "l", 4, 10],
+  ["4i", "Primed Stabilizer", [["Z", -7.7]], "Rifle", "-", "l", 2, 10],
+  ["4j", "Primed Steady Hands", [["Z", -7.7]], "Secondary", "-", "l", 2, 10],
+  ["4k", "Primed Streamline", [["x", 5]], "Warframe", "-", "l", 4, 10],
   [
-    "4e",
+    "4l",
     "Primo Flair",
     [["Increase Maximum Trick Combo to 3500"]],
     "K-Drive",
@@ -946,7 +1030,7 @@
     4
   ],
   [
-    "4f",
+    "4m",
     "Prismatic Companion",
     [
       [
@@ -961,7 +1045,21 @@
     3
   ],
   [
-    "4g",
+    "4n",
+    "Protector Posture",
+    [
+      [
+        "The companion will prioritize attacking enemies within 15m of the Warframe. Attacks inflict +4 Puncture Status Effects"
+      ]
+    ],
+    "Claws",
+    "y",
+    "n",
+    -2,
+    3
+  ],
+  [
+    "4o",
     "Prototype Shock Coils",
     [
       [
@@ -974,7 +1072,7 @@
     2
   ],
   [
-    "4h",
+    "4p",
     "Quick Escape",
     [
       [
@@ -987,9 +1085,9 @@
     4,
     3
   ],
-  ["4i", "Rail Guards", [["+5% K-Drive Grind Speed"]], "K-Drive", "-", "n", 4],
+  ["4q", "Rail Guards", [["+5% K-Drive Grind Speed"]], "K-Drive", "-", "n", 4],
   [
-    "4j",
+    "4r",
     "Rakhali's Charge",
     [
       [
@@ -1003,7 +1101,7 @@
     3
   ],
   [
-    "4k",
+    "4s",
     "Razor Mortar",
     [
       [
@@ -1017,7 +1115,7 @@
     3
   ],
   [
-    "4l",
+    "4t",
     "Redline Barrage",
     [
       [
@@ -1031,7 +1129,7 @@
     3
   ],
   [
-    "4m",
+    "4u",
     "Regenerating Vitality",
     [["h", 7], ["+2.3 Health Regen/s"]],
     "Warframe",
@@ -1041,7 +1139,7 @@
     10
   ],
   [
-    "4n",
+    "4v",
     "Reroot Rampage",
     [
       [
@@ -1055,7 +1153,7 @@
     3
   ],
   [
-    "4o",
+    "4w",
     "Reverse Rotorswell",
     [
       [
@@ -1069,7 +1167,7 @@
     3
   ],
   [
-    "4p",
+    "4x",
     "Rhythm Guard",
     [
       [
@@ -1083,7 +1181,7 @@
     3
   ],
   [
-    "4q",
+    "4y",
     "Ris Invocation",
     [
       [
@@ -1096,15 +1194,15 @@
     10,
     3
   ],
-  ["4r", "Sensate Barrel", [["etau", 20]], "Arch-Gun", "-", "c", 4],
-  ["4s", "Sensate Claws", [["etau", 15]], "Claws", "-", "r", 4],
-  ["4t", "Sensate Edge", [["etau", 20]], "Arch-Melee", "-", "c", 4],
-  ["4u", "Sensate Rounds", [["etau", 15]], "Rifle", "-", "c", 6],
-  ["4v", "Sensate Shell", [["etau", 15]], "Shotgun", "-", "c", 6],
-  ["4w", "Sensate Shot", [["etau", 15]], "Secondary", "-", "c", 6],
-  ["4x", "Sensate Strike", [["etau", 15]], "Melee", "-", "c", 6],
+  ["4z", "Sensate Barrel", [["etau", 20]], "Arch-Gun", "-", "c", 4],
+  ["6I", "Sensate Claws", [["etau", 15]], "Claws", "-", "r", 4],
+  ["6J", "Sensate Edge", [["etau", 20]], "Arch-Melee", "-", "c", 4],
+  ["6K", "Sensate Rounds", [["etau", 15]], "Rifle", "-", "c", 6],
+  ["6L", "Sensate Shell", [["etau", 15]], "Shotgun", "-", "c", 6],
+  ["6M", "Sensate Shot", [["etau", 15]], "Secondary", "-", "c", 6],
+  ["6N", "Sensate Strike", [["etau", 15]], "Melee", "-", "c", 6],
   [
-    "4y",
+    "6O",
     "Sentient Incision",
     [
       [
@@ -1117,7 +1215,7 @@
     2
   ],
   [
-    "4z",
+    "6P",
     "Sentient Training",
     [["Squad Receives +10% Overshield Capacity"]],
     "Aura",
@@ -1126,7 +1224,7 @@
     -2
   ],
   [
-    "6I",
+    "6Q",
     "Slay Board",
     [["onOnDirectionalDismount"]],
     "K-Drive",
@@ -1136,7 +1234,7 @@
     3
   ],
   [
-    "6J",
+    "6R",
     "Soaring Truth",
     [
       ["0", 50],
@@ -1149,7 +1247,7 @@
     3
   ],
   [
-    "6K",
+    "6S",
     "Sonic Boost",
     [["Every 40s, boosting will release a shockwave, stunning enemies in 1m."]],
     "K-Drive",
@@ -1159,7 +1257,7 @@
     3
   ],
   [
-    "6L",
+    "6T",
     "Sonic Siphon",
     [
       [
@@ -1173,7 +1271,7 @@
     3
   ],
   [
-    "6M",
+    "6U",
     "Spontaneous Singularity",
     [
       [
@@ -1186,7 +1284,7 @@
     2
   ],
   [
-    "6N",
+    "6V",
     "Teleport Rush",
     [
       [
@@ -1200,7 +1298,7 @@
     3
   ],
   [
-    "6O",
+    "6W",
     "Tharros Lethality",
     [
       [
@@ -1214,7 +1312,7 @@
     3
   ],
   [
-    "6P",
+    "6X",
     "Thrash Landing",
     [
       [
@@ -1228,7 +1326,7 @@
     3
   ],
   [
-    "6Q",
+    "6Y",
     "Trail Blazer",
     [["Tricks leave a trail inflicting 10 Heat Damage to enemies."]],
     "K-Drive",
@@ -1238,7 +1336,7 @@
     3
   ],
   [
-    "6R",
+    "6Z",
     "Truth's Flame",
     [
       ["Enables Tennokai."],
@@ -1255,7 +1353,7 @@
     3
   ],
   [
-    "6S",
+    "6a",
     "Undying Rampage",
     [
       [
@@ -1269,7 +1367,7 @@
     3
   ],
   [
-    "6T",
+    "6b",
     "Untime Rift",
     [
       [
@@ -1283,7 +1381,7 @@
     3
   ],
   [
-    "6U",
+    "6c",
     "Vapor Trail",
     [["Add 1 Boost Speed. Consumes 10 Energy/s"]],
     "K-Drive",
@@ -1293,7 +1391,7 @@
     10
   ],
   [
-    "6V",
+    "6d",
     "Velox Conclusion",
     [
       [
@@ -1306,7 +1404,7 @@
     2
   ],
   [
-    "6W",
+    "6e",
     "Venerdo Hoverdrive",
     [["+5% K-Drive Jump Height"]],
     "K-Drive",
@@ -1315,7 +1413,17 @@
     4
   ],
   [
-    "6X",
+    "6f",
+    "Vermillion Storm",
+    [["Kicks woven between spinning slashes."]],
+    "Claws",
+    "r",
+    "r",
+    -2,
+    3
+  ],
+  [
+    "6g",
     "Volatile Recompense",
     [
       [
@@ -1329,7 +1437,7 @@
     3
   ],
   [
-    "6Y",
+    "6h",
     "Vome Invocation",
     [
       [
@@ -1343,7 +1451,7 @@
     3
   ],
   [
-    "6Z",
+    "6i",
     "Xata Invocation",
     [
       [
@@ -1356,16 +1464,16 @@
     10,
     3
   ],
-  ["6a", "Flawed Antitoxin", [["pr", 5]], "Warframe", "d", "c", 2, 3],
-  ["6b", "Flawed Continuity", [["u", 3]], "Warframe", "r", "r", 2, 3],
-  ["6c", "Flawed Diamond Skin", [["rr", 5]], "Warframe", "d", "c", 2, 3],
-  ["6d", "Flawed Enemy Sense", [["er", 3]], "Exilus", "-", "r", 2, 3],
-  ["6e", "Flawed Equilibrium", [["eq", 8]], "Warframe", "-", "c", 4, 3],
-  ["6f", "Flawed Fast Deflection", [["r", 10]], "Warframe", "d", "c", 2, 3],
-  ["6g", "Flawed Flame Repellent", [["fr", 5]], "Warframe", "d", "n", 2, 3],
-  ["6h", "Flawed Flow", [["e", 12.5]], "Warframe", "-", "r", 2, 3],
+  ["6j", "Flawed Antitoxin", [["pr", 5]], "Warframe", "d", "c", 2, 3],
+  ["6k", "Flawed Continuity", [["u", 3]], "Warframe", "r", "r", 2, 3],
+  ["6l", "Flawed Diamond Skin", [["rr", 5]], "Warframe", "d", "c", 2, 3],
+  ["6m", "Flawed Enemy Sense", [["er", 3]], "Exilus", "-", "r", 2, 3],
+  ["6n", "Flawed Equilibrium", [["eq", 8]], "Warframe", "-", "c", 4, 3],
+  ["6o", "Flawed Fast Deflection", [["r", 10]], "Warframe", "d", "c", 2, 3],
+  ["6p", "Flawed Flame Repellent", [["fr", 5]], "Warframe", "d", "n", 2, 3],
+  ["6q", "Flawed Flow", [["e", 12.5]], "Warframe", "-", "r", 2, 3],
   [
-    "6i",
+    "6r",
     "Flawed Heavy Impact",
     [
       [
@@ -1378,11 +1486,11 @@
     2,
     3
   ],
-  ["6j", "Flawed Insulation", [["cr", 5]], "Warframe", "d", "n", 2, 3],
-  ["6k", "Flawed Intensify", [["t", 3]], "Warframe", "r", "r", 4, 3],
-  ["6l", "Flawed Lightning Rod", [["ir", 5]], "Warframe", "d", "n", 2, 3],
+  ["6s", "Flawed Insulation", [["cr", 5]], "Warframe", "d", "n", 2, 3],
+  ["6t", "Flawed Intensify", [["t", 3]], "Warframe", "r", "r", 4, 3],
+  ["6u", "Flawed Lightning Rod", [["ir", 5]], "Warframe", "d", "n", 2, 3],
   [
-    "6m",
+    "6v",
     "Flawed Maglev",
     [
       ["l", 5],
@@ -1394,14 +1502,14 @@
     6,
     3
   ],
-  ["6n", "Flawed Provoked", [["ddb", 5]], "Warframe", "r", "c", 2, 3],
-  ["6o", "Flawed Quick Thinking", [["z", 20]], "Warframe", "d", "r", 4, 3],
-  ["6p", "Flawed Redirection", [["s", 6.25]], "Warframe", "d", "n", 2, 3],
-  ["6q", "Flawed Reflection", [["ref", 12]], "Warframe", "d", "c", 2, 3],
-  ["6r", "Flawed Rush", [["f", 2.5]], "Exilus", "-", "c", 4, 3],
-  ["6s", "Flawed Steel Fiber", [["a", 8]], "Warframe", "d", "n", 2, 3],
-  ["6t", "Flawed Streamline", [["x", 3]], "Warframe", "-", "r", 2, 3],
-  ["6u", "Flawed Stretch", [["g", 5]], "Warframe", "-", "c", 2, 3],
-  ["6v", "Flawed Thief's Wit", [["lr", 5]], "Exilus", "-", "n", 2, 3],
-  ["6w", "Flawed Vitality", [["h", 6.25]], "Warframe", "d", "n", 2, 3]
+  ["6w", "Flawed Provoked", [["ddb", 5]], "Warframe", "r", "c", 2, 3],
+  ["6x", "Flawed Quick Thinking", [["z", 20]], "Warframe", "d", "r", 4, 3],
+  ["6y", "Flawed Redirection", [["s", 6.25]], "Warframe", "d", "n", 2, 3],
+  ["6z", "Flawed Reflection", [["ref", 12]], "Warframe", "d", "c", 2, 3],
+  ["70", "Flawed Rush", [["f", 2.5]], "Exilus", "-", "c", 4, 3],
+  ["71", "Flawed Steel Fiber", [["a", 8]], "Warframe", "d", "n", 2, 3],
+  ["72", "Flawed Streamline", [["x", 3]], "Warframe", "-", "r", 2, 3],
+  ["73", "Flawed Stretch", [["g", 5]], "Warframe", "-", "c", 2, 3],
+  ["74", "Flawed Thief's Wit", [["lr", 5]], "Exilus", "-", "n", 2, 3],
+  ["75", "Flawed Vitality", [["h", 6.25]], "Warframe", "d", "n", 2, 3]
 ]

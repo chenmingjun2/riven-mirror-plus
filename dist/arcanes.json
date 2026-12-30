@@ -690,7 +690,8 @@
         "rankMax": 0.12,
         "max_stacks": 40,
         "duration": 10,
-        "decay": "all_at_once"
+        "decay": "all_at_once",
+        "one_stack_per_instance": true
       }
     ]
   },
@@ -753,9 +754,8 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyEfficiencyOnHeadshot",
     "description": "On Headshot Kill: X% Increased Ability Strength and Efficiency on next ability.",
-    "descriptionZh": "爆头击杀时：\n使 4 秒内使用的下一个技能获得 +30% 技能效率 和 +30% 技能强度。",
+    "descriptionZh": "爆头击杀时：下一次技能获得 X% 技能强度与技能效率提升。",
     "effects": [{ "kind": "out_of_scope", "rank0": 0.075, "rankMax": 0.3 }]
   },
   {
@@ -765,9 +765,8 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BulletToBattery",
     "description": "Makes magazine rechargeable with X% Reduced Recharge Delay.",
-    "descriptionZh": "电池充电延迟减少 +50%",
+    "descriptionZh": "使弹匣可自动充能，充能延迟降低 X%。",
     "effects": [
       { "kind": "rechargeable_magazine", "rank0": 0.125, "rankMax": 0.5 }
     ]
@@ -779,10 +778,9 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SeekerProjOnHeadshotKill",
     "description": "On Headshot Kill: Releases X Homing projectiles.",
-    "descriptionZh": "爆头击杀时：\n在目标身上炸裂出 4 发自动导向邻近敌人头部的飞射物。",
-    "effects": [{ "kind": "pax_seeker", "rank0": 1, "rankMax": 4 }]
+    "descriptionZh": "爆头击杀时：释放 X 枚追踪弹。",
+    "effects": [{ "kind": "unmodelled", "rank0": 1, "rankMax": 4 }]
   },
   {
     "id": "pax_soar",
@@ -791,9 +789,8 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/EyeInTheSky",
     "description": "While Airborne: X% Accuracy and Recoil, and increased Aim Glide / Wall Latch duration.",
-    "descriptionZh": "在空中时有 +50% 精准度\n在空中时有 -50% 武器后坐力\n+5秒 飞身瞄准/壁面攀附持续时间",
+    "descriptionZh": "空中时：精准度与后坐力提升 X%，并增加飞身瞄准 / 壁面攀附持续时间。",
     "effects": [
       {
         "kind": "accuracy_bonus",
@@ -816,22 +813,10 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BurningCystOnKill",
     "description": "On Kill: 20% chance to spawn volatile hives that explode when enemies approach, dealing 80 Heat Damage.",
-    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 生成不稳定的巢囊，持续 12 秒，在敌人靠近时，巢囊爆炸，并在 10 米内造成 80 火焰伤害。站在该区域内会对定理赋能施加 火焰伤害。",
+    "descriptionZh": "击杀时：20% 几率生成易爆蜂巢，敌人靠近时爆炸，造成 80 火焰伤害。",
     "effects": [
-      {
-        "kind": "residual",
-        "element": "heat",
-        "rank0": 3,
-        "rankMax": 12,
-        "damage0": 20,
-        "damageMax": 80,
-        "radius0": 2.5,
-        "radiusMax": 10,
-        "interval": 3,
-        "status": 0
-      }
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
     ]
   },
   {
@@ -841,22 +826,10 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/IceMistOnKill",
     "description": "On Kill: 20% chance to create a frigid mist, dealing 40 Cold Damage.",
-    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 制造一片持续时间为 12 秒的寒雾，每秒造成 40 冰冻伤害。站在该区域内会对定理赋能施加 冰冻伤害。",
+    "descriptionZh": "击杀时：20% 几率生成冰冷薄雾，造成 40 冰冻伤害。",
     "effects": [
-      {
-        "kind": "residual",
-        "element": "cold",
-        "rank0": 3,
-        "rankMax": 12,
-        "damage0": 40,
-        "damageMax": 40,
-        "radius0": 9,
-        "radiusMax": 9,
-        "interval": 1,
-        "status": 0.2
-      }
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
     ]
   },
   {
@@ -866,22 +839,10 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LightningStrikeOnKill",
     "description": "On Kill: 20% chance to spawn an electrified spike, dealing 200 Electricity Damage.",
-    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 生成电脉冲柱，持续 12 秒，对 10 米范围内的敌人造成 200 电击伤害。站在该区域内会对定理赋能施加 电击伤害。",
+    "descriptionZh": "击杀时：20% 几率生成带电尖刺，造成 200 电击伤害。",
     "effects": [
-      {
-        "kind": "residual",
-        "element": "electricity",
-        "rank0": 3,
-        "rankMax": 12,
-        "damage0": 50,
-        "damageMax": 200,
-        "radius0": 10,
-        "radiusMax": 10,
-        "interval": 2,
-        "status": 0
-      }
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
     ]
   },
   {
@@ -891,22 +852,10 @@
     "slot": "secondary",
     "rarity": "rare",
     "maxRank": 3,
-    "internalName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ToxicBloodOnKill",
     "description": "On Kill: 20% chance to create a pool of toxic blood, dealing 40 Toxin Damage.",
-    "descriptionZh": "用组合枪击杀时：\n20% 几率触发 制造持续时间为 12 秒的毒性血池，每秒造成 40 毒素伤害。站在该区域内会对定理赋能施加 毒素伤害。",
+    "descriptionZh": "击杀时：20% 几率生成毒血池，造成 40 毒素伤害。",
     "effects": [
-      {
-        "kind": "residual",
-        "element": "toxin",
-        "rank0": 3,
-        "rankMax": 12,
-        "damage0": 10,
-        "damageMax": 40,
-        "radius0": 9,
-        "radiusMax": 9,
-        "interval": 1,
-        "status": 0
-      }
+      { "kind": "unmodelled", "trigger": "kill", "rank0": 3, "rankMax": 12 }
     ]
   },
   {

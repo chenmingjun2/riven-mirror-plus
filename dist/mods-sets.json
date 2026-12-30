@@ -1,0 +1,198 @@
+{
+  "sets": {
+    "Aero Set": {
+      "name": "Aero Set",
+      "size": 3,
+      "effect": "Damage enemies while Aim Gliding and put up to 5 of them to Sleep for 3s on landing.",
+      "effectPlain": "Damaging enemies while Aim Gliding puts up to 5 of them to Sleep on landing"
+    },
+    "Amar Set": {
+      "name": "Amar Set",
+      "size": 3,
+      "effect": "Teleport to a target within 10m on using a Heavy Attack.",
+      "effectPlain": "Heavy Attacks teleport player to a nearby target"
+    },
+    "Augur Set": {
+      "name": "Augur Set",
+      "size": 6,
+      "effect": "40% Energy spent on abilities is converted to Shields.",
+      "effectPlain": "Restores Shields based on Energy spent"
+    },
+    "Boreal Set": {
+      "name": "Boreal Set",
+      "size": 3,
+      "effect": "Reduces damage by +20% when Airborne.",
+      "effectPlain": "Grants Damage Reduction while Airborne"
+    },
+    "Carnis Set": {
+      "name": "Carnis Set",
+      "size": 3,
+      "effect": "Killing an enemy with a Heavy Attacks grants 10% Evasion and immunity to Status Effects for 2s",
+      "effectPlain": "Heavy Attack kills grant Evasion and Status Effect immunity"
+    },
+    "Gladiator Set": {
+      "name": "Gladiator Set",
+      "size": 6,
+      "effect": "10% Critical Chance per Combo Multiplier",
+      "effectPlain": "Grants Critical Chance per Combo Multiplier"
+    },
+    "Hunter Set": {
+      "name": "Hunter Set",
+      "size": 6,
+      "effect": "+25% Companion Damage on enemies affected by <DT_SLASH_COLOR>.",
+      "effectPlain": "Increases Companion Damage against enemies affected by Slash Status"
+    },
+    "Jugulus Set": {
+      "name": "Jugulus Set",
+      "size": 3,
+      "effect": "Slam attacks manifest Tendrils to lash enemies within 3m dealing 25 <DT_PUNCTURE_COLOR>Puncture Damage. Cooldown: 12s",
+      "effectPlain": "Slam Attacks spawn Tendrils that lash nearby enemies with Puncture Damage"
+    },
+    "Kinbound Set": {
+      "name": "Kinbound Set",
+      "size": 2,
+      "effect": "Enhance mods in this set.",
+      "effectPlain": "Enhances mods in this set"
+    },
+    "Mecha Set": {
+      "name": "Mecha Set",
+      "size": 4,
+      "effect": "Companion marks a target every 60s for 3s. Killing the target applies their Status Effects to all enemies within 7.5m.",
+      "effectPlain": "Companion marks a target; killing it spreads Status Effects to nearby enemies"
+    },
+    "Motus Set": {
+      "name": "Motus Set",
+      "size": 3,
+      "effect": "+33% chance to become immune to Knockdown effects while airborne.",
+      "effectPlain": "Grants Knockdown immunity chance while Airborne"
+    },
+    "Nira Set": {
+      "name": "Nira Set",
+      "size": 3,
+      "effect": "Increase damage from Slam Attacks by +100%.",
+      "effectPlain": "Increases Slam Attack Damage"
+    },
+    "Proton Set": {
+      "name": "Proton Set",
+      "size": 3,
+      "effect": "During a Wall Latch gain +17% Damage Reduction",
+      "effectPlain": "Grants Damage Reduction during a Wall Latch"
+    },
+    "Sacrificial Set": {
+      "name": "Sacrificial Set",
+      "size": 2,
+      "effect": "Enhance mods in this set.",
+      "effectPlain": "Enhances mods in this set"
+    },
+    "Saxum Set": {
+      "name": "Saxum Set",
+      "size": 3,
+      "effect": "Lifted enemies explode on death, dealing 10% Enemy Max Health as <DT_IMPACT_COLOR>Impact Damage in a 4m radius\r\nCooldown: 6s",
+      "effectPlain": "Enemies under Lifted Status explode on death, dealing AoE Impact Damage that scales off Enemy Max Health"
+    },
+    "Strain Set": {
+      "name": "Strain Set",
+      "size": 4,
+      "effect": "Grows up to 2 Cysts over 6s that erupt every 25s to spawn a maggot.",
+      "effectPlain": "Grows Cysts that erupt to spawn maggots"
+    },
+    "Synth Set": {
+      "name": "Synth Set",
+      "size": 4,
+      "effect": "Holstering Primary and Secondary weapons reload 5% of Magazine/s.",
+      "effectPlain": "Holstered Primary Weapons and Secondary Weapons reload over time"
+    },
+    "Tek Set": {
+      "name": "Tek Set",
+      "size": 4,
+      "effect": "Mark a 3m zone every 60s that inflicts 50 Damage/s to enemies.",
+      "effectPlain": "Marks a zone that deals Damage Over Time to enemies"
+    },
+    "Umbral Set": {
+      "name": "Umbral Set",
+      "size": 3,
+      "effect": "Enhance mods in this set.",
+      "effectPlain": "Enhances mods in this set"
+    },
+    "Vigilante Set": {
+      "name": "Vigilante Set",
+      "size": 6,
+      "effect": "5% chance to enhance Critical Hits from Primary weapons",
+      "effectPlain": "Chance to increase Primary Critical Hits by one Crit Tier"
+    }
+  },
+  "mods": {
+    "Aero Agility": "Aero Set",
+    "Aero Periphery": "Aero Set",
+    "Aero Vantage": "Aero Set",
+    "Amar's Anguish": "Amar Set",
+    "Amar's Contempt": "Amar Set",
+    "Amar's Hatred": "Amar Set",
+    "Augur Accord": "Augur Set",
+    "Augur Message": "Augur Set",
+    "Augur Pact": "Augur Set",
+    "Augur Reach": "Augur Set",
+    "Augur Secrets": "Augur Set",
+    "Augur Seeker": "Augur Set",
+    "Boreal's Anguish": "Boreal Set",
+    "Boreal's Contempt": "Boreal Set",
+    "Boreal's Hatred": "Boreal Set",
+    "Carnis Carapace": "Carnis Set",
+    "Carnis Mandible": "Carnis Set",
+    "Carnis Stinger": "Carnis Set",
+    "Gladiator Aegis": "Gladiator Set",
+    "Gladiator Finesse": "Gladiator Set",
+    "Gladiator Might": "Gladiator Set",
+    "Gladiator Resolve": "Gladiator Set",
+    "Gladiator Rush": "Gladiator Set",
+    "Gladiator Vice": "Gladiator Set",
+    "Hunter Adrenaline": "Hunter Set",
+    "Hunter Command": "Hunter Set",
+    "Hunter Munitions": "Hunter Set",
+    "Hunter Recovery": "Hunter Set",
+    "Hunter Synergy": "Hunter Set",
+    "Hunter Track": "Hunter Set",
+    "Jugulus Barbs": "Jugulus Set",
+    "Jugulus Carapace": "Jugulus Set",
+    "Jugulus Spines": "Jugulus Set",
+    "Mecha Empowered": "Mecha Set",
+    "Mecha Overdrive": "Mecha Set",
+    "Mecha Pulse": "Mecha Set",
+    "Mecha Recharge": "Mecha Set",
+    "Motus Impact": "Motus Set",
+    "Motus Setup": "Motus Set",
+    "Motus Signal": "Motus Set",
+    "Nira's Anguish": "Nira Set",
+    "Nira's Contempt": "Nira Set",
+    "Nira's Hatred": "Nira Set",
+    "Proton Jet": "Proton Set",
+    "Proton Pulse": "Proton Set",
+    "Proton Snap": "Proton Set",
+    "Sacrificial Pressure": "Sacrificial Set",
+    "Sacrificial Steel": "Sacrificial Set",
+    "Saxum Carapace": "Saxum Set",
+    "Saxum Spittle": "Saxum Set",
+    "Saxum Thorax": "Saxum Set",
+    "Strain Consume": "Strain Set",
+    "Strain Eruption": "Strain Set",
+    "Strain Fever": "Strain Set",
+    "Strain Infection": "Strain Set",
+    "Synth Charge": "Synth Set",
+    "Synth Deconstruct": "Synth Set",
+    "Synth Fiber": "Synth Set",
+    "Synth Reflex": "Synth Set",
+    "Tek Assault": "Tek Set",
+    "Tek Collateral": "Tek Set",
+    "Tek Enhance": "Tek Set",
+    "Tek Gravity": "Tek Set",
+    "Umbral Fiber": "Umbral Set",
+    "Umbral Intensify": "Umbral Set",
+    "Umbral Vitality": "Umbral Set",
+    "Vigilante Armaments": "Vigilante Set",
+    "Vigilante Fervor": "Vigilante Set",
+    "Vigilante Offense": "Vigilante Set",
+    "Vigilante Pursuit": "Vigilante Set",
+    "Vigilante Supplies": "Vigilante Set",
+    "Vigilante Vigor": "Vigilante Set"
+  }
+}

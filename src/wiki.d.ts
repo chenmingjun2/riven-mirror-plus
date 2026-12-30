@@ -25,11 +25,13 @@ export declare namespace WikiWeapons {
     Name: string;
     Family?: string;
     Class?: string;
+    CompatibilityTags?: string[];
     Mastery?: number;
     Disposition?: number;
     Slot: string;
     FireRate?: number;
     Polarities?: string[];
+    ExilusPolarity?: string;
 
     // gun
     Accuracy?: number | string; // xx (100 when aimed)

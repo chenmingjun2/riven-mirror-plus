@@ -146,6 +146,9 @@ const customJSONFormat = async () => {
           const [result, props] = convertMods(rawmods, rawwfs);
           await fs.outputFile(TARGET_PREFIX + "mods.json", await formatJSON(result));
           await fs.outputFile(TMP_PREFIX + "collectedProps.json", await formatJSON(props));
+          // NormalMod 静态表只保存旧版类型，Exilus 标记由官方导出单独生成，运行时按名称合并。
+          const exilusNames = rawmods.ExportUpgrades.filter((v: any) => v?.isUtility && v?.name).map((v: any) => v.name);
+          await fs.outputFile(TARGET_PREFIX + "mods-exilus.json", await formatJSON(Array.from(new Set(exilusNames)).sort()));
           const allmods = (await import("../../src/warframe/codex/mod.data")).default;
           const names = new Set(allmods.map(v => v[1]));
           const usedKeys = new Set(allmods.map(v => v[0]));
@@ -328,6 +331,8 @@ Vicious Approach`.split("\n")
             AURA: "Aura",
             BEAST: "Beast",
             ROBOTIC: "Robotic",
+            PREDASITE: "Predasite",
+            VULPAPHYLA: "Vulpaphyla",
             Moa: "MOA",
             "Thrown Melee": "Glaive",
             PRIMARY: "Primary",
@@ -339,6 +344,43 @@ Vicious Approach`.split("\n")
             if (c === "PARAZON" || c === "Parazon") return "";
             return c;
           };
+          // 同伴/同伴武器 MOD：静态表里的旧分类（如 Maul 曾标为 Beast）已过时。
+          // 以官方 compatName 为准输出覆盖表，运行时按名称修正 NormalMod.type。
+          const companionCompatTypes = new Set([
+            "BEAST",
+            "Claws",
+            "Kavat Claws",
+            "Kubrow Claws",
+            "Helminth Claws",
+            "Kavat",
+            "Kubrow",
+            "Helminth Charger",
+            "Hound",
+            "PREDASITE",
+            "VULPAPHYLA",
+            "Adarza Kavat",
+            "Smeeta Kavat",
+            "Vasca Kavat",
+            "Chesa Kubrow",
+            "Huras Kubrow",
+            "Raksa Kubrow",
+            "Sahasa Kubrow",
+            "Sunika Kubrow",
+            "Vizier Predasite",
+            "Pharaoh Predasite",
+            "Medjay Predasite",
+            "Crescent Vulpaphyla",
+            "Panzer Vulpaphyla",
+            "Sly Vulpaphyla",
+          ]);
+          const companionCompat: { [name: string]: string } = {};
+          for (const m of rawmods.ExportUpgrades || []) {
+            const compat = String(m?.compatName || "").trim();
+            if (!m?.name || !companionCompatTypes.has(compat)) continue;
+            const type = toAppModType(m);
+            if (type) companionCompat[m.name] = type;
+          }
+          await fs.outputFile(TARGET_PREFIX + "mods-compat.json", await formatJSON(companionCompat));
           let nextKey = debase62("10");
           const allocKey = () => {
             while (usedKeys.has(base62(nextKey))) nextKey++;
@@ -348,9 +390,18 @@ Vicious Approach`.split("\n")
           };
           const extraNames = new Set<string>();
           const extraMods: any[] = [];
+          // Claw 武器有独立的 Stance/Posture 槽：
+          // - 普通 Claw 近战武器：Four Riders / Malicious Raptor / Vermillion Storm 等架势卡
+          // - 野兽利爪：Assassin / Balanced / Elusive / Frenzied / Persistent / Protector Posture
+          // 其他 STANCE 暂不进入应用，避免被当成普通 MOD 塞进 8 个普通槽。
+          const clawStanceKinds: { [name: string]: "melee" | "beast" } = {};
+          for (const v of result) {
+            if (v.type !== "STANCE" || v.compatName !== "Claws" || !v.name) continue;
+            clawStanceKinds[v.name] = /\/BeastWeapons\/Stances\//.test(String(v.internalName || "")) ? "beast" : "melee";
+          }
           for (const v of _.orderBy(result, ["name"])) {
             if (!v.name || names.has(v.name) || extraNames.has(v.name) || pvpmods.has(v.name)) continue;
-            if (v.type === "STANCE" || !v.props.length) continue;
+            if ((v.type === "STANCE" && !clawStanceKinds[v.name]) || !v.props.length) continue;
             const type = toAppModType(v);
             if (!type) continue;
             extraNames.add(v.name);
@@ -372,7 +423,55 @@ Vicious Approach`.split("\n")
           // 按 wiki 的最大等级说明反推出每级数值，保证旧账号/新手 MOD 也能在战甲配装器中使用。
           const wikiModsPath = TMP_PREFIX + "wikia-Mods.json";
           if (await fs.pathExists(wikiModsPath)) {
-            const wikiMods = (JSON.parse(await fs.readFile(wikiModsPath, "utf-8")).Mods || {}) as any;
+            const wikiData = JSON.parse(await fs.readFile(wikiModsPath, "utf-8"));
+            const wikiMods = (wikiData.Mods || {}) as any;
+            const wikiSets = (wikiData.Sets || {}) as any;
+            const toNameList = (value: any) =>
+              Array.from(new Set<string>((Array.isArray(value) ? value : value ? [value] : []).map(v => String(v || "").trim()).filter(Boolean))).sort();
+
+            // Wiki 的 Incompatible 是“这张卡不能和哪些卡同时装备”的权威表。
+            // 输出成独立的轻量 JSON，应用引擎按名称双向判断，而不是把规则写死在 UI 或某几张卡上。
+            const incompatible: { [name: string]: string[] } = {};
+            const compatTags: {
+              [name: string]: { compatibilityTags?: string[]; incompatibilityTags?: string[]; fireRateLock?: boolean };
+            } = {};
+            const modSets: { [name: string]: string } = {};
+            for (const [key, raw] of Object.entries(wikiMods) as [string, any][]) {
+              if (!raw) continue;
+              const name = raw.Name || key;
+              const incompatibleNames = toNameList(raw.Incompatible);
+              if (incompatibleNames.length) incompatible[name] = incompatibleNames;
+
+              const compatibilityTags = toNameList(raw.CompatibilityTags);
+              const incompatibilityTags = toNameList(raw.IncompatibilityTags);
+              const fireRateLock = /Fire Rate cannot be modified/i.test(String(raw.Description || raw.DescriptionPlain || ""));
+              if (compatibilityTags.length || incompatibilityTags.length || fireRateLock) {
+                compatTags[name] = {
+                  ...(compatibilityTags.length ? { compatibilityTags } : {}),
+                  ...(incompatibilityTags.length ? { incompatibilityTags } : {}),
+                  ...(fireRateLock ? { fireRateLock: true } : {}),
+                };
+              }
+              if (raw.Set) modSets[name] = raw.Set;
+            }
+            const setEffects: { [id: string]: any } = {};
+            for (const [key, raw] of Object.entries(wikiSets) as [string, any][]) {
+              if (!raw) continue;
+              const name = raw.Name || key;
+              setEffects[name] = {
+                name,
+                size: raw.NumUpgradesInSet || 0,
+                effect: raw.Description || "",
+                effectPlain: raw.DescriptionPlain || "",
+              };
+            }
+            const sortNames = (value: { [name: string]: any }) =>
+              _.fromPairs(_.sortBy(Object.entries(value), ([name]) => name));
+            await fs.outputFile(TARGET_PREFIX + "mods-incompatible.json", await formatJSON(sortNames(incompatible)));
+            await fs.outputFile(TARGET_PREFIX + "mods-compat-tags.json", await formatJSON(sortNames(compatTags)));
+            await fs.outputFile(TARGET_PREFIX + "mods-sets.json", await formatJSON({ sets: sortNames(setEffects), mods: sortNames(modSets) }));
+            console.log(chalk.green("[build] wiki mod rules"), Object.keys(incompatible).length, "incompatible,", Object.keys(modSets).length, "set mods");
+
             const legacyWarframeProps: { [key: string]: any[] } = {
               "Flawed Antitoxin": [["pr", 5]],
               "Flawed Continuity": [["u", 3]],
@@ -436,6 +535,8 @@ Vicious Approach`.split("\n")
             }
           }
           await fs.outputFile(TARGET_PREFIX + "mods-extra.json", await formatJSON(extraMods));
+          const clawStanceRules = _.fromPairs(_.sortBy(Object.entries(clawStanceKinds).filter(([name]) => extraNames.has(name)), ([name]) => name));
+          await fs.outputFile(TARGET_PREFIX + "mods-stances.json", await formatJSON(clawStanceRules));
           console.log(chalk.green("[build] mods-extra"), extraMods.length);
 
           const missMods = _.orderBy(
@@ -633,6 +734,16 @@ const buildZhHansMessages = async () => {
       }
     };
     weapons.forEach(each);
+    // 灰机词典收录、但 DE 官方导出未包含的武器名（例如野兽利爪、专属 Hound 武器）
+    const eachHuiji = (w: any) => {
+      if (!w?.name) return;
+      const zh = huijiText[w.name];
+      if (zh) add(w.name, zh);
+    };
+    weapons.forEach(w => {
+      eachHuiji(w);
+      (w.variants || []).forEach(eachHuiji);
+    });
   }
   await fs.outputFile(TARGET_PREFIX + "zh-Hans.json", await formatJSON({ ...base, ...out }));
 

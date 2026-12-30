@@ -91,6 +91,8 @@ message Weapons {
     // attack
     repeated WeaponMode modes = 27;
     repeated Weapon variants = 28;
+    // 武器 Exilus 槽默认极性（r/-/d/=/w/o）
+    string exilusPolarity = 29;
   }
   repeated Weapon weapons = 1;
 }

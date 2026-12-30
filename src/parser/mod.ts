@@ -50,6 +50,8 @@ export interface Mod {
   rarity: string;
   baseDrain: number;
   fusionLimit: number;
+  /** 官方导出标记的 Exilus / Utility 类别 */
+  isUtility?: boolean;
 }
 
 const filterProps = [/^\D+$/];
@@ -71,6 +73,7 @@ normalizedPropMap.set("% Gas", "egs");
 normalizedPropMap.set("% Blast", "ebl");
 normalizedPropMap.set("% Tau Damage", "etau");
 normalizedPropMap.set("% Void Damage", "evd");
+normalizedPropMap.set("% Impact Damage", "8");
 
 const parseDescription = (desc: string[]) => {
   return (
@@ -97,6 +100,31 @@ const parseDescription = (desc: string[]) => {
       .filter(Boolean)
       .map(([key, value]) => ({ key, value }) as ModProp)
   );
+};
+
+/**
+ * 架势卡常把说明和数值写在同一行，例如
+ * "The companion will ... relentlessly. +10% Impact Damage"。
+ * 拆出可计算的数值属性；无法映射的说明则保留最高等级文本，避免卡面显示 0 级数值。
+ */
+const parseStanceDescription = (description: string[], maxDescription: string[]) => {
+  const props: [string, any][] = [];
+  (description || []).forEach((line, index) => {
+    const text = normalizePropText(line);
+    const statIndex = text.search(/[+-]\d+(?:\.\d+)?%/);
+    if (statIndex > 0) {
+      const prefix = text.slice(0, statIndex).trim();
+      const stat = text.slice(statIndex).trim();
+      const parsed = parseDescription([stat]);
+      if (parsed.some(prop => prop.value != null)) {
+        if (prefix) props.push([prefix, undefined]);
+        props.push(...parsed.map(prop => [prop.key, prop.value] as [string, any]));
+        return;
+      }
+    }
+    props.push([normalizePropText(maxDescription?.[index] || text), undefined]);
+  });
+  return props;
 };
 
 /**
@@ -134,7 +162,11 @@ export const convertMods = (rawmods: any, rawwfs: any) => {
       const description = (mod.description?.length ? mod.description : (mod as any).levelStats?.[0]?.stats || []).flatMap((k: string) =>
         String(k).split(/\r?\n/)
       );
-      return { ...mod, description };
+      const maxDescription =
+        mod.type === "STANCE"
+          ? ((mod as any).levelStats?.[mod.fusionLimit]?.stats || mod.description || []).flatMap((k: string) => String(k).split(/\r?\n/))
+          : [];
+      return { ...mod, description, maxDescription };
     });
   const warframes = (rawwfs as DEWarframe).ExportWarframes;
 
@@ -163,8 +195,9 @@ export const convertMods = (rawmods: any, rawwfs: any) => {
     }, {});
 
   const converted = mods
-    .map(({ name, polarity, rarity, type, subtype, baseDrain, fusionLimit, description, compatName, uniqueName }) => {
-      const props = parseDescription(description).map(prop => normalizeWeakPointProp(prop, fusionLimit));
+    .map(({ name, polarity, rarity, type, subtype, baseDrain, fusionLimit, description, compatName, uniqueName, isUtility, maxDescription }) => {
+      const props = (type === "STANCE" ? parseStanceDescription(description, maxDescription) : parseDescription(description).map(prop => [prop.key, prop.value]))
+        .map(([key, value]) => normalizeWeakPointProp({ key, value } as ModProp, fusionLimit));
       return {
         name,
         type: [type, baseToWarframe.get(subtype)].filter(Boolean).join(","),
@@ -175,6 +208,7 @@ export const convertMods = (rawmods: any, rawwfs: any) => {
         rarity: rarityMap[rarity],
         baseDrain,
         fusionLimit,
+        isUtility: !!isUtility,
       } as Mod;
     })
     .filter(v => v.polarity);

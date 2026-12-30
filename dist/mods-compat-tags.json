@@ -1,0 +1,425 @@
+{
+  "Acid Shells": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Adhesive Blast": {
+    "compatibilityTags": ["PROJECTILE"],
+    "incompatibilityTags": ["IMPACTEXPLODE"]
+  },
+  "Aerial Ace": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Air Thrusters": { "incompatibilityTags": ["SANDMAN"] },
+  "Amalgam Argonak Metal Auger": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Barrel Diffusion": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Daikyu Target Acquired": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Furax Body Count": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Javlok Magazine Warp": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Organ Shatter": {
+    "incompatibilityTags": ["HOUND_WEAPON", "POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Ripkas True Steel": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Serration": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amalgam Shotgun Barrage": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Amar's Contempt": {
+    "compatibilityTags": ["DUAL_DAGGERS_STANCE"],
+    "incompatibilityTags": ["POWER_WEAPON"]
+  },
+  "Argent Scourge": { "compatibilityTags": ["POLEARMS_STANCE"] },
+  "Argon Scope": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Astral Twilight": { "compatibilityTags": ["GLAIVES_STANCE"] },
+  "Atlantis Vulcan": { "compatibilityTags": ["NUNCHAKU_STANCE"] },
+  "Bite": { "incompatibilityTags": ["MOA_MOD", "SENTINEL_MOD"] },
+  "Biting Piranha": { "compatibilityTags": ["DUAL_DAGGERS_STANCE"] },
+  "Bladed Rounds": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Bleeding Willow": { "compatibilityTags": ["POLEARMS_STANCE"] },
+  "Blind Justice": { "compatibilityTags": ["NIKANAS_STANCE"] },
+  "Blind Shot": {
+    "compatibilityTags": ["PROJECTILE"],
+    "incompatibilityTags": ["AOE", "SECONDARYSHOTGUN"]
+  },
+  "Blood Rush": {
+    "incompatibilityTags": ["HOUND_WEAPON", "POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Body Count": {
+    "incompatibilityTags": ["HOUND_WEAPON", "POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Boreal's Contempt": {
+    "compatibilityTags": ["POLEARMS_STANCE"],
+    "incompatibilityTags": ["POWER_WEAPON"]
+  },
+  "Brain Storm": { "incompatibilityTags": ["AOE"] },
+  "Brutal Tide": { "compatibilityTags": ["SPARRING_STANCE"] },
+  "Bullet Dance": { "compatibilityTags": ["GUNBLADE_STANCE"] },
+  "Burning Wasp": { "compatibilityTags": ["WHIPS_STANCE"] },
+  "Bursting Mass": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Butcher's Revelry": { "compatibilityTags": ["BLADESAW_STANCE"] },
+  "Calculated Victory": { "incompatibilityTags": ["POWER_WEAPON", "SANDMAN"] },
+  "Carnis Mandible": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Carving Mantis": { "compatibilityTags": ["DUAL_SWORDS_STANCE"] },
+  "Catalyzer Link": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Celestial Nightfall": { "compatibilityTags": ["GLAIVES_STANCE"] },
+  "Clashing Forest": { "compatibilityTags": ["STAVES_STANCE"] },
+  "Cleaving Whirlwind": { "compatibilityTags": ["HEAVY_BLADE_STANCE"] },
+  "Coiling Viper": { "compatibilityTags": ["WHIPS_STANCE"] },
+  "Combat Reload": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Combo Fury": { "incompatibilityTags": ["SENTINEL_WEAPON"] },
+  "Combo Killer": { "incompatibilityTags": ["SENTINEL_WEAPON"] },
+  "Combustion Beam": { "compatibilityTags": ["BEAM"] },
+  "Concealed Explosives": { "compatibilityTags": ["THROWN"] },
+  "Condition's Perfection": {
+    "incompatibilityTags": ["NO_HEAVY_ATTACK", "POWER_WEAPON_LITE"]
+  },
+  "Corrupt Charge": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Crashing Havoc": { "compatibilityTags": ["HAMMERS_STANCE"] },
+  "Crashing Timber": { "compatibilityTags": ["STAVES_STANCE"] },
+  "Crimson Dervish": { "compatibilityTags": ["SWORDS_STANCE"] },
+  "Crossing Snakes": { "compatibilityTags": ["DUAL_SWORDS_STANCE"] },
+  "Crushing Ruin": { "compatibilityTags": ["HAMMERS_STANCE"] },
+  "Cunning Aspect": { "compatibilityTags": ["RAPIER_STANCE"] },
+  "Cyclone Kraken": { "compatibilityTags": ["MACHETES_STANCE"] },
+  "Deadly Maneuvers": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Decisive Judgement": { "compatibilityTags": ["NIKANAS_STANCE"] },
+  "Defiled Snapdragon": { "compatibilityTags": ["BLADE_AND_WHIP_STANCE"] },
+  "Deft Tempo": { "incompatibilityTags": ["AOE"] },
+  "Discipline's Merit": {
+    "incompatibilityTags": ["NO_HEAVY_ATTACK", "POWER_WEAPON_LITE"]
+  },
+  "Dispatch Overdrive": {
+    "incompatibilityTags": [
+      "HOUND_WEAPON",
+      "NO_HEAVY_ATTACK",
+      "POWER_WEAPON_LITE",
+      "SENTINEL_WEAPON"
+    ]
+  },
+  "Dividing Blades": { "compatibilityTags": ["DUAL_DAGGERS_STANCE"] },
+  "Dizzying Rounds": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Double Tap": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Draining Gloom": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Dreamer's Wrath": {
+    "incompatibilityTags": ["NO_HEAVY_ATTACK", "POWER_WEAPON_LITE"]
+  },
+  "Drifting Contact": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Efficient Beams": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Eject Magazine": { "incompatibilityTags": ["AOE", "POWER_WEAPON"] },
+  "Electromagnetic Shielding": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Eleventh Storm": { "compatibilityTags": ["SWORDS_AND_SHIELD_STANCE"] },
+  "Emergent Aftermath": { "incompatibilityTags": ["Vectis"] },
+  "Enduring Strike": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Energizing Shot": { "incompatibilityTags": ["AOE", "POWER_WEAPON"] },
+  "Energy Channel": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Exposing Harpoon": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Fateful Truth": { "compatibilityTags": ["NIKANAS_STANCE"] },
+  "Feathered Arrows": {
+    "compatibilityTags": ["PROJECTILE"],
+    "incompatibilityTags": ["AOE", "MITER"]
+  },
+  "Final Harbinger": { "compatibilityTags": ["SWORDS_AND_SHIELD_STANCE"] },
+  "Finishing Touch": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Flailing Branch": { "compatibilityTags": ["STAVES_STANCE"] },
+  "Flawed Parry": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Flux Overdrive": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Focus Energy": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Fomorian Accelerant": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Four Riders": { "compatibilityTags": ["CLAWS_STANCE_STANCE"] },
+  "Fracturing Wind": { "compatibilityTags": ["FIST_STANCE"] },
+  "Full Capacity": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Gaia's Tragedy": { "compatibilityTags": ["FIST_STANCE"] },
+  "Galeforce Dawn": { "compatibilityTags": ["HEAVY SCYTHE_STANCE"] },
+  "Galvanized Crosshairs": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Galvanized Scope": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Gemini Cross": { "compatibilityTags": ["TONFA_STANCE"] },
+  "Gladiator Might": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Gladiator Rush": {
+    "incompatibilityTags": ["HOUND_WEAPON", "POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Gladiator Vice": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Gleaming Talon": { "compatibilityTags": ["GLAIVES_STANCE"] },
+  "Gnashing Payara": { "compatibilityTags": ["DUAL_DAGGERS_STANCE"] },
+  "Grim Fury": { "compatibilityTags": ["SPARRING_STANCE"] },
+  "Guardian Derision": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Guided Ordnance": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Harkonar Scope": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Harrowing Spire": { "compatibilityTags": ["BAYONET"] },
+  "Hastened Steps": { "incompatibilityTags": ["SANDMAN"] },
+  "Heavy Warhead": {
+    "compatibilityTags": ["PROJECTILE"],
+    "incompatibilityTags": ["DEPLOYABLE", "SECONDARYSHOTGUN"]
+  },
+  "High Noon": { "compatibilityTags": ["GUNBLADE_STANCE"] },
+  "Homing Fang": { "compatibilityTags": ["DAGGERS_STANCE"] },
+  "Hunter's Bonesaw": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Hydraulic Barrel": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Hydraulic Chamber": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Hydraulic Crosshairs": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Hydraulic Gauge": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Iron Phoenix": { "compatibilityTags": ["SWORDS_STANCE"] },
+  "Jugulus Barbs": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Killing Blow": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Kinetic Ricochet": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Laser Sight": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Lashing Coil": { "compatibilityTags": ["WHIPS_STANCE"] },
+  "Last Herald": { "compatibilityTags": ["SWORDS_AND_SHIELD_STANCE"] },
+  "Lie In Wait": { "incompatibilityTags": ["PROJECTILE"] },
+  "Life Strike": { "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"] },
+  "Link Fiber": {
+    "compatibilityTags": [
+      "HELMINTH_MOD",
+      "KAVAT_MOD",
+      "KUBROW_MOD",
+      "MOA_MOD",
+      "PREDASITE_MOD",
+      "VULPAPHYLA_MOD",
+      "ZANUKA_MOD"
+    ]
+  },
+  "Link Redirection": {
+    "compatibilityTags": [
+      "HELMINTH_MOD",
+      "KAVAT_MOD",
+      "KUBROW_MOD",
+      "MOA_MOD",
+      "PREDASITE_MOD",
+      "VULPAPHYLA_MOD",
+      "ZANUKA_MOD"
+    ]
+  },
+  "Link Vitality": {
+    "compatibilityTags": [
+      "HELMINTH_MOD",
+      "KAVAT_MOD",
+      "KUBROW_MOD",
+      "MOA_MOD",
+      "PREDASITE_MOD",
+      "VULPAPHYLA_MOD",
+      "ZANUKA_MOD"
+    ]
+  },
+  "Loaded Capacity": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Loose Chamber": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Loose Hatch": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Loose Magazine": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Loyal Companion": {
+    "compatibilityTags": [
+      "HELMINTH_MOD",
+      "KAVAT_MOD",
+      "KUBROW_MOD",
+      "MOA_MOD",
+      "PREDASITE_MOD",
+      "VULPAPHYLA_MOD"
+    ]
+  },
+  "Loyal Retriever": { "incompatibilityTags": ["VENARI_MOD"] },
+  "Lucky Shot": {
+    "compatibilityTags": ["PROJECTILE"],
+    "incompatibilityTags": ["AOE", "MITER"]
+  },
+  "Mafic Rain": { "compatibilityTags": ["NUNCHAKU_STANCE"] },
+  "Maiming Strike": {
+    "incompatibilityTags": ["HOUND_WEAPON", "POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Malicious Raptor": { "compatibilityTags": ["CLAWS_STANCE_STANCE"] },
+  "Mark of the Beast": { "incompatibilityTags": ["SENTINEL_WEAPON"] },
+  "Master's Edge": {
+    "incompatibilityTags": ["NO_HEAVY_ATTACK", "POWER_WEAPON_LITE"]
+  },
+  "Maximum Capacity": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Mecha Empowered": { "incompatibilityTags": ["HELMINTH_MOD"] },
+  "Mecha Overdrive": { "incompatibilityTags": ["HELMINTH_MOD"] },
+  "Mecha Pulse": { "incompatibilityTags": ["HELMINTH_MOD"] },
+  "Mecha Recharge": { "incompatibilityTags": ["HELMINTH_MOD"] },
+  "Medi-Pet Kit": { "incompatibilityTags": ["SENTINEL_MOD"] },
+  "Mending Shot": { "incompatibilityTags": ["AOE", "POWER_WEAPON"] },
+  "Mentor's Legacy": {
+    "incompatibilityTags": ["NO_HEAVY_ATTACK", "POWER_WEAPON_LITE"]
+  },
+  "Meticulous Aim": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Motus Impact": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Mountain's Edge": { "compatibilityTags": ["DUAL_KATANAS_STANCE"] },
+  "Nano-Applicator": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Napalm Grenades": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Narrow Barrel": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Nightwatch Napalm": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Nira's Contempt": {
+    "compatibilityTags": ["WHIPS_STANCE"],
+    "incompatibilityTags": ["POWER_WEAPON"]
+  },
+  "Noble Cadence": { "compatibilityTags": ["HEAVY_BLADE_STANCE"] },
+  "Opportunity's Reach": {
+    "incompatibilityTags": ["NO_HEAVY_ATTACK", "POWER_WEAPON_LITE"]
+  },
+  "Overcharged": { "incompatibilityTags": ["SANDMAN"] },
+  "Pack Leader": { "incompatibilityTags": ["SENTINEL_MOD"] },
+  "Parry": { "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"] },
+  "Piercing Fury": { "compatibilityTags": ["DAGGERS_STANCE"] },
+  "Plan B": {
+    "incompatibilityTags": ["ATTICA", "CRPBOW", "INFCERNOS", "ZHUGE"]
+  },
+  "Pointed Wind": { "compatibilityTags": ["DAGGERS_STANCE"] },
+  "Precision Munition": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Precision Strike": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Primed Pack Leader": { "incompatibilityTags": ["SENTINEL_MOD"] },
+  "Primed Rifle Ammo Mutation": { "compatibilityTags": ["ASSAULT_AMMO"] },
+  "Primed Sniper Ammo Mutation": {
+    "compatibilityTags": ["LAUNCHER_AMMO", "SNIPER_AMMO"]
+  },
+  "Prize Kill": { "incompatibilityTags": ["SANDMAN"] },
+  "Prosperous Retriever": { "incompatibilityTags": ["VENARI_MOD"] },
+  "Proton Snap": { "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"] },
+  "Quaking Hand": { "compatibilityTags": ["FIST_STANCE"] },
+  "Quick Charge": { "incompatibilityTags": ["SANDMAN"] },
+  "Quickening": { "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"] },
+  "Range Advantage": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Reaping Spiral": { "compatibilityTags": ["SCYTHES_STANCE"] },
+  "Reflex Coil": { "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"] },
+  "Relentless Combination": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Rending Crane": { "compatibilityTags": ["HEAVY_BLADE_STANCE"] },
+  "Rending Wind": { "compatibilityTags": ["MACHETES_STANCE"] },
+  "Repeater Clip": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Resourceful Retriever": { "incompatibilityTags": ["VENARI_MOD"] },
+  "Rifle Ammo Mutation": { "compatibilityTags": ["ASSAULT_AMMO"] },
+  "Rift Strike": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Rising Skill": { "incompatibilityTags": ["SANDMAN"] },
+  "Rising Steel": { "compatibilityTags": ["SWORDS_STANCE"] },
+  "Ruinous Extension": { "compatibilityTags": ["BEAM"] },
+  "Sacrificial Pressure": { "incompatibilityTags": ["HOUND_WEAPON"] },
+  "Sacrificial Steel": { "incompatibilityTags": ["HOUND_WEAPON"] },
+  "Saxum Thorax": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Scarlet Hurricane": { "compatibilityTags": ["CLAWS_STANCE_STANCE"] },
+  "Scattered Justice": { "incompatibilityTags": ["SYNDICATEMODBLOCKED"] },
+  "Seismic Palm": { "compatibilityTags": ["FIST_STANCE"] },
+  "Seismic Wave": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Semi-Pistol Cannonade": {
+    "compatibilityTags": ["SEMI_AUTO"],
+    "fireRateLock": true
+  },
+  "Semi-Rifle Cannonade": {
+    "compatibilityTags": ["SEMI_AUTO"],
+    "incompatibilityTags": ["MODULAR_GUN"],
+    "fireRateLock": true
+  },
+  "Semi-Shotgun Cannonade": {
+    "compatibilityTags": ["SEMI_AUTO"],
+    "incompatibilityTags": ["MODULAR_GUN"],
+    "fireRateLock": true
+  },
+  "Shadow Harvest": { "compatibilityTags": ["SCYTHES_STANCE"] },
+  "Sharpened Bullets": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Shattering Storm": { "compatibilityTags": ["HAMMERS_STANCE"] },
+  "Shimmering Blight": { "compatibilityTags": ["POLEARMS_STANCE"] },
+  "Shrapnel Shot": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Sinister Reach": { "compatibilityTags": ["BEAM"] },
+  "Sinking Talon": { "compatibilityTags": ["DUAL_DAGGERS_STANCE"] },
+  "Slicing Feathers": { "compatibilityTags": ["WARFAN_STANCE"] },
+  "Sniper Ammo Mutation": {
+    "compatibilityTags": ["LAUNCHER_AMMO", "SNIPER_AMMO"]
+  },
+  "Soaring Strike": { "incompatibilityTags": ["ATTICA", "DAIKYU", "ZHUGE"] },
+  "Sovereign Outcast": { "compatibilityTags": ["TONFA_STANCE"] },
+  "Spinning Needle": { "compatibilityTags": ["DUAL_DAGGERS_STANCE"] },
+  "Split Flights": {
+    "incompatibilityTags": [
+      "CROSSBOW",
+      "CRPBOW",
+      "GRNBOW",
+      "INFBOW",
+      "OMICRUS",
+      "POWER_WEAPON"
+    ]
+  },
+  "Spring-Loaded Chamber": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Stalking Fan": { "compatibilityTags": ["SCYTHES_STANCE"] },
+  "Star Divide": { "compatibilityTags": ["TONFA_STANCE"] },
+  "Static Alacrity": { "incompatibilityTags": ["SECONDARYSHOTGUN"] },
+  "Static Discharge": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Stinging Thorn": { "compatibilityTags": ["DAGGERS_STANCE"] },
+  "Strain Infection": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Sundering Weave": { "compatibilityTags": ["MACHETES_STANCE"] },
+  "Surplus Diverters": { "incompatibilityTags": ["SANDMAN"] },
+  "Swirling Tiger": { "compatibilityTags": ["DUAL_SWORDS_STANCE"] },
+  "Swooping Falcon": { "compatibilityTags": ["SWORDS_STANCE"] },
+  "Synth Charge": {
+    "incompatibilityTags": ["POWER_WEAPON", "SENTINEL_MOD", "SINGLESHOT"]
+  },
+  "Tactical Reload": { "incompatibilityTags": ["AOE"] },
+  "Tainted Hydra": { "compatibilityTags": ["BLADE_AND_WHIP_STANCE"] },
+  "Tek Gravity": { "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"] },
+  "Tempered Bound": { "incompatibilityTags": ["SANDMAN"] },
+  "Tempo Royale": { "compatibilityTags": ["HEAVY_BLADE_STANCE"] },
+  "Terminal Velocity": { "compatibilityTags": ["PROJECTILE"] },
+  "Tether Grenades": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Thermagnetic Shells": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Thunderbolt": { "incompatibilityTags": ["CRPBOW"] },
+  "Thundermiter": { "incompatibilityTags": ["SINGLESHOT"] },
+  "Tranquil Cleave": { "compatibilityTags": ["NIKANAS_STANCE"] },
+  "True Punishment": {
+    "incompatibilityTags": ["HOUND_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Truth's Flame": {
+    "incompatibilityTags": ["NO_HEAVY_ATTACK", "POWER_WEAPON_LITE"]
+  },
+  "Twirling Spire": { "compatibilityTags": ["POLEARMS_STANCE"] },
+  "Vengeful Revenant": { "compatibilityTags": ["SWORDS_STANCE"] },
+  "Vermillion Storm": { "compatibilityTags": ["CLAWS_STANCE_STANCE"] },
+  "Vicious Approach": { "compatibilityTags": ["SPARRING_STANCE"] },
+  "Vital Systems Bypass": { "incompatibilityTags": ["SANDMAN"] },
+  "Volatile Quick Return": { "incompatibilityTags": ["SENTINEL_WEAPON"] },
+  "Volatile Rebound": { "incompatibilityTags": ["SENTINEL_WEAPON"] },
+  "Votive Onslaught": { "compatibilityTags": ["WARFAN_STANCE"] },
+  "Vulcan Blitz": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Vulpine Mask": { "compatibilityTags": ["RAPIER_STANCE"] },
+  "Weeping Wounds": {
+    "incompatibilityTags": ["HOUND_WEAPON", "POWER_WEAPON", "SENTINEL_WEAPON"]
+  },
+  "Wild Frenzy": { "incompatibilityTags": ["POWER_WEAPON"] },
+  "Wise Razor": { "compatibilityTags": ["LONG_KATANA_STANCE"] }
+}

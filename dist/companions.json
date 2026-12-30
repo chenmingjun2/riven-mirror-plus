@@ -23,7 +23,9 @@
         "StatusChance": 0.05,
         "TotalDamage": 90
       }
-    ]
+    ],
+    "weapon": "Adarza Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon"
   },
   {
     "name": "Bhaira Hound",
@@ -95,7 +97,9 @@
         "StatusChance": 0.15,
         "TotalDamage": 275
       }
-    ]
+    ],
+    "weapon": "Chesa Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/ChesaPetWeapon"
   },
   {
     "name": "Crescent Vulpaphyla",
@@ -121,7 +125,9 @@
         "StatusChance": 0.175,
         "TotalDamage": 100
       }
-    ]
+    ],
+    "weapon": "Crescent Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/CrescentVulpaphylaPetWeapon"
   },
   {
     "name": "Dethcube",
@@ -255,7 +261,9 @@
         "StatusChance": 0.25,
         "TotalDamage": 250
       }
-    ]
+    ],
+    "weapon": "Helminth Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/HelminthPetWeapon"
   },
   {
     "name": "Huras Kubrow",
@@ -281,7 +289,9 @@
         "StatusChance": 0.05,
         "TotalDamage": 350
       }
-    ]
+    ],
+    "weapon": "Huras Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/HurasPetWeapon"
   },
   {
     "name": "Laika",
@@ -306,7 +316,9 @@
         "StatusChance": 0.25,
         "TotalDamage": 375
       }
-    ]
+    ],
+    "weapon": "Stena-Zix",
+    "weaponInternalName": "/Lotus/Powersuits/Brysko/Hound/BryskoHoundWeapon"
   },
   {
     "name": "Lambeo Moa",
@@ -341,7 +353,9 @@
         "StatusChance": 0.2,
         "TotalDamage": 350
       }
-    ]
+    ],
+    "weapon": "Medjay Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/MedjayPredasitePetWeapon"
   },
   {
     "name": "Nautilus",
@@ -430,7 +444,9 @@
         "StatusChance": 0.125,
         "TotalDamage": 90
       }
-    ]
+    ],
+    "weapon": "Panzer Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/PanzerVulpaphylaPetWeapon"
   },
   {
     "name": "Para Moa",
@@ -465,7 +481,9 @@
         "StatusChance": 0.25,
         "TotalDamage": 324
       }
-    ]
+    ],
+    "weapon": "Pharaoh Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/PharaohPredasitePetWeapon"
   },
   {
     "name": "Prisma Shade",
@@ -506,7 +524,9 @@
         "StatusChance": 0.2,
         "TotalDamage": 250
       }
-    ]
+    ],
+    "weapon": "Raksa Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/RaksaPetWeapon"
   },
   {
     "name": "Sahasa Kubrow",
@@ -532,7 +552,9 @@
         "StatusChance": 0.05,
         "TotalDamage": 300
       }
-    ]
+    ],
+    "weapon": "Sahasa Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/SahasaPetWeapon"
   },
   {
     "name": "Shade",
@@ -594,7 +616,9 @@
         "StatusChance": 0.2,
         "TotalDamage": 80
       }
-    ]
+    ],
+    "weapon": "Sly Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/SlyVulpaphylaPetWeapon"
   },
   {
     "name": "Smeeta Kavat",
@@ -620,7 +644,9 @@
         "StatusChance": 0.075,
         "TotalDamage": 80
       }
-    ]
+    ],
+    "weapon": "Smeeta Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/SmeetaPetWeapon"
   },
   {
     "name": "Sunika Kubrow",
@@ -646,7 +672,9 @@
         "StatusChance": 0.075,
         "TotalDamage": 550
       }
-    ]
+    ],
+    "weapon": "Sunika Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/SunikaPetWeapon"
   },
   {
     "name": "Taxon",
@@ -687,7 +715,9 @@
         "StatusChance": 0.25,
         "TotalDamage": 110
       }
-    ]
+    ],
+    "weapon": "Vasca Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/VascaPetWeapon"
   },
   {
     "name": "Venari",
@@ -713,7 +743,9 @@
         "StatusChance": 0.2,
         "TotalDamage": 40
       }
-    ]
+    ],
+    "weapon": "Venari Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/VenariPetWeapon"
   },
   {
     "name": "Venari Prime",
@@ -739,7 +771,9 @@
         "StatusChance": 0.2,
         "TotalDamage": 55
       }
-    ]
+    ],
+    "weapon": "Venari Prime Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/VenariPrimePetWeapon"
   },
   {
     "name": "Vizier Predasite",
@@ -765,7 +799,9 @@
         "StatusChance": 0.3,
         "TotalDamage": 300
       }
-    ]
+    ],
+    "weapon": "Vizier Claws",
+    "weaponInternalName": "/Lotus/Types/Friendly/Pets/BeastWeapons/VizierPredasitePetWeapon"
   },
   {
     "name": "Wyrm",
