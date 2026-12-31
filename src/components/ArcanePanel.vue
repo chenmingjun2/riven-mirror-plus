@@ -107,9 +107,7 @@ class ArcanePanel extends Vue {
 
   refreshBenefits() {
     if (!this.build) return;
-    const map: Record<string, number> = {};
-    for (const item of this.available) map[item.id] = this.build.testArcane(item, undefined, this.slot || "primary");
-    this.benefitMap = map;
+    this.benefitMap = this.build.testArcanes(this.available, this.slot || "primary");
   }
   openDialog() {
     this.refreshBenefits();

@@ -1,6 +1,6 @@
 import { compact } from "lodash-es";
-import { Enemy, NormalModDatabase, NormalMod, Weapon } from "./codex";
-import { ModBuild } from "./modbuild";
+import { Enemy, NormalMod, Weapon } from "./codex";
+import { ModBuild, getWeaponAvailableMods } from "./modbuild";
 import { RivenMod } from "./rivenmod";
 
 /** 震地模式是独立的武器 mode；按需构建并缓存带全部 Mod/加成、但切换了首元素与暴击参数的视图。 */
@@ -130,13 +130,7 @@ export class MeleeModBuild extends ModBuild {
     super(weapon, riven, fast);
     if ((this.weapon = weapon)) {
       this._mode = this.weapon.defaultMode;
-      this.avaliableMods = NormalModDatabase.filter(
-        v =>
-          !v.exilus &&
-          !v.stance &&
-          this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) &&
-          !v.props[0]?.[0]?.startsWith("on")
-      );
+      this.avaliableMods = getWeaponAvailableMods(weapon);
     }
     // 自动配卡优化
     this.requireCombo = !this.weapon.tags.has("Virtual");

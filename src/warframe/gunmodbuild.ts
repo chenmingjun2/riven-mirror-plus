@@ -1,7 +1,7 @@
 import { map } from "lodash-es";
 import { hAccSum, hAccMul, hAccDiv } from "@/warframe/util";
 import { Enemy, NormalModDatabase, NormalMod, AcolyteModsList, Weapon } from "./codex";
-import { ModBuild } from "./modbuild";
+import { ModBuild, getWeaponAvailableMods } from "./modbuild";
 import { RivenMod } from "./rivenmod";
 import { i18n } from "@/i18n";
 import type { AmpEffectStat } from "./codex/artifact";
@@ -192,13 +192,7 @@ export class GunModBuild extends ModBuild {
     super(weapon, riven, fast);
     if ((this.weapon = weapon)) {
       this._mode = this.weapon.defaultMode;
-      this.avaliableMods = NormalModDatabase.filter(
-        v =>
-          !v.exilus &&
-          !v.stance &&
-          this.weapon.tags.toArray().concat([this.weapon.name, this.weapon.baseName]).includes(v.type) &&
-          !v.props[0]?.[0]?.startsWith("on")
-      );
+      this.avaliableMods = getWeaponAvailableMods(weapon);
     }
     const chargemodeindex = weapon.modes.findIndex(v => v.type === "charge");
     this.modeIndex = chargemodeindex > 0 ? chargemodeindex : 0;

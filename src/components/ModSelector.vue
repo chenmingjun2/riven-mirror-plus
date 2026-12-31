@@ -246,7 +246,7 @@
       <div class="mod-selector-foot">{{ $t("modselector.keyboardHint") }}</div>
     </div>
 
-    <div v-if="rivenAvailable" v-show="mode === 'riven'" class="mod-selector-riven">
+    <div v-if="rivenAvailable && rivenEditorReady" v-show="mode === 'riven'" class="mod-selector-riven">
       <div v-if="recentRivens.length" class="mod-selector-riven-section">
         <div class="mod-selector-riven-head">{{ $t("modselector.recentRivens") }}</div>
         <div class="mod-selector-riven-history">
@@ -329,7 +329,9 @@ interface CapacityState {
   remaining: number | null;
 }
 
-const PAGE_SIZE = 48;
+// 首屏只渲染较小的分页，避免打开选择器时一次性创建数百个 DOM 节点；
+// 列表底部仍有「显示更多」，也支持搜索/筛选快速定位。
+const PAGE_SIZE = 24;
 const SORT_OPTION_IDS: ModSort[] = ["gain", "name", "cost", "polarity", "rarity"];
 const POLARITY_OPTIONS = ["r", "-", "d", "=", "w"];
 const RARITY_OPTIONS = ["n", "c", "r", "g", "l", "x"];
@@ -665,6 +667,8 @@ class ModSelector extends Vue {
   metaList: ModMeta[] = [];
   gainVersion = 0;
   forceReload = false;
+  /** 裂罅编辑器体积较大，只在首次进入裂罅页签时挂载，避免浏览普通 MOD 时也创建整棵隐藏表单。 */
+  rivenEditorReady = false;
   editorRivenCode = "";
   editingRiven: RivenMod = null;
   editingSavedRivenId = "";
@@ -1337,6 +1341,7 @@ class ModSelector extends Vue {
   }
   open() {
     this.mode = "browse";
+    this.rivenEditorReady = false;
     this.searchQuery = "";
     this.currentTag = "all";
     this.sortBy = this.defaultSort;
@@ -1392,6 +1397,7 @@ class ModSelector extends Vue {
   @Watch("mode")
   onModeChange() {
     this.notifyDialogTitle();
+    if (this.mode === "riven") this.rivenEditorReady = true;
   }
   @Watch("editingRiven")
   onEditingRivenChange() {

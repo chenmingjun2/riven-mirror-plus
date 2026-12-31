@@ -89,7 +89,7 @@ class IncarnonPanel extends Vue {
     const map: Record<string, number> = {};
     for (const tier of this.data.tiers) {
       if (tier.fixed) continue;
-      for (const opt of tier.options) map[opt.id] = this.build.testIncarnon(tier.tier, opt.id);
+      Object.assign(map, this.build.testIncarnonOptions(tier.tier));
     }
     this.benefitMap = map;
   }

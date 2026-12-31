@@ -1,20 +1,20 @@
 <template>
   <div @click="handleClick">
-    <ui-row :gutter="4" class="prop-diff">
-      <ui-col :span="8" class="title">
+    <div class="prop-diff prop-diff-grid">
+      <div class="title">
         <WfIcon v-if="icon" :type="icon"></WfIcon>
         {{name}}
-      </ui-col>
-      <ui-col :span="7" class="diff diff-ori" :class="activeClass">
+      </div>
+      <div class="diff diff-ori" :class="activeClass">
         {{displayValue(ori)}}
-      </ui-col>
+      </div>
       <template v-if="Num(percent ? ori * 100 : ori, preci) !== Num(percent ? val * 100 : val, preci)">
-        <ui-col :span="2" class="diff-arrow" :class="activeClass"><ArrowRightOutlined /></ui-col>
-        <ui-col :span="7" class="diff diff-val" :class="activeClass">
+        <div class="diff-arrow" :class="activeClass"><ArrowRightOutlined /></div>
+        <div class="diff diff-val" :class="activeClass">
           {{displayValue(val)}}
-        </ui-col>
+        </div>
       </template>
-    </ui-row>
+    </div>
   </div>
 </template>
 <script lang="ts">
@@ -91,6 +91,26 @@ export default toNative(PropDiff);
   }
   .diff.error {
     color: @text_error;
+  }
+}
+
+.prop-diff-grid {
+  display: grid;
+  grid-template-columns: 8fr 7fr 2fr 7fr;
+  margin: 0 -2px;
+  align-items: center;
+
+  > .title,
+  > .diff,
+  > .diff-arrow {
+    min-width: 0;
+    padding-left: 2px;
+    padding-right: 2px;
+    box-sizing: border-box;
+  }
+
+  > .title {
+    padding-left: 6px;
   }
 }
 

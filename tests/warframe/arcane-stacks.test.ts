@@ -81,4 +81,13 @@ describe("条件赋能的触发与手动层数", () => {
     withToxin.calcMods();
     expect(withToxin.compareDamage).toBeGreaterThan(withoutArcane);
   });
+
+  test("批量赋能收益与逐个计算一致", () => {
+    const build = makeSporelacerBuild();
+    const arcanes = runtime.getArcanesForWeapon(build.weapon);
+    const batch = build.testArcanes(arcanes, "secondary");
+    for (const item of arcanes) {
+      expect(batch[item.id]).toBeCloseTo(build.testArcane(item, undefined, "secondary"), 8);
+    }
+  });
 });

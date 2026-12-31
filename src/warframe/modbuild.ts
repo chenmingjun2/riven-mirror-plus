@@ -5,6 +5,7 @@ import { procDurationMap, SpecialStatusInfo } from "./status";
 import {
   Weapon,
   NormalMod,
+  NormalModDatabase,
   NormalModStanceKind,
   RivenDatabase,
   Buff,
@@ -36,6 +37,38 @@ import { fitsCapacity } from "./engine/capacity";
 import { getWeaponPassiveEffect } from "./codex/weaponpassives.data";
 
 export type StatusInfo = { [key: string]: SpecialStatusInfo };
+
+const weaponAvailableModsCache = new WeakMap<Weapon, NormalMod[]>();
+/** 按武器静态信息缓存可安装的普通 MOD 池；不随配装变化，克隆/收益试算时无需重复扫描全球 MOD。 */
+export function getWeaponAvailableMods(weapon: Weapon): NormalMod[] {
+  if (!weapon) return [];
+  const cached = weaponAvailableModsCache.get(weapon);
+  if (cached) return cached;
+  const weaponTypes = new Set([...weapon.tags.toArray(), weapon.name, weapon.baseName]);
+  const mods = NormalModDatabase.filter(mod => !mod.exilus && !mod.stance && weaponTypes.has(mod.type) && !mod.props[0]?.[0]?.startsWith("on"));
+  weaponAvailableModsCache.set(weapon, mods);
+  return mods;
+}
+
+const CLONE_SKIP_KEYS = new Set([
+  "weapon",
+  "riven",
+  "_target",
+  "_damageModel",
+  "_mode",
+  "avaliableMods",
+  "_rawmods",
+  "_trialCache",
+  "_selectionBaseCache",
+  "_gainCache",
+  "_buildRevision",
+  "_originalDamage",
+  "_polarizations",
+  "_formaCount",
+  "_umbraCount",
+]);
+/** 标记已装 MOD 卸下收益已按当前配卡批量计算；calcMods 清空 _trialCache 时会一并失效。 */
+const MOD_VALUE_BATCH_KEY = "__modValueBatch";
 
 /** 赤毒、信条、终幕武器可用的初始元素 */
 export type ProgenitorElement = "Heat" | "Cold" | "Toxin" | "Electricity" | "Impact" | "Magnetic" | "Radiation";
@@ -1882,39 +1915,77 @@ export abstract class ModBuild implements CommonBuild {
    * 创建用于收益试算的独立配卡副本。
    * 必须复制会影响计算的全部状态，否则删除 MOD 时会连带丢失赋能 / 灵化等加成。
    */
-  cloneForCalc(): this {
+  /**
+   * 克隆一份用于试算的配装。
+   * @param fast 为 true 时跳过仅用于展示的状态信息重算（收益试算只需要 compareDamage）
+   */
+  cloneForCalc(fast?: boolean): this {
     const Ctor = this.constructor as any;
     const nb = new Ctor(this.weapon, this.riven, this.options) as this;
-    const skip = new Set([
-      "weapon",
-      "riven",
-      "_target",
-      "_damageModel",
-      "_mode",
-      "avaliableMods",
-      "_rawmods",
-      "_trialCache",
-      "_selectionBaseCache",
-      "_gainCache",
-      "_buildRevision",
-      "_originalDamage",
-      "_polarizations",
-      "_formaCount",
-      "_umbraCount",
-    ]);
     for (const key of Object.keys(this)) {
-      if (skip.has(key)) continue;
-      (nb as any)[key] = cloneDeep((this as any)[key]);
+      if (CLONE_SKIP_KEYS.has(key)) continue;
+      const value = (this as any)[key];
+      if (key === "_mods") {
+        // 试算只会替换/删除数组中的 MOD，不会修改 MOD 对象本身；共享引用即可。
+        (nb as any)[key] = Array.isArray(value) ? value.slice() : value;
+        continue;
+      }
+      // 大部分字段都是数字/布尔/字符串；cloneDeep 对原始值也会走通用分支，这里直接赋值。
+      (nb as any)[key] = value === null || typeof value !== "object" ? value : cloneDeep(value);
     }
     nb.weapon = this.weapon;
     nb.riven = this.riven;
     nb._target = this._target;
     nb._mode = this._mode;
     nb.avaliableMods = this.avaliableMods;
-    nb.fastMode = this.fastMode;
+    nb.fastMode = typeof fast === "boolean" ? fast : this.fastMode;
     if (this._damageModel) nb._damageModel = new SimpleDamageModel(this._damageModel, this._damageModel.currentArmor);
     nb.calcMods();
     return nb;
+  }
+
+  /**
+   * 批量计算所有已装普通 MOD 与 Exilus 的卸下收益。
+   * 这类查询通常由各槽位卡片连续触发；共享基准与工作副本，避免每张卡各克隆一次。
+   */
+  protected prepareModValueBatch() {
+    if (this._trialCache.has(MOD_VALUE_BATCH_KEY)) return;
+    // 先写标记，避免试算过程中再次进入（虽然工作副本是独立实例）；基准无效时也会写入，防止反复尝试。
+    this._trialCache.set(MOD_VALUE_BATCH_KEY, 1);
+    const baseVal = this.compareDamage;
+    if (!(baseVal > 0) || !Number.isFinite(baseVal)) return;
+
+    const workspace = this.cloneForCalc(true);
+    if (typeof (workspace as any).freezeElementalStatusForBenchmark === "function") (workspace as any).freezeElementalStatusForBenchmark();
+    const baseMods = workspace._mods.slice();
+    const baseExilus = workspace._exilus;
+
+    for (let index = 0; index < baseMods.length; index++) {
+      const mod = baseMods[index];
+      if (!mod) continue;
+      const cacheKey = `remove|${this.modSearchKey(mod)}`;
+      if (this._trialCache.has(cacheKey)) continue;
+      workspace._mods = baseMods.slice();
+      workspace._exilus = baseExilus;
+      workspace._mods.splice(index, 1);
+      workspace._mods = workspace.mapRankUpMods(workspace._mods);
+      workspace.calcMods();
+      const withoutVal = workspace.compareDamage;
+      const result = Number.isFinite(withoutVal) && withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
+      this._trialCache.set(cacheKey, result);
+    }
+
+    if (baseExilus) {
+      const cacheKey = `removex|${this.modSearchKey(baseExilus)}`;
+      if (!this._trialCache.has(cacheKey)) {
+        workspace._mods = baseMods.slice();
+        workspace._exilus = null;
+        workspace.calcMods();
+        const withoutVal = workspace.compareDamage;
+        const result = Number.isFinite(withoutVal) && withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
+        this._trialCache.set(cacheKey, result);
+      }
+    }
   }
 
   /**
@@ -1930,16 +2001,8 @@ export abstract class ModBuild implements CommonBuild {
         const cacheKey = `removex|${this.modSearchKey(target)}`;
         const cached = this._trialCache.get(cacheKey);
         if (cached !== undefined) return cached;
-        const baseVal = this.compareDamage;
-        if (!(baseVal > 0)) return 0;
-        const nb = this.cloneForCalc();
-        if (typeof (nb as any).freezeElementalStatusForBenchmark === "function") (nb as any).freezeElementalStatusForBenchmark();
-        nb._exilus = null;
-        nb.calcMods();
-        const withoutVal = nb.compareDamage;
-        const result = withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
-        this._trialCache.set(cacheKey, result);
-        return result;
+        this.prepareModValueBatch();
+        return this._trialCache.get(cacheKey) ?? 0;
       }
       index = modIndex;
     }
@@ -1947,17 +2010,8 @@ export abstract class ModBuild implements CommonBuild {
     const cacheKey = `remove|${this.modSearchKey(this._mods[index])}`;
     const cached = this._trialCache.get(cacheKey);
     if (cached !== undefined) return cached;
-    const baseVal = this.compareDamage;
-    if (!(baseVal > 0)) return 0;
-    const nb = this.cloneForCalc();
-    if (typeof (nb as any).freezeElementalStatusForBenchmark === "function") (nb as any).freezeElementalStatusForBenchmark();
-    nb._mods.splice(index, 1);
-    nb._mods = nb.mapRankUpMods(nb._mods);
-    nb.calcMods();
-    const withoutVal = nb.compareDamage;
-    const result = withoutVal > 0 ? baseVal / withoutVal - 1 : 0;
-    this._trialCache.set(cacheKey, result);
-    return result;
+    this.prepareModValueBatch();
+    return this._trialCache.get(cacheKey) ?? 0;
   }
 
   /**
@@ -1969,7 +2023,7 @@ export abstract class ModBuild implements CommonBuild {
     if (typeof index !== "number" || !this._buffs[index]) return 0;
     const baseVal = this.compareDamage;
     if (!(baseVal > 0)) return 0;
-    const nb = this.cloneForCalc();
+    const nb = this.cloneForCalc(true);
     nb._buffs.splice(index, 1);
     nb.calcMods();
     const withoutVal = nb.compareDamage;
@@ -2008,13 +2062,13 @@ export abstract class ModBuild implements CommonBuild {
     const cacheKey = `add|${added.map(item => this.modSearchKey(item)).join("\u001f")}${replacing ? `|replace:${this.modSearchKey(replacing)}` : ""}`;
     const cached = this._trialCache.get(cacheKey);
     if (cached !== undefined) return cached;
-    const validation = this.cloneForCalc() as ModBuild;
+    const validation = this.cloneForCalc(true) as ModBuild;
     this.removeTrialMod(validation, replacing);
     validation.calcMods();
     if (added.some(m => !validation.isValidMod(m) || validation.isNoNeedMod(m))) return -1;
     const baseVal = this.compareDamage;
     if (!(baseVal > 0) || !Number.isFinite(baseVal)) return -1;
-    const nb = this.cloneForCalc() as ModBuild;
+    const nb = this.cloneForCalc(true) as ModBuild;
     if (typeof (nb as any).freezeElementalStatusForBenchmark === "function") (nb as any).freezeElementalStatusForBenchmark();
     this.removeTrialMod(nb, replacing);
     this.addTrialMods(nb, added);
@@ -2051,7 +2105,7 @@ export abstract class ModBuild implements CommonBuild {
     }
     if (!pending.length) return results;
 
-    const validation = this.cloneForCalc() as ModBuild;
+    const validation = this.cloneForCalc(true) as ModBuild;
     this.removeTrialMod(validation, replacing);
     validation.calcMods();
     const validPending = pending.filter(({ mod }) => validation.isValidMod(mod) && !validation.isNoNeedMod(mod));
@@ -2060,7 +2114,7 @@ export abstract class ModBuild implements CommonBuild {
     const baseVal = this.compareDamage;
     if (!(baseVal > 0) || !Number.isFinite(baseVal)) return results;
 
-    const workspace = this.cloneForCalc() as ModBuild;
+    const workspace = this.cloneForCalc(true) as ModBuild;
     if (typeof (workspace as any).freezeElementalStatusForBenchmark === "function") (workspace as any).freezeElementalStatusForBenchmark();
     this.removeTrialMod(workspace, replacing);
     const baseMods = compact(workspace._mods);
@@ -2085,7 +2139,7 @@ export abstract class ModBuild implements CommonBuild {
    */
   testArcane(arcane: WeaponArcaneData, stacks?: number, slot: "primary" | "secondary" | "melee" = "primary") {
     if (!arcane) return 0;
-    const base = this.cloneForCalc();
+    const base = this.cloneForCalc(true);
     if (slot === "secondary") {
       base.secondaryArcane = null;
       base.secondaryArcaneStacks = 0;
@@ -2094,7 +2148,7 @@ export abstract class ModBuild implements CommonBuild {
       base.arcaneStacks = 0;
     }
     base.calcMods();
-    const target = this.cloneForCalc();
+    const target = this.cloneForCalc(true);
     if (slot === "secondary") {
       target.secondaryArcane = arcane;
       target.secondaryArcaneStacks = typeof stacks === "number" ? stacks : getArcaneMaxStacks(arcane);
@@ -2109,6 +2163,42 @@ export abstract class ModBuild implements CommonBuild {
   }
 
   /**
+   * 批量计算多个赋能对当前配卡的收益率。
+   * 共享基准与工作副本，避免逐个赋能重复 clone / 重算基准。
+   */
+  testArcanes(arcanes: WeaponArcaneData[], slot: "primary" | "secondary" | "melee" = "primary"): Record<string, number> {
+    const results: Record<string, number> = {};
+    if (!arcanes?.length) return results;
+    const base = this.cloneForCalc(true);
+    if (slot === "secondary") {
+      base.secondaryArcane = null;
+      base.secondaryArcaneStacks = 0;
+    } else {
+      base.arcane = null;
+      base.arcaneStacks = 0;
+    }
+    base.calcMods();
+    const baseVal = base.compareDamage;
+    if (!baseVal) return results;
+
+    const workspace = this.cloneForCalc(true);
+    for (const arcane of arcanes) {
+      if (!arcane) continue;
+      if (slot === "secondary") {
+        workspace.secondaryArcane = arcane;
+        workspace.secondaryArcaneStacks = getArcaneMaxStacks(arcane);
+      } else {
+        workspace.arcane = arcane;
+        workspace.arcaneStacks = getArcaneMaxStacks(arcane);
+      }
+      workspace.calcMods();
+      const value = workspace.compareDamage;
+      results[arcane.id] = Number.isFinite(value) && value > 0 ? value / baseVal - 1 : 0;
+    }
+    return results;
+  }
+
+  /**
    * 计算某个灵化词条在当前配卡下的收益。
    * 基准为保留其他阶段当前选择、仅移除该阶段词条；目标为在该阶段选择指定词条。
    */
@@ -2116,16 +2206,43 @@ export abstract class ModBuild implements CommonBuild {
     const data = IncarnonDatabase.get(this.weapon?.name);
     const stage = data?.tiers.find(v => v.tier === tier);
     if (!stage || !stage.options.some(v => v.id === optionId)) return 0;
-    const base = this.cloneForCalc();
+    const base = this.cloneForCalc(true);
     base.incarnon = { ...(base.incarnon || {}) };
     delete base.incarnon[tier];
     base.calcMods();
-    const target = this.cloneForCalc();
+    const target = this.cloneForCalc(true);
     target.incarnon = { ...(target.incarnon || {}), [tier]: optionId };
     target.calcMods();
     const baseVal = base.compareDamage;
     if (!baseVal) return 0;
     return target.compareDamage / baseVal - 1;
+  }
+
+  /**
+   * 批量计算某一灵化阶段所有词条的收益。
+   * 同阶段各词条共享“移除该阶段”的基准与工作副本，避免每个词条重复克隆。
+   */
+  testIncarnonOptions(tier: number): Record<string, number> {
+    const results: Record<string, number> = {};
+    const data = IncarnonDatabase.get(this.weapon?.name);
+    const stage = data?.tiers.find(v => v.tier === tier);
+    if (!stage) return results;
+    const base = this.cloneForCalc(true);
+    base.incarnon = { ...(base.incarnon || {}) };
+    delete base.incarnon[tier];
+    base.calcMods();
+    const baseVal = base.compareDamage;
+    if (!(baseVal > 0) || !Number.isFinite(baseVal)) return results;
+
+    const workspace = this.cloneForCalc(true);
+    workspace.incarnon = { ...(workspace.incarnon || {}) };
+    for (const option of stage.options) {
+      workspace.incarnon[tier] = option.id;
+      workspace.calcMods();
+      const value = workspace.compareDamage;
+      results[option.id] = Number.isFinite(value) && value > 0 ? value / baseVal - 1 : 0;
+    }
+    return results;
   }
 
   /**
@@ -2178,7 +2295,7 @@ export abstract class ModBuild implements CommonBuild {
     }
 
     const cache = new Map<string, number>();
-    const workspace = this.cloneForCalc() as ModBuild;
+    const workspace = this.cloneForCalc(true) as ModBuild;
     // 搜索只需要 compareDamage；跳过每个候选的状态覆盖展示和极化重算，最终命中后写回再完整计算。
     workspace.fastMode = true;
     if (typeof (workspace as any).freezeElementalStatusForBenchmark === "function") (workspace as any).freezeElementalStatusForBenchmark();
