@@ -1,25 +1,29 @@
 <template>
   <div class="search">
-    <el-autocomplete
+    <a-auto-complete
+      ref="searchInput"
       class="search-input"
-      popper-class="search-complete"
-      v-model="data"
-      :debounce="80"
-      :fetch-suggestions="querySearch"
+      popup-class-name="search-complete"
+      v-model:value="data"
+      :options="options"
+      :filter-option="false"
+      :dropdown-match-select-width="false"
+      :default-active-first-option="true"
       :placeholder="'Riven.IM ' + version"
-      @select="handleSelect"
+      @search="querySearch"
+      @select="handleSelectValue"
     >
-      <template #suffix><i class="el-icon-search el-input__icon" @click="handleIconClick"> </i></template>
-      <template v-slot="{ item }">
-        <HighlightedSearchResult :data="item" />
+      <template #suffixIcon><SearchOutlined class="search-icon" @click="handleIconClick" /></template>
+      <template #option="option">
+        <HighlightedSearchResult :data="option.item" />
       </template>
-    </el-autocomplete>
-    <el-dialog v-model="modDialogVisible" :title="selectedMod?.name || ''" width="480px">
+    </a-auto-complete>
+    <ui-dialog v-model="modDialogVisible" :title="selectedMod?.name || ''" width="480px">
       <div v-if="selectedMod" class="mod-search-detail">
         <div class="mod-search-type">{{ selectedMod.type }}</div>
         <div class="mod-search-prop" v-for="prop in selectedMod.vProps" :key="prop.id">{{ prop.fullName }}</div>
       </div>
-    </el-dialog>
+    </ui-dialog>
   </div>
 </template>
 <script lang="ts">
@@ -34,18 +38,26 @@ import HighlightedSearchResult from "./HighlightedSearchResult";
 @Component({ components: { HighlightedSearchResult } })
 class Search extends Vue {
   data = "";
+  options: any[] = [];
   modDialogVisible = false;
   selectedMod: NormalMod = null;
   // Fuse 内部有数千条索引数据；不要交给 Vue 做深层响应式代理，否则每次查询都会经过 Proxy 并且明显变慢
   engine = markRaw(new SearchEngine());
-  querySearch(query: string, cb: (rs: any) => void) {
+  querySearch(query: string) {
     if (!query || !query.trim()) {
-      cb([]);
+      this.options = [];
       return;
     }
     const results = this.engine.search(query);
-    // 调用 callback 返回建议列表的数据
-    cb(results);
+    this.options = results.map((result: any) => ({
+      value: result.item.name,
+      label: result.item.name,
+      item: result,
+    }));
+  }
+  handleSelectValue(value: string) {
+    const option = this.options.find(v => v.value === value);
+    if (option) this.handleSelect(option.item);
   }
   handleSelect(item: IndexedSearchResult) {
     if (!item) {
@@ -71,7 +83,9 @@ class Search extends Vue {
       }
     }
   }
-  handleIconClick() {}
+  handleIconClick() {
+    (this.$refs.searchInput as any)?.focus?.();
+  }
 
   get version() {
     return version;
@@ -84,9 +98,17 @@ export default toNative(Search);
 <style lang="less">
 @import "../less/common.less";
 .search-complete {
-  li {
+  width: 480px !important;
+  max-width: calc(100vw - 40px);
+
+  .ant-select-item-option {
     line-height: normal;
     padding: 7px;
+
+    .ant-select-item-option-content {
+      white-space: normal;
+      overflow: visible;
+    }
 
     .name {
       padding: 2px 0;
@@ -96,8 +118,11 @@ export default toNative(Search);
       align-items: center;
     }
     .desc {
+      display: block;
       font-size: 0.7em;
-      color: #b4b4b4;
+      color: @text_halfgrey;
+      line-height: 1.5;
+      white-space: normal;
     }
 
     .highlighted .desc {
@@ -120,9 +145,6 @@ export default toNative(Search);
   .search-title {
     margin-left: 4px;
   }
-  .el-autocomplete-suggestion__wrap {
-    padding: 8px 0;
-  }
   .tags {
     .tag {
       color: @text_halfgrey;
@@ -135,11 +157,35 @@ export default toNative(Search);
   }
 }
 .search {
-  .el-input__inner {
+  flex: 0 0 auto;
+  width: 240px;
+  max-width: calc(100vw - 106px);
+  min-width: 0;
+  text-shadow: none;
+
+  .search-input {
+    width: 100%;
+  }
+
+  .search-input .ant-select-selector {
     border: 0;
-    border-radius: 2px;
-    width: 240px;
-    max-width: calc(100vw - 106px);
+    border-radius: 6px;
+    height: 32px;
+    padding: 0 30px 0 11px;
+  }
+
+  .search-input .ant-select-selection-search-input {
+    height: 30px;
+    line-height: 30px;
+  }
+
+  .search-input .ant-select-selection-placeholder {
+    line-height: 30px;
+  }
+
+  .search-icon {
+    cursor: pointer;
+    font-size: 16px;
   }
 }
 .mod-search-detail {

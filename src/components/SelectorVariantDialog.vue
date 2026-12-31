@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :model-value="modelValue" class="selector-variant-dialog" width="420px" append-to-body align-center @update:model-value="onVisibleChange">
+  <ui-dialog :model-value="modelValue" class="selector-variant-dialog" width="420px" append-to-body align-center @update:model-value="onVisibleChange">
     <template #header>
       <div class="selector-variant-title">{{ title }}</div>
     </template>
@@ -7,10 +7,10 @@
       <button v-for="item in items" :key="item.id" type="button" class="selector-variant-option" @click="choose(item)">
         <span class="selector-variant-name">{{ item.label }}</span>
         <span v-if="item.meta" class="selector-variant-meta">{{ item.meta }}</span>
-        <i class="el-icon-arrow-right selector-variant-arrow"></i>
+        <ArrowRightOutlined class="selector-variant-arrow" />
       </button>
     </div>
-  </el-dialog>
+  </ui-dialog>
 </template>
 
 <script lang="ts">
@@ -52,15 +52,15 @@ export default toNative(SelectorVariantDialog);
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.22);
   overflow: hidden;
 
-  .el-dialog__header {
+  .ant-modal-header {
     margin-right: 0;
     padding: 18px 22px 0;
   }
-  .el-dialog__headerbtn {
+  .ant-modal-headerbtn {
     top: 16px;
     right: 16px;
   }
-  .el-dialog__body {
+  .ant-modal-body {
     padding: 14px 22px 22px;
   }
 }

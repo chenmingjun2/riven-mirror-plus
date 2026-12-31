@@ -1,5 +1,5 @@
 <template>
-  <el-button :loading="saving" @click="save">{{ $t("library.saveRiven") }}</el-button>
+  <ui-button :loading="saving" @click="save">{{ $t("library.saveRiven") }}</ui-button>
 </template>
 
 <script lang="ts">

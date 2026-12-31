@@ -14,39 +14,39 @@
     </div>
     <template v-else>
     <div class="amp-builder-back">
-      <el-button link type="primary" @click="entered = false">← {{ L.back }}</el-button>
+      <ui-button link type="primary" @click="entered = false">← {{ L.back }}</ui-button>
     </div>
     <!-- 棱镜 -->
     <div class="parthead">{{ $t("amp.selectPrism") }}</div>
     <div class="partlist">
           <div class="part-box" v-for="item in prismList" :key="item.index">
-        <el-radio class="part" :model-value="prismValue as any" @update:model-value="prismValue = $event as number" :value="item.index" border>
+        <ui-radio class="part" :model-value="prismValue as any" @update:model-value="prismValue = $event as number" :value="item.index" border>
           <div class="snapshot">
             <img :src="`/img/${item.id}.m.png`" :alt="item.id" height="100%" />
           </div>
           <div class="name">{{ $t(`messages.${item.id}`) }}</div>
           <div class="type">{{ $t(`amp.type.${item.id}`) }}</div>
-        </el-radio>
+        </ui-radio>
       </div>
     </div>
     <!-- 支架 -->
     <div class="parthead">{{ $t("amp.selectScaffold") }}</div>
     <div class="partlist">
           <div class="part-box" v-for="item in scaffoldList" :key="item.index">
-        <el-radio class="part" :model-value="scaffoldValue as any" @update:model-value="scaffoldValue = $event as number" :value="item.index" border>
+        <ui-radio class="part" :model-value="scaffoldValue as any" @update:model-value="scaffoldValue = $event as number" :value="item.index" border>
           <div class="snapshot">
             <img :src="`/img/${item.id}.m.png`" :alt="item.id" height="100%" />
           </div>
           <div class="name">{{ $t(`messages.${item.id}`) }}</div>
           <div class="type">{{ $t(`amp.type.${item.id}`) }}</div>
-        </el-radio>
+        </ui-radio>
       </div>
     </div>
     <!-- 曲柄 -->
     <div class="parthead">{{ $t("amp.selectBrace") }}</div>
     <div class="partlist">
       <div class="part-box" v-for="item in braceList" :key="item.index">
-        <el-radio class="part" :model-value="braceValue as any" @update:model-value="braceValue = $event as number" :value="item.index" border>
+        <ui-radio class="part" :model-value="braceValue as any" @update:model-value="braceValue = $event as number" :value="item.index" border>
           <div class="snapshot">
             <img :src="`/img/${item.id}.m.png`" :alt="item.id" height="100%" />
           </div>
@@ -58,7 +58,7 @@
             <span v-if="item.chargeDelay">{{ item.chargeDelay >= 0 ? "+" : "" }}{{ item.chargeDelay }}s {{ zh ? "充能延迟" : "Charge Delay" }}</span>
             <span v-if="item.chargeRate">{{ item.chargeRate >= 0 ? "+" : "" }}{{ item.chargeRate }} {{ zh ? "点/秒 充能速率" : "Charge Rate/s" }}</span>
           </div>
-        </el-radio>
+        </ui-radio>
       </div>
     </div>
     <!-- 部件 -->
@@ -105,7 +105,7 @@
    -->
       <div class="prop" v-if="m.range">{{ $t("modular.rangeLimit") }}: {{ m.range }}m</div>
     </div>
-    <el-button class="stepctl" :disabled="!finished" @click="finish">{{ $t("modular.finish") }}</el-button>
+    <ui-button class="stepctl" :disabled="!finished" @click="finish">{{ $t("modular.finish") }}</ui-button>
     </template>
   </div>
 </template>

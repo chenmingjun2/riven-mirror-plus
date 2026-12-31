@@ -1,10 +1,10 @@
 <template>
   <div class="editor-main">
-    <el-row :gutter="20">
-      <el-col :sm="24" :md="12" :lg="6">
+    <ui-row :gutter="20">
+      <ui-col :sm="24" :md="12" :lg="6">
         <!-- 武器信息区域 -->
         <div class="weapon-display">
-          <el-card class="weapon-box">
+          <ui-card class="weapon-box">
             <template #header
               ><div class="weapon-name">
                 <span class="title">{{ weapon.displayName }}</span>
@@ -14,32 +14,33 @@
                   <span class="umbra" v-if="build.umbraCount"> + {{ build.umbraCount }}U </span>
                   ]
                 </template>
+                <WeaponEffectToggle :weapon="weapon" :active="build.weaponEffectActive" @update:active="setWeaponEffectActive" />
                 <ShareQR :url="'https://riven-im.vercel.app' + $route.path" /></div
             ></template>
             <div class="weapon-capacity"></div>
             <div class="weapon-props">
               <!-- 武器模式 -->
-              <el-row :gutter="4" class="prop-diff model-selector" v-if="weapon.modes.length > 1">
-                <el-col :span="8" class="title" v-t="'build.weaponMode'"></el-col>
-                <el-col :span="16">
-                  <el-select size="small" class="model-name" v-model="build.modeIndex" :placeholder="$t('build.weaponModeTip')" @change="modeIndexChange()">
-                    <el-option v-for="(item, k) in weapon.modes" :key="k" :label="item.locName" :value="k" />
-                  </el-select>
-                </el-col>
-              </el-row>
+              <ui-row :gutter="4" class="prop-diff model-selector" v-if="weapon.modes.length > 1">
+                <ui-col :span="8" class="title" v-t="'build.weaponMode'"></ui-col>
+                <ui-col :span="16">
+                  <ui-select size="small" class="model-name" v-model="build.modeIndex" :placeholder="$t('build.weaponModeTip')" @change="modeIndexChange()">
+                    <ui-option v-for="(item, k) in weapon.modes" :key="k" :label="item.locName" :value="k" />
+                  </ui-select>
+                </ui-col>
+              </ui-row>
               <!-- 容量 -->
-              <el-row :gutter="4" class="prop-diff cost-show" v-if="!weapon.isAmp">
-                <el-col :span="8" class="title">{{ $t("build.cost") }}</el-col>
-                <el-col :span="7" class="diff diff-ori" :class="{ error: build.maxCost < build.totalCost }">
+              <ui-row :gutter="4" class="prop-diff cost-show" v-if="!weapon.isAmp">
+                <ui-col :span="8" class="title">{{ $t("build.cost") }}</ui-col>
+                <ui-col :span="7" class="diff diff-ori" :class="{ error: build.maxCost < build.totalCost }">
                   {{ build.maxCost - build.totalCost }}
-                </el-col>
+                </ui-col>
                 <template v-if="build.totalCost > 0">
-                  <el-col :span="2" class="diff-arrow">/</el-col>
-                  <el-col :span="7" class="diff diff-val">
+                  <ui-col :span="2" class="diff-arrow">/</ui-col>
+                  <ui-col :span="7" class="diff diff-val">
                     {{ build.maxCost }}
-                  </el-col>
+                  </ui-col>
                 </template>
-              </el-row>
+              </ui-row>
               <PropDiff v-if="isChargeAmp" :name="zhLabel ? '能量上限' : 'Energy Capacity'" :ori="ampEnergyCapacityBase" :val="build.magazineSize"></PropDiff>
               <PropDiff v-else :name="$t('build.magazine')" :ori="mode.magazine" :val="build.magazineSize"></PropDiff>
               <PropDiff :name="$t('build.prjSpeed')" v-if="mode.prjSpeed" :ori="mode.prjSpeed" :val="build.prjSpeed" subfix=" m/s" :preci="1"></PropDiff>
@@ -49,18 +50,18 @@
               <PropDiff :name="$t('build.critChance')" :ori="mode.critChance" :val="build.critChance" percent></PropDiff>
               <PropDiff :name="$t('build.pellets')" v-if="mode.pellets != 1 || build.pellets != 1" :ori="mode.pellets" :val="build.pellets"></PropDiff>
               <div v-if="weapon.supportsRiven && weapon.disposition > 0">
-                <el-row :gutter="4" class="prop-diff">
-                  <el-col :span="8" class="title">
+                <ui-row :gutter="4" class="prop-diff">
+                  <ui-col :span="8" class="title">
                     {{ $t("build.ratio") }}
-                  </el-col>
-                  <el-col :span="7" class="diff diff-ori">
+                  </ui-col>
+                  <ui-col :span="7" class="diff diff-ori">
                     {{ weapon.disposition }}
-                  </el-col>
-                  <el-col :span="2" class="diff-arrow">&nbsp;</el-col>
-                  <el-col :span="7" class="diff diff-val">
+                  </ui-col>
+                  <ui-col :span="2" class="diff-arrow">&nbsp;</ui-col>
+                  <ui-col :span="7" class="diff diff-val">
                     {{ weapon.starText }}
-                  </el-col>
-                </el-row>
+                  </ui-col>
+                </ui-row>
               </div>
               <template v-if="isChargeAmp">
                 <PropDiff :name="zhLabel ? '充能延迟' : 'Charge Delay'" :ori="ampChargeDelayBase" :val="ampChargeDelayValue" subfix="s" :preci="2" negative></PropDiff>
@@ -69,20 +70,20 @@
               <PropDiff v-else-if="!isIncarnonForm" :name="$t('build.reload')" :ori="mode.reload" :val="build.reloadTime" :preci="2" negative></PropDiff>
               <PropDiff data-v-step="1" :name="$t('build.status')" :ori="build.oriRealProcChance" :val="build.realProcChance" percent></PropDiff>
               <!-- 伤害模型 -->
-              <el-row :gutter="4" class="prop-diff model-selector">
-                <el-col :span="8" class="title" v-t="'build.damageModel'"></el-col>
-                <el-col :span="16">
-                  <el-select size="small" class="model-name" v-model="selectDamageModel" clearable :placeholder="$t('build.damageModelTip')">
-                    <el-option v-for="item in dmgModels" :key="item.id" :label="item.name" :value="item.id" />
-                  </el-select>
-                </el-col>
-              </el-row>
-              <el-row :gutter="4" class="prop-diff model-selector model-selector-armor" v-if="isArmorDamageModel">
-                <el-col :span="8" class="title" v-t="'build.damageModelArmor'"></el-col>
-                <el-col :span="16">
-                  <el-input size="small" class="armor-value" v-model="modelArmor" clearable :placeholder="$t('build.armorValueTip')" />
-                </el-col>
-              </el-row>
+              <ui-row :gutter="4" class="prop-diff model-selector">
+                <ui-col :span="8" class="title" v-t="'build.damageModel'"></ui-col>
+                <ui-col :span="16">
+                  <ui-select size="small" class="model-name" v-model="selectDamageModel" clearable :placeholder="$t('build.damageModelTip')">
+                    <ui-option v-for="item in dmgModels" :key="item.id" :label="item.name" :value="item.id" />
+                  </ui-select>
+                </ui-col>
+              </ui-row>
+              <ui-row :gutter="4" class="prop-diff model-selector model-selector-armor" v-if="isArmorDamageModel">
+                <ui-col :span="8" class="title" v-t="'build.damageModelArmor'"></ui-col>
+                <ui-col :span="16">
+                  <ui-input size="small" class="armor-value" v-model="modelArmor" clearable :placeholder="$t('build.armorValueTip')" />
+                </ui-col>
+              </ui-row>
               <PropDiff
                 v-for="[dname, ori, val] in mergedDmg"
                 :key="dname"
@@ -154,22 +155,22 @@
                 @click="changeMode(6)"
               ></PropDiff>
               <div class="elemental-bonus-box">
-                <el-row class="prop-diff elemental-bonus-toggle">
-                  <el-col :span="12" class="title">
-                    <el-tooltip effect="dark" :content="$t('build.elementalBonusTip')" placement="bottom">
+                <ui-row class="prop-diff elemental-bonus-toggle">
+                  <ui-col :span="12" class="title">
+                    <ui-tooltip effect="dark" :content="$t('build.elementalBonusTip')" placement="bottom">
                       <span>{{ $t("build.elementalBonus") }}</span>
-                    </el-tooltip>
-                  </el-col>
-                  <el-col :span="12" class="elemental-bonus-switch">
-                    <el-switch size="small" v-model="build.useElementalBonus" @change="elementalBonusChange"></el-switch>
-                  </el-col>
-                </el-row>
+                    </ui-tooltip>
+                  </ui-col>
+                  <ui-col :span="12" class="elemental-bonus-switch">
+                    <ui-switch size="small" v-model="build.useElementalBonus" @change="elementalBonusChange"></ui-switch>
+                  </ui-col>
+                </ui-row>
                 <template v-if="build.useElementalBonus">
                   <div v-if="build.hasViralDamage" class="elemental-bonus-row">
-                    <el-tooltip effect="dark" :content="$t('build.viralStacksTip')" placement="bottom">
+                    <ui-tooltip effect="dark" :content="$t('build.viralStacksTip')" placement="bottom">
                       <span class="elemental-bonus-label">{{ $t("build.viralStacks") }}</span>
-                    </el-tooltip>
-                    <el-input-number
+                    </ui-tooltip>
+                    <ui-input-number
                       size="small"
                       v-model="build.viralStacks"
                       :min="0"
@@ -178,14 +179,14 @@
                       step-strictly
                       controls-position="right"
                       @change="elementalBonusChange"
-                    ></el-input-number>
+                    ></ui-input-number>
                     <span class="elemental-bonus-value">{{ $t("build.viralStatusGain", [build.viralDamageMul.toFixed(2)]) }}</span>
                   </div>
                   <div v-if="build.hasColdDamage" class="elemental-bonus-row">
-                    <el-tooltip effect="dark" :content="$t('build.coldStacksTip')" placement="bottom">
+                    <ui-tooltip effect="dark" :content="$t('build.coldStacksTip')" placement="bottom">
                       <span class="elemental-bonus-label">{{ $t("build.coldStacks") }}</span>
-                    </el-tooltip>
-                    <el-input-number
+                    </ui-tooltip>
+                    <ui-input-number
                       size="small"
                       v-model="build.coldStacks"
                       :min="0"
@@ -194,40 +195,40 @@
                       step-strictly
                       controls-position="right"
                       @change="elementalBonusChange"
-                    ></el-input-number>
+                    ></ui-input-number>
                     <span class="elemental-bonus-value">{{ $t("build.coldStatusGain", [build.coldCritDamageBonus.toFixed(2)]) }}</span>
                   </div>
                   <div v-if="!build.hasViralDamage && !build.hasColdDamage" class="elemental-bonus-none">{{ $t("build.elementalBonusNoElement") }}</div>
                 </template>
               </div>
             </div>
-          </el-card>
+          </ui-card>
           <!-- 选项区域 -->
-          <el-card class="build-tools">
-            <el-button-group class="build-tools-action" v-if="!weapon.isAmp">
-              <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
-              <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
-              <el-button type="primary" size="small" @click="clear()">{{ $t("build.clear") }}</el-button>
-            </el-button-group>
-            <el-form class="build-form-editor">
+          <ui-card class="build-tools">
+            <ui-button-group class="build-tools-action" v-if="!weapon.isAmp">
+              <ui-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</ui-button>
+              <ui-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</ui-button>
+              <ui-button type="primary" size="small" @click="clear()">{{ $t("build.clear") }}</ui-button>
+            </ui-button-group>
+            <ui-form class="build-form-editor">
               <!-- 武器初始元素 -->
-              <el-form-item v-if="weapon.isProgenitorWeapon">
+              <ui-form-item v-if="weapon.isProgenitorWeapon">
                 <template #label>
-                  <el-tooltip effect="dark" :content="$t('build.progenitorElementTip')" placement="bottom">
+                  <ui-tooltip effect="dark" :content="$t('build.progenitorElementTip')" placement="bottom">
                     <span>{{ $t("build.progenitorElement") }}</span>
-                  </el-tooltip>
+                  </ui-tooltip>
                 </template>
                 <div class="progenitor-inputs">
-                  <el-select
+                  <ui-select
                     size="small"
                     v-model="build.progenitorElement"
                     :placeholder="$t('build.progenitorElementNone')"
                     @change="progenitorChange"
                   >
-                    <el-option :label="$t('build.progenitorElementNone')" value=""></el-option>
-                    <el-option v-for="element in progenitorElements" :key="element" :label="$t(`elements.${element}`)" :value="element"></el-option>
-                  </el-select>
-                  <el-input-number
+                    <ui-option :label="$t('build.progenitorElementNone')" value=""></ui-option>
+                    <ui-option v-for="element in progenitorElements" :key="element" :label="$t(`elements.${element}`)" :value="element"></ui-option>
+                  </ui-select>
+                  <ui-input-number
                     size="small"
                     v-model="build.progenitorPercent"
                     :min="0"
@@ -237,13 +238,13 @@
                     :disabled="!build.progenitorElement"
                     controls-position="right"
                     @change="progenitorChange"
-                  ></el-input-number>
+                  ></ui-input-number>
                   <span class="progenitor-percent">%</span>
                 </div>
-              </el-form-item>
+              </ui-form-item>
               <!-- 开镜倍率 -->
-              <el-form-item :label="$t('buildview.zoom')" v-if="weapon.maxZoomLevel">
-                <el-slider
+              <ui-form-item :label="$t('buildview.zoom')" v-if="weapon.maxZoomLevel">
+                <ui-slider
                   class="right-side fill"
                   v-model="zoomLevel"
                   size="small"
@@ -252,33 +253,33 @@
                   show-stops
                   :format-tooltip="v => (v ? weapon.zoom[v - 1].ratio : 1) + 'x'"
                   @change="optionChange"
-                ></el-slider>
-              </el-form-item>
+                ></ui-slider>
+              </ui-form-item>
               <!-- 爆头几率 -->
-              <el-form-item :label="$t('buildview.headshotChance')">
-                <el-tooltip effect="dark" :content="$t('buildview.headshotChanceTip')" placement="bottom">
-                  <el-slider class="right-side fill" v-model="headShotChance" size="small" :format-tooltip="v => v + '%'" @change="optionChange"></el-slider>
-                </el-tooltip>
-              </el-form-item>
+              <ui-form-item :label="$t('buildview.headshotChance')">
+                <ui-tooltip effect="dark" :content="$t('buildview.headshotChanceTip')" placement="bottom">
+                  <ui-slider class="right-side fill" v-model="headShotChance" size="small" :format-tooltip="v => v + '%'" @change="optionChange"></ui-slider>
+                </ui-tooltip>
+              </ui-form-item>
               <!-- 异况数字化 -->
-              <el-form-item :label="$t('buildview.condiOver')">
-                <el-tooltip effect="dark" :content="$t('buildview.condiOverTip')" placement="bottom">
-                  <el-switch class="right-side" size="small" v-model="calcCondiOver" @change="optionChange"></el-switch>
-                </el-tooltip>
-              </el-form-item>
+              <ui-form-item :label="$t('buildview.condiOver')">
+                <ui-tooltip effect="dark" :content="$t('buildview.condiOverTip')" placement="bottom">
+                  <ui-switch class="right-side" size="small" v-model="calcCondiOver" @change="optionChange"></ui-switch>
+                </ui-tooltip>
+              </ui-form-item>
               <!-- 等级调整 -->
-              <el-form-item :label="$t('buildview.levelSetting')">
-                <el-switch class="right-side" size="small" v-model="levelSetting"></el-switch>
-              </el-form-item>
-            </el-form>
-          </el-card>
+              <ui-form-item :label="$t('buildview.levelSetting')">
+                <ui-switch class="right-side" size="small" v-model="levelSetting"></ui-switch>
+              </ui-form-item>
+            </ui-form>
+          </ui-card>
         </div>
-      </el-col>
+      </ui-col>
       <!-- MOD编辑器区域 -->
-      <el-col :sm="24" :md="12" :lg="18">
+      <ui-col :sm="24" :md="12" :lg="18">
         <div class="build-tabs-shell">
-          <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
-          <el-tab-pane
+          <ui-tabs v-model="tabValue" editable @edit="handleTabsEdit">
+          <ui-tab-pane
             :key="index"
             v-for="(item, index) in tabs"
             :label="item.title"
@@ -318,7 +319,7 @@
               </div>
             </div>
             <!-- MOD区域 -->
-            <el-row type="flex" class="mod-slot-container autozoom" :gutter="12" v-if="!weapon.isAmp">
+            <ui-row type="flex" class="mod-slot-container autozoom" :gutter="12" v-if="!weapon.isAmp">
               <ModSlotList
                 :mods="item.mods"
                 :build="item.build"
@@ -328,14 +329,14 @@
                 @change="slotClick($event)"
                 @remove="slotRemove($event)"
               />
-            </el-row>
-            <el-row
+            </ui-row>
+            <ui-row
               v-if="!weapon.isAmp && weapon.supportsExilus"
               type="flex"
               class="mod-slot-container weapon-exilus-slot autozoom"
               :gutter="12"
             >
-              <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
+              <ui-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
                 <LeveledModSlot
                   icon="exilus"
                   @level="refleshMods()"
@@ -345,30 +346,30 @@
                   :build="item.build"
                   :polarization="item.build.exilusPol"
                 />
-              </el-col>
-            </el-row>
+              </ui-col>
+            </ui-row>
             <AmpLoadoutPanel v-if="weapon.isAmp" :build="build" @change="ampLoadoutChange" />
             <template v-if="!weapon.isAmp">
             <div class="buff-head">{{ $t("build.buff") }}</div>
             <!-- Buff区域 -->
-            <el-row type="flex" class="buff-slot-container autozoom" :gutter="12">
+            <ui-row type="flex" class="buff-slot-container autozoom" :gutter="12">
               <div class="block">
-                <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6" v-for="(buff, index) in item.buffs" :key="index">
+                <ui-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6" v-for="(buff, index) in item.buffs" :key="index">
                   <div class="buff-slot" :class="[{ active: !buff }]" @click="!buff && buffClick(index)" :data-v-step="index === 0 && '3'">
                     <template v-if="buff">
                       <div class="buff-title" :class="{ layers: buff.layerEnable, powers: buff.powerEnable }">
                         <div class="buff-name">{{ $t(`buff.${buff.name}`) }}</div>
                         <div class="buff-parm layer" v-if="buff.layerEnable">
-                          <el-input-number
+                          <ui-input-number
                             @change="refleshMods()"
                             size="small"
                             v-model="buff.layer"
                             :min="0"
                             :max="buff.data.multiLayer.maxStack"
-                          ></el-input-number>
+                          ></ui-input-number>
                         </div>
                         <div class="buff-parm power" v-if="buff.powerEnable">
-                          <el-input-number @change="refleshMods()" :step="0.5" size="small" v-model="buff.power"></el-input-number>
+                          <ui-input-number @change="refleshMods()" :step="0.5" size="small" v-model="buff.power"></ui-input-number>
                         </div>
                       </div>
                       <div class="buff-detail" @click.stop="buffRemove(index)">
@@ -378,19 +379,19 @@
                         </div>
                         <div class="buff-action">
                           <button type="button" class="buff-slot-remove">
-                            <i class="el-icon-close"></i>
+                            <CloseOutlined />
                           </button>
                         </div>
                       </div>
                     </template>
-                    <i v-else class="el-icon-plus"></i>
+                    <PlusOutlined v-else />
                   </div>
-                </el-col>
+                </ui-col>
               </div>
-            </el-row>
+            </ui-row>
             </template>
-          </el-tab-pane>
-          </el-tabs>
+          </ui-tab-pane>
+          </ui-tabs>
           <div class="build-tabs-save">
             <BuildLibrarySave
               v-if="currentTab"
@@ -403,28 +404,16 @@
           </div>
         </div>
         <!-- 扩展功能区 -->
-        <el-tabs value="minimap" class="external-area" data-v-step="4">
+        <ui-tabs value="minimap" class="external-area" data-v-step="4">
           <!-- 缩略图 -->
-          <el-tab-pane class="minimap" :label="$t('build.minimap')" name="minimap">
+          <ui-tab-pane class="minimap" :label="$t('build.minimap')" name="minimap">
             <BuildMinimap :build="build" />
-          </el-tab-pane>
-          <el-tab-pane class="statusinfo" :label="$t('build.statusinfo')" name="statusinfo">
+          </ui-tab-pane>
+          <ui-tab-pane class="statusinfo" :label="$t('build.statusinfo')" name="statusinfo">
             <StatusInfoDisplay :info="build.statusInfo" :common="build.commonStatusInfo" />
-          </el-tab-pane>
-          <!-- 幻影装置-->
-          <el-tab-pane class="enemy-sim" :label="$t('build.simulacrum')" name="simulacrum">
-            <Simulacrum
-              :enemy="enemy"
-              :build="build"
-              :selectEnemy="selectEnemy"
-              v-model:enemyLevel="enemyLevel"
-              v-model:amrorReduce="amrorReduce"
-              v-model:shieldReduce="shieldReduce"
-              v-model:perBullet="perBullet"
-            />
-          </el-tab-pane>
+          </ui-tab-pane>
           <!-- 概率可视化 -->
-          <el-tab-pane class="provis" :label="$t('build.provis')" name="provis">
+          <ui-tab-pane class="provis" :label="$t('build.provis')" name="provis">
             <ProbabilityVisualization
               :criti="build.critChance"
               :critMul="build.critMul"
@@ -432,15 +421,11 @@
               :totalDamageFloor="build.totalDamageFloor"
               :totalDamageCeil="build.totalDamageCeil"
             />
-          </el-tab-pane>
-          <!-- 其他信息 -->
-          <el-tab-pane class="otherinfo" :label="$t('build.otherinfo')" name="otherinfo">
-            <OtherInfoDisplay :build="build" />
-          </el-tab-pane>
-        </el-tabs>
-      </el-col>
-    </el-row>
-    <el-dialog
+          </ui-tab-pane>
+        </ui-tabs>
+      </ui-col>
+    </ui-row>
+    <ui-dialog
       class="mod-select-dialog"
       :title="modDialogTitle"
       v-model="dialogVisible"
@@ -457,10 +442,10 @@
         @command="modSelect($event)"
         @dialog-title="setModDialogTitle"
       ></ModSelector>
-    </el-dialog>
-    <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
+    </ui-dialog>
+    <ui-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
       <BuffSelector ref="buffselector" :build="build" @command="buffSelect($event)"></BuffSelector>
-    </el-dialog>
+    </ui-dialog>
     <v-tour name="baseTour" :steps="steps" :options="tourOptions" :callbacks="{ onStop: onTourStop }"></v-tour>
   </div>
 </template>
@@ -470,12 +455,11 @@ import ModSelector from "@/components/ModSelector.vue";
 import BuffSelector from "@/components/BuffSelector.vue";
 import BuildLibrarySave from "@/components/BuildLibrarySave.vue";
 import PropDiff from "@/components/PropDiff.vue";
-import Simulacrum from "./Simulacrum.vue";
 import StatusInfoDisplay from "@/components/StatusInfoDisplay.vue";
 import ProbabilityVisualization from "@/components/ProbabilityVisualization";
-import OtherInfoDisplay from "@/components/OtherInfoDisplay.vue";
 import BuildMinimap from "@/components/BuildMinimap.vue";
 import ShareQR from "@/components/ShareQR.vue";
+import WeaponEffectToggle from "@/components/WeaponEffectToggle.vue";
 import ModSlot from "@/components/ModSlot.vue";
 import LeveledModSlot from "@/components/LeveledModSlot.vue";
 import ModSlotList from "@/components/ModSlotList.vue";
@@ -484,7 +468,7 @@ import ArcanePanel from "@/components/ArcanePanel.vue";
 import AmpLoadoutPanel from "@/components/AmpLoadoutPanel.vue";
 import ModularWeaponLoadoutPanel from "@/components/ModularWeaponLoadoutPanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
-import { Weapon, EnemyData, Codex, Enemy, WeaponBuildMode, IncarnonDatabase, getArcanesForWeapon } from "@/warframe/codex";
+import { Weapon, Codex, WeaponBuildMode, IncarnonDatabase, getArcanesForWeapon } from "@/warframe/codex";
 import { GunModBuild, GunCompareMode } from "@/warframe/gunmodbuild";
 import { AmpModBuild } from "@/warframe/ampbuild";
 import { KitgunModBuild } from "@/warframe/modularbuild";
@@ -498,14 +482,13 @@ import "@/less/builder.less";
     BuffSelector,
     BuildLibrarySave,
     PropDiff,
-    Simulacrum,
     StatusInfoDisplay,
     ModSlot,
     LeveledModSlot,
     ModSlotList,
     ProbabilityVisualization,
-    OtherInfoDisplay,
     ShareQR,
+    WeaponEffectToggle,
     BuildMinimap,
     IncarnonPanel,
     ArcanePanel,
@@ -542,21 +525,12 @@ class GunBuildEditor extends BaseBuildEditor {
     this.build.headShotChance = value / 100;
   }
 
-  amrorReduce = 0;
-  shieldReduce = 0;
   calcCondiOver = true;
-
-  enemyData: EnemyData = null;
-  enemy: Enemy = null;
-  enemyLevel = 160;
-  perBullet = false;
 
   @Watch("weapon")
   reload() {
     this.calcCondiOver = !this.weapon.tags.has("Virtual");
     super.reload();
-
-    this.build.target = this.enemy;
   }
   // [overwrite]
   reloadSelector() {
@@ -574,7 +548,6 @@ class GunBuildEditor extends BaseBuildEditor {
   get options() {
     return {
       // headShotChance: this.headShotChance / 100,
-      amrorReduce: this.amrorReduce / 100,
       burstSampleSize: this.burstSampleSize,
       calcCondiOver: this.calcCondiOver,
     };
@@ -652,7 +625,6 @@ class GunBuildEditor extends BaseBuildEditor {
     else if (build.compareMode === GunCompareMode.WeakPointSustainedDamage) build.compareMode = GunCompareMode.WeakPointBurstDamage;
   }
   // === 事件处理 ===
-  @Watch("amrorReduce")
   optionChange() {
     if (!this.weapon) return;
     this.build.options = this.options;
@@ -674,28 +646,6 @@ class GunBuildEditor extends BaseBuildEditor {
     // 灵化词条的基础属性可能随形态变化，切换模式后必须重新套用
     this.build.calcMods();
     super.modeIndexChange();
-  }
-  spawnLevels = {
-    "Eidolon Teralyst": 50,
-    "Eidolon Gantulyst": 55,
-    "Eidolon Hydrolyst": 60,
-    "Teralyst Synovia": 50,
-    "Tusk Firbolg": 55,
-    "Tusk Bolkor": 55,
-    "Wolf of Saturn Six": 30,
-  };
-  selectEnemy(enemyData: EnemyData) {
-    this.enemyData = enemyData;
-    if (!enemyData) {
-      this.build.target = this.enemy = null;
-      return;
-    }
-    if (this.spawnLevels[enemyData.id]) this.enemyLevel = this.spawnLevels[enemyData.id];
-    this.build.target = this.enemy = new Enemy(enemyData, +this.enemyLevel);
-  }
-  @Watch("enemyLevel")
-  enemyLevelChange() {
-    if (this.enemy) this.enemy.level = +this.enemyLevel;
   }
   // 子类不实现会报错
   handleTabsEdit(targetName, action: "add" | "remove") {

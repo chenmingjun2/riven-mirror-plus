@@ -2,7 +2,7 @@
 import * as echarts from "echarts/lib/echarts";
 
 var theme = {
-  color: ["#3d5afe", "#89b2fd", "#9583e0", "#96dee8"],
+  color: ["#6d5ef8", "#a79cff", "#9583e0", "#96dee8"],
   backgroundColor: "rgba(252,252,252,0)",
   textStyle: {},
   title: {
@@ -166,7 +166,7 @@ var theme = {
     symbolSize: "8",
     symbol: "emptyCircle",
     smooth: false,
-    color: ["#3d5afe", "#89b2fd", "#9583e0", "#96dee8"],
+    color: ["#6d5ef8", "#a79cff", "#9583e0", "#96dee8"],
     label: {
       normal: {
         textStyle: {

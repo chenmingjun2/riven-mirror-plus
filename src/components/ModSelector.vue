@@ -10,14 +10,14 @@
           {{ $t("modselector.capacityLeft", [capacityRemaining]) }}
         </span>
       </div>
-      <el-button v-if="rivenAvailable && mode === 'riven'" size="small" type="primary" plain @click="toggleRiven">
+      <ui-button v-if="rivenAvailable && mode === 'riven'" size="small" type="primary" plain @click="toggleRiven">
         {{ $t("modselector.backToMods") }}
-      </el-button>
+      </ui-button>
     </div>
 
     <div v-show="mode === 'browse'" class="mod-selector-browse">
       <div class="mod-selector-toolbar">
-        <el-input
+        <ui-input
           ref="searchInput"
           v-model="searchQuery"
           class="mod-selector-search"
@@ -26,65 +26,65 @@
           :placeholder="$t('modselector.searchPlaceholder')"
           @keydown="onSearchKeydown"
         >
-          <template #prefix><i class="el-icon-search"></i></template>
-        </el-input>
+          <template #prefix><SearchOutlined /></template>
+        </ui-input>
 
-        <el-dropdown v-if="fastOptions.length" trigger="click" @command="handleClick">
-          <el-button size="small" class="mod-selector-presets">
+        <a-dropdown v-if="fastOptions.length" trigger="click" class="el-dropdown">
+          <a-button size="small" class="mod-selector-presets">
             {{ $t("modselector.presets") }}
-            <i class="el-icon-arrow-down mod-selector-presets-arrow"></i>
-          </el-button>
-          <template #dropdown>
-            <el-dropdown-menu class="mod-selector-preset-menu">
-              <el-dropdown-item v-for="preset in fastOptions" :key="preset.name" :command="preset.id">
+            <DownOutlined class="mod-selector-presets-arrow" />
+          </a-button>
+          <template #overlay>
+            <a-menu class="mod-selector-preset-menu" @click="handleClick($event.key)">
+              <a-menu-item v-for="preset in fastOptions" :key="preset.id">
                 {{ $t(`modselector.fast.${preset.name}`) }}
-              </el-dropdown-item>
-            </el-dropdown-menu>
+              </a-menu-item>
+            </a-menu>
           </template>
-        </el-dropdown>
+        </a-dropdown>
 
-        <el-select v-model="sortBy" class="mod-selector-sort" size="small" :placeholder="$t('modselector.sort')">
-          <el-option v-for="option in sortOptions" :key="option.value" :label="option.label" :value="option.value" />
-        </el-select>
+        <ui-select v-model="sortBy" class="mod-selector-sort" size="small" :placeholder="$t('modselector.sort')">
+          <ui-option v-for="option in sortOptions" :key="option.value" :label="option.label" :value="option.value" />
+        </ui-select>
 
-        <el-popover placement="bottom-end" :width="292" trigger="click" popper-class="mod-selector-filter-popper">
+        <ui-popover placement="bottom-end" :width="292" trigger="click" popper-class="mod-selector-filter-popper">
           <template #reference>
-            <el-button size="small" :type="advancedFilterCount ? 'primary' : 'default'" plain>
-              <i class="el-icon-setting"></i>
+            <ui-button size="small" :type="advancedFilterCount ? 'primary' : 'default'" plain>
+              <SettingOutlined />
               {{ $t("modselector.filters") }}
               <span v-if="advancedFilterCount" class="mod-selector-filter-count">{{ advancedFilterCount }}</span>
-            </el-button>
+            </ui-button>
           </template>
           <div class="mod-selector-filter-panel">
             <div class="mod-selector-filter-row">
               <span>{{ $t("modselector.polarity") }}</span>
-              <el-select v-model="polarityFilter" size="small">
-                <el-option value="all" :label="$t('modselector.allOption')" />
-                <el-option v-for="p in polarityOptions" :key="p" :value="p" :label="polarityLabel(p)" />
-              </el-select>
+              <ui-select v-model="polarityFilter" size="small">
+                <ui-option value="all" :label="$t('modselector.allOption')" />
+                <ui-option v-for="p in polarityOptions" :key="p" :value="p" :label="polarityLabel(p)" />
+              </ui-select>
             </div>
             <div class="mod-selector-filter-row">
               <span>{{ $t("modselector.rarity") }}</span>
-              <el-select v-model="rarityFilter" size="small">
-                <el-option value="all" :label="$t('modselector.allOption')" />
-                <el-option v-for="r in rarityOptions" :key="r" :value="r" :label="rarityLabel(r)" />
-              </el-select>
+              <ui-select v-model="rarityFilter" size="small">
+                <ui-option value="all" :label="$t('modselector.allOption')" />
+                <ui-option v-for="r in rarityOptions" :key="r" :value="r" :label="rarityLabel(r)" />
+              </ui-select>
             </div>
             <div class="mod-selector-filter-row">
               <span>{{ $t("modselector.series") }}</span>
-              <el-select v-model="seriesFilter" size="small">
-                <el-option value="all" :label="$t('modselector.allOption')" />
-                <el-option v-for="s in seriesOptions" :key="s" :value="s" :label="seriesLabel(s)" />
-              </el-select>
+              <ui-select v-model="seriesFilter" size="small">
+                <ui-option value="all" :label="$t('modselector.allOption')" />
+                <ui-option v-for="s in seriesOptions" :key="s" :value="s" :label="seriesLabel(s)" />
+              </ui-select>
             </div>
-            <el-checkbox v-if="supportsGain" v-model="onlyPositive" class="mod-selector-filter-check">
+            <ui-checkbox v-if="supportsGain" v-model="onlyPositive" class="mod-selector-filter-check">
               {{ $t("modselector.onlyPositive") }}
-            </el-checkbox>
-            <el-checkbox v-model="onlyFits" class="mod-selector-filter-check">
+            </ui-checkbox>
+            <ui-checkbox v-model="onlyFits" class="mod-selector-filter-check">
               {{ $t("modselector.onlyFit") }}
-            </el-checkbox>
+            </ui-checkbox>
           </div>
-        </el-popover>
+        </ui-popover>
       </div>
 
       <div class="mod-selector-tags" role="tablist">
@@ -109,9 +109,9 @@
           {{ $t("modselector.searchActive", [searchQuery.trim()]) }}
         </span>
         <span v-if="advancedFilterCount">{{ $t("modselector.activeFilterCount", [advancedFilterCount]) }}</span>
-        <el-button v-if="hasActiveFilters" link type="primary" size="small" @click="clearFilters">
+        <ui-button v-if="hasActiveFilters" link type="primary" size="small" @click="clearFilters">
           {{ $t("modselector.clearFilters") }}
-        </el-button>
+        </ui-button>
       </div>
 
       <div class="mod-selector-main">
@@ -129,7 +129,7 @@
               class="mod-selector-add-riven-card"
               @click="createNewRiven"
             >
-              <i class="el-icon-plus"></i>
+              <PlusOutlined />
               <span>{{ $t("modselector.addRiven") }}</span>
             </button>
             <div
@@ -194,15 +194,15 @@
               </div>
             </button>
             <div v-if="remainingCount > 0" class="mod-selector-more">
-              <el-button link type="primary" size="small" @click="showMore">
+              <ui-button link type="primary" size="small" @click="showMore">
                 {{ $t("modselector.showMore", [remainingCount]) }}
-              </el-button>
+              </ui-button>
             </div>
           </div>
-          <el-empty v-else :image-size="72" :description="$t('modselector.empty')">
+          <ui-empty v-else :image-size="72" :description="$t('modselector.empty')">
             <div class="mod-selector-empty-hint">{{ $t("modselector.emptyHint") }}</div>
-            <el-button v-if="hasActiveFilters" size="small" @click="clearFilters">{{ $t("modselector.clearFilters") }}</el-button>
-          </el-empty>
+            <ui-button v-if="hasActiveFilters" size="small" @click="clearFilters">{{ $t("modselector.clearFilters") }}</ui-button>
+          </ui-empty>
         </div>
 
         <aside v-if="activeMeta" class="mod-selector-detail">
@@ -1532,11 +1532,11 @@ export default toNative(ModSelector);
   margin-bottom: 16px !important;
   overflow: hidden;
 
-  .el-dialog__header {
+  .ant-modal-header {
     flex: none;
   }
 
-  .el-dialog__body {
+  .ant-modal-body {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -2170,13 +2170,13 @@ export default toNative(ModSelector);
     border-radius: 0;
     overflow: hidden;
 
-    .el-dialog__header {
+    .ant-modal-header {
       flex: none;
       padding: 12px 16px;
       margin: 0;
     }
 
-    .el-dialog__body {
+    .ant-modal-body {
       display: flex;
       flex: 1;
       flex-direction: column;

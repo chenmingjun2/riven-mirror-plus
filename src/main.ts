@@ -6,16 +6,36 @@ import qrcode from "@/components/QRCode";
 import WfIcon from "./components/WfIcon.vue";
 import Tip from "./components/Tip.vue";
 
-// Element Plus
-import ElementPlus from "element-plus";
-import "element-plus/dist/index.css";
-import elLocaleEn from "element-plus/es/locale/lang/en";
-import elLocaleZhCn from "element-plus/es/locale/lang/zh-cn";
-import elLocaleZhTw from "element-plus/es/locale/lang/zh-tw";
-import "./less/ele/theme.less";
-import "./less/ele/icons.css";
-import "./less/ele/display.css";
+// UI：Ant Design Vue + 轻量兼容层（按需注册直接写在模板里的 a-* 组件，避免全量打包）
+import { AutoComplete, Button, ConfigProvider, Dropdown, Form, Menu, Modal, message, notification } from "ant-design-vue";
+import "ant-design-vue/dist/reset.css";
+import "./less/display.css";
+import "./less/ui.less";
 import "./less/app.less";
+import UiPlugin from "./ui";
+import {
+  ArrowLeftOutlined,
+  ArrowRightOutlined,
+  CaretRightOutlined,
+  CheckOutlined,
+  CloseOutlined,
+  CopyOutlined,
+  DeleteOutlined,
+  DownOutlined,
+  DownloadOutlined,
+  DragOutlined,
+  EditOutlined,
+  LoadingOutlined,
+  MinusCircleOutlined,
+  PauseCircleOutlined,
+  PlayCircleOutlined,
+  PlusOutlined,
+  QuestionCircleOutlined,
+  SearchOutlined,
+  SettingOutlined,
+  ShareAltOutlined,
+  VideoCameraOutlined,
+} from "@ant-design/icons-vue";
 
 import { i18n } from "./i18n/";
 
@@ -30,19 +50,90 @@ import { createRouter } from "./router";
 import { createStore } from "./store";
 import App from "./App.vue";
 
-/** vue-i18n 的 locale 串映射到 Element Plus 的语言包 */
-function resolveElementLocale(locale: string) {
-  if (!locale) return elLocaleEn;
-  if (/^zh[-_](tw|hk|mo|hant)/i.test(locale)) return elLocaleZhTw;
-  if (/^zh/i.test(locale)) return elLocaleZhCn;
-  return elLocaleEn;
-}
-
 export interface CreateAppResult {
   app: VueApp<Element>;
   router: ReturnType<typeof createRouter>;
   store: ReturnType<typeof createStore>;
 }
+
+/** 历史消息调用方式（对象参数 / .success 方法）-> Ant message */
+const uiMessage: any = (options: any) => {
+  if (typeof options === "string") return message.info(options);
+  const type = options.type || "info";
+  const fn = (message as any)[type] || message.info;
+  const { type: _type, message: content, duration, showClose, ...rest } = options || {};
+  return fn({
+    content,
+    duration: duration ? duration / 1000 : undefined,
+    closable: showClose,
+    ...rest,
+  });
+};
+for (const type of ["success", "info", "warning", "error", "loading"]) {
+  uiMessage[type] = (content: any, options: any = {}) => {
+    const config = typeof content === "string" ? { content, ...options } : content;
+    if (config && config.duration) config.duration = config.duration / 1000;
+    return (message as any)[type](config);
+  };
+}
+uiMessage.destroy = () => message.destroy();
+
+const uiConfirm = (content: any, title: any, options: any = {}) =>
+  new Promise((resolve, reject) => {
+    Modal.confirm({
+      title,
+      content,
+      okText: options.confirmButtonText,
+      cancelText: options.cancelButtonText,
+      centered: true,
+      onOk: () => resolve("confirm"),
+      onCancel: () => reject("cancel"),
+    });
+  });
+
+const uiNotify: any = (options: any) => {
+  if (typeof options === "string") return notification.info({ message: options });
+  const type = options.type || "info";
+  const fn = (notification as any)[type] || notification.info;
+  return fn({
+    message: options.title,
+    description: options.message,
+    duration: options.duration ? options.duration / 1000 : undefined,
+    ...options,
+  });
+};
+
+const loadingMasks = new WeakMap<HTMLElement, HTMLElement>();
+function setLoading(el: HTMLElement, loading: boolean) {
+  if (!el) return;
+  if (loading) {
+    if (loadingMasks.has(el)) return;
+    const mask = document.createElement("div");
+    mask.className = "ui-loading-mask";
+    mask.innerHTML = '<span class="ui-loading-spinner"></span>';
+    el.classList.add("ui-loading-host");
+    el.appendChild(mask);
+    loadingMasks.set(el, mask);
+  } else {
+    const mask = loadingMasks.get(el);
+    if (mask) {
+      mask.remove();
+      loadingMasks.delete(el);
+    }
+    el.classList.remove("ui-loading-host");
+  }
+}
+const loadingDirective = {
+  mounted(el: HTMLElement, binding: any) {
+    setLoading(el, !!binding.value);
+  },
+  updated(el: HTMLElement, binding: any) {
+    setLoading(el, !!binding.value);
+  },
+  beforeUnmount(el: HTMLElement) {
+    setLoading(el, false);
+  },
+};
 
 export async function createApp({ beforeApp = () => {}, afterApp = () => {}, locale }: any = {}) {
   const store = createStore();
@@ -61,14 +152,49 @@ export async function createApp({ beforeApp = () => {}, afterApp = () => {}, loc
   app.use(vi18n);
   app.use(router);
   app.use(store);
-  app.use(ElementPlus, { locale: resolveElementLocale(i18n.locale) });
+  app.use(ConfigProvider);
+  app.use(Button);
+  app.use(Dropdown);
+  app.use(Menu);
+  app.use(AutoComplete);
+  app.use(Form);
+  app.use(UiPlugin);
   app.use(VueTour);
+  app.directive("loading", loadingDirective);
+  app.config.globalProperties.$message = uiMessage;
+  app.config.globalProperties.$confirm = uiConfirm;
+  app.config.globalProperties.$notify = uiNotify;
 
-  // 全局组件注册（Vue 3 走 app 实例，不再是 Vue.component）
+  // 全局组件注册
   app.component("draggable", draggable);
   app.component("qrcode", qrcode);
   app.component("WfIcon", WfIcon);
   app.component("Tip", Tip);
+
+  const icons = {
+    ArrowLeftOutlined,
+    ArrowRightOutlined,
+    CaretRightOutlined,
+    CheckOutlined,
+    CloseOutlined,
+    CopyOutlined,
+    DeleteOutlined,
+    DownOutlined,
+    DownloadOutlined,
+    DragOutlined,
+    EditOutlined,
+    LoadingOutlined,
+    MinusCircleOutlined,
+    PauseCircleOutlined,
+    PlayCircleOutlined,
+    PlusOutlined,
+    QuestionCircleOutlined,
+    SearchOutlined,
+    SettingOutlined,
+    ShareAltOutlined,
+    VideoCameraOutlined,
+  };
+  for (const [name, component] of Object.entries(icons)) app.component(name, component);
 
   app.config.performance = true;
   app.config.errorHandler = (err, _instance, info) => {

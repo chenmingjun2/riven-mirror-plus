@@ -1,22 +1,22 @@
 <template>
   <div class="amp-loadout">
-    <el-alert type="info" :closable="false" show-icon class="amp-loadout-note">
+    <ui-alert type="info" :closable="false" show-icon class="amp-loadout-note">
       <template #title>{{ L.note }}</template>
-    </el-alert>
+    </ui-alert>
 
-    <el-card class="enhance-card amp-section-card amp-policy-card" shadow="never">
+    <ui-card class="enhance-card amp-section-card amp-policy-card" shadow="never">
       <div class="amp-section-head">
         <div class="amp-section-title">{{ L.policyTitle }}</div>
-        <el-radio-group :model-value="build.conditionalPolicy" size="small" @update:model-value="policyChange">
-          <el-radio-button value="untriggered">{{ L.policyUntriggered }}</el-radio-button>
-          <el-radio-button value="configured">{{ L.policyConfigured }}</el-radio-button>
-          <el-radio-button value="assumed_max">{{ L.policyAssumedMax }}</el-radio-button>
-        </el-radio-group>
+        <ui-radio-group :model-value="build.conditionalPolicy" size="small" @update:model-value="policyChange">
+          <ui-radio-button value="untriggered">{{ L.policyUntriggered }}</ui-radio-button>
+          <ui-radio-button value="configured">{{ L.policyConfigured }}</ui-radio-button>
+          <ui-radio-button value="assumed_max">{{ L.policyAssumedMax }}</ui-radio-button>
+        </ui-radio-group>
       </div>
       <div class="enhance-tip compact">{{ policyHint }}</div>
-    </el-card>
+    </ui-card>
 
-    <el-card v-if="!amp.preset" class="enhance-card amp-section-card amp-parts-card" shadow="never">
+    <ui-card v-if="!amp.preset" class="enhance-card amp-section-card amp-parts-card" shadow="never">
       <div class="amp-section-head">
         <div class="amp-section-title">{{ L.partsTitle }}</div>
         <span class="amp-gain-rule">{{ L.partsHint }}</span>
@@ -45,26 +45,26 @@
           <div class="amp-part-foot"><span>{{ L.clickToChangePart }}</span><span>→</span></div>
         </div>
       </div>
-    </el-card>
-    <el-alert v-else type="info" :closable="false" show-icon class="amp-loadout-note">
+    </ui-card>
+    <ui-alert v-else type="info" :closable="false" show-icon class="amp-loadout-note">
       <template #title>{{ L.presetPartsNote }}</template>
-    </el-alert>
+    </ui-alert>
 
-    <el-card class="enhance-card amp-section-card" shadow="never">
+    <ui-card class="enhance-card amp-section-card" shadow="never">
       <div class="amp-section-head">
         <div class="amp-section-title">{{ L.focusTitle }}</div>
-        <el-radio-group :model-value="build.focusSchool" size="small" @update:model-value="focusChange">
-          <el-radio-button v-for="school in focusSchools" :key="school" :value="school">{{ schoolLabel(school) }}</el-radio-button>
-        </el-radio-group>
+        <ui-radio-group :model-value="build.focusSchool" size="small" @update:model-value="focusChange">
+          <ui-radio-button v-for="school in focusSchools" :key="school" :value="school">{{ schoolLabel(school) }}</ui-radio-button>
+        </ui-radio-group>
       </div>
       <div class="enhance-tip compact">{{ L.focusHint }}</div>
-    </el-card>
+    </ui-card>
 
-    <el-card class="enhance-card amp-section-card" shadow="never">
+    <ui-card class="enhance-card amp-section-card" shadow="never">
       <div class="amp-section-head">
         <div class="amp-section-title">
           {{ L.artifactModsTitle }}
-          <el-tag size="small" round>{{ build.artifactModIds.length }} / 5</el-tag>
+          <ui-tag size="small" round>{{ build.artifactModIds.length }} / 5</ui-tag>
         </div>
         <span class="amp-gain-rule">{{ L.gainRule }}</span>
       </div>
@@ -107,14 +107,14 @@
           </div>
         </div>
       </div>
-    </el-card>
+    </ui-card>
 
     <template v-for="section in arcaneSections" :key="section.kind">
-      <el-card class="enhance-card amp-section-card" shadow="never">
+      <ui-card class="enhance-card amp-section-card" shadow="never">
         <div class="amp-section-head">
           <div class="amp-section-title">
             {{ section.title }}
-            <el-tag size="small" round>{{ section.items.filter(Boolean).length }} / {{ section.max }}</el-tag>
+            <ui-tag size="small" round>{{ section.items.filter(Boolean).length }} / {{ section.max }}</ui-tag>
           </div>
           <span class="amp-gain-rule">{{ L.gainRule }}</span>
         </div>
@@ -125,7 +125,7 @@
                 <div class="amp-arcane-name">
                   {{ arcaneName(buff.data) }}
                   <span v-if="arcaneInfo(buff.data.id)?.meta" class="amp-model-badge" :class="arcaneInfo(buff.data.id)?.meta.modeling">{{ modelingLabel(arcaneInfo(buff.data.id)?.meta.modeling) }}</span>
-                  <el-tag v-if="arcaneInfo(buff.data.id)?.conditional" size="small" type="warning" effect="plain">{{ L.conditionalTag }}</el-tag>
+                  <ui-tag v-if="arcaneInfo(buff.data.id)?.conditional" size="small" type="warning" effect="plain">{{ L.conditionalTag }}</ui-tag>
                 </div>
                 <span class="amp-current-gain">{{ formatGain(currentArcaneGain(section.kind, index)) }}</span>
               </div>
@@ -138,21 +138,21 @@
                 <template v-if="section.kind === 'ampArcane' && arcaneInfo(buff.data.id)?.conditional">
                   <div class="amp-arcane-toggle">
                     <span>{{ L.effectAssumedActive }}</span>
-                    <el-switch :model-value="effectiveArcaneLayer(section.kind, index) > 0" :disabled="build.conditionalPolicy !== 'configured'" size="small" @update:model-value="value => setArcaneEnabled(section.kind, index, value)" />
+                    <ui-switch :model-value="effectiveArcaneLayer(section.kind, index) > 0" :disabled="build.conditionalPolicy !== 'configured'" size="small" @update:model-value="value => setArcaneEnabled(section.kind, index, value)" />
                   </div>
                   <div v-if="buff.data.multiLayer" class="amp-arcane-stacks">
                     <span>{{ L.stacks }}</span>
-                    <el-input-number :model-value="effectiveArcaneLayer(section.kind, index)" :disabled="build.conditionalPolicy !== 'configured'" :min="0" :max="buff.data.multiLayer.maxStack" size="small" controls-position="right" @update:model-value="value => setArcaneLayer(section.kind, index, value)" />
+                    <ui-input-number :model-value="effectiveArcaneLayer(section.kind, index)" :disabled="build.conditionalPolicy !== 'configured'" :min="0" :max="buff.data.multiLayer.maxStack" size="small" controls-position="right" @update:model-value="value => setArcaneLayer(section.kind, index, value)" />
                   </div>
                 </template>
                 <div v-else-if="section.kind === 'operatorArcane' && buff.data.multiLayer" class="amp-arcane-stacks">
                   <span>{{ L.stacks }}</span>
-                  <el-input-number :model-value="effectiveArcaneLayer(section.kind, index)" :disabled="build.conditionalPolicy !== 'configured'" :min="0" :max="buff.data.multiLayer.maxStack" size="small" controls-position="right" @update:model-value="value => setArcaneLayer(section.kind, index, value)" />
+                  <ui-input-number :model-value="effectiveArcaneLayer(section.kind, index)" :disabled="build.conditionalPolicy !== 'configured'" :min="0" :max="buff.data.multiLayer.maxStack" size="small" controls-position="right" @update:model-value="value => setArcaneLayer(section.kind, index, value)" />
                 </div>
               </div>
               <div class="amp-arcane-actions">
-                <el-button size="small" type="primary" plain @click="openArcane(section.kind, index)">{{ L.changeArcane }}</el-button>
-                <el-button size="small" type="danger" text @click="clearArcane(section.kind, index)">{{ L.remove }}</el-button>
+                <ui-button size="small" type="primary" plain @click="openArcane(section.kind, index)">{{ L.changeArcane }}</ui-button>
+                <ui-button size="small" type="danger" text @click="clearArcane(section.kind, index)">{{ L.remove }}</ui-button>
               </div>
             </template>
             <template v-else>
@@ -164,17 +164,17 @@
             </template>
           </div>
         </div>
-      </el-card>
+      </ui-card>
     </template>
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="900px" top="5vh" append-to-body class="enhance-dialog amp-picker-dialog">
+    <ui-dialog v-model="dialogVisible" :title="dialogTitle" width="900px" top="5vh" append-to-body class="enhance-dialog amp-picker-dialog">
       <div class="amp-dialog-toolbar">
-        <el-input v-model="query" clearable size="small" :placeholder="L.searchPlaceholder" class="amp-search" />
-        <el-button-group size="small">
-          <el-button v-if="dialogSupportsDps" :type="sortBy === 'dps' ? 'primary' : ''" @click="sortBy = 'dps'">{{ L.sortDps }}</el-button>
-          <el-button :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ L.sortGain }}</el-button>
-          <el-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ L.sortName }}</el-button>
-        </el-button-group>
+        <ui-input v-model="query" clearable size="small" :placeholder="L.searchPlaceholder" class="amp-search" />
+        <ui-button-group size="small">
+          <ui-button v-if="dialogSupportsDps" :type="sortBy === 'dps' ? 'primary' : ''" @click="sortBy = 'dps'">{{ L.sortDps }}</ui-button>
+          <ui-button :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ L.sortGain }}</ui-button>
+          <ui-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ L.sortName }}</ui-button>
+        </ui-button-group>
       </div>
       <div class="enhance-dialog-tip">{{ L.gainRule }}</div>
       <div v-if="dialogRows.length" class="amp-choice-list">
@@ -190,7 +190,7 @@
               <span class="amp-choice-name">{{ row.name }}</span>
               <span v-if="row.badge" class="amp-school-badge" :class="row.school">{{ row.badge }}</span>
               <span v-if="row.modeling" class="amp-model-badge" :class="row.modeling">{{ modelingLabel(row.modeling) }}</span>
-              <el-tag v-if="row.conditional" size="small" type="warning" effect="plain">{{ L.conditionalTag }}</el-tag>
+              <ui-tag v-if="row.conditional" size="small" type="warning" effect="plain">{{ L.conditionalTag }}</ui-tag>
             </div>
             <div class="amp-choice-values">
               <span v-if="row.dps" class="amp-choice-dps">DPS {{ formatDps(row.dps) }}</span>
@@ -204,10 +204,10 @@
       </div>
       <div v-else class="enhance-tip">{{ L.noResult }}</div>
       <template #footer>
-        <el-button v-if="dialogHasCurrent" type="danger" plain @click="removeDialogSlot">{{ L.removeCurrent }}</el-button>
-        <el-button @click="dialogVisible = false">{{ L.close }}</el-button>
+        <ui-button v-if="dialogHasCurrent" type="danger" plain @click="removeDialogSlot">{{ L.removeCurrent }}</ui-button>
+        <ui-button @click="dialogVisible = false">{{ L.close }}</ui-button>
       </template>
-    </el-dialog>
+    </ui-dialog>
   </div>
 </template>
 

@@ -1,124 +1,124 @@
 <template>
   <div class="music-edit" tabindex="0" @keydown="keyDown" @keyup="keyUp" @mousemove="selectMove" @mouseup="selectEnd">
     <div class="edit-header setting">
-      <el-button size="small" type="primary" @click="showHelp = true">{{ $t("shawzin.help") }}</el-button>
-      <el-select style="width: 90px" v-model="music.mode" size="small">
-        <el-option :key="mode.name" v-for="mode in modes" :label="$t(`shawzin.${mode.name}`)" :value="mode.val" :disabled="!modeMaps[mode.val]" />
-      </el-select>
-      <el-select style="width: 120px" v-model="instrument" size="small">
-        <el-option :label="$t('shawzin.piano')" value="piano" />
-        <el-option :label="$t('shawzin.shawzin')" value="shawzin" />
-        <el-option :label="$t('shawzin.lotus')" value="lotus" />
-      </el-select>
-      <i v-if="!isLoaded" class="el-icon-loading"></i>
+      <ui-button size="small" type="primary" @click="showHelp = true">{{ $t("shawzin.help") }}</ui-button>
+      <ui-select style="width: 90px" v-model="music.mode" size="small">
+        <ui-option :key="mode.name" v-for="mode in modes" :label="$t(`shawzin.${mode.name}`)" :value="mode.val" :disabled="!modeMaps[mode.val]" />
+      </ui-select>
+      <ui-select style="width: 120px" v-model="instrument" size="small">
+        <ui-option :label="$t('shawzin.piano')" value="piano" />
+        <ui-option :label="$t('shawzin.shawzin')" value="shawzin" />
+        <ui-option :label="$t('shawzin.lotus')" value="lotus" />
+      </ui-select>
+      <LoadingOutlined spin v-if="!isLoaded" />
       <!-- 额外设置 -->
-      <el-popover placement="top" v-model:visible="settingVisible">
+      <ui-popover placement="top" v-model:visible="settingVisible">
         <!-- BPM -->
         <div class="setting-line">
           <label>BPM: </label>
-          <el-select style="width: 80px" size="small" v-model="music.bpm">
-            <el-option v-for="item in bpms" :key="item" :label="item" :value="item" />
-          </el-select>
+          <ui-select style="width: 80px" size="small" v-model="music.bpm">
+            <ui-option v-for="item in bpms" :key="item" :label="item" :value="item" />
+          </ui-select>
         </div>
         <!-- 简谱 -->
         <div class="setting-line">
-          <el-switch class="mode-select" v-model="useNumber" :active-text="$t('shawzin.number')" :inactive-text="$t('shawzin.name')" />
+          <ui-switch class="mode-select" v-model="useNumber" :active-text="$t('shawzin.number')" :inactive-text="$t('shawzin.name')" />
         </div>
         <!-- 升降符号 -->
         <div class="setting-line">
-          <el-switch class="mode-select" v-model="useSharp" :active-text="$t('shawzin.upshift')" :inactive-text="$t('shawzin.downshift')" />
+          <ui-switch class="mode-select" v-model="useSharp" :active-text="$t('shawzin.upshift')" :inactive-text="$t('shawzin.downshift')" />
         </div>
         <!-- 五线谱 -->
         <div class="setting-line">
-          <el-switch class="mode-select" v-model="showStaff" :active-text="$t('shawzin.staff')" />
+          <ui-switch class="mode-select" v-model="showStaff" :active-text="$t('shawzin.staff')" />
         </div>
         <!-- 调号 -->
         <div class="setting-line">
           {{ $t("shawzin.transpose") }}
-          <el-select style="width: 80px" v-model="music.numberShift" size="small">
-            <el-option label="C" :value="0" />
-            <el-option label="bD" :value="1" />
-            <el-option label="D" :value="2" />
-            <el-option label="bE" :value="3" />
-            <el-option label="E" :value="4" />
-            <el-option label="F" :value="5" />
-            <el-option label="bG" :value="6" />
-            <el-option label="G" :value="7" />
-            <el-option label="bA" :value="8" />
-            <el-option label="A" :value="9" />
-            <el-option label="bB" :value="10" />
-            <el-option label="B" :value="11" />
-          </el-select>
+          <ui-select style="width: 80px" v-model="music.numberShift" size="small">
+            <ui-option label="C" :value="0" />
+            <ui-option label="bD" :value="1" />
+            <ui-option label="D" :value="2" />
+            <ui-option label="bE" :value="3" />
+            <ui-option label="E" :value="4" />
+            <ui-option label="F" :value="5" />
+            <ui-option label="bG" :value="6" />
+            <ui-option label="G" :value="7" />
+            <ui-option label="bA" :value="8" />
+            <ui-option label="A" :value="9" />
+            <ui-option label="bB" :value="10" />
+            <ui-option label="B" :value="11" />
+          </ui-select>
         </div>
         <!-- 简谱导入导出 -->
         <div class="setting-line">
-          <el-button-group>
-            <el-tooltip effect="dark" :content="$t('shawzin.importNumberSeqs')" placement="bottom">
-              <el-button size="small" @click="importNumberSeqs"><i class="el-icon-download"></i></el-button>
-            </el-tooltip>
-            <el-tooltip effect="dark" :content="$t('shawzin.copyNumberSeqs')" placement="bottom">
-              <el-button size="small" @click="copyNumberSeqs"><i class="el-icon-copy-document"></i></el-button>
-            </el-tooltip>
+          <ui-button-group>
+            <ui-tooltip effect="dark" :content="$t('shawzin.importNumberSeqs')" placement="bottom">
+              <ui-button size="small" @click="importNumberSeqs"><DownloadOutlined /></ui-button>
+            </ui-tooltip>
+            <ui-tooltip effect="dark" :content="$t('shawzin.copyNumberSeqs')" placement="bottom">
+              <ui-button size="small" @click="copyNumberSeqs"><CopyOutlined /></ui-button>
+            </ui-tooltip>
             <!-- MIDI导入 -->
-            <el-tooltip effect="dark" :content="$t('shawzin.importMidi')" placement="bottom">
-              <el-button size="small" @click="importMidi">MIDI</el-button>
-            </el-tooltip>
+            <ui-tooltip effect="dark" :content="$t('shawzin.importMidi')" placement="bottom">
+              <ui-button size="small" @click="importMidi">MIDI</ui-button>
+            </ui-tooltip>
             <input type="file" ref="midiFile" class="el-upload__input" @change="midiFileChange" />
-          </el-button-group>
+          </ui-button-group>
         </div>
         <template #reference
-          ><el-button size="small"><i class="el-icon-setting"></i></el-button
+          ><ui-button size="small"><SettingOutlined /></ui-button
         ></template>
-      </el-popover>
+      </ui-popover>
       <!-- 工具选择 -->
-      <el-radio-group size="small" v-model="editMode">
-        <el-radio-button label="move"><i class="el-icon-rank"></i></el-radio-button>
-        <el-radio-button label="add"><i class="el-icon-edit"></i></el-radio-button>
-        <el-radio-button label="delete"><i class="el-icon-delete"></i></el-radio-button>
-      </el-radio-group>
+      <ui-radio-group size="small" v-model="editMode">
+        <ui-radio-button label="move"><DragOutlined /></ui-radio-button>
+        <ui-radio-button label="add"><EditOutlined /></ui-radio-button>
+        <ui-radio-button label="delete"><DeleteOutlined /></ui-radio-button>
+      </ui-radio-group>
       <!-- 长度选择 -->
-      <el-radio-group size="small" v-model="duration">
-        <el-radio-button :label="1">{{ $t("shawzin.quarter") }}(J)</el-radio-button>
-        <el-radio-button :label="2">{{ $t("shawzin.half") }}(K)</el-radio-button>
-        <el-radio-button :label="4">{{ $t("shawzin.full") }}(L)</el-radio-button>
-      </el-radio-group>
+      <ui-radio-group size="small" v-model="duration">
+        <ui-radio-button :label="1">{{ $t("shawzin.quarter") }}(J)</ui-radio-button>
+        <ui-radio-button :label="2">{{ $t("shawzin.half") }}(K)</ui-radio-button>
+        <ui-radio-button :label="4">{{ $t("shawzin.full") }}(L)</ui-radio-button>
+      </ui-radio-group>
       <!-- 操作 -->
-      <el-button-group>
-        <el-button size="small" type="danger" :disabled="isRecording" @click="recordSeq"><i class="el-icon-video-camera"></i></el-button>
-        <el-button size="small" type="primary" v-if="!isPlaying" :disabled="isRecording" @click="playSeq"><i class="el-icon-video-play"></i></el-button>
-        <el-button size="small" type="primary" v-else @click="stopSeq(true)"><i class="el-icon-video-pause"></i></el-button>
-        <el-button size="small" :disabled="!isPlaying && !isRecording && !isShowStop" @click="stopSeq()"><WfIcon type="stop" /></el-button>
-        <el-button size="small" v-model="loop" :type="loop ? 'primary' : 'default'" @click="loop = !loop"><WfIcon type="loop" /></el-button>
-        <el-button size="small" @click="backspace"><i class="el-icon-back"></i></el-button>
-        <el-tooltip effect="dark" :content="$t('shawzin.importCode')" placement="bottom">
-          <el-button size="small" @click="importCode"><i class="el-icon-download"></i></el-button>
-        </el-tooltip>
-        <el-tooltip effect="dark" :content="$t('shawzin.copyCode')" placement="bottom">
-          <el-button size="small" @click="copyCode"><i class="el-icon-copy-document"></i></el-button>
-        </el-tooltip>
-      </el-button-group>
+      <ui-button-group>
+        <ui-button size="small" type="danger" :disabled="isRecording" @click="recordSeq"><VideoCameraOutlined /></ui-button>
+        <ui-button size="small" type="primary" v-if="!isPlaying" :disabled="isRecording" @click="playSeq"><PlayCircleOutlined /></ui-button>
+        <ui-button size="small" type="primary" v-else @click="stopSeq(true)"><PauseCircleOutlined /></ui-button>
+        <ui-button size="small" :disabled="!isPlaying && !isRecording && !isShowStop" @click="stopSeq()"><WfIcon type="stop" /></ui-button>
+        <ui-button size="small" :type="loop ? 'primary' : 'default'" @click="loop = !loop"><WfIcon type="loop" /></ui-button>
+        <ui-button size="small" @click="backspace"><ArrowLeftOutlined /></ui-button>
+        <ui-tooltip effect="dark" :content="$t('shawzin.importCode')" placement="bottom">
+          <ui-button size="small" @click="importCode"><DownloadOutlined /></ui-button>
+        </ui-tooltip>
+        <ui-tooltip effect="dark" :content="$t('shawzin.copyCode')" placement="bottom">
+          <ui-button size="small" @click="copyCode"><CopyOutlined /></ui-button>
+        </ui-tooltip>
+      </ui-button-group>
       <!-- 清空 -->
-      <el-popover placement="top" v-model:visible="clearConfirmVisible">
+      <ui-popover placement="top" v-model:visible="clearConfirmVisible">
         <p>{{ $t("shawzin.clearConfirm") }}</p>
         <div style="text-align: right; margin: 0">
-          <el-button size="small" link @click="clearConfirmVisible = false">{{ $t("riven.cancel") }}</el-button>
-          <el-button
+          <ui-button size="small" link @click="clearConfirmVisible = false">{{ $t("riven.cancel") }}</ui-button>
+          <ui-button
             type="primary"
             size="small"
             @click="
               clearConfirmVisible = false;
               clearNotes();
             "
-            >{{ $t("riven.confirm") }}</el-button
+            >{{ $t("riven.confirm") }}</ui-button
           >
         </div>
         <template #reference
-          ><el-button-group>
-            <el-tooltip effect="dark" :content="$t('shawzin.empty')" placement="bottom">
-              <el-button size="small" type="danger"><i class="el-icon-delete"></i></el-button>
-            </el-tooltip> </el-button-group
+          ><ui-button-group>
+            <ui-tooltip effect="dark" :content="$t('shawzin.empty')" placement="bottom">
+              <ui-button size="small" type="danger"><DeleteOutlined /></ui-button>
+            </ui-tooltip> </ui-button-group
         ></template>
-      </el-popover>
+      </ui-popover>
     </div>
     <div class="view-area">
       <div class="input-box">
@@ -185,16 +185,16 @@
         <!-- <Spectrogram ref="spectrogram" :height="400" :timeScale="timeToPixelRatio" /> -->
       </div>
     </div>
-    <el-dialog class="update-dialog" :title="$t('shawzin.help')" v-model="showHelp">
+    <ui-dialog class="update-dialog" :title="$t('shawzin.help')" v-model="showHelp">
       <div class="help-item">
         <article class="md markdown-body" v-html="userGuide"></article>
       </div>
       <template #footer
         ><span class="dialog-footer">
-          <el-button size="small" type="primary" @click="showHelp = false">{{ $t("update.confirm") }}</el-button>
+          <ui-button size="small" type="primary" @click="showHelp = false">{{ $t("update.confirm") }}</ui-button>
         </span></template
       >
-    </el-dialog>
+    </ui-dialog>
   </div>
 </template>
 
@@ -1446,12 +1446,12 @@ export default toNative(MusicEdit);
     height: 32px;
     align-items: center;
     padding: 4px;
-    border-right: 1px solid #6199ff;
+    border-right: 1px solid var(--theme_main);
   }
   .time-anchor {
     position: absolute;
     width: 2px;
-    background: #6199ff;
+    background: var(--theme_main);
     height: 384px;
     top: 32px;
     z-index: 1;
@@ -1464,7 +1464,7 @@ export default toNative(MusicEdit);
       top: -9px;
       left: -4px;
       border: 5px solid transparent;
-      border-top: 10px solid #6199ff;
+      border-top: 10px solid var(--theme_main);
     }
   }
   .piano-canvas {
@@ -1482,7 +1482,7 @@ export default toNative(MusicEdit);
         background: #dee9fd;
       }
       &:nth-child(4n) {
-        border-right: 1px solid #6199ff;
+        border-right: 1px solid var(--theme_main);
       }
     }
     .block {
@@ -1492,12 +1492,12 @@ export default toNative(MusicEdit);
       color: #fff;
       position: absolute;
       height: 32px;
-      background-color: #6199ff;
+      background-color: var(--theme_main);
       cursor: move;
       box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.25);
       border-radius: 3px;
       &.selected {
-        background-color: #3d5afe;
+        background-color: var(--theme_primary);
       }
       :active {
         background-color: #b0ffca;

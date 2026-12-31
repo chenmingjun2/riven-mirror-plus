@@ -1,8 +1,8 @@
 <template>
   <div class="rivenedit">
-    <el-row :gutter="20">
-      <el-col :span="24">
-        <el-cascader
+    <ui-row :gutter="20">
+      <ui-col :span="24">
+        <ui-cascader
           v-if="!weapon"
           filterable
           :filter-method="handleSearch"
@@ -17,13 +17,13 @@
         />
         <template v-if="mod">
           <div class="prop-picker" v-for="(prop, index) in props" :key="index">
-            <el-button class="prop-select" size="small" @click="openPropDialog(index)">
+            <ui-button class="prop-select" size="small" @click="openPropDialog(index)">
               {{ (prop.id && $t("prop.shortName." + prop.id)) || $t("rivenedit.selectProp") }}
               <span class="prop-arrow">
-                <i class="el-icon-arrow-down"></i>
+                <DownOutlined />
               </span>
-            </el-button>
-            <el-input-number
+            </ui-button>
+            <ui-input-number
               v-if="legacyRivenEditor"
               class="prop-number"
               v-model="prop.value"
@@ -39,7 +39,7 @@
               <label :style="[prop.value < (prop.max + prop.min) / 2 && { right: 0 }, prop.value === 0 && { display: 'none' }]">
                 {{ +prop.value.toFixed(1) }}
               </label>
-              <el-slider
+              <ui-slider
                 class="slider"
                 v-model="prop.value"
                 :disabled="!prop.id"
@@ -53,30 +53,30 @@
               />
             </div>
             <button class="prop-remove" @click="removeProp(index)">
-              <i class="el-icon-remove"></i>
+              <MinusCircleOutlined />
             </button>
           </div>
           <div class="mode-swtich">
-            <el-switch size="small" v-model="legacyRivenEditor" />
+            <ui-switch size="small" v-model="legacyRivenEditor" />
             <Tip style="margin-left: 6px" :content="$t('setting.legacyrivenTip')" />
           </div>
         </template>
-      </el-col>
-    </el-row>
+      </ui-col>
+    </ui-row>
 
-    <el-dialog v-model="propDialogVisible" class="prop-dialog" width="720px" append-to-body align-center @opened="focusPropSearch">
+    <ui-dialog v-model="propDialogVisible" class="prop-dialog" width="720px" append-to-body align-center @opened="focusPropSearch">
       <template #header>
         <div class="prop-dialog-head">
           <div class="prop-dialog-headline">
             <div class="prop-dialog-title">{{ $t("rivenedit.propDialogTitle") }}</div>
-            <el-radio-group v-model="propDialogNegative" class="prop-dialog-sign" size="small">
-              <el-radio-button :value="false" :disabled="!canChoosePositive" :title="canChoosePositive ? '' : $t('rivenedit.positiveUnavailable')">
+            <ui-radio-group v-model="propDialogNegative" class="prop-dialog-sign" size="small">
+              <ui-radio-button :value="false" :disabled="!canChoosePositive" :title="canChoosePositive ? '' : $t('rivenedit.positiveUnavailable')">
                 {{ $t("rivenedit.isPositive") }}
-              </el-radio-button>
-              <el-radio-button :value="true" :disabled="!canChooseNegative" :title="canChooseNegative ? '' : $t('rivenedit.negativeUnavailable')">
+              </ui-radio-button>
+              <ui-radio-button :value="true" :disabled="!canChooseNegative" :title="canChooseNegative ? '' : $t('rivenedit.negativeUnavailable')">
                 {{ $t("rivenedit.isNegative") }}
-              </el-radio-button>
-            </el-radio-group>
+              </ui-radio-button>
+            </ui-radio-group>
           </div>
           <div class="prop-dialog-tip">
             <span>{{ $t("rivenedit.slotLabel", [editingPropIndex + 1]) }}</span>
@@ -88,9 +88,9 @@
         </div>
       </template>
       <div class="prop-dialog-toolbar">
-        <el-input ref="propSearchInput" v-model="propSearch" class="prop-search" :placeholder="$t('rivenedit.searchProp')" clearable>
-          <template #prefix><i class="el-icon-search"></i></template>
-        </el-input>
+        <ui-input ref="propSearchInput" v-model="propSearch" class="prop-search" :placeholder="$t('rivenedit.searchProp')" clearable>
+          <template #prefix><SearchOutlined /></template>
+        </ui-input>
       </div>
       <div v-if="filteredProps.length" class="prop-dialog-grid">
         <button
@@ -103,13 +103,13 @@
         >
           <span class="prop-option-main">
             <span class="prop-option-name">{{ $t("prop.shortName." + vprop.id) }}</span>
-            <i v-if="props[editingPropIndex] && props[editingPropIndex].id === vprop.id" class="el-icon-check prop-option-check"></i>
+            <CheckOutlined class="prop-option-check" v-if="props[editingPropIndex] && props[editingPropIndex].id === vprop.id" />
           </span>
           <span class="prop-option-code">{{ vprop.prefix }} / {{ vprop.subfix }}</span>
         </button>
       </div>
-      <el-empty v-else :image-size="72" :description="$t('rivenedit.noProp')" />
-    </el-dialog>
+      <ui-empty v-else :image-size="72" :description="$t('rivenedit.noProp')" />
+    </ui-dialog>
   </div>
 </template>
 <script lang="ts">
@@ -398,7 +398,7 @@ export default toNative(RivenEditor);
     .slider {
       flex: 1;
       height: 32px;
-      .el-slider__runway {
+      .ant-slider {
         margin: 12px 0;
       }
     }
@@ -424,15 +424,15 @@ export default toNative(RivenEditor);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
   overflow: hidden;
 
-  .el-dialog__header {
+  .ant-modal-header {
     margin-right: 0;
     padding: 20px 24px 0;
   }
-  .el-dialog__headerbtn {
+  .ant-modal-headerbtn {
     top: 18px;
     right: 18px;
   }
-  .el-dialog__body {
+  .ant-modal-body {
     padding: 16px 24px 24px;
   }
 }
@@ -498,7 +498,7 @@ export default toNative(RivenEditor);
       box-shadow: 0 0 0 2px @theme_leaf;
     }
   }
-  .el-input__prefix {
+  .ant-input-prefix {
     color: @text_halfgrey;
   }
 }
@@ -581,10 +581,10 @@ export default toNative(RivenEditor);
   .prop-dialog {
     max-width: calc(100vw - 16px);
 
-    .el-dialog__header {
+    .ant-modal-header {
       padding: 16px 16px 0;
     }
-    .el-dialog__body {
+    .ant-modal-body {
       padding: 12px 16px 18px;
     }
   }

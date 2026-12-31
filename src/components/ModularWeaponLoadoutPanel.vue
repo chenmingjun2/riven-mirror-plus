@@ -1,20 +1,20 @@
 <template>
   <div class="modular-loadout">
-    <el-alert type="info" :closable="false" show-icon class="modular-loadout-note">
+    <ui-alert type="info" :closable="false" show-icon class="modular-loadout-note">
       <template #title>{{ L.note }}</template>
-    </el-alert>
+    </ui-alert>
 
-    <el-card class="enhance-card modular-section-card modular-parts-card" shadow="never">
+    <ui-card class="enhance-card modular-section-card modular-parts-card" shadow="never">
       <div class="modular-section-head">
         <div class="modular-section-title">{{ L.partsTitle }}</div>
         <span class="modular-gain-rule">{{ L.gainRule }}</span>
       </div>
       <div v-if="kind === 'kitgun'" class="modular-mode-row">
         <div class="modular-mode-label">{{ L.kitgunMode }}</div>
-        <el-radio-group :model-value="kitgunMode" size="small" @update:model-value="switchKitgunMode">
-          <el-radio-button value="primary">{{ L.primary }}</el-radio-button>
-          <el-radio-button value="secondary">{{ L.secondary }}</el-radio-button>
-        </el-radio-group>
+        <ui-radio-group :model-value="kitgunMode" size="small" @update:model-value="switchKitgunMode">
+          <ui-radio-button value="primary">{{ L.primary }}</ui-radio-button>
+          <ui-radio-button value="secondary">{{ L.secondary }}</ui-radio-button>
+        </ui-radio-group>
         <span class="modular-mode-hint">{{ kitgunModeHint }}</span>
       </div>
       <div v-if="kind === 'kitgun'" class="modular-mode-warning">{{ L.modeResetHint }}</div>
@@ -29,13 +29,13 @@
           </div>
         </div>
       </div>
-    </el-card>
+    </ui-card>
 
-    <el-card class="enhance-card modular-section-card" shadow="never">
+    <ui-card class="enhance-card modular-section-card" shadow="never">
       <div class="modular-section-head">
         <div class="modular-section-title">
           {{ L.specialTitle }}
-          <el-tag size="small" round>{{ build.specialArcane ? 1 : 0 }} / 1</el-tag>
+          <ui-tag size="small" round>{{ build.specialArcane ? 1 : 0 }} / 1</ui-tag>
         </div>
         <span class="modular-gain-rule">{{ L.specialSlotHint }}</span>
       </div>
@@ -47,13 +47,13 @@
               <span class="modular-family-badge" :class="build.specialArcane.family">{{ familyLabel(build.specialArcane.family) }}</span>
               <span class="modular-model-badge" :class="build.specialArcane.modeling">{{ modelingLabel(build.specialArcane.modeling) }}</span>
             </div>
-            <el-button size="small" type="danger" text @click.stop="clearArcane">{{ L.remove }}</el-button>
+            <ui-button size="small" type="danger" text @click.stop="clearArcane">{{ L.remove }}</ui-button>
           </div>
           <div class="modular-arcane-desc">{{ arcaneDesc(build.specialArcane) }}</div>
           <div class="modular-arcane-note">{{ zh ? build.specialArcane.noteZh : build.specialArcane.noteEn }}</div>
           <div class="modular-arcane-actions">
             <span class="modular-arcane-record">{{ L.specialRecord }}</span>
-            <el-button size="small" type="primary" plain @click.stop="openArcane">{{ L.changeArcane }}</el-button>
+            <ui-button size="small" type="primary" plain @click.stop="openArcane">{{ L.changeArcane }}</ui-button>
           </div>
         </template>
         <template v-else>
@@ -64,15 +64,15 @@
           </div>
         </template>
       </div>
-    </el-card>
+    </ui-card>
 
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="900px" top="5vh" append-to-body class="modular-picker-dialog">
+    <ui-dialog v-model="dialogVisible" :title="dialogTitle" width="900px" top="5vh" append-to-body class="modular-picker-dialog">
       <div class="modular-dialog-toolbar">
-        <el-input v-model="query" clearable size="small" :placeholder="L.searchPlaceholder" class="modular-search" />
-        <el-button-group size="small">
-          <el-button v-if="dialogKind === 'part'" :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ L.sortGain }}</el-button>
-          <el-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ L.sortName }}</el-button>
-        </el-button-group>
+        <ui-input v-model="query" clearable size="small" :placeholder="L.searchPlaceholder" class="modular-search" />
+        <ui-button-group size="small">
+          <ui-button v-if="dialogKind === 'part'" :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ L.sortGain }}</ui-button>
+          <ui-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ L.sortName }}</ui-button>
+        </ui-button-group>
       </div>
       <div class="modular-dialog-tip">{{ dialogKind === "part" ? L.partCompareMeta : L.specialDialogTip }}</div>
       <div v-if="dialogRows.length" class="modular-choice-list">
@@ -88,10 +88,10 @@
               <span class="modular-choice-name">{{ row.name }}</span>
               <span v-if="row.badge" class="modular-family-badge" :class="row.family">{{ row.badge }}</span>
               <span v-if="row.modeling" class="modular-model-badge" :class="row.modeling">{{ modelingLabel(row.modeling) }}</span>
-              <el-tag v-if="row.conditional" size="small" type="warning" effect="plain">{{ L.conditionalTag }}</el-tag>
-              <el-tag v-if="row.active" size="small" type="success" effect="plain">{{ L.current }}</el-tag>
+              <ui-tag v-if="row.conditional" size="small" type="warning" effect="plain">{{ L.conditionalTag }}</ui-tag>
+              <ui-tag v-if="row.active" size="small" type="success" effect="plain">{{ L.current }}</ui-tag>
             </div>
-            <el-tag v-if="dialogKind === 'part' && row.crossMode" size="small" type="warning" effect="plain">{{ L.modeSwitchTag }}</el-tag>
+            <ui-tag v-if="dialogKind === 'part' && row.crossMode" size="small" type="warning" effect="plain">{{ L.modeSwitchTag }}</ui-tag>
             <span v-else-if="dialogKind === 'part'" class="modular-choice-gain" :class="{ zero: Math.abs(row.gain) <= 0.00005, negative: row.gain < -0.00005 }">
               {{ formatGain(row.gain) }}
             </span>
@@ -103,10 +103,10 @@
       </div>
       <div v-else class="enhance-tip">{{ L.noResult }}</div>
       <template #footer>
-        <el-button v-if="dialogHasCurrent" type="danger" plain @click="removeDialogSlot">{{ L.removeCurrent }}</el-button>
-        <el-button @click="dialogVisible = false">{{ L.close }}</el-button>
+        <ui-button v-if="dialogHasCurrent" type="danger" plain @click="removeDialogSlot">{{ L.removeCurrent }}</ui-button>
+        <ui-button @click="dialogVisible = false">{{ L.close }}</ui-button>
       </template>
-    </el-dialog>
+    </ui-dialog>
   </div>
 </template>
 

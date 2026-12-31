@@ -13,9 +13,10 @@ function makeSporelacerBuild() {
   return build;
 }
 
-describe("孤立武器模型下的条件赋能", () => {
-  test("瀑流·耀炎只有当前武器面板存在火焰异常时才生效", () => {
-    // 只带范围毒素的孢射副手：当前武器无法造成火焰异常，即使手动设为 40 层也不生效。
+describe("条件赋能的触发与手动层数", () => {
+  test("瀑流·耀炎按手动层数生效，不要求当前副手能触发火焰", () => {
+    // 只带范围毒素的孢射副手：当前武器无法造成火焰异常。
+    // Wiki：瀑流·耀炎的层数可以来自任意火焰来源（其他武器 / 战甲技能 / 同伴等），只有 10 秒内没有新的火焰异常才会清空。
     const weapon = new runtime.Kitgun("KITGUN-Sporelacer-Haymaker-Splat");
     const noHeat = new runtime.KitgunModBuild(weapon, null, null, true);
     noHeat.modeIndex = 1;
@@ -26,7 +27,8 @@ describe("孤立武器模型下的条件赋能", () => {
     noHeat.arcaneStacks = 0;
     noHeat.calcMods();
     expect(noHeat.dmg.map(([type]: [string, number]) => type)).toEqual(["Toxin"]);
-    expect(withArcane).toBeCloseTo(noHeat.compareDamage, 8);
+    // +480% 基础伤害，与基础伤害 MOD 加算；该配卡没有其他基础伤害加成，故总伤害为 5.8 倍
+    expect(withArcane).toBeCloseTo(noHeat.compareDamage * 5.8, 6);
 
     // 用户配卡里有紫卡的火焰伤害，面板含 Heat，此时 40 层按 480% 生效。
     const heated = makeSporelacerBuild();
@@ -38,15 +40,15 @@ describe("孤立武器模型下的条件赋能", () => {
     expect(heated.compareDamage / withoutArcane.compareDamage - 1).toBeCloseTo(4.8, 8);
   });
 
-  test("用户孢射配卡：去掉结霜侵蚀后变为 Gas，瀑流·耀炎失效，MOD 边际收益如实反映联动", () => {
+  test("用户孢射配卡：去掉结霜侵蚀后变为 Gas，瀑流·耀炎仍按当前 40 层生效", () => {
     const build = makeSporelacerBuild();
     expect(build.arcane?.id).toBe("cascadia_flare");
     expect(build.arcaneStacks).toBe(40);
     expect(build.mode.type).toBe("area");
 
-    expect(build.modValue("Frostbite")).toBeCloseTo(6.1323, 3);
-    expect(build.modValue("Pistol Pestilence")).toBeCloseTo(6.1323, 3);
-    expect(build.modValue("Sporelacer Igni-critatis")).toBeCloseTo(18.2499, 2);
+    expect(build.modValue("Frostbite")).toBeCloseTo(0.2297, 4);
+    expect(build.modValue("Pistol Pestilence")).toBeCloseTo(0.2297, 4);
+    expect(build.modValue("Sporelacer Igni-critatis")).toBeCloseTo(2.3189, 4);
 
     const withoutFrostbite = build.cloneForCalc() as any;
     const index = withoutFrostbite._mods.findIndex((mod: any) => mod?.name === "Frostbite");
@@ -54,7 +56,29 @@ describe("孤立武器模型下的条件赋能", () => {
     withoutFrostbite._mods = withoutFrostbite.mapRankUpMods(withoutFrostbite._mods);
     withoutFrostbite.calcMods();
     expect(withoutFrostbite.dmg.map(([type]: [string, number]) => type)).toEqual(["Gas"]);
-    expect(withoutFrostbite._baseDamageMul).toBe(100);
+    expect(withoutFrostbite._baseDamageMul).toBe(580);
     expect(build.compareDamage / withoutFrostbite.compareDamage - 1).toBeCloseTo(build.modValue("Frostbite"), 8);
+  });
+
+  test("Primary Blight 是例外：必须由当前主武器造成毒素异常才生效", () => {
+    const weapon = runtime.WeaponDatabase.getWeaponByName("Soma");
+    const build: any = new runtime.GunModBuild(weapon, null, null, false);
+    build.arcane = runtime.getWeaponArcane("primary_blight");
+    build.arcaneStacks = 40;
+    build.calcMods();
+    const withArcane = build.compareDamage;
+    build.arcane = null;
+    build.arcaneStacks = 0;
+    build.calcMods();
+    expect(withArcane).toBeCloseTo(build.compareDamage, 8);
+
+    const withToxin: any = new runtime.GunModBuild(weapon, null, null, false);
+    withToxin.mods = [runtime.NormalModDatabase.find((mod: any) => mod.id === "Infected Clip")];
+    withToxin.calcMods();
+    const withoutArcane = withToxin.compareDamage;
+    withToxin.arcane = runtime.getWeaponArcane("primary_blight");
+    withToxin.arcaneStacks = 40;
+    withToxin.calcMods();
+    expect(withToxin.compareDamage).toBeGreaterThan(withoutArcane);
   });
 });

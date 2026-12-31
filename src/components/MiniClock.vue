@@ -1,12 +1,13 @@
 <template>
   <div class="time-container">
-    <el-popover placement="bottom" width="260" trigger="click">
+    <ui-popover placement="bottom" width="260" trigger="click">
       <div class="reminder-title">{{$t("reminder.title")}}</div>
       <!-- 平原时间提醒模块 -->
       <div class="reminder-list">
         <div v-for="time in cetusFutureTimes" :key="time" @click="addReminder(time)" :class="{active: timeReminder.hasSchedule(time)}">
           <span class="add">
-            <i :class="[timeReminder.hasSchedule(time) ? 'el-icon-check' : 'el-icon-plus']"></i>
+            <CheckOutlined v-if="timeReminder.hasSchedule(time)" />
+            <PlusOutlined v-else />
           </span>
           <span class="time">{{$d(time, "time")}}</span>
           <span class="phase">{{$t("time.night")}}</span>
@@ -25,7 +26,7 @@
           {{cetusTime.text}}
         </div>
       </div></template>
-    </el-popover>
+    </ui-popover>
     <div class="time-block fortuna">
       <div class="time-header">
         {{$t("time.fortuna")}} {{fortunaTime.phase}}
@@ -50,6 +51,22 @@
         {{earthTime.text}}
       </div>
     </div>
+    <div class="time-block zariman">
+      <div class="time-header">
+        {{$t("time.zariman")}} {{zarimanTime.phase}}
+      </div>
+      <div class="time-clock">
+        {{zarimanTime.text}}
+      </div>
+    </div>
+    <div class="time-block duviri">
+      <div class="time-header">
+        {{$t("time.duviri")}} {{duviriTime.phase}}
+      </div>
+      <div class="time-clock">
+        {{duviriTime.text}}
+      </div>
+    </div>
   </div>
 </template>
 
@@ -57,7 +74,7 @@
 import { Vue, Component, toNative } from "vue-facing-decorator";
 import { i18n } from "@/i18n";
 import Axios from "axios";
-import { CetusTime, EarthTime, FortunaTime, CambionTime } from "@/warframe/gametime";
+import { CetusTime, EarthTime, FortunaTime, CambionTime, ZarimanTime, DuviriTime } from "@/warframe/gametime";
 import localStorage from "universal-localstorage";
 
 interface WarframeTime {
@@ -130,7 +147,10 @@ class MiniClock extends Vue  {
   earthTime: WarframeTime = { phase: "", text: "00:00" }
   fortunaTime: WarframeTime = { phase: "", text: "00:00" }
   cambionTime: WarframeTime = { phase: "", text: "00:00" }
+  zarimanTime: WarframeTime = { phase: "", text: "00:00" }
+  duviriTime: WarframeTime = { phase: "", text: "00:00" }
   timerID: any;
+  cycleID: any;
   timeReminder = new TimeReminder();
   now: number;
   cetusFutureTimes = CetusTime.futures(5);
@@ -150,21 +170,32 @@ class MiniClock extends Vue  {
   mounted() {
     this.updateTime();
     this.timerID = setInterval(this.updateTime, 1000);
-
-    if (this.$route.name != "Alerts")
-      Axios.get("https://api.warframestat.us/pc/cetusCycle", { timeout: 30e3 })
-        .then(data => {
-          CetusTime.calibration(data.data.expiry, data.data.isDay);
-        });
+    this.refreshCycles();
+    this.cycleID = setInterval(this.refreshCycles, 60e3);
   }
   beforeDestroy() {
     clearInterval(this.timerID);
+    clearInterval(this.cycleID);
+  }
+  refreshCycles() {
+    const base = "https://api.warframestat.us/pc";
+    Axios.get(`${base}/cetusCycle`, { timeout: 30e3 })
+      .then(data => CetusTime.calibration(data.data.expiry, data.data.isDay))
+      .catch(() => {});
+    Axios.get(`${base}/zarimanCycle`, { timeout: 30e3 })
+      .then(data => ZarimanTime.calibration(data.data.expiry, data.data.isCorpus))
+      .catch(() => {});
+    Axios.get(`${base}/duviriCycle`, { timeout: 30e3 })
+      .then(data => DuviriTime.calibration(data.data.expiry, data.data.state))
+      .catch(() => {});
   }
   updateTime() {
     this.cetusTime = { phase: CetusTime.phaseText, text: CetusTime.text };
     this.earthTime = { phase: EarthTime.phaseText, text: EarthTime.text };
     this.fortunaTime = { phase: FortunaTime.phaseText, text: FortunaTime.text };
     this.cambionTime = { phase: CambionTime.phaseText, text: CambionTime.text };
+    this.zarimanTime = { phase: ZarimanTime.phaseText, text: ZarimanTime.text };
+    this.duviriTime = { phase: DuviriTime.phaseText, text: DuviriTime.text };
     this.timeReminder.testSchedule();
     this.cetusFutureTimes = CetusTime.futures(5);
   }
@@ -182,7 +213,7 @@ input.text-input[type="text"] {
 }
 input.text-input[type="text"]:focus,
 input.text-input[type="text"]:active {
-  color: #6199ff;
+  color: var(--theme_main);
 }
 .reminder-setting {
   margin: 8px;
@@ -193,7 +224,7 @@ input.text-input[type="text"]:active {
   text-align: center;
   font-size: 1em;
   padding: 12px 8px;
-  background: #3d5afe;
+  background: var(--theme_primary);
   color: #fff;
   margin-bottom: 12px;
   border-radius: 4px;
@@ -213,7 +244,7 @@ input.text-input[type="text"]:active {
     sans-serif;
 }
 .reminder-list li.active {
-  color: #6199ff;
+  color: var(--theme_main);
 }
 .reminder-list li:hover {
   background: #d9e6ff;
@@ -227,7 +258,7 @@ input.text-input[type="text"]:active {
   align-items: center;
 }
 .time-block {
-  margin: 0 20px;
+  margin: 0 14px;
   font-size: 10pt;
   display: inline-block;
   text-align: center;
@@ -239,5 +270,15 @@ input.text-input[type="text"]:active {
   font-family: SAOUI;
   font-size: 16px;
   letter-spacing: 1px;
+}
+@media only screen and (max-width: 1000px) {
+  .time-block.duviri {
+    display: none;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .time-block.zariman {
+    display: none;
+  }
 }
 </style>

@@ -1,309 +1,337 @@
 <template>
-  <div class="wrapper alerts-container" ref="wrapper" :class="{disable: !scrollEnable}">
-    <div class="content" ref="content" :style="{ width: scrollWidth ? scrollWidth + 'px' : '100%' }">
-      <el-row :gutter="20" class="index" type="flex">
-        <!-- 时间 -->
-        <el-col :xs="24" :sm="12" :lg="8">
-          <el-card class="index-clock" :body-style="{ padding: '0px' }">
-            <el-carousel :autoplay="false" class="clock no-invert">
-              <el-carousel-item class="cetus" :class="[cetusTime.isDay ? 'day' : 'night']">
-                <div class="clock-body">
-                  <div class="block">
-                    <div class="time">{{cetusTime.text}}</div>
-                    <div class="title">{{$t("time.cetus")}} - {{cetusTime.phase}}</div>
-                  </div>
+  <div class="alerts-page">
+    <header class="alerts-header">
+      <div class="alerts-heading">
+        <h1 class="alerts-title">{{ $t("navigate.index") }}</h1>
+        <p class="alerts-subtitle">{{ $t("alerting.subtitle") }}</p>
+      </div>
+      <div class="alerts-actions">
+        <span class="alerts-updated">{{ $t("alerting.updatedAt") }} {{ updatedText }}</span>
+        <button type="button" class="wf-btn" :disabled="updating" @click="updateStat">
+          {{ updating ? $t("alerting.refreshing") : $t("alerting.refresh") }}
+        </button>
+      </div>
+    </header>
+    <p v-if="error" class="alerts-error">{{ error }}</p>
+
+    <section class="cycle-grid" :aria-label="$t('alerting.cycleSection')">
+      <article v-for="cycle in cycles" :key="cycle.key" class="cycle-card">
+        <div class="cycle-name">{{ cycle.name }}</div>
+        <div class="cycle-phase">{{ cycle.phase }}</div>
+        <div class="cycle-time">{{ cycle.text }}</div>
+      </article>
+    </section>
+
+    <div class="alerts-masonry">
+      <!-- 突击 -->
+      <section v-if="sortie.id" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="sortie" /> {{ $t("alerting.sortie") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(sortie.expiry) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div class="boss-line"><WfIcon :type="sortie.faction" /> {{ sortie.boss }}</div>
+          <div v-for="(v, i) in sortie.variants" :key="i" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title">{{ v.missionType }}</div>
+              <div class="wf-row-sub">{{ v.node }}</div>
+              <div class="wf-row-sub">{{ v.modifier }}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 执刑官猎杀 -->
+      <section v-if="archonHunt" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="sortie" /> {{ $t("alerting.archonHunt") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(archonHunt.expiry) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div class="boss-line"><WfIcon :type="archonHunt.faction" /> {{ archonHunt.boss }}</div>
+          <div v-for="(v, i) in archonHunt.missions" :key="i" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title">{{ v.type }}</div>
+              <div class="wf-row-sub">{{ v.node }}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 赏金 -->
+      <section v-for="board in bountyBoards" :key="board.key" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3>
+            <WfIcon :type="board.icon" /> {{ $t(board.labelKey) }}
+            <span v-if="board.source === 'oracle'" class="wf-badge" :title="$t('alerting.oracleSourceTip')">{{ $t("alerting.oracleSource") }}</span>
+          </h3>
+          <span v-if="board.expiry" class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(board.expiry) }}</span>
+          <span v-else class="wf-panel-time">{{ $t("alerting.permanent") }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div v-if="!board.jobs.length" class="wf-note">{{ $t("alerting.noBountyJobs") }}</div>
+          <template v-else>
+            <div v-for="job in board.jobs" :key="job.id" class="bounty-job">
+              <div class="bounty-job-head">
+                <div class="wf-row-title">{{ job.type }}</div>
+                <div class="bounty-job-meta">
+                  <span v-if="job.enemyLevels.length">{{ job.enemyLevels.join(" - ") }} Lv</span>
+                  <span v-if="job.minMR">MR {{ job.minMR }}</span>
                 </div>
-              </el-carousel-item>
-              <el-carousel-item class="fortuna" :class="[fortunaTime.isDay ? 'day' : 'night']">
-                <div class="clock-body">
-                  <div class="block">
-                    <div class="time">{{fortunaTime.text}}</div>
-                    <div class="title">{{$t("time.fortuna")}} - {{fortunaTime.phase}}</div>
-                  </div>
+              </div>
+              <div v-if="job.node" class="wf-row-sub">{{ job.node }}</div>
+              <details v-if="job.rewards.length" class="bounty-rewards">
+                <summary>{{ $t("alerting.rewards") }} · {{ job.rewards.length }}</summary>
+                <div class="reward-list">
+                  <span v-for="reward in job.rewards" :key="reward" class="reward-chip">{{ reward }}</span>
                 </div>
-              </el-carousel-item>
-              <el-carousel-item class="cambion" :class="[cambionTime.isDay ? 'day' : 'night']">
-                <div class="clock-body">
-                  <div class="block">
-                    <div class="time">{{cambionTime.text}}</div>
-                    <div class="title">{{$t("time.cambion")}} - {{cambionTime.phase}}</div>
-                  </div>
-                </div>
-              </el-carousel-item>
-              <el-carousel-item class="earth" :class="[earthTime.isDay ? 'day' : 'night']">
-                <div class="clock-body">
-                  <div class="block">
-                    <div class="time">{{earthTime.text}}</div>
-                    <div class="title">{{$t("time.earth")}} - {{earthTime.phase}}</div>
-                  </div>
-                </div>
-              </el-carousel-item>
-            </el-carousel>
-          </el-card>
-        </el-col>
-        <!-- 突击 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="sortie.id">
-          <el-card class="index-card sortie">
-            <template #header><h3><WfIcon type="sortie" shadow/> {{$t("alerting.sortie")}}</h3></template>
-            <ul>
-              <div class="sortie-info"><!--
-             --><WfIcon :type="sortie.faction"/> {{sortie.boss}}<!--
-           --></div>
-              <div class="time">{{$t("alerting.remaining")}}: {{renderTime(sortie.expiry)}}</div>
-              <li v-for="(v, i) in sortie.variants" :key="i">
-                <div class="info">
-                  <div class="mission">{{v.missionType}}</div>
-                  <div class="modifier">{{v.modifier}}</div>
-                </div>
-                <div class="node">{{v.node}}</div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- S船 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="sentientOutposts">
-          <el-card class="index-card sentientOutposts">
-            <template #header><h3><WfIcon type="sentient" shadow/> {{$t("alerting.sentientOutposts")}}</h3></template>
-            <ul>
-              <li v-if="sentientOutposts.active">
-                <div class="info">
-                  <div class="mission">{{sentientOutposts.mission.type || "???"}}</div>
-                </div>
-                <div class="misc">
-                  <div class="node">
-                    <WfIcon :type="sentientOutposts.mission.faction"/> {{sentientOutposts.mission.node}}
-                  </div>
-                  <div class="time">{{$t("alerting.remaining")}}: {{renderTime(sentientOutposts.activation, 0, 10800)}}</div>
-                </div>
-              </li>
-              <li v-else>
-                <div class="info">
-                  <div class="mission">{{$t("alerting.inactive")}}</div>
-                </div>
-                <div class="misc">
-                  <div class="time">{{$t("alerting.remaining")}}: {{renderTime(sentientOutposts.activation, 0, 10800)}}</div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 仲裁 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="arbitration">
-          <el-card class="index-card arbitration">
-            <template #header><h3><WfIcon type="arbitration" shadow/> {{$t("alerting.arbitration")}}</h3></template>
-            <ul>
-              <li>
-                <div class="info">
-                  <div class="mission">{{arbitration.type}}</div>
-                </div>
-                <div class="misc">
-                  <div class="node">
-                    <WfIcon :type="arbitration.enemy"/> {{arbitration.node}}
-                  </div>
-                  <div class="time">{{$t("alerting.remaining")}}: {{renderTime(arbitration.expiry)}}</div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 警报 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="alerts.length > 0">
-          <el-card class="index-card alert">
-            <template #header><h3><WfIcon type="alert" shadow/> {{$t("alerting.alerts")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in alerts" :key="i">
-                <div class="info">
-                  <div class="mission">{{v.mission.type}}</div>
-                  <div class="reward">{{v.mission.reward.itemString}}</div>
-                </div>
-                <div class="misc">
-                  <div class="node">
-                    <WfIcon :type="v.mission.faction"/> {{v.mission.node}}
-                  </div>
-                  <div class="time">{{$t("alerting.remaining")}}: {{renderTime(v.expiry)}}</div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 电波 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="nightwave && nightwave.activeChallenges.length > 0">
-          <el-card class="index-card nightwave">
-            <template #header><h3><WfIcon type="radio" shadow/> {{$t("alerting.nightwave")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in nightwave.activeChallenges" :key="i">
-                <div class="info">
-                  <div class="title">{{v.title}}</div>
-                  <div class="desc">{{v.desc}}</div>
-                  <div class="reward">{{v.reputation}}</div>
-                </div>
-                <div class="misc">
-                  <div class="node">
-                    <div class="mission">{{v.type}}</div>
-                  </div>
-                  <div class="time">{{$t("alerting.remaining")}}: {{renderTime(v.expiry)}}</div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 新闻 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="news.length > 0">
-          <el-card class="index-card news">
-            <template #header><h3><WfIcon type="earth" shadow/> {{$t("alerting.news")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in news" :key="i">
-                <i class="el-icon-caret-right"></i>
-                <a :href="v.link" target="_blank">{{v.message}}</a>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 虚空商人 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="voidTrader">
-          <el-card class="index-card voidtrader">
-            <template #header><h3><WfIcon type="voidtrader" shadow/> {{$t("alerting.voidTrader")}}</h3></template>
-            <ul>
-              <li>
-                <div class="location">{{voidTrader.location}}</div>
-                <div class="padding"></div>
-                <div class="time">{{$t("alerting.remaining")}}: {{renderTime(voidTrader.active ? voidTrader.expiry : voidTrader.activation)}}</div>
-              </li>
-              <template v-if="voidTrader.inventory.length > 0">
-                <li v-for="(v, i) in voidTrader.inventory" :key="i">
-                  <div class="info">
-                    <div class="item">{{v.item}}</div>
-                  </div>
-                  <div class="cost">
-                    <div class="cost-ducats">{{v.ducats}}</div>
-                    <div class="cost-credits">{{v.credits}}</div>
-                  </div>
-                </li>
-              </template>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 赤毒 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="kuva.length > 0">
-          <el-card class="index-card kuva">
-            <template #header><h3><WfIcon type="kuva" shadow/> {{$t("alerting.kuva")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in kuva" :key="i">
-                <div class="info">
-                  <div class="mission">{{v.type}}</div>
-                </div>
-                <div class="misc">
-                  <div class="node">
-                    <WfIcon :type="v.enemy"/> {{v.node}}
-                  </div>
-                  <div class="time">{{$t("alerting.remaining")}}: {{renderTime(v.expiry)}}</div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 裂缝 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="fissures.length > 0">
-          <el-card class="index-card fissure">
-            <template #header><h3><WfIcon type="fissure" shadow/> {{$t("alerting.fissures")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in fissures" :key="i">
-                <div class="info">
-                  <div class="tier">{{v.tier}}</div>
-                  <div class="mission">{{v.missionType}}</div>
-                </div>
-                <div class="misc">
-                  <div class="node">
-                    <WfIcon :type="v.enemy"/> {{v.node}}
-                  </div>
-                  <div class="time">{{$t("alerting.remaining")}}: {{renderTime(v.expiry)}}</div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 入侵 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="invasions.length > 0">
-          <el-card class="index-card invasion">
-            <template #header><h3><WfIcon type="invasion" shadow/> {{$t("alerting.invasion")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in invasions" :key="i">
-                <div class="info">
-                  <div class="reward">
-                    <WfIcon :type="v.attackingFaction"/>
-                    {{v.attackerReward.itemString || '-'}}
-                  </div>
-                  <div class="reward">
-                    <WfIcon :type="v.defendingFaction"/>
-                    {{v.defenderReward.itemString || '-'}}
-                  </div>
-                </div>
-                <div class="misc">
-                  <div class="node">{{v.node}}</div>
-                  <div class="progress">{{$t("alerting.progress")}} {{v.completion.toFixed()}}%</div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 地球赏金 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="ostrons.length > 0">
-          <el-card class="index-card ostrons">
-            <template #header><h3><WfIcon type="ostrons" shadow/> {{$t("alerting.ostrons")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in ostrons" :key="i">
-                <div class="info">
-                  <div class="mission">{{v.type}}</div>
-                  <div class="reward">
-                    <div class="reward-item" v-for="reward in v.rewardPool" :key="reward">{{reward}}</div>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 金星赏金 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="solarisUnited.length > 0">
-          <el-card class="index-card solarisUnited">
-            <template #header><h3><WfIcon type="fortuna" shadow/> {{$t("alerting.solarisUnited")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in solarisUnited" :key="i">
-                <div class="info">
-                  <div class="mission">{{v.type}}</div>
-                  <div class="reward">
-                    <div class="reward-item" v-for="reward in v.rewardPool" :key="reward">{{reward}}</div>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-        <!-- 火卫二赏金 -->
-        <el-col :xs="24" :sm="12" :lg="8" v-if="entrati.length > 0">
-          <el-card class="index-card entrati">
-            <template #header><h3><WfIcon type="entrati" shadow/> {{$t("alerting.entrati")}}</h3></template>
-            <ul>
-              <li v-for="(v, i) in entrati" :key="i">
-                <div class="info">
-                  <div class="mission">{{v.type}}</div>
-                  <div class="reward">
-                    <div class="reward-item" v-for="reward in v.rewardPool" :key="reward">{{reward}}</div>
-                  </div>
-                </div>
-              </li>
-            </ul>
-          </el-card>
-        </el-col>
-      </el-row>
+              </details>
+            </div>
+            <div v-if="board.key === 'TauFornaxSyndicate'" class="wf-note">{{ $t("alerting.tauBountyNote") }}</div>
+          </template>
+          <div v-if="board.key === 'TauFornaxSyndicate' && !board.jobs.length" class="wf-note">{{ $t("alerting.tauBountyNote") }}</div>
+          <div v-if="board.key === 'NightcapJournalSyndicate'" class="wf-note">{{ $t("alerting.deepminesNote") }}</div>
+        </div>
+      </section>
+
+      <!-- 警报 -->
+      <section v-if="alerts.length > 0" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="alert" /> {{ $t("alerting.alerts") }}</h3>
+          <span class="wf-panel-time">{{ alerts.length }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div v-for="(v, i) in alerts" :key="i" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title">{{ v.mission.type }}</div>
+              <div class="wf-row-sub"><WfIcon :type="v.mission.faction" /> {{ v.mission.node }}</div>
+              <div v-if="v.mission.reward && v.mission.reward.itemString" class="wf-row-sub">{{ v.mission.reward.itemString }}</div>
+            </div>
+            <div class="wf-row-side">{{ renderTime(v.expiry) }}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S 船 -->
+      <section v-if="sentientOutposts" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="sentient" /> {{ $t("alerting.sentientOutposts") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(sentientOutposts.activation, 0, 10800) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <template v-if="sentientOutposts.active">
+            <div class="wf-row-title">{{ sentientOutposts.mission.type || "???" }}</div>
+            <div class="wf-row-sub"><WfIcon :type="sentientOutposts.mission.faction" /> {{ sentientOutposts.mission.node }}</div>
+          </template>
+          <div v-else class="wf-note">{{ $t("alerting.inactive") }}</div>
+        </div>
+      </section>
+
+      <!-- 仲裁 -->
+      <section v-if="arbitration && !arbitration.expired" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="arbitration" /> {{ $t("alerting.arbitration") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(arbitration.expiry) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div class="wf-row-title">{{ arbitration.type }}</div>
+          <div class="wf-row-sub"><WfIcon :type="arbitration.enemy" /> {{ arbitration.node }}</div>
+        </div>
+      </section>
+
+      <!-- 午夜电波 -->
+      <section v-if="nightwave && nightwave.activeChallenges.length > 0" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="radio" /> {{ $t("alerting.nightwave") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(nightwave.expiry) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div v-for="(v, i) in nightwave.activeChallenges" :key="i" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title">{{ v.title }}</div>
+              <div class="wf-row-sub">{{ v.desc }}</div>
+            </div>
+            <div class="wf-row-side">
+              <div class="wf-row-title">{{ v.reputation }}</div>
+              <div class="wf-row-sub">{{ v.type }}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 新闻 -->
+      <section v-if="news.length > 0" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="earth" /> {{ $t("alerting.news") }}</h3>
+          <span class="wf-panel-time">{{ news.length }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div v-for="(v, i) in visibleNews" :key="i" class="news-row">
+            <a :href="v.link" target="_blank" rel="noopener noreferrer">{{ v.message }}</a>
+          </div>
+          <button v-if="news.length > 6" type="button" class="wf-btn ghost wf-more" @click="showAllNews = !showAllNews">
+            {{ showAllNews ? $t("alerting.showLess") : $t("alerting.showMore") }}
+          </button>
+        </div>
+      </section>
+
+      <!-- 虚空商人 -->
+      <section v-if="voidTrader" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="voidtrader" /> {{ $t("alerting.voidTrader") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(voidTrader.active ? voidTrader.expiry : voidTrader.activation) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div class="wf-row-title">{{ voidTrader.location }}</div>
+          <details v-if="voidTrader.inventory && voidTrader.inventory.length > 0" class="bounty-rewards">
+            <summary>{{ $t("alerting.inventory") }} · {{ voidTrader.inventory.length }}</summary>
+            <div v-for="(v, i) in voidTrader.inventory" :key="i" class="wf-row">
+              <div class="wf-row-main">{{ v.item }}</div>
+              <div class="wf-row-side">{{ v.ducats }} / {{ v.credits }}</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Prime 宝库商人 -->
+      <section v-if="vaultTrader" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="voidtrader" /> {{ $t("alerting.primeVault") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(vaultTrader.expiry) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div class="wf-row-title">{{ vaultTrader.character }} · {{ vaultTrader.location }}</div>
+          <details v-if="vaultTrader.inventory && vaultTrader.inventory.length > 0" class="bounty-rewards">
+            <summary>{{ $t("alerting.inventory") }} · {{ vaultTrader.inventory.length }}</summary>
+            <div v-for="(v, i) in vaultTrader.inventory" :key="i" class="wf-row">
+              <div class="wf-row-main">{{ v.item }}</div>
+              <div class="wf-row-side">{{ v.ducats }}</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 赤毒 -->
+      <section v-if="kuva.length > 0" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="kuva" /> {{ $t("alerting.kuva") }}</h3>
+        </header>
+        <div class="wf-panel-body">
+          <div v-for="(v, i) in kuva" :key="i" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title">{{ v.type }}</div>
+              <div class="wf-row-sub"><WfIcon :type="v.enemy" /> {{ v.node }}</div>
+            </div>
+            <div class="wf-row-side">{{ renderTime(v.expiry) }}</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 裂缝 -->
+      <section v-if="fissures.length > 0" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="fissure" /> {{ $t("alerting.fissures") }}</h3>
+          <span class="wf-panel-time">{{ fissures.length }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div v-for="(v, i) in visibleFissures" :key="i" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title"><span class="wf-tier">{{ v.tier }}</span> {{ v.missionType }}</div>
+              <div class="wf-row-sub"><WfIcon :type="v.enemy" /> {{ v.node }}</div>
+            </div>
+            <div class="wf-row-side">{{ renderTime(v.expiry) }}</div>
+          </div>
+          <button v-if="fissures.length > 6" type="button" class="wf-btn ghost wf-more" @click="showAllFissures = !showAllFissures">
+            {{ showAllFissures ? $t("alerting.showLess") : $t("alerting.showMore") }}
+          </button>
+        </div>
+      </section>
+
+      <!-- 钢铁裂缝 -->
+      <section v-if="steelFissures.length > 0" class="wf-panel steel-fissures">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="steelpath" /> {{ $t("alerting.steelFissures") }}</h3>
+          <span class="wf-panel-time">{{ steelFissures.length }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div v-for="(v, i) in visibleSteelFissures" :key="i" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title"><span class="wf-tier">{{ v.tier }}</span> {{ v.missionType }}</div>
+              <div class="wf-row-sub"><WfIcon :type="v.enemy" /> {{ v.node }}</div>
+            </div>
+            <div class="wf-row-side">{{ renderTime(v.expiry) }}</div>
+          </div>
+          <button
+            v-if="steelFissures.length > 6"
+            type="button"
+            class="wf-btn ghost wf-more"
+            @click="showAllSteelFissures = !showAllSteelFissures"
+          >
+            {{ showAllSteelFissures ? $t("alerting.showLess") : $t("alerting.showMore") }}
+          </button>
+        </div>
+      </section>
+
+      <!-- 入侵 -->
+      <section v-if="invasions.length > 0" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="invasion" /> {{ $t("alerting.invasion") }}</h3>
+          <span class="wf-panel-time">{{ invasions.length }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div v-for="(v, i) in visibleInvasions" :key="i" class="invasion-row">
+            <div class="wf-row-title">{{ v.node }}</div>
+            <div class="wf-row-sub">
+              <span><WfIcon :type="v.attackingFaction" /> {{ v.attackerReward.itemString || "-" }}</span>
+              <span><WfIcon :type="v.defendingFaction" /> {{ v.defenderReward.itemString || "-" }}</span>
+            </div>
+            <div class="wf-progress"><span :style="{ width: Math.min(100, Math.max(0, v.completion)) + '%' }"></span></div>
+            <div class="wf-row-sub">{{ $t("alerting.progress") }} {{ v.completion.toFixed() }}%</div>
+          </div>
+          <button v-if="invasions.length > 6" type="button" class="wf-btn ghost wf-more" @click="showAllInvasions = !showAllInvasions">
+            {{ showAllInvasions ? $t("alerting.showLess") : $t("alerting.showMore") }}
+          </button>
+        </div>
+      </section>
+
+      <!-- 钢铁之路 -->
+      <section v-if="steelPath" class="wf-panel">
+        <header class="wf-panel-head">
+          <h3><WfIcon type="steelpath" /> {{ $t("alerting.steelpath") }}</h3>
+          <span class="wf-panel-time">{{ $t("alerting.remaining") }} {{ renderTime(steelPath.expiry) }}</span>
+        </header>
+        <div class="wf-panel-body">
+          <div class="wf-row-title">{{ $t("alerting.currentReward") }}</div>
+          <div class="wf-row-sub">
+            {{ steelPath.currentReward.name }} · {{ steelPath.currentReward.cost }} {{ $t("alerting.cost") }}
+          </div>
+          <div v-if="steelPath.incursions" class="wf-row">
+            <div class="wf-row-main">
+              <div class="wf-row-title">{{ $t("alerting.incursions") }}</div>
+              <div class="wf-row-sub">{{ renderTime(steelPath.incursions.expiry) }}</div>
+            </div>
+          </div>
+          <details v-if="steelPath.rotation && steelPath.rotation.length > 0" class="bounty-rewards">
+            <summary>{{ $t("alerting.rotation") }}</summary>
+            <div v-for="(v, i) in steelPath.rotation" :key="i" class="wf-row">
+              <div class="wf-row-main">{{ v.name }}</div>
+              <div class="wf-row-side">{{ v.cost }}</div>
+            </div>
+          </details>
+        </div>
+      </section>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { Vue, Component, Watch, toNative } from "vue-facing-decorator";
-import BScroll from "better-scroll";
-import { WorldStat, Sortie, News, Fissure, Invasion, Job, VoidTrader, Alert, Nightwave, Kuva, Arbitration, SentientOutpost } from "@/warframe/worldstat";
-import { CetusTime, FortunaTime, CambionTime, EarthTime, SentientTime } from "@/warframe/gametime";
+import { Vue, Component, toNative } from "vue-facing-decorator";
+import Axios from "axios";
+import { camelCase } from "lodash-es";
+import { WorldStat, BountyBoard } from "@/warframe/worldstat";
+import { CetusTime, FortunaTime, CambionTime, EarthTime, ZarimanTime, DuviriTime } from "@/warframe/gametime";
+import { BOUNTY_REWARDS, DEEPMINES_REWARDS, type BountyRewardTier } from "@/warframe/codex/bountyrewards.data";
+import { Translator } from "@/warframe/translate";
 import "../less/alert.less";
 
 interface WarframeTime {
@@ -311,38 +339,116 @@ interface WarframeTime {
   phase: string;
   text: string;
 }
+interface BountyJobView {
+  id: string;
+  type: string;
+  node: string;
+  enemyLevels: number[];
+  minMR?: number;
+  rewards: string[];
+  source: "worldstate" | "oracle" | "static";
+}
+interface BountyBoardView {
+  key: string;
+  labelKey: string;
+  icon: string;
+  expiry: string;
+  source: "worldstate" | "oracle" | "static";
+  jobs: BountyJobView[];
+}
+
+const BOARDS = [
+  { key: "Ostrons", labelKey: "alerting.ostrons", icon: "ostrons" },
+  { key: "Solaris United", labelKey: "alerting.solarisUnited", icon: "fortuna" },
+  { key: "NightcapJournalSyndicate", labelKey: "alerting.deepmines", icon: "fortuna" },
+  { key: "Entrati", labelKey: "alerting.entrati", icon: "entrati" },
+  { key: "The Holdfasts", labelKey: "alerting.holdfasts", icon: "world" },
+  { key: "Cavia", labelKey: "alerting.cavia", icon: "entrati" },
+  { key: "The Hex", labelKey: "alerting.hex", icon: "tenno" },
+  { key: "TauFornaxSyndicate", labelKey: "alerting.tauFornax", icon: "world" },
+];
+const ORACLE_BOARDS: Record<string, string> = {
+  ZarimanSyndicate: "The Holdfasts",
+  EntratiLabSyndicate: "Cavia",
+  HexSyndicate: "The Hex",
+};
+
+function humanizeChallenge(tail: string) {
+  const cleaned = tail.replace(/(VeryHard|Hard|Easy|Normal)?(Challenge)?$/, "");
+  return (
+    cleaned
+      .replace(/^Tau/, "")
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+      .trim() || tail
+  );
+}
+
 @Component
-class Alerts extends Vue  {
+class Alerts extends Vue {
   cetusTime: WarframeTime = { isDay: true, phase: "黎明", text: "00:00" };
   fortunaTime: WarframeTime = { isDay: true, phase: "黎明", text: "00:00" };
   cambionTime: WarframeTime = { isDay: true, phase: "黎明", text: "00:00" };
   earthTime: WarframeTime = { isDay: true, phase: "黎明", text: "00:00" };
-  sentientTime = { active: true, text: "00:00" };
+  zarimanTime: WarframeTime = { isDay: true, phase: "", text: "00:00" };
+  duviriTime: WarframeTime = { isDay: true, phase: "", text: "00:00" };
   timerID: number;
   statID: number;
   updating = false;
+  loading = true;
+  error = "";
+  lastUpdated: Date = null;
   stat: WorldStat = new WorldStat();
-  showTimeType = "cetus";
-  scroll: BScroll;
   seconds = ~~(Date.now() / 1e3);
-  scrollWidth = 0;
-  scrollEnable = false;
-  sortie: Sortie = this.stat.sortie;
-  alerts: Alert[] = [];
-  news: News[] = [];
-  fissures: Fissure[] = [];
-  invasions: Invasion[] = [];
-  ostrons: Job[] = [];
-  solarisUnited: Job[] = [];
-  entrati: Job[] = [];
-  voidTrader: VoidTrader = null;
-  nightwave: Nightwave = null;
-  kuva: Kuva[] = [];
-  arbitration: Arbitration = null;
-  sentientOutposts: SentientOutpost = null;
+  sortie: any = this.stat.sortie;
+  alerts: any[] = [];
+  news: any[] = [];
+  fissures: any[] = [];
+  steelFissures: any[] = [];
+  invasions: any[] = [];
+  voidTrader: any = null;
+  vaultTrader: any = null;
+  nightwave: any = null;
+  kuva: any[] = [];
+  arbitration: any = null;
+  sentientOutposts: any = null;
+  archonHunt: any = null;
+  steelPath: any = null;
+  bountyBoards: BountyBoardView[] = [];
+  oracle: any = null;
+  showAllFissures = false;
+  showAllSteelFissures = false;
+  showAllNews = false;
+  showAllInvasions = false;
 
-  get wrapper() {
-    return this.$refs.wrapper as HTMLDivElement;
+  get platform(): string {
+    return this.$store.getters.platform;
+  }
+  get updatedText() {
+    if (!this.lastUpdated) return "--";
+    return this.lastUpdated.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+  get cycles() {
+    return [
+      { key: "earth", name: this.$t("time.earth"), phase: this.earthTime.phase, text: this.earthTime.text },
+      { key: "cetus", name: this.$t("time.cetus"), phase: this.cetusTime.phase, text: this.cetusTime.text },
+      { key: "fortuna", name: this.$t("time.fortuna"), phase: this.fortunaTime.phase, text: this.fortunaTime.text },
+      { key: "cambion", name: this.$t("time.cambion"), phase: this.cambionTime.phase, text: this.cambionTime.text },
+      { key: "zariman", name: this.$t("time.zariman"), phase: this.zarimanTime.phase, text: this.zarimanTime.text },
+      { key: "duviri", name: this.$t("time.duviri"), phase: this.duviriTime.phase, text: this.duviriTime.text },
+    ];
+  }
+  get visibleFissures() {
+    return this.showAllFissures ? this.fissures : this.fissures.slice(0, 6);
+  }
+  get visibleSteelFissures() {
+    return this.showAllSteelFissures ? this.steelFissures : this.steelFissures.slice(0, 6);
+  }
+  get visibleNews() {
+    return this.showAllNews ? this.news : this.news.slice(0, 6);
+  }
+  get visibleInvasions() {
+    return this.showAllInvasions ? this.invasions : this.invasions.slice(0, 6);
   }
 
   renderTime(time: string, offset?: number, period?: number) {
@@ -359,109 +465,194 @@ class Alerts extends Vue  {
     return `${day !== 0 ? day + ":" : ""}${hou < 10 ? "0" + hou : hou}:${min < 10 ? "0" + min : min}:${sec < 10 ? "0" + sec : sec}`;
   }
 
-  get platform(): string {
-    return this.$store.getters.platform;
-  }
-
-  // === 事件处理 ===
-  @Watch("$route")
-  resize() {
-    if (document.documentElement.clientWidth < 767) {
-      this.scrollWidth = 0;
-    } else {
-      // 计算宽度
-      let ls = document.querySelectorAll(".index > .el-col") as any,
-        lastRect: DOMRect = null,
-        width = 0;
-      [].forEach.call(ls, (el: HTMLElement) => {
-        let rect = el.getBoundingClientRect() as DOMRect;
-        if (!lastRect || lastRect.left != rect.left) {
-          width += rect.width;
-          lastRect = rect;
-        }
-      });
-      if (this.scroll && !this.scroll.isInTransition) {
-        this.scroll.refresh();
-        this.scrollWidth = width;
-      }
-    }
-    let wrapperWidth = (this.$refs.wrapper as HTMLElement).getBoundingClientRect().width;
-    this.scrollEnable = wrapperWidth < this.scrollWidth;
-  }
-  scrollHorizontally(e: MouseEvent) {
-    e.preventDefault();
-    var delta = Math.max(-1, Math.min(1, e["wheelDelta"] || -e.detail));
-    const width = document.querySelector("#app > section > main > div.wrapper.alerts-container").querySelector(".index-card.sortie").clientWidth;
-    this.scroll.scrollBy(delta * (width + 20), 0, 300);
-  }
-  // === 生命周期钩子 ===
-  updated() {
-    this.resize();
-  }
-  mounted() {
-    this.$nextTick(() => {
-      this.scroll = new BScroll(this.$refs.wrapper as any, {
-        startX: 0,
-        click: true,
-        scrollX: true,
-        scrollY: false,
-        eventPassthrough: "vertical",
-      });
-      this.scrollWidth = 0;
-      window.addEventListener("resize", this.resize);
-
-      const w = this.wrapper;
-      // IE9, Chrome, Safari, Opera
-      w.addEventListener("mousewheel", this.scrollHorizontally, false);
-      // Firefox
-      w.addEventListener("DOMMouseScroll", this.scrollHorizontally, false);
-    });
-  }
   beforeMount() {
     this.updateTime();
-    this.timerID = setInterval(this.updateTime, 1000) as any;
+    this.timerID = setInterval(() => this.updateTime(), 1000) as any;
     this.updateStat();
-    this.statID = setInterval((_) => this.updating || this.updateStat(), 6e4) as any;
+    this.statID = setInterval(() => this.updating || this.updateStat(), 6e4) as any;
   }
   beforeDestroy() {
     clearInterval(this.timerID);
     clearInterval(this.statID);
-    window.removeEventListener("resize", this.resize);
   }
+
   updateStat() {
+    if (this.updating) return;
     this.updating = true;
+    this.error = "";
     this.stat.platform = this.platform;
     this.stat
       .fetch()
       .then(() => {
-        this.updating = false;
         this.sortie = this.stat.sortie;
         this.alerts = this.stat.alerts;
         this.news = this.stat.news;
         this.fissures = this.stat.fissures;
+        this.steelFissures = this.stat.steelFissures;
         this.invasions = this.stat.invasions;
-        this.ostrons = this.stat.ostrons;
-        this.solarisUnited = this.stat.solarisUnited;
-        this.entrati = this.stat.entrati;
         this.voidTrader = this.stat.voidTrader;
+        this.vaultTrader = this.stat.vaultTrader;
         this.nightwave = this.stat.nightwave;
         this.kuva = this.stat.kuva || [];
         this.arbitration = this.stat.arbitration;
         this.sentientOutposts = this.stat.sentientOutposts;
-        CetusTime.calibration(this.stat.cetusCycle.expiry, this.stat.cetusCycle.isDay);
+        this.archonHunt = this.stat.archonHunt;
+        this.steelPath = this.stat.steelPath;
+        this.calibrateCycles();
+        this.bountyBoards = this.buildBountyBoards(this.stat.bountyBoards, this.oracle);
+        this.lastUpdated = new Date();
+        this.loading = false;
+        this.updating = false;
+        this.$nextTick(() => this.updateTime());
+        this.loadOracle();
       })
-      .catch((e) => {
+      .catch(e => {
         console.log(e);
-        setTimeout(() => this.updateStat(), 3e3);
+        this.error = this.$t("alerting.loadError") as string;
+        this.updating = false;
+        setTimeout(() => {
+          if (!this.updating) this.updateStat();
+        }, 3000);
       });
   }
+
+  loadOracle() {
+    Axios.get("https://oracle.browse.wf/bounty-cycle", { timeout: 10e3 })
+      .then(re => {
+        if (!re.data) return;
+        this.oracle = re.data;
+        this.bountyBoards = this.buildBountyBoards(this.stat.bountyBoards, this.oracle);
+      })
+      .catch(() => {});
+  }
+
+  calibrateCycles() {
+    if (this.stat.cetusCycle) CetusTime.calibration(this.stat.cetusCycle.expiry, this.stat.cetusCycle.isDay);
+    if (this.stat.zarimanCycle) ZarimanTime.calibration(this.stat.zarimanCycle.expiry, this.stat.zarimanCycle.isCorpus);
+    if (this.stat.duviriCycle) DuviriTime.calibration(this.stat.duviriCycle.expiry, this.stat.duviriCycle.state);
+  }
+
+  buildBountyBoards(rawBoards: BountyBoard[], oracle: any): BountyBoardView[] {
+    const rawMap = new Map(rawBoards.map(v => [v.key, v]));
+    const oracleBoards = oracle?.bounties || {};
+    const oracleExpiry = oracle?.expiry ? new Date(oracle.expiry).toISOString() : "";
+    return (BOARDS as any[])
+      .map(meta => {
+        const raw = rawMap.get(meta.key);
+        const oracleKey = Object.keys(ORACLE_BOARDS).find(k => ORACLE_BOARDS[k] === meta.key);
+        const oracleJobs = oracleKey ? oracleBoards[oracleKey] : null;
+        let source: "worldstate" | "oracle" | "static" = "worldstate";
+        let jobs: BountyJobView[] = [];
+        let expiry = raw?.expiry || "";
+        if (Array.isArray(oracleJobs) && oracleJobs.length > 0) {
+          source = "oracle";
+          expiry = oracleExpiry || expiry;
+          jobs = oracleJobs.map((job: any, index: number) => this.oracleJob(job, meta.key, index));
+        } else if (raw?.jobs?.length) {
+          jobs = raw.jobs.map((job: any, index: number) => this.worldstateJob(job, meta.key, index));
+        }
+        // 深矿赏金是常驻任务；官方世界状态只下发 Nightcap 的轮换种子，不下发任务列表。
+        if (meta.key === "NightcapJournalSyndicate" && jobs.length === 0) {
+          jobs = this.deepminesJobs();
+          expiry = "";
+          source = "static";
+        }
+        if (meta.key !== "TauFornaxSyndicate" && jobs.length === 0) return null;
+        return { ...meta, expiry, source, jobs } as BountyBoardView;
+      })
+      .filter(Boolean) as BountyBoardView[];
+  }
+
+  worldstateJob(job: any, boardKey: string, index: number): BountyJobView {
+    const list = job.rewardPoolDrops?.length ? job.rewardPoolDrops.map((v: any) => v.item) : job.rewardPool || [];
+    return {
+      id: job.id || `${boardKey}-${index}`,
+      type: job.type || "",
+      node: job.node || "",
+      enemyLevels: job.enemyLevels || [],
+      minMR: job.minMR,
+      rewards: Array.from(new Set<string>(list.filter(Boolean))),
+      source: "worldstate",
+    };
+  }
+
+  oracleJob(job: any, boardKey: string, index: number): BountyJobView {
+    const tail = (job.challenge || "").split("/").pop() || "";
+    const tier = this.oracleRewardTier(boardKey, index);
+    const rotation = this.oracle?.rot;
+    const rewards =
+      tier && Object.keys(tier.rotations).length
+        ? (rotation && tier.rotations[rotation]?.length ? tier.rotations[rotation] : Object.values(tier.rotations).find(list => list.length) || [])
+        : [];
+    return {
+      id: `${boardKey}-oracle-${index}`,
+      type: this.challengeLabel(tail),
+      node: this.stat.nodeNameTranslate(job.node || "") || job.node || "",
+      enemyLevels: tier?.levels || [],
+      rewards: Array.from(new Set(rewards.map(name => this.rewardName(name)))),
+      source: "oracle",
+    };
+  }
+
+  oracleRewardTier(boardKey: string, index: number): BountyRewardTier | undefined {
+    const table =
+      boardKey === "The Holdfasts"
+        ? BOUNTY_REWARDS.zariman
+        : boardKey === "Cavia"
+          ? BOUNTY_REWARDS.entratiLab
+          : boardKey === "The Hex"
+            ? BOUNTY_REWARDS.hex
+            : null;
+    return table?.[index];
+  }
+
+  rewardName(name: string) {
+    return Translator.getLocText(name);
+  }
+
+  deepminesJobs(): BountyJobView[] {
+    return [
+      {
+        id: "Nightcap-CritterLiberation",
+        type: this.$t("alerting.deepminesCritterLiberation") as string,
+        node: this.$t("alerting.deepminesAreaLab") as string,
+        enemyLevels: [30, 40],
+        rewards: DEEPMINES_REWARDS.critterLiberation.map(name => this.rewardName(name)),
+        source: "static",
+      },
+      {
+        id: "Nightcap-CorporateRestructuring",
+        type: this.$t("alerting.deepminesCorporateRestructuring") as string,
+        node: this.$t("alerting.deepminesAreaForwardBase") as string,
+        enemyLevels: [30, 40],
+        rewards: DEEPMINES_REWARDS.corporateRestructuring.map(name => this.rewardName(name)),
+        source: "static",
+      },
+      {
+        id: "Nightcap-WeedTheGarden",
+        type: this.$t("alerting.deepminesWeedTheGarden") as string,
+        node: this.$t("alerting.deepminesAreaGarden") as string,
+        enemyLevels: [30, 40],
+        rewards: DEEPMINES_REWARDS.weedTheGarden.map(name => this.rewardName(name)),
+        source: "static",
+      },
+    ];
+  }
+
+  challengeLabel(tail: string) {
+    const key = "alerting.challengeLabels." + camelCase(tail);
+    const translated = this.$te(key) ? this.$t(key) : "";
+    return translated || humanizeChallenge(tail);
+  }
+
   updateTime() {
     this.seconds = ~~(Date.now() / 1e3);
     this.cetusTime = { isDay: CetusTime.isDay, phase: CetusTime.phaseText, text: CetusTime.text };
     this.fortunaTime = { isDay: FortunaTime.isDay, phase: FortunaTime.phaseText, text: FortunaTime.text };
     this.cambionTime = { isDay: CambionTime.isDay, phase: CambionTime.phaseText, text: CambionTime.text };
     this.earthTime = { isDay: EarthTime.isDay, phase: EarthTime.phaseText, text: EarthTime.text };
-    this.sentientTime = { active: SentientTime.isActive, text: SentientTime.text };
+    this.zarimanTime = { isDay: true, phase: ZarimanTime.phaseText, text: ZarimanTime.text };
+    this.duviriTime = { isDay: true, phase: DuviriTime.phaseText, text: DuviriTime.text };
   }
 }
 

@@ -1,12 +1,12 @@
 <template>
-  <el-row :gutter="20" justify="center">
-    <el-col :span="12" :sm="24">
+  <ui-row :gutter="20" justify="center">
+    <ui-col :span="12" :sm="24">
 
-    </el-col>
-    <el-col :span="12" :sm="24">
+    </ui-col>
+    <ui-col :span="12" :sm="24">
 
-    </el-col>
-  </el-row>
+    </ui-col>
+  </ui-row>
 </template>
 <script lang="ts">
 import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";

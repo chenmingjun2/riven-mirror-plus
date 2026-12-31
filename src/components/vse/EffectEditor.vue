@@ -1,19 +1,19 @@
 <template>
   <div class="effect-editor">
     <div class="effect-item" :key="index" v-for="(effect, index) in effects">
-      <el-select class="effect-type" v-model="effects[index][0]" placeholder="请选择">
-        <el-option
+      <ui-select class="effect-type" v-model="effects[index][0]" placeholder="请选择">
+        <ui-option
           :key="effectType" v-for="effectType in effectTypes"
           :label="$t(`prop.shortName.${effectType}`)"
           :value="effectType">
           <span>{{ $t(`prop.shortName.${effectType}`) }}</span>
-        </el-option>
-      </el-select>
+        </ui-option>
+      </ui-select>
       <AbilityPropValueEditor v-model="effects[index][1]" />
-      <el-button type="danger" style="margin-left: 8px" circle @click="effects.splice(index, 1)"><i class="el-icon-delete"></i></el-button>
+      <ui-button type="danger" style="margin-left: 8px" circle @click="effects.splice(index, 1)"><DeleteOutlined /></ui-button>
     </div>
     <div class="new-effect-item">
-      <el-button type="primary" @click="addneweffect"><i class="el-icon-plus"></i>添加新效果</el-button>
+      <ui-button type="primary" @click="addneweffect"><PlusOutlined />添加新效果</ui-button>
     </div>
   </div>
 </template>

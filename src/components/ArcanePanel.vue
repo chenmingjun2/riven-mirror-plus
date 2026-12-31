@@ -1,19 +1,19 @@
 <template>
-  <el-card v-if="available.length" class="enhance-card arcane-panel" shadow="never">
+  <ui-card v-if="available.length" class="enhance-card arcane-panel" shadow="never">
     <div class="enhance-compact">
       <div class="enhance-compact-head">
         <div class="enhance-compact-title">
           <span>{{ title || $t("build.arcane") }}</span>
-          <el-tag v-if="arcane" size="small">{{ arcaneName(arcane) }}</el-tag>
+          <ui-tag v-if="arcane" size="small">{{ arcaneName(arcane) }}</ui-tag>
         </div>
-        <el-button size="small" type="primary" @click="openDialog">{{ $t("build.arcaneChoose") }}</el-button>
+        <ui-button size="small" type="primary" @click="openDialog">{{ $t("build.arcaneChoose") }}</ui-button>
       </div>
       <template v-if="arcane">
         <div class="arcane-compact-desc">{{ arcaneDesc(arcane) }}</div>
         <div class="arcane-compact-foot">
           <div v-if="maxStacks > 1" class="arcane-stacks">
             <span>{{ $t("build.arcaneStacks") }}</span>
-            <el-input-number size="small" :model-value="stacks" :min="0" :max="maxStacks" @change="onStacksChange" />
+            <ui-input-number size="small" :model-value="stacks" :min="0" :max="maxStacks" @change="onStacksChange" />
             <span>/ {{ maxStacks }}</span>
           </div>
           <span class="arcane-gain">{{ $t("build.arcaneGain", [formatGain(currentBenefit)]) }}</span>
@@ -22,13 +22,13 @@
       <div v-else class="enhance-tip compact">{{ $t("build.arcaneEmpty") }}</div>
     </div>
 
-    <el-dialog v-model="visible" :title="$t('build.arcaneChoose')" width="840px" top="6vh" append-to-body class="enhance-dialog">
+    <ui-dialog v-model="visible" :title="$t('build.arcaneChoose')" width="840px" top="6vh" append-to-body class="enhance-dialog">
       <div class="arcane-dialog-toolbar">
-        <el-input v-model="query" clearable size="small" :placeholder="$t('build.arcaneSearch')" class="arcane-search" />
-        <el-button-group size="small">
-          <el-button :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ $t("build.arcaneSortGain") }}</el-button>
-          <el-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ $t("build.arcaneSortName") }}</el-button>
-        </el-button-group>
+        <ui-input v-model="query" clearable size="small" :placeholder="$t('build.arcaneSearch')" class="arcane-search" />
+        <ui-button-group size="small">
+          <ui-button :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ $t("build.arcaneSortGain") }}</ui-button>
+          <ui-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ $t("build.arcaneSortName") }}</ui-button>
+        </ui-button-group>
       </div>
       <div v-if="list.length" class="arcane-choice-list">
         <div
@@ -48,11 +48,11 @@
       </div>
       <div v-else class="enhance-tip">{{ $t("build.arcaneNoResult") }}</div>
       <template #footer>
-        <el-button v-if="arcane" type="danger" plain @click="clearArcane">{{ $t("build.arcaneRemove") }}</el-button>
-        <el-button @click="visible = false">{{ $t("build.close") }}</el-button>
+        <ui-button v-if="arcane" type="danger" plain @click="clearArcane">{{ $t("build.arcaneRemove") }}</ui-button>
+        <ui-button @click="visible = false">{{ $t("build.close") }}</ui-button>
       </template>
-    </el-dialog>
-  </el-card>
+    </ui-dialog>
+  </ui-card>
 </template>
 
 <script lang="ts">

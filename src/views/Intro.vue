@@ -7,7 +7,7 @@
           <p v-t="'intro.ti2'"></p>
         </div>
         <div class="action">
-          <a class="btn" href="https://warframe.huijiwiki.com/wiki/blog:RivenMirror" target="_blank" v-t="'intro.a1'"></a>
+          <router-link class="btn" to="/weapon" v-t="'intro.a1'"></router-link>
           <router-link class="btn" to="/alerts" v-t="'intro.a2'"></router-link>
           <a class="btn solid" href="https://n802.com/dir/30063871-41244010-5c097c" target="_blank" v-t="'intro.a3'"></a>
         </div>
@@ -15,93 +15,67 @@
     </div>
     <div class="section tool white-bg">
       <div class="container">
-        <el-row :gutter="8">
-          <el-col :xs="12" :sm="8" :md="4" class="tool-section">
-            <router-link to="/alerts" tag="div" class="tool-button">
-              <router-link to="/alerts">
-                <WfIcon type="world"/>
-                <div class="name">{{$t("navigate.index")}}</div>
-                <div class="desc" v-t="'intro.d1'"></div>
-              </router-link>
+        <ui-row :gutter="8">
+          <ui-col :xs="12" :sm="12" :md="6" class="tool-section">
+            <router-link to="/alerts" class="tool-button">
+              <WfIcon type="world"/>
+              <div class="name">{{$t("navigate.index")}}</div>
+              <div class="desc" v-t="'intro.d1'"></div>
             </router-link>
-          </el-col>
-          <el-col :xs="12" :sm="8" :md="4" class="tool-section">
-            <router-link to="/riven" tag="div" class="tool-button">
-              <router-link to="/riven">
-                <WfIcon type="motion"/>
-                <div class="name">{{$t("navigate.riven")}}</div>
-                <div class="desc" v-t="'intro.d2'"></div>
-              </router-link>
+          </ui-col>
+          <ui-col :xs="12" :sm="12" :md="6" class="tool-section">
+            <router-link to="/weapon" class="tool-button">
+              <WfIcon type="extension"/>
+              <div class="name">{{$t("navigate.weapon")}}</div>
+              <div class="desc" v-t="'intro.d3'"></div>
             </router-link>
-          </el-col>
-          <el-col :xs="12" :sm="8" :md="4" class="tool-section">
-            <router-link to="/weapon" tag="div" class="tool-button">
-              <router-link to="/weapon">
-                <WfIcon type="extension"/>
-                <div class="name">{{$t("navigate.weapon")}}</div>
-                <div class="desc" v-t="'intro.d3'"></div>
-              </router-link>
+          </ui-col>
+          <ui-col :xs="12" :sm="12" :md="6" class="tool-section">
+            <router-link to="/warframe" class="tool-button">
+              <WfIcon type="people"/>
+              <div class="name">{{$t("navigate.warframe")}}</div>
+              <div class="desc" v-t="'intro.d4'"></div>
             </router-link>
-          </el-col>
-          <el-col :xs="12" :sm="8" :md="4" class="tool-section">
-            <router-link to="/warframe" tag="div" class="tool-button">
-              <router-link to="/warframe">
-                <WfIcon type="people"/>
-                <div class="name">{{$t("navigate.warframe")}}</div>
-                <div class="desc" v-t="'intro.d4'"></div>
-              </router-link>
+          </ui-col>
+          <ui-col :xs="12" :sm="12" :md="6" class="tool-section">
+            <router-link to="/music" class="tool-button">
+              <WfIcon type="shawzin"/>
+              <div class="name">{{$t("navigate.shawzin")}}</div>
+              <div class="desc" v-t="'intro.d5'"></div>
             </router-link>
-          </el-col>
-          <el-col :xs="12" :sm="8" :md="4" class="tool-section">
-            <router-link to="/music" tag="div" class="tool-button">
-              <router-link to="/music">
-                <WfIcon type="shawzin"/>
-                <div class="name">{{$t("navigate.shawzin")}}</div>
-                <div class="desc" v-t="'intro.d5'"></div>
-              </router-link>
-            </router-link>
-          </el-col>
-          <el-col :xs="12" :sm="8" :md="4" class="tool-section">
-            <router-link to="/palette" tag="div" class="tool-button">
-              <router-link to="/palette">
-                <WfIcon type="palette"/>
-                <div class="name">{{$t("navigate.palette")}}</div>
-                <div class="desc" v-t="'intro.d6'"></div>
-              </router-link>
-            </router-link>
-          </el-col>
-        </el-row>
+          </ui-col>
+        </ui-row>
       </div>
     </div>
     <div class="section why">
       <div class="container">
         <h1 class="title" v-t="'intro.why'"></h1>
-        <el-row>
-          <el-col :sm="24" :md="8" class="why-section">
+        <ui-row>
+          <ui-col :sm="24" :md="8" class="why-section">
             <h2 v-t="'intro.wh1'"></h2>
             <ul>
               <li v-html="$t('intro.w11')"></li>
               <li v-html="$t('intro.w12')"></li>
               <li v-html="$t('intro.w13')"></li>
             </ul>
-          </el-col>
-          <el-col :sm="24" :md="8" class="why-section">
+          </ui-col>
+          <ui-col :sm="24" :md="8" class="why-section">
             <h2 v-t="'intro.wh2'"></h2>
             <ul>
               <li v-html="$t('intro.w21')"></li>
               <li v-html="$t('intro.w22')"></li>
               <li v-html="$t('intro.w23')"></li>
             </ul>
-          </el-col>
-          <el-col :sm="24" :md="8" class="why-section">
+          </ui-col>
+          <ui-col :sm="24" :md="8" class="why-section">
             <h2 v-t="'intro.wh3'"></h2>
             <ul>
               <li v-html="$t('intro.w31')"></li>
               <li v-html="$t('intro.w32')"></li>
               <li v-html="$t('intro.w33')"></li>
             </ul>
-          </el-col>
-        </el-row>
+          </ui-col>
+        </ui-row>
       </div>
     </div>
     <!-- <div class="section sponser">
@@ -159,8 +133,7 @@
         </div>
         <div class="line copyright">
           <p>
-            <span>Created by pa001024 &nbsp; 2018 ~ 2019</span>&nbsp;
-            <s>上海アリス幻樂団</s>
+            <span>{{ $t("intro.copyright") }}</span>
           </p>
         </div>
       </div>
@@ -222,6 +195,7 @@ export default toNative(Intro);
       border: 1px solid #eee;
       padding: 42px 0 24px;
       border-radius: 4px;
+      text-decoration: none;
       &:hover {
         box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.15);
       }
@@ -237,11 +211,12 @@ export default toNative(Intro);
         color: #666;
         font-size: 1rem;
         margin: 12px 0;
-        height: 2rem;
+        min-height: 2.8rem;
+        line-height: 1.4;
         word-break: keep-all;
       }
       .icon {
-        color: #3a88fd;
+        color: var(--theme_main);
         display: block;
         font-size: 3rem;
         margin: 0 auto 12px;
@@ -264,7 +239,7 @@ export default toNative(Intro);
       transition: 0.3s all;
       font-size: 16px;
       &:hover {
-        color: #3a88fd;
+        color: var(--theme_main);
       }
     }
     .line {
@@ -309,19 +284,19 @@ export default toNative(Intro);
       touch-action: manipulation;
       font-weight: 700;
       text-decoration: none;
-      border: 2px solid #4893ff;
+      border: 2px solid var(--theme_primary);
       background-color: transparent;
-      color: #4893ff;
+      color: var(--theme_primary);
       transition: all 0.3s;
       &.solid {
-        border: 2px solid #4893ff;
-        background-color: #4893ff;
+        border: 2px solid var(--theme_primary);
+        background-color: var(--theme_primary);
         color: #fff;
       }
     }
   }
   strong {
-    color: #35affb;
+    color: var(--theme_main);
   }
   .intro {
     h1 {
@@ -356,7 +331,7 @@ export default toNative(Intro);
           height: 4px;
           margin-top: -2px;
           border-radius: 100%;
-          background-color: #35affb;
+          background-color: var(--theme_main);
         }
       }
     }

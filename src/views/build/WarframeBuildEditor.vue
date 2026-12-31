@@ -1,10 +1,10 @@
 <template>
   <div class="editor-main team-editor-main">
-    <el-row :gutter="20">
-      <el-col :xs="24" :sm="12" :lg="6">
+    <ui-row :gutter="20">
+      <ui-col :xs="24" :sm="12" :lg="6">
         <!-- 基础信息区域 -->
         <div class="core-info" v-if="core">
-          <el-card class="infobox">
+          <ui-card class="infobox">
             <!-- 二维码和名称 -->
             <template #header
               ><div class="core-name">
@@ -19,18 +19,18 @@
             ></template>
             <div class="warframe-props">
               <!-- 容量 -->
-              <el-row :gutter="4" class="prop-diff cost-show">
-                <el-col :span="8" class="title">{{ $t("build.cost") }}</el-col>
-                <el-col :span="7" class="diff diff-ori" :class="{ error: build.maxCost < build.totalCost }">
+              <ui-row :gutter="4" class="prop-diff cost-show">
+                <ui-col :span="8" class="title">{{ $t("build.cost") }}</ui-col>
+                <ui-col :span="7" class="diff diff-ori" :class="{ error: build.maxCost < build.totalCost }">
                   {{ build.maxCost - build.totalCost }}
-                </el-col>
+                </ui-col>
                 <template v-if="build.totalCost > 0">
-                  <el-col :span="2" class="diff-arrow">/</el-col>
-                  <el-col :span="7" class="diff diff-val">
+                  <ui-col :span="2" class="diff-arrow">/</ui-col>
+                  <ui-col :span="7" class="diff diff-val">
                     {{ build.maxCost }}
-                  </el-col>
+                  </ui-col>
                 </template>
-              </el-row>
+              </ui-row>
               <PropDiff
                 class="select-cpmode"
                 :class="{ active: build.compareMode === 1 }"
@@ -99,41 +99,41 @@
                 :preci="0"
               ></PropDiff>
             </div>
-          </el-card>
+          </ui-card>
           <!-- 选项区域 -->
-          <el-card class="build-tools">
-            <el-button-group class="build-tools-action">
-              <el-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</el-button>
-              <el-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</el-button>
-              <el-button type="primary" size="small" @click="clear()">{{ $t("build.clear") }}</el-button>
-            </el-button-group>
-            <el-form class="build-form-editor">
+          <ui-card class="build-tools">
+            <ui-button-group class="build-tools-action">
+              <ui-button type="primary" size="small" @click="fill()">{{ $t("build.fill") }}</ui-button>
+              <ui-button type="primary" size="small" @click="fillEmpty()">{{ $t("build.fillEmpty") }}</ui-button>
+              <ui-button type="primary" size="small" @click="clear()">{{ $t("build.clear") }}</ui-button>
+            </ui-button-group>
+            <ui-form class="build-form-editor">
               <!-- 生命球 -->
-              <el-form-item :label="$t('build.healthBall')" v-if="currentTab.mods.some(v => v && v.id === 'Health Conversion')">
-                <el-input-number class="right-side" size="small" v-model="healthBall" @change="optionChange" :min="0" :max="3" />
-              </el-form-item>
+              <ui-form-item :label="$t('build.healthBall')" v-if="currentTab.mods.some(v => v && v.id === 'Health Conversion')">
+                <ui-input-number class="right-side" size="small" v-model="healthBall" @change="optionChange" :min="0" :max="3" />
+              </ui-form-item>
               <!-- 能量球 -->
-              <el-form-item :label="$t('build.energyBall')" v-if="currentTab.mods.some(v => v && v.id === 'Energy Conversion')">
-                <el-switch class="right-side" size="small" v-model="energyBall" @change="optionChange" />
-              </el-form-item>
-            </el-form>
-          </el-card>
+              <ui-form-item :label="$t('build.energyBall')" v-if="currentTab.mods.some(v => v && v.id === 'Energy Conversion')">
+                <ui-switch class="right-side" size="small" v-model="energyBall" @change="optionChange" />
+              </ui-form-item>
+            </ui-form>
+          </ui-card>
         </div>
-      </el-col>
+      </ui-col>
       <!-- MOD编辑器区域 -->
-      <el-col :xs="24" :sm="12" :lg="18">
+      <ui-col :xs="24" :sm="12" :lg="18">
         <div class="build-tabs-shell">
         <!-- MOD区域 -->
-        <el-tabs v-model="tabValue" editable @edit="handleTabsEdit">
-          <el-tab-pane
+        <ui-tabs v-model="tabValue" editable @edit="handleTabsEdit">
+          <ui-tab-pane
             :key="index"
             v-for="(item, index) in tabs"
             :label="item.title"
             :name="item.name"
             :closable="item.isNew && tabs.filter(tab => tab.isNew).length > 1"
           >
-            <el-row v-if="!isArchwing" type="flex" class="mod-slot-container autozoom" :gutter="12">
-              <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
+            <ui-row v-if="!isArchwing" type="flex" class="mod-slot-container autozoom" :gutter="12">
+              <ui-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
                 <LeveledModSlot
                   icon="aura"
                   @level="refleshMods()"
@@ -143,8 +143,8 @@
                   :build="item.build"
                   :polarization="item.build.auraPol"
                 />
-              </el-col>
-              <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
+              </ui-col>
+              <ui-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
                 <LeveledModSlot
                   icon="exilus"
                   @level="refleshMods()"
@@ -154,9 +154,9 @@
                   :build="item.build"
                   :polarization="item.build.exilusPol"
                 />
-              </el-col>
-            </el-row>
-            <el-row type="flex" class="mod-slot-container autozoom" :gutter="12">
+              </ui-col>
+            </ui-row>
+            <ui-row type="flex" class="mod-slot-container autozoom" :gutter="12">
               <ModSlotList
                 :mods="item.mods"
                 :build="item.build"
@@ -166,27 +166,27 @@
                 @change="slotClick($event)"
                 @remove="slotRemove($event)"
               />
-            </el-row>
+            </ui-row>
             <div class="buff-head">{{ $t("build.buff") }}</div>
             <!-- Buff区域 -->
-            <el-row type="flex" class="buff-slot-container autozoom" :gutter="12">
+            <ui-row type="flex" class="buff-slot-container autozoom" :gutter="12">
               <div class="block">
-                <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6" v-for="(buff, index) in item.buffs" :key="index">
+                <ui-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6" v-for="(buff, index) in item.buffs" :key="index">
                   <div class="buff-slot" :class="[{ active: !buff }]" @click="!buff && buffClick(index)">
                     <template v-if="buff">
                       <div class="buff-title" :class="{ layers: buff.layerEnable, powers: buff.powerEnable }">
                         <div class="buff-name">{{ $t(`buff.${buff.name}`) }}</div>
                         <div class="buff-parm layer" v-if="buff.layerEnable">
-                          <el-input-number
+                          <ui-input-number
                             @change="refleshMods()"
                             size="small"
                             v-model="buff.layer"
                             :min="0"
                             :max="buff.data.multiLayer.maxStack"
-                          ></el-input-number>
+                          ></ui-input-number>
                         </div>
                         <div class="buff-parm power" v-if="buff.powerEnable">
-                          <el-input-number @change="refleshMods()" :step="0.5" size="small" v-model="buff.power"></el-input-number>
+                          <ui-input-number @change="refleshMods()" :step="0.5" size="small" v-model="buff.power"></ui-input-number>
                         </div>
                       </div>
                       <div class="buff-detail" @click.stop="buffRemove(index)">
@@ -198,32 +198,32 @@
                         </div>
                         <div class="buff-action">
                           <button type="button" class="buff-slot-remove">
-                            <i class="el-icon-close"></i>
+                            <CloseOutlined />
                           </button>
                         </div>
                       </div>
                     </template>
-                    <i v-else class="el-icon-plus"></i>
+                    <PlusOutlined v-else />
                   </div>
-                </el-col>
+                </ui-col>
               </div>
-            </el-row>
-          </el-tab-pane>
-        </el-tabs>
+            </ui-row>
+          </ui-tab-pane>
+        </ui-tabs>
         <div class="build-tabs-save">
           <BuildLibrarySave v-if="currentTab" :build="build" target-type="warframe" :target-id="core.url" @saved="onLibrarySaved" />
         </div>
         </div>
         <!-- 技能区域 -->
-        <el-tabs v-model="currentAbility">
-          <el-tab-pane :key="index" v-for="(abi, index) in build.Abilities" :label="abi.name" :name="String(index)">
-            <el-card class="skill-container">
+        <ui-tabs v-model="currentAbility">
+          <ui-tab-pane :key="index" v-for="(abi, index) in build.Abilities" :label="abi.name" :name="String(index)">
+            <ui-card class="skill-container">
               <template #header
                 ><div>
-                  <el-row type="flex" justify="space-between">
-                    <el-col>
-                      <el-row>
-                        <el-col class="skill-name">
+                  <ui-row type="flex" justify="space-between">
+                    <ui-col>
+                      <ui-row>
+                        <ui-col class="skill-name">
                           <a
                             class="skill-wiki"
                             target="_blank"
@@ -231,14 +231,14 @@
                             >{{ abi.name }}</a
                           >
                           <a class="skill-wiki en" target="_blank" v-if="$t('zh')" :href="`https://warframe.fandom.com/wiki/${abi.url}`">{{ abi.id }}</a>
-                        </el-col>
-                        <el-col class="skill-tags">
+                        </ui-col>
+                        <ui-col class="skill-tags">
                           <div class="skill-tag" v-if="abi.oneHand">{{ $t("ability.oneHand") }}</div>
                           <div class="skill-tag" :key="index" v-for="(tag, index) in abi.tags">{{ tag }}</div>
-                        </el-col>
-                      </el-row>
-                    </el-col>
-                    <el-col class="skill-costs">
+                        </ui-col>
+                      </ui-row>
+                    </ui-col>
+                    <ui-col class="skill-costs">
                       <div class="skill-cost">
                         {{ $t("ability.energyCost", [+abi.energyCost.toFixed(2)]) }}
                       </div>
@@ -248,12 +248,12 @@
                       <div class="skill-cost" v-if="abi.energyCostN">
                         {{ $t("ability.energyCostN", [+abi.energyCostN.toFixed(2)]) }}
                       </div>
-                    </el-col>
-                  </el-row>
+                    </ui-col>
+                  </ui-row>
                 </div></template
               >
-              <el-row :gutter="12">
-                <el-col class="skill-effects" :span="24">
+              <ui-row :gutter="12">
+                <ui-col class="skill-effects" :span="24">
                   <div class="skill-effect" :key="index" v-for="([name, effect], index) in abi.props">
                     <div class="effect-name">{{ $t(`ability.effects.${name}`) }}</div>
                     <div class="effect-detail">
@@ -298,14 +298,14 @@
                       </template>
                     </div>
                   </div>
-                </el-col>
-              </el-row>
-            </el-card>
-          </el-tab-pane>
-        </el-tabs>
-      </el-col>
-    </el-row>
-    <el-dialog
+                </ui-col>
+              </ui-row>
+            </ui-card>
+          </ui-tab-pane>
+        </ui-tabs>
+      </ui-col>
+    </ui-row>
+    <ui-dialog
       class="mod-select-dialog"
       :title="modDialogTitle"
       v-model="modDialogVisible"
@@ -321,10 +321,10 @@
         @command="modSelect($event)"
         @dialog-title="setModDialogTitle"
       />
-    </el-dialog>
-    <el-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
+    </ui-dialog>
+    <ui-dialog :title="$t('build.selectBuff')" v-model="buffDialogVisible" width="600px">
       <BuffSelector ref="buffselector" :build="build" @command="buffSelect($event)"></BuffSelector>
-    </el-dialog>
+    </ui-dialog>
   </div>
 </template>
 <script lang="ts">

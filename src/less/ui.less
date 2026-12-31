@@ -1,0 +1,201 @@
+@import "./common.less";
+
+/* Ant 会在 body 下挂载浮层容器；body 不能再作为横向 flex，否则 #app 会被压缩 */
+html body {
+  display: block;
+}
+
+/* 历史组件样式里的 CSS 变量名（--el-*）桥接到新主题，避免内部面板出现透明/丢色 */
+:root {
+  --el-color-primary: var(--theme_main);
+  --el-color-primary-light-3: var(--theme_lighter);
+  --el-color-primary-light-5: var(--theme_leaf);
+  --el-color-primary-light-7: var(--theme_highlight);
+  --el-color-primary-light-8: var(--theme_hover);
+  --el-color-primary-light-9: var(--theme_hover);
+  --el-color-primary-dark-2: var(--theme_darker);
+  --el-color-success: var(--text_info);
+  --el-color-warning: #f59f00;
+  --el-color-danger: var(--text_error);
+  --el-color-error: var(--text_error);
+  --el-text-color-primary: var(--text_main);
+  --el-text-color-regular: var(--text_grey);
+  --el-text-color-secondary: var(--text_halfgrey);
+  --el-text-color-placeholder: var(--text_sliver);
+  --el-border-color: var(--theme_border);
+  --el-border-color-light: var(--theme_border);
+  --el-border-color-lighter: var(--theme_border);
+  --el-border-color-extra-light: var(--theme_border);
+  --el-bg-color: var(--theme_back);
+  --el-bg-color-page: var(--theme_mainback);
+  --el-bg-color-overlay: var(--theme_back);
+  --el-fill-color: var(--theme_mainback);
+  --el-fill-color-light: var(--theme_mainback);
+  --el-fill-color-lighter: var(--theme_back);
+  --el-fill-color-blank: var(--theme_back);
+  --el-box-shadow-light: 0 2px 12px 0 var(--shadow);
+  --el-border-radius-base: 10px;
+}
+
+/* 布局容器：避免 margin 折叠，并保持外层纵向 / 内层横向 */
+.el-container {
+  display: flex;
+  flex: 1;
+  flex-basis: auto;
+  flex-direction: row;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.el-container.is-vertical {
+  flex-direction: column;
+}
+
+/* 兼容组件层的基础结构样式；控件的视觉由 Ant Design Vue 主题提供 */
+.el-card {
+  margin-bottom: 16px;
+  border: 1px solid var(--theme_border);
+  border-radius: 14px;
+  background: var(--theme_back);
+  box-shadow: 0 1px 2px var(--shadow);
+  overflow: hidden;
+  color: var(--text_main);
+}
+
+.el-card__header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--theme_border);
+}
+
+.el-card__body {
+  padding: 16px;
+}
+
+.el-form {
+  display: block;
+  color: var(--text_main);
+}
+
+.el-form-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.el-form-item__label {
+  flex: 0 0 var(--el-form-label-width, auto);
+  padding-right: 12px;
+  line-height: 32px;
+  color: var(--text_grey);
+  font-size: 13px;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.el-form--small .el-form-item__label {
+  line-height: 26px;
+}
+
+.el-form.label-top .el-form-item {
+  flex-direction: column;
+}
+
+.el-form.label-top .el-form-item__label {
+  width: 100%;
+  text-align: left;
+  padding-right: 0;
+  line-height: 24px;
+}
+
+.el-form-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.el-form-item__label.is-required::before {
+  content: "*";
+  color: var(--text_error);
+  margin-right: 4px;
+}
+
+.el-radio.is-bordered,
+.el-checkbox.is-bordered {
+  padding: 10px 12px;
+  margin: 0;
+  border: 1px solid var(--theme_border);
+  border-radius: 10px;
+  background: var(--theme_back);
+}
+
+.el-radio.is-bordered:hover,
+.el-checkbox.is-bordered:hover {
+  border-color: var(--theme_main);
+}
+
+.el-tag.is-round {
+  border-radius: 999px;
+}
+
+.el-tabs--stretch > .ant-tabs-nav .ant-tabs-nav-list {
+  width: 100%;
+}
+
+.el-tabs--stretch > .ant-tabs-nav .ant-tabs-tab {
+  flex: 1;
+  justify-content: center;
+}
+
+.ui-loading-host {
+  position: relative;
+}
+
+.ui-loading-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--theme_back) 72%, transparent);
+  border-radius: inherit;
+}
+
+.ui-loading-spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--theme_border);
+  border-top-color: var(--theme_main);
+  border-radius: 50%;
+  animation: ui-spin 0.8s linear infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Ant 组件与项目旧主题变量的衔接 */
+.ant-btn {
+  border-radius: 9px;
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-select-selector {
+  border-radius: 9px !important;
+}
+
+.ant-tag {
+  border-radius: 8px;
+}
+
+.ant-modal-content {
+  border-radius: 16px;
+}
+
+.ant-message-notice-content,
+.ant-notification-notice {
+  border-radius: 12px;
+}

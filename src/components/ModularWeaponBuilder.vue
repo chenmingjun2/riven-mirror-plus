@@ -14,38 +14,38 @@
     </div>
     <template v-else>
       <div class="modular-builder-back">
-        <el-button link type="primary" @click="kind = null">← {{ L.back }}</el-button>
+        <ui-button link type="primary" @click="kind = null">← {{ L.back }}</ui-button>
       </div>
 
       <template v-if="kind === 'kitgun'">
         <div class="modular-mode-switch">
           <div class="modular-mode-title">{{ L.kitgunMode }}</div>
-          <el-radio-group :model-value="gripFilter" @update:model-value="switchGripFilter">
-            <el-radio-button value="all">{{ L.all }}</el-radio-button>
-            <el-radio-button value="primary">{{ L.primary }}</el-radio-button>
-            <el-radio-button value="secondary">{{ L.secondary }}</el-radio-button>
-          </el-radio-group>
+          <ui-radio-group :model-value="gripFilter" @update:model-value="switchGripFilter">
+            <ui-radio-button value="all">{{ L.all }}</ui-radio-button>
+            <ui-radio-button value="primary">{{ L.primary }}</ui-radio-button>
+            <ui-radio-button value="secondary">{{ L.secondary }}</ui-radio-button>
+          </ui-radio-group>
           <div class="modular-mode-hint">{{ kitgunModeHint }}</div>
         </div>
 
         <div class="parthead">{{ $t("kitgun.selectChamber") }}</div>
         <div class="partlist">
           <div class="part-box" v-for="item in chamberList" :key="item.index">
-            <el-radio class="part" :model-value="chamber as any" @update:model-value="chamber = $event as any" :value="item as any" border>
+            <ui-radio class="part" :model-value="chamber as any" @update:model-value="chamber = $event as any" :value="item as any" border>
               <div class="snapshot">
                 <img :src="`/img/kitgunChamber${item.name.replace(/ /g, '')}.m.png`" :alt="item.name" width="100%" />
               </div>
               <div class="name">{{ partName(item) }}</div>
               <div class="type">{{ $t(`kitgun.type.${item.id}`) }}</div>
               <div class="prop">{{ kitgunChamberSummary(item) }}</div>
-            </el-radio>
+            </ui-radio>
           </div>
         </div>
 
         <div class="parthead">{{ $t("kitgun.selectGrip") }}</div>
         <div class="partlist">
           <div class="part-box" v-for="item in kitgunGripList" :key="item.index">
-            <el-radio class="part" :model-value="kitgunGrip as any" @update:model-value="kitgunGrip = $event as any" :value="item as any" border>
+            <ui-radio class="part" :model-value="kitgunGrip as any" @update:model-value="kitgunGrip = $event as any" :value="item as any" border>
               <div class="snapshot">
                 <img :src="`/img/kitgunGrip${item.name.replace(/ /g, '')}.m.png`" :alt="item.name" width="100%" />
               </div>
@@ -56,14 +56,14 @@
                 <div class="benefit-value">{{ L.benefitCoefficient }} {{ formatGripBenefitCoefficient(item) }}</div>
                 <div class="benefit-formula">{{ formatGripBenefitFormula(item) }}</div>
               </div>
-            </el-radio>
+            </ui-radio>
           </div>
         </div>
 
         <div class="parthead">{{ $t("kitgun.selectLoader") }}</div>
         <div class="partlist">
           <div class="part-box" v-for="item in loaderList" :key="item.index">
-            <el-radio class="part" :model-value="loader as any" @update:model-value="loader = $event as any" :value="item as any" border>
+            <ui-radio class="part" :model-value="loader as any" @update:model-value="loader = $event as any" :value="item as any" border>
               <div class="snapshot">
                 <img :src="`/img/kitgunLoader${item.name.replace(/ /g, '')}.m.png`" :alt="item.name" width="100%" />
               </div>
@@ -71,7 +71,7 @@
               <div class="prop">
                 <span v-for="line in kitgunLoaderLines(item)" :key="line">{{ line }}</span>
               </div>
-            </el-radio>
+            </ui-radio>
           </div>
         </div>
       </template>
@@ -80,41 +80,41 @@
         <div class="parthead">{{ $t("zaw.selectStrike") }}</div>
         <div class="partlist">
           <div class="part-box" v-for="item in strikeList" :key="item.name">
-            <el-radio class="part" :model-value="strike as any" @update:model-value="strike = $event as any" :value="item as any" border>
+            <ui-radio class="part" :model-value="strike as any" @update:model-value="strike = $event as any" :value="item as any" border>
               <div class="snapshot">
                 <img :src="`/img/zawStrike${item.name.replace(/ /g, '')}.m.png`" :alt="item.name" width="100%" />
               </div>
               <div class="name">{{ partName(item) }}</div>
               <div class="type">{{ $t(`zaw.${item.oneHand.type}`) }} / {{ $t(`zaw.${item.twoHand.type}`) }}</div>
               <div class="prop">{{ zawStrikeSummary(item) }}</div>
-            </el-radio>
+            </ui-radio>
           </div>
         </div>
 
         <div class="parthead">{{ $t("zaw.selectGrip") }}</div>
         <div class="partlist">
           <div class="part-box" v-for="item in zawGripList" :key="item.name">
-            <el-radio class="part" :model-value="zawGrip as any" @update:model-value="zawGrip = $event as any" :value="item as any" border>
+            <ui-radio class="part" :model-value="zawGrip as any" @update:model-value="zawGrip = $event as any" :value="item as any" border>
               <div class="snapshot">
                 <img :src="`/img/zawGrip${item.name.replace(/ /g, '')}.m.png`" :alt="item.name" width="100%" />
               </div>
               <div class="name">{{ partName(item) }}</div>
               <div class="type">{{ zawGripType(item) }}</div>
               <div class="prop">{{ zawGripSummary(item) }}</div>
-            </el-radio>
+            </ui-radio>
           </div>
         </div>
 
         <div class="parthead">{{ $t("zaw.selectLinks") }}</div>
         <div class="partlist">
           <div class="part-box" v-for="item in linksList" :key="item.name">
-            <el-radio class="part" :model-value="links as any" @update:model-value="links = $event as any" :value="item as any" border>
+            <ui-radio class="part" :model-value="links as any" @update:model-value="links = $event as any" :value="item as any" border>
               <div class="snapshot">
                 <img :src="`/img/zawLink${item.name.replace(/II/g, '2').replace(/ /g, '')}.m.png`" :alt="item.name" width="100%" />
               </div>
               <div class="name">{{ partName(item) }}</div>
               <div class="prop">{{ zawLinksSummary(item) }}</div>
-            </el-radio>
+            </ui-radio>
           </div>
         </div>
       </template>
@@ -171,7 +171,7 @@
         </div>
       </template>
 
-      <el-button class="stepctl" :disabled="!finished" @click="finish">{{ $t("modular.finish") }}</el-button>
+      <ui-button class="stepctl" :disabled="!finished" @click="finish">{{ $t("modular.finish") }}</ui-button>
     </template>
   </div>
 </template>
@@ -635,11 +635,11 @@ export default toNative(ModularWeaponBuilder);
     max-width: min(270px, 100%);
     height: auto;
     white-space: normal;
-    .el-radio__input {
+    .ant-radio {
       flex: 0 0 auto;
       margin-top: 4px;
     }
-    .el-radio__label {
+    .el-radio > span:last-child {
       flex: 1 1 auto;
       min-width: 0;
       white-space: normal;

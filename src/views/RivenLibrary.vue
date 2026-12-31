@@ -6,40 +6,38 @@
         <div class="library-subtitle">{{ $t("library.rivenSubtitle") }}</div>
       </div>
       <div class="library-header-actions">
-        <el-button type="primary" size="small" plain @click="openNew">{{ $t("library.newRiven") }}</el-button>
-        <el-button size="small" @click="load">{{ $t("library.refresh") }}</el-button>
+        <ui-button type="primary" size="small" plain @click="openNew">{{ $t("library.newRiven") }}</ui-button>
+        <ui-button size="small" @click="load">{{ $t("library.refresh") }}</ui-button>
       </div>
     </div>
 
     <div class="library-toolbar">
-      <el-input v-model="query" clearable class="library-search" :placeholder="$t('library.searchRivenPlaceholder')">
-        <template #prefix><i class="el-icon-search"></i></template>
-      </el-input>
+      <ui-input v-model="query" clearable class="library-search" :placeholder="$t('library.searchRivenPlaceholder')">
+        <template #prefix><SearchOutlined /></template>
+      </ui-input>
     </div>
 
     <div v-loading="loading" class="library-list">
-      <el-empty v-if="!rows.length" :description="$t('library.rivenEmpty')">
+      <ui-empty v-if="!rows.length" :description="$t('library.rivenEmpty')">
         <div class="library-empty-hint">{{ $t("library.rivenEmptyHint") }}</div>
-      </el-empty>
+      </ui-empty>
       <div v-for="row in rows" :key="row.id" class="library-item">
         <div class="library-item-main">
           <div class="library-item-title">{{ row.fullName }}</div>
           <div class="library-item-meta">
-            <el-tag size="small" effect="plain">{{ row.weaponLabel }}</el-tag>
+            <ui-tag size="small" effect="plain">{{ row.weaponLabel }}</ui-tag>
             <span class="library-time">{{ formatTime(row.updatedAt) }}</span>
           </div>
           <div v-if="row.stats" class="library-stats">{{ row.stats }}</div>
         </div>
         <div class="library-item-actions">
-          <el-button type="primary" size="small" plain @click="openEdit(row)">{{ $t("library.edit") }}</el-button>
-          <el-button size="small" @click="openAnalyzer(row)">{{ $t("library.analyze") }}</el-button>
-          <el-button size="small" @click="share(row)">{{ $t("library.share") }}</el-button>
-          <el-button size="small" type="danger" plain @click="remove(row)">{{ $t("library.delete") }}</el-button>
+          <ui-button type="primary" size="small" plain @click="openEdit(row)">{{ $t("library.edit") }}</ui-button>
+          <ui-button size="small" type="danger" plain @click="remove(row)">{{ $t("library.delete") }}</ui-button>
         </div>
       </div>
     </div>
 
-    <el-dialog
+    <ui-dialog
       v-model="editorVisible"
       class="riven-library-dialog"
       :title="editingRecord ? $t('library.editRiven') : $t('library.newRiven')"
@@ -49,17 +47,16 @@
     >
       <RivenEditor :key="editorKey" v-model="editorCode" :weapon="editingRiven && editingRiven.weapon" :initial-riven="editingRiven" />
       <template #footer>
-        <el-button @click="editorVisible = false">{{ $t("library.cancel") }}</el-button>
-        <el-button type="primary" :loading="saving" @click="saveRiven">{{ $t("library.saveRiven") }}</el-button>
+        <ui-button @click="editorVisible = false">{{ $t("library.cancel") }}</ui-button>
+        <ui-button type="primary" :loading="saving" @click="saveRiven">{{ $t("library.saveRiven") }}</ui-button>
       </template>
-    </el-dialog>
+    </ui-dialog>
   </div>
 </template>
 
 <script lang="ts">
 import { Vue, Component, toNative } from "vue-facing-decorator";
 import RivenEditor from "@/components/RivenEditor.vue";
-import { copyText } from "@/service/clipboard";
 import { RivenRecord, createRiven, deleteRiven, listRivens, updateRiven } from "@/service/library";
 import { RivenMod } from "@/warframe/rivenmod";
 
@@ -180,30 +177,6 @@ class RivenLibrary extends Vue {
       this.$message.error(this.$t("library.saveFailed") as string);
     } finally {
       this.saving = false;
-    }
-  }
-
-  analyzerRoute(row: RivenRecord) {
-    const riven = new RivenMod(row.qrCode);
-    return { name: "ModWithSource", params: { source: riven.qrCodeBase64 } };
-  }
-
-  openAnalyzer(row: RivenRow) {
-    try {
-      this.$router.push(this.analyzerRoute(row));
-    } catch {
-      this.$message.error(this.$t("library.rivenInvalid") as string);
-    }
-  }
-
-  async share(row: RivenRow) {
-    try {
-      const route = this.$router.resolve(this.analyzerRoute(row));
-      const copied = await copyText(`${window.location.origin}${route.href}`);
-      if (copied) this.$message.success(this.$t("library.shareCopied") as string);
-      else this.$message.warning(this.$t("library.copyFailed") as string);
-    } catch {
-      this.$message.error(this.$t("library.rivenInvalid") as string);
     }
   }
 

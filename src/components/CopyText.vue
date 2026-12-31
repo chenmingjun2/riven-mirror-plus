@@ -1,9 +1,9 @@
 <template>
-  <el-input class="copytext-input" :value="text" :size="size as any" ref="copytext" @focus="($refs.copytext as any).select()">
+  <ui-input class="copytext-input" :value="text" :size="size as any" ref="copytext" @focus="($refs.copytext as any).select()">
     <template #append
-      ><el-button @click="doCopy"> <WfIcon type="copy" />{{ $t("app.copy") }} </el-button></template
+      ><ui-button @click="doCopy"> <WfIcon type="copy" />{{ $t("app.copy") }} </ui-button></template
     >
-  </el-input>
+  </ui-input>
 </template>
 <script lang="ts">
 import { Vue, Component, Prop, toNative } from "vue-facing-decorator";
@@ -29,7 +29,7 @@ export default toNative(CopyText);
 </script>
 <style lang="less">
 .copytext-input {
-  .el-input-group__append {
+  .ant-input-group-addon {
     padding: 0 8px;
   }
 }

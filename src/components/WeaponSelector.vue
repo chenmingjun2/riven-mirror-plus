@@ -1,7 +1,7 @@
 <template>
   <div class="weapon-selector">
-    <el-tabs class="weapon-tabs" v-model="modType">
-      <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id" lazy>
+    <ui-tabs class="weapon-tabs" v-model="modType">
+      <ui-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id" lazy>
         <template #label
           ><span class="weapon-tablabel">{{ $t(`weaponselector.${tab.name}`) }}</span></template
         >
@@ -15,20 +15,20 @@
             </div>
           </template>
         </div>
-      </el-tab-pane>
-      <el-tab-pane name="MODULAR" lazy>
+      </ui-tab-pane>
+      <ui-tab-pane name="MODULAR" lazy>
         <template #label
           ><span class="weapon-tablabel">{{ $t("weaponselector.modular") }}</span></template
         >
         <ModularWeaponBuilder @finish="newMODULAR"> </ModularWeaponBuilder>
-      </el-tab-pane>
-      <el-tab-pane name="AMP" lazy>
+      </ui-tab-pane>
+      <ui-tab-pane name="AMP" lazy>
         <template #label
           ><span class="weapon-tablabel">{{ $t("amp.title") }}</span></template
         >
         <AmpBuilder @finish="newAMP"> </AmpBuilder>
-      </el-tab-pane>
-    </el-tabs>
+      </ui-tab-pane>
+    </ui-tabs>
     <SelectorVariantDialog v-model="variantDialogVisible" :title="variantDialogTitle" :items="variantDialogItems" @select="onVariantSelected" />
   </div>
 </template>
@@ -58,20 +58,34 @@ const AllTabs = Object.assign({}, ModTypeTable, {
 @Component({ components: { ModularWeaponBuilder, AmpBuilder, SelectorVariantDialog } })
 class WeaponSelector extends Vue {
   // modType = "Rifle";
+  currentTab = "Rifle";
   get modType() {
-    let val = location.hash && location.hash.split("#")[1].trim();
-    // 兼容旧的 #KITGUN / #ZAW 入口，统一落到新的组合武器页签。
+    return this.currentTab;
+  }
+  set modType(value) {
+    const next = this.normalizeTab(value);
+    this.currentTab = next;
+    if (this.hashTab() !== next) location.hash = next;
+  }
+  /** 兼容旧的 #KITGUN / #ZAW 入口，统一落到新的组合武器页签。 */
+  normalizeTab(val: string) {
     if (val === "KITGUN" || val === "ZAW") return "MODULAR";
     return val in AllTabs ? val : "Rifle";
   }
-  set modType(value) {
-    location.hash = value;
+  hashTab() {
+    return location.hash && location.hash.split("#")[1].trim();
+  }
+  onHashChange() {
+    this.currentTab = this.normalizeTab(this.hashTab());
   }
   tabs: WeaponSelectorTab[] = [];
   variantDialogVisible = false;
   variantDialogTitle = "";
   variantDialogItems: { id: string; label: string; meta?: string }[] = [];
   beforeMount() {
+    // location.hash 不是响应式数据，必须自己同步，否则页签点击后界面不会刷新
+    this.currentTab = this.normalizeTab(this.hashTab());
+    window.addEventListener("hashchange", this.onHashChange);
     this.tabs = map(ModTypeTable, ({ name, include }, id) => ({
       id,
       name,
@@ -85,6 +99,12 @@ class WeaponSelector extends Vue {
       name: "companionWeapon",
       weapons: WeaponDatabase.weapons.filter(weapon => weapon.isCompanionWeapon && weapon.modes).sort((a, b) => b.disposition - a.disposition),
     });
+  }
+  activated() {
+    this.currentTab = this.normalizeTab(this.hashTab());
+  }
+  beforeDestroy() {
+    window.removeEventListener("hashchange", this.onHashChange);
   }
   handleWeaponClick(weapon: Weapon) {
     if (weapon.variants.length > 1) {
@@ -150,7 +170,7 @@ export default toNative(WeaponSelector);
   box-sizing: content-box;
   transition: 0.3s;
   &:hover {
-    background: #6199ff;
+    background: var(--theme_main);
     color: white;
     box-shadow: 0 0 0 4px #a8c7ff80;
     border-color: transparent;

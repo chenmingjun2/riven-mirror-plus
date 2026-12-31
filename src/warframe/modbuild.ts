@@ -9,7 +9,6 @@ import {
   RivenDatabase,
   Buff,
   Enemy,
-  EnemyTimelineState,
   BuffList,
   Codex,
   CombElementMap,
@@ -34,6 +33,7 @@ import { CommonBuild } from "./commonbuild";
 import { simulateEnervateCritChance } from "./enervate";
 import { elementOrderVariants, optimizeLoadout, OptimizeLoadoutResult } from "./engine/search";
 import { fitsCapacity } from "./engine/capacity";
+import { getWeaponPassiveEffect } from "./codex/weaponpassives.data";
 
 export type StatusInfo = { [key: string]: SpecialStatusInfo };
 
@@ -222,7 +222,11 @@ export abstract class ModBuild implements CommonBuild {
   protected _toxinStatusDamageMul = 100;
   protected _enemyDmgMul = [100, 100, 100, 100, 100];
   protected _fireRateMul = 100;
+  /** 武器特效提供的攻速独立乘区（100 = ×1） */
+  protected _effectFireRateMul = 100;
   protected _headShotMulMul = 100;
+  /** 武器特效提供的爆头伤害独立乘区（100 = ×1） */
+  protected _effectHeadshotMulMul = 100;
   protected _overallMul = 100;
   protected _allEnemyDmgMul = 0;
   protected _multishotMul = 100;
@@ -308,9 +312,17 @@ export abstract class ModBuild implements CommonBuild {
   get fireRateMul() {
     return this._fireRateMul / 100;
   }
+  /** 武器特效的攻速独立乘区倍率 */
+  get effectFireRateMul() {
+    return this._effectFireRateMul / 100;
+  }
   /** 爆头倍率增幅倍率 */
   get headShotMulMul() {
     return this._headShotMulMul / 100;
+  }
+  /** 武器特效的爆头伤害独立乘区倍率 */
+  get effectHeadshotMul() {
+    return this._effectHeadshotMulMul / 100;
   }
   /** 全局伤害增幅倍率 */
   get overallMul() {
@@ -361,8 +373,19 @@ export abstract class ModBuild implements CommonBuild {
   extraBaseDamage = 0;
   /** 总伤加成 */
   extraOverall = 0;
+  /** 武器条件特效是否激活（随配装码保存） */
+  weaponEffectActive = false;
+  /** 当前武器登记的条件特效数据 */
+  get weaponPassiveEffect() {
+    return this.weapon ? getWeaponPassiveEffect(this.weapon.name) : undefined;
+  }
+  /** 当前是否处于无限弹药/不消耗弹药的特效状态 */
+  get infiniteAmmoActive() {
+    // Wiki：弹药效率与无限弹药都不影响已灵化武器的灵化形态独立弹匣。
+    if (this.isIncarnonFormMode()) return false;
+    return !!(this.weaponEffectActive && this.weaponPassiveEffect?.modifiers.infiniteAmmo);
+  }
   /** 护甲削减 */
-  amrorReduce = 0;
   /** 爆发取样大小 */
   burstSampleSize = 0;
 
@@ -439,8 +462,6 @@ export abstract class ModBuild implements CommonBuild {
     this._trialCache?.clear();
   }
 
-  abstract getTimeline(limit?: number): EnemyTimelineState[];
-
   // === 计算属性 ===
 
   /**
@@ -490,6 +511,7 @@ export abstract class ModBuild implements CommonBuild {
       const percent = Math.max(0, Math.min(60, Number(this.progenitorPercent) || 0));
       extras.push(`p${this.progenitorElement}:${percent}`);
     }
+    if (this.weaponEffectActive) extras.push("w1");
     return extras.length ? `${base}~${extras.join("~")}` : base;
   }
 
@@ -535,6 +557,7 @@ export abstract class ModBuild implements CommonBuild {
     this.secondaryArcaneStacks = 0;
     this._exilus = null;
     this._stance = null;
+    this.weaponEffectActive = false;
     const incarnonData = IncarnonDatabase.get(this.weapon?.name);
     const hasIncarnonToken = enhancePart.split("~").some(token => token.startsWith("i"));
     this.incarnon = incarnonData ? (hasIncarnonToken ? {} : IncarnonDatabase.getDefaultSelection(incarnonData)) : {};
@@ -581,6 +604,8 @@ export abstract class ModBuild implements CommonBuild {
           this.progenitorElement = element;
           this.progenitorPercent = Math.max(0, Math.min(60, Number(percentText) || 0));
         }
+      } else if (token.startsWith("w")) {
+        this.weaponEffectActive = token.slice(1) === "1";
       } else if (token.startsWith("x")) {
         const [key, levelText] = token.slice(1).split("@");
         const mod = key ? cloneDeep(Codex.getNormalMod(key)) : null;
@@ -1102,7 +1127,7 @@ export abstract class ModBuild implements CommonBuild {
   }
   /** 爆头倍率 */
   get headShotMul() {
-    const base = this.oriHeadShotMul * this.headShotMulMul;
+    const base = this.oriHeadShotMul * this.headShotMulMul * this.effectHeadshotMul;
     // 弱点伤害加成与弱点倍率加算；弱点同时也是头部时按 1.5 倍计入
     return base + (this._weakPointDamageMul / 100) * (this.oriHeadShotMul > 1 ? 1.5 : 1);
   }
@@ -1351,7 +1376,7 @@ export abstract class ModBuild implements CommonBuild {
   }
   /** 攻速 */
   get fireRate() {
-    let fr = this.hasFireRateLock ? this.mode.fireRate / 60 : (this.mode.fireRate * this.fireRateMul * this.finalSpeedMul) / 60;
+    let fr = this.hasFireRateLock ? this.mode.fireRate / 60 : (this.mode.fireRate * this.fireRateMul * this.effectFireRateMul * this.finalSpeedMul) / 60;
     // 攻速下限
     return fr < 0.05 ? 0.05 : fr;
   }
@@ -1517,9 +1542,10 @@ export abstract class ModBuild implements CommonBuild {
     for (const [data, rawStacks] of this.equippedArcanes) {
       const stacks = Math.max(0, rawStacks || 0);
       for (const e of data.effects || []) {
-        // 本项目按孤立武器计算：武器面板没有对应异常状态时，元素触发类赋能不生效（不引入外部触发来源）
-        if (e.trigger && e.trigger.endsWith("_status") && !this.hasStatusProc(e.trigger)) continue;
-        if (e.kind === "per_status_damage_bonus" && e.status && !this.hasStatusProc(e.status)) continue;
+        // 触发型赋能按手动设置的层数视为当前已生效；除 wiki 明确要求由当前武器触发的赋能外，
+        // 其他来源（其他武器 / 战甲技能 / 同伴等）也能叠加与刷新层数，不能因当前武器面板没有该异常就直接清零。
+        // Primary Blight 是明确例外：其毒素异常必须由所装备的主武器造成。
+        if (data.id === "primary_blight" && e.trigger && e.trigger.endsWith("_status") && !this.hasStatusProc(e.trigger)) continue;
         this.applyArcaneEffect(e, stacks);
       }
     }
@@ -1651,6 +1677,7 @@ export abstract class ModBuild implements CommonBuild {
     this.applySetBonuses();
     // 工匠使文物、专属赋能等非普通 Mod 槽的静态贡献。子类按需覆盖；必须在元素合成前结算。
     this.applyAdditionalModifiers();
+    this.applyWeaponEffect();
     this.recalcElements();
     this.applyArcane();
     this.recalcElements();
@@ -1661,6 +1688,40 @@ export abstract class ModBuild implements CommonBuild {
 
   /** 给子类添加不占普通容量/Mod 槽的装备加成；默认没有。 */
   protected applyAdditionalModifiers() {}
+
+  /** 应用武器自身的条件特效（由配装上的 weaponEffectActive 开关控制）。 */
+  protected applyWeaponEffect() {
+    const effect = this.activeWeaponEffect;
+    if (!effect) return;
+    const modifiers = effect.modifiers;
+    if (modifiers.baseDamageAdd) this._baseDamageMul += modifiers.baseDamageAdd;
+    if (modifiers.fireRateAdd) this._fireRateMul += modifiers.fireRateAdd;
+    if (modifiers.fireRateMul) this._effectFireRateMul *= modifiers.fireRateMul;
+    if (modifiers.headshotDamageAdd) this._headShotMulMul += modifiers.headshotDamageAdd;
+    if (modifiers.headshotDamageMul) this._effectHeadshotMulMul *= modifiers.headshotDamageMul;
+    if (modifiers.critChanceAdd) this._critChanceAdd += modifiers.critChanceAdd;
+    if (modifiers.critChanceMulAdd) this._critChanceMul += modifiers.critChanceMulAdd;
+    if (modifiers.weakPointCritChanceMulAdd) this._weakPointCritChanceMul += modifiers.weakPointCritChanceMulAdd;
+    if (modifiers.critMulAdd) this._critMulAdd += modifiers.critMulAdd;
+    if (modifiers.critMulMulAdd) this._critMulMul += modifiers.critMulMulAdd;
+    if (modifiers.statusChanceAdd) this._procChanceAdd += modifiers.statusChanceAdd;
+    if (modifiers.statusChanceMulAdd) this._procChanceMul += modifiers.statusChanceMulAdd;
+    if (modifiers.multishotAdd) this._multishotMul += modifiers.multishotAdd;
+    if (modifiers.overallMul) this._overallMul *= modifiers.overallMul;
+    // 武器特效的元素伤害与元素 MOD 同规则：直接写入元素增幅倍率，参与元素合并。
+    if (modifiers.toxinAdd) this.toxinMul = this._toxinMul + modifiers.toxinAdd;
+    if (modifiers.heatAdd) this.heatMul = this._heatMul + modifiers.heatAdd;
+    // 独立元素不参与元素合并（例如 Tonkkatt 的火焰伤害）。
+    if (modifiers.standaloneHeatAdd) this.applyStandaloneElement("Heat", modifiers.standaloneHeatAdd / 100);
+  }
+  /** 当前实际生效的武器特效；受开关与形态限制控制。 */
+  protected get activeWeaponEffect() {
+    if (!this.weaponEffectActive) return undefined;
+    const effect = this.weaponPassiveEffect;
+    if (!effect) return undefined;
+    if (effect.normalModeOnly && this.isIncarnonFormMode()) return undefined;
+    return effect;
+  }
 
   /** 读取 MOD 上的转换效果；当前用于利爪转换卡。 */
   protected applyModConversion(mod: NormalMod) {
@@ -1694,7 +1755,9 @@ export abstract class ModBuild implements CommonBuild {
     this._toxinStatusDamageMul = 100;
     this._enemyDmgMul = [100, 100, 100, 100, 100];
     this._headShotMulMul = 100;
+    this._effectHeadshotMulMul = 100;
     this._fireRateMul = 100;
+    this._effectFireRateMul = 100;
     this._heatMul = 0;
     this._coldMul = 0;
     this._toxinMul = 0;
@@ -1730,7 +1793,6 @@ export abstract class ModBuild implements CommonBuild {
     this._incarnonConditionOverload = 0;
     this._incarnonCritChanceAfterMods = 0;
     this._incarnonStatusAfterMods = 0;
-    if (this.baseId === "Knell") this._procChanceAdd = 60;
   }
 
   /** 清除所有MOD并重置属性增幅器 */

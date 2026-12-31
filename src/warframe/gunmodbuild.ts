@@ -38,7 +38,6 @@ export interface GunModBuildOptions {
   extraBaseDamage?: number;
   extraOverall?: number;
   target?: Enemy;
-  amrorReduce?: number;
   burstSampleSize?: number;
   zoomLevel?: number;
   modeIndex?: number;
@@ -58,6 +57,8 @@ export class GunModBuild extends ModBuild {
   private _zoomMul = 100;
   private _projectileSpeedMul = 100;
   private _recoilMul = 100;
+  /** 武器特效提供的后坐力独立乘区 */
+  private _effectRecoilMul = 100;
   private _punchThrough = 0;
   private _critLevelUpChance = 0;
   private _firstAmmoMul = 100;
@@ -67,6 +68,8 @@ export class GunModBuild extends ModBuild {
   private _extraStatusCount = 0;
   /** 弹药效率百分比，封顶 75；与多张来源加算。 */
   private _ammoEfficiency = 0;
+  /** 武器特效提供的弹匣独立乘区 */
+  private _effectMagazineMul = 100;
 
   /** 多重增幅倍率 */
   get multishotMul() {
@@ -94,7 +97,15 @@ export class GunModBuild extends ModBuild {
   }
   /** 后坐力增幅倍率 */
   get recoilMul() {
-    return this._recoilMul / 100;
+    return (this._recoilMul / 100) * this.effectRecoilMul;
+  }
+  /** 武器特效的后坐力独立乘区 */
+  get effectRecoilMul() {
+    return this._effectRecoilMul / 100;
+  }
+  /** 武器特效的弹匣独立乘区 */
+  get effectMagazineMul() {
+    return this._effectMagazineMul / 100;
   }
   /** 穿透增幅量 */
   get punchThrough() {
@@ -114,6 +125,7 @@ export class GunModBuild extends ModBuild {
   }
   /** 子弹消耗速度 */
   get ammoCost() {
+    if (this.infiniteAmmoActive) return 0;
     return this.baseAmmoCost * (1 - this.ammoEfficiency);
   }
   /** 开火前引擎检查的是未折算的原始弹药消耗，而不是弹药效率后的实际扣除量。 */
@@ -129,10 +141,11 @@ export class GunModBuild extends ModBuild {
    * 否则即使弹药效率后的实际消耗足够也不能开火。
    * 因此满弹匣可射次数 = 1 + floor((弹匣 - 原始消耗) / 实际消耗)。
    */
-  getShotsPerMagazine(magazine: number) {
+  getShotsPerMagazine(magazine: number, includeInfiniteAmmo = true) {
+    if (includeInfiniteAmmo && this.infiniteAmmoActive) return Infinity;
     const baseCost = this.baseAmmoCost;
     if (!(magazine >= baseCost)) return 0;
-    const cost = Math.max(0.0001, this.ammoCost);
+    const cost = Math.max(0.0001, includeInfiniteAmmo ? this.ammoCost : baseCost * (1 - this.ammoEfficiency));
     return 1 + Math.floor((magazine - baseCost) / cost + 1e-9);
   }
   get shotsPerMagazine() {
@@ -212,7 +225,6 @@ export class GunModBuild extends ModBuild {
     this.extraBaseDamage = typeof options.extraBaseDamage !== "undefined" ? options.extraBaseDamage : this.extraBaseDamage;
     this.extraOverall = typeof options.extraOverall !== "undefined" ? options.extraOverall : this.extraOverall;
     this.target = typeof options.target !== "undefined" ? options.target : this.target;
-    this.amrorReduce = typeof options.amrorReduce !== "undefined" ? options.amrorReduce : this.amrorReduce;
     this.burstSampleSize = typeof options.burstSampleSize !== "undefined" ? options.burstSampleSize : this.burstSampleSize;
     this.zoomLevel = typeof options.zoomLevel !== "undefined" ? options.zoomLevel : this.zoomLevel;
     this.modeIndex = typeof options.modeIndex !== "undefined" ? options.modeIndex : this.modeIndex;
@@ -234,7 +246,6 @@ export class GunModBuild extends ModBuild {
       extraBaseDamage: this.extraBaseDamage,
       extraOverall: this.extraOverall,
       target: this.target,
-      amrorReduce: this.amrorReduce,
       burstSampleSize: this.burstSampleSize,
       zoomLevel: this.zoomLevel,
       modeIndex: this.modeIndex,
@@ -244,49 +255,6 @@ export class GunModBuild extends ModBuild {
       coldStacks: this.coldStacks,
     };
   }
-  /** 生成伤害时间线 */
-  getTimeline(timeLimit = 300) {
-    let enemy = new Enemy(this.target.data, this.target.level);
-    enemy.amrorReduce = this.amrorReduce;
-    enemy.reset();
-    let ticks = Math.ceil(enemy.TICKCYCLE / this.fireRate); // 60tick/s 整合射速和秒DoT
-    let reloadTicks = Math.ceil(enemy.TICKCYCLE * this.reloadTime); // 装填需要的tick数
-    let remaingMag = this.magazineSize; // 剩余子弹数
-    let shotAmmoCost = this.ammoCost; // 射击消耗子弹数
-    let nextDoTTick = enemy.TICKCYCLE;
-    const isCharge = this.mode.type === "charge";
-    let nextDmgTick = isCharge ? ticks : 0;
-    // 敌人死亡或者到时间停止
-    for (let seconds = 0; enemy.currentHealth > 0 && seconds < timeLimit; ++seconds) {
-      // 伤害
-      while (nextDmgTick <= nextDoTTick && enemy.currentHealth > 0) {
-        enemy.tickCount = nextDmgTick;
-        enemy.applyHit(
-          remaingMag === this.magazineSize ? this.totalDmgFirstRaw : this.totalDmgRaw,
-          this.procChanceMap,
-          this.dotDamageMap,
-          this.pellets,
-          this.procDurationMul,
-          this.critChance,
-          this.weapon.tags.has("Sniper") ? 750 : 750 / (this.fireRate < 1 ? 1 : this.fireRate),
-          this.procDamageMul,
-          shotAmmoCost
-        );
-        nextDmgTick +=
-          (remaingMag = remaingMag - shotAmmoCost) >= this.baseAmmoCost
-            ? ticks
-            : ((remaingMag = this.magazineSize), isCharge ? reloadTicks + ticks : reloadTicks || ticks);
-      }
-      // DoT
-      if (enemy.currentHealth > 0) {
-        enemy.tickCount = nextDoTTick;
-        nextDoTTick += enemy.TICKCYCLE;
-        enemy.nextSecond();
-      }
-    }
-    return enemy.stateHistory;
-  }
-
   // ### 计算属性 ###
   /** 精准度 */
   get accuracy() {
@@ -324,7 +292,7 @@ export class GunModBuild extends ModBuild {
     // 灵化等独立形态的弹匣是固定的，不受弹匣 MOD / 灵化弹匣词条影响
     const nativeMagazine = this.mode.nativeMagazine;
     if (nativeMagazine) return Math.max(1, Math.round(nativeMagazine));
-    let s = Math.round((this.weapon.magazine + this._incarnonBaseMagazineAdd) * this.magazineMul);
+    let s = Math.round((this.weapon.magazine + this._incarnonBaseMagazineAdd) * this.magazineMul * this.effectMagazineMul);
     return s <= 1 ? 1 : s;
   }
   /** 最大弹药 */
@@ -337,6 +305,7 @@ export class GunModBuild extends ModBuild {
   }
   /** [overwrite] 空占比 */
   get dutyCycle() {
+    if (this.infiniteAmmoActive) return 0;
     return this.reloadTime / (this.magazineSize / this.fireRate + this.reloadTime);
   }
 
@@ -510,7 +479,8 @@ export class GunModBuild extends ModBuild {
     const r = this.weapon.reload;
     const magazine = this.baseMagazineSize;
     const f = this.mode.fireRate / 60;
-    const m = Math.max(1, this.getShotsPerMagazine(magazine));
+    // 「原」数值用于对比基准，不受当前无限弹药特效影响。
+    const m = Math.max(1, this.getShotsPerMagazine(magazine, false));
     if (this.mode.type === "charge") return 1 / (1 / f + r / m);
     return (m * f) / (m - 1 + Math.max(1, r * f));
   }
@@ -525,6 +495,7 @@ export class GunModBuild extends ModBuild {
    * <version2> = mf/(m-1+max(1,rf))
    */
   get sustainedFireRate() {
+    if (this.infiniteAmmoActive) return this.fireRate;
     const { fireRate: f, reloadTime: r, effectiveMagazineSize: m } = this;
     if (this.mode.type === "charge") return 1 / (1 / f + r / m);
     return (m * f) / (m - 1 + Math.max(1, r * f));
@@ -573,6 +544,7 @@ export class GunModBuild extends ModBuild {
   get burstSampleFireRate() {
     const { fireRate: f, reloadTime: r, effectiveMagazineSize: m, burstSampleSize: b } = this;
     if (!b) return f;
+    if (this.infiniteAmmoActive) return f;
     const isCharge = this.mode.type === "charge";
     let ar = isCharge ? m / f : (m - 1) / f, // 射完子弹需要的时间
       rt = isCharge ? m / f + r : (m - 1) / f + r; // 整个周期需要的时间
@@ -597,7 +569,7 @@ export class GunModBuild extends ModBuild {
     const f = this.mode.fireRate / 60;
     const b = this.burstSampleSize;
     if (!b) return f;
-    const m = Math.max(1, this.getShotsPerMagazine(magazine));
+    const m = Math.max(1, this.getShotsPerMagazine(magazine, false));
     const isCharge = this.mode.type === "charge";
     let ar = isCharge ? m / f : (m - 1) / f, // 射完子弹需要的时间
       rt = isCharge ? m / f + r : (m - 1) / f + r; // 整个周期需要的时间
@@ -689,12 +661,14 @@ export class GunModBuild extends ModBuild {
     this._zoomMul = 100;
     this._projectileSpeedMul = 100;
     this._recoilMul = 100;
+    this._effectRecoilMul = 100;
     this._critLevelUpChance = 0;
     this._firstAmmoMul = 100;
     this._slashWhenCrit = 0;
     this._damagePerStatus = 0;
     this._extraStatusCount = 0;
     this._ammoEfficiency = 0;
+    this._effectMagazineMul = 100;
 
     // 开镜加成
 
@@ -708,6 +682,16 @@ export class GunModBuild extends ModBuild {
    * 应用类型化的增幅器/文物属性。文物资料和 resolver 不再使用旧 Mod 的 0/1/2/D/S 属性码。
    * relative 的数值是百分数（60 = +60%），multiply 是独立乘区倍率（3 = ×3）。
    */
+  protected applyWeaponEffect() {
+    super.applyWeaponEffect();
+    const effect = this.activeWeaponEffect;
+    if (!effect) return;
+    const modifiers = effect.modifiers;
+    if (modifiers.reloadSpeedAdd) this._reloadSpeedMul = hAccSum(this._reloadSpeedMul, modifiers.reloadSpeedAdd);
+    if (modifiers.magazineMul) this._effectMagazineMul *= modifiers.magazineMul;
+    if (modifiers.recoilMul) this._effectRecoilMul *= modifiers.recoilMul;
+  }
+
   applyAmpStat(stat: AmpEffectStat, value: number, operation: "relative" | "multiply" = "relative") {
     if (operation === "multiply" && stat === "ampFinalMultiplier") {
       this._overallMul *= value;

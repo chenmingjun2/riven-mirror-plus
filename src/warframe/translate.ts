@@ -9,8 +9,8 @@ import { i18n } from "@/i18n";
  */
 export class Translator {
   protected static instance = new Translator();
-  private subDict: Map<string, string>;
-  private subLinkDict: Map<string, string[]>;
+  private subDict: Map<string, string> = new Map();
+  private subLinkDict: Map<string, string[]> = new Map();
 
   /**
    * 重新加载语言文件
@@ -18,8 +18,12 @@ export class Translator {
    * @memberof Translator
    */
   reload() {
-    let enE = i18n.a("messagesExtend", "en") as { [key: string]: any },
-      clE = i18n.a("messagesExtend") as { [key: string]: any };
+    // vue-i18n v11 中 t("namespace") 返回的是字符串而不是词典对象，
+    // 必须通过 getLocaleMessage 读取原始语言包，否则所有动态术语都会退回英文。
+    const enMessages = i18n.getMessages("en");
+    const currentMessages = i18n.getMessages();
+    let enE = (enMessages.messagesExtend || {}) as { [key: string]: any },
+      clE = (currentMessages.messagesExtend || {}) as { [key: string]: any };
     let _partSubfixs = map(enE, (v, i) => [v.toLowerCase(), clE[i]] as [string, string]);
     // 后缀字典
     this.subDict = new Map(_partSubfixs);
@@ -50,19 +54,24 @@ export class Translator {
     // 忽略大小写
     let text = rawText.toLowerCase(),
       m: RegExpMatchArray;
+    // 完整词条优先于 ": " / 数量 等拆分规则（例如带冒号的新闻标题）
+    const messages = i18n.getMessages();
+    let mainMatch = messages[namespace]?.[camelCase(rawText)] || messages.worldstate?.[camelCase(rawText)];
+    if (mainMatch) return mainMatch;
     // 处理如 "Lith A1" / "Lith A1 Relic" => "古纪 A1 遗物"
     if ((m = rawText.match(/^(lith|axi|meso|neo) (\w+?\d+)(?: (\S+?)(?: \(\S+\))?)?$/i)))
       return `${this.getLocText(m[1])} ${m[2].toUpperCase()} ${this.getLocText(m[3] || "relic")}`;
     // 处理如 "100 Endo" => "100 内融核心"
     if ((m = rawText.match(/^([\d,]+)s? (.+)/i))) return `${m[1]} ${this.getLocText(m[2])}`;
+    // 处理如 "100X Oxium" => "100 奥席金属"
+    if ((m = rawText.match(/^([\d,]+)X (.+)$/i))) return `${m[1]} ${this.getLocText(m[2])}`;
     // 处理如 "Weapon Restriction: Sniper Only" => "武器限定：狙击枪"
     if (rawText.includes(": ")) return (([a, b]) => this.getLocText(a) + "：" + this.getLocText(b.replace(/ only$/i, "")))(rawText.split(": "));
     let lastWord = last(text.split(" "));
     // 辅助表查询
     let subfix = (this.instance.subLinkDict.has(lastWord) && this.instance.subLinkDict.get(lastWord).find(v => text.endsWith(v))) || lastWord;
-    // 主表查询
+    // 后缀表查询
     let localeSubfix = this.instance.subDict.get(subfix);
-    let mainMatch = i18n.t(namespace)[camelCase(text)];
     if (localeSubfix && !mainMatch) {
       let len = text.length - subfix.length - 1;
       if (len < 0) return localeSubfix;

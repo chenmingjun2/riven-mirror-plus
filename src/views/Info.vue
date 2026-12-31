@@ -1,6 +1,6 @@
 <template>
-  <el-container class="weapon-info">
-    <el-header class="info-bar">
+  <ui-container class="weapon-info is-vertical">
+    <ui-header class="info-bar">
       <div class="info-header-outer">
         <header class="info-header">
           <div class="header-block">
@@ -10,13 +10,13 @@
         </header>
       </div>
       <div>
-        <el-tabs class="info-vistab" v-model="activeTab">
-          <el-tab-pane :label="$t('info.data')" name="data"></el-tab-pane>
-          <el-tab-pane :label="$t('info.eco')" name="eco"></el-tab-pane>
-          <el-tab-pane :label="$t('info.build')" name="build"></el-tab-pane>
-        </el-tabs>
+        <ui-tabs class="info-vistab" v-model="activeTab">
+          <ui-tab-pane :label="$t('info.data')" name="data"></ui-tab-pane>
+          <ui-tab-pane :label="$t('info.eco')" name="eco"></ui-tab-pane>
+          <ui-tab-pane :label="$t('info.build')" name="build"></ui-tab-pane>
+        </ui-tabs>
       </div>
-    </el-header>
+    </ui-header>
     <div class="info-body">
       <div class="info-box">
         <WeaponInfobox :weapon="weapon" />
@@ -56,7 +56,7 @@
         </div>
       </div>
     </div>
-  </el-container>
+  </ui-container>
 </template>
 <script lang="ts">
 import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";
@@ -175,14 +175,14 @@ export default toNative(WeaponInfo);
   .info-vistab {
     line-height: 60px;
     padding-right: 20px;
-    .el-tabs__item {
+    .ant-tabs-tab {
       font-size: 1.2rem;
       color: #ffffff80;
-      &.is-active {
-        color: #6199ff;
+      &.ant-tabs-tab-active {
+        color: var(--theme_main);
       }
     }
-    .el-tabs__active-bar {
+    .ant-tabs-ink-bar {
       height: 4px;
     }
   }

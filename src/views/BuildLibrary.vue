@@ -6,47 +6,47 @@
         <div class="library-subtitle">{{ $t("library.buildSubtitle") }}</div>
       </div>
       <div class="library-header-actions">
-        <el-button size="small" @click="goNew('weapon')">{{ $t("library.newWeapon") }}</el-button>
-        <el-button size="small" @click="goNew('warframe')">{{ $t("library.newWarframe") }}</el-button>
-        <el-button size="small" @click="goNew('companion')">{{ $t("library.newCompanion") }}</el-button>
-        <el-button size="small" type="primary" plain @click="load">{{ $t("library.refresh") }}</el-button>
+        <ui-button size="small" @click="goNew('weapon')">{{ $t("library.newWeapon") }}</ui-button>
+        <ui-button size="small" @click="goNew('warframe')">{{ $t("library.newWarframe") }}</ui-button>
+        <ui-button size="small" @click="goNew('companion')">{{ $t("library.newCompanion") }}</ui-button>
+        <ui-button size="small" type="primary" plain @click="load">{{ $t("library.refresh") }}</ui-button>
       </div>
     </div>
 
     <div class="library-toolbar">
-      <el-input v-model="query" clearable class="library-search" :placeholder="$t('library.searchBuildPlaceholder')">
-        <template #prefix><i class="el-icon-search"></i></template>
-      </el-input>
-      <el-radio-group v-model="categoryFilter" size="small" class="library-filter">
-        <el-radio-button value="all">{{ $t("library.filterAll") }}</el-radio-button>
-        <el-radio-button value="warframe">{{ $t("library.category.warframe") }}</el-radio-button>
-        <el-radio-button value="weapon">{{ $t("library.category.weapon") }}</el-radio-button>
-        <el-radio-button value="kitgun">{{ $t("library.category.kitgun") }}</el-radio-button>
-        <el-radio-button value="zaw">{{ $t("library.category.zaw") }}</el-radio-button>
-        <el-radio-button value="amp">{{ $t("library.category.amp") }}</el-radio-button>
-        <el-radio-button value="companion">{{ $t("library.category.companion") }}</el-radio-button>
-      </el-radio-group>
+      <ui-input v-model="query" clearable class="library-search" :placeholder="$t('library.searchBuildPlaceholder')">
+        <template #prefix><SearchOutlined /></template>
+      </ui-input>
+      <ui-radio-group v-model="categoryFilter" size="small" class="library-filter">
+        <ui-radio-button value="all">{{ $t("library.filterAll") }}</ui-radio-button>
+        <ui-radio-button value="warframe">{{ $t("library.category.warframe") }}</ui-radio-button>
+        <ui-radio-button value="weapon">{{ $t("library.category.weapon") }}</ui-radio-button>
+        <ui-radio-button value="kitgun">{{ $t("library.category.kitgun") }}</ui-radio-button>
+        <ui-radio-button value="zaw">{{ $t("library.category.zaw") }}</ui-radio-button>
+        <ui-radio-button value="amp">{{ $t("library.category.amp") }}</ui-radio-button>
+        <ui-radio-button value="companion">{{ $t("library.category.companion") }}</ui-radio-button>
+      </ui-radio-group>
     </div>
 
     <div v-loading="loading" class="library-list">
-      <el-empty v-if="!rows.length" :description="$t('library.emptyBuild')">
+      <ui-empty v-if="!rows.length" :description="$t('library.emptyBuild')">
         <div class="library-empty-hint">{{ $t("library.emptyBuildHint") }}</div>
-      </el-empty>
+      </ui-empty>
       <div v-for="row in rows" :key="row.id" class="library-item">
         <div class="library-item-main">
           <div class="library-item-title">{{ row.name }}</div>
           <div class="library-item-meta">
-            <el-tag size="small" effect="plain">{{ $t(`library.category.${row.category}`) }}</el-tag>
+            <ui-tag size="small" effect="plain">{{ $t(`library.category.${row.category}`) }}</ui-tag>
             <span class="library-target">{{ row.targetLabel }}</span>
             <span class="library-time">{{ formatTime(row.updatedAt) }}</span>
           </div>
         </div>
         <div class="library-item-actions">
-          <el-button type="primary" size="small" plain @click="openBuild(row)">{{ $t("library.open") }}</el-button>
-          <el-button size="small" @click="renameBuild(row)">{{ $t("library.rename") }}</el-button>
-          <el-button size="small" @click="duplicate(row)">{{ $t("library.duplicate") }}</el-button>
-          <el-button size="small" @click="share(row)">{{ $t("library.share") }}</el-button>
-          <el-button size="small" type="danger" plain @click="remove(row)">{{ $t("library.delete") }}</el-button>
+          <ui-button type="primary" size="small" plain @click="openBuild(row)">{{ $t("library.open") }}</ui-button>
+          <ui-button size="small" @click="renameBuild(row)">{{ $t("library.rename") }}</ui-button>
+          <ui-button size="small" @click="duplicate(row)">{{ $t("library.duplicate") }}</ui-button>
+          <ui-button size="small" @click="share(row)">{{ $t("library.share") }}</ui-button>
+          <ui-button size="small" type="danger" plain @click="remove(row)">{{ $t("library.delete") }}</ui-button>
         </div>
       </div>
     </div>

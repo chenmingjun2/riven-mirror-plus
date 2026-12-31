@@ -1,8 +1,8 @@
 <template>
   <div class="build-library-save">
-    <el-button type="success" plain size="small" @click="openDialog">{{ $t("library.saveButton") }}</el-button>
+    <ui-button type="success" plain size="small" @click="openDialog">{{ $t("library.saveButton") }}</ui-button>
     <span v-if="recordName" class="build-library-save-name">{{ recordName }}</span>
-    <el-dialog
+    <ui-dialog
       v-model="dialogVisible"
       class="build-library-save-dialog"
       :title="$t('library.saveTitle')"
@@ -11,20 +11,20 @@
       align-center
       @opened="focusName"
     >
-      <el-form label-position="top" @submit.prevent>
-        <el-form-item :label="$t('library.name')">
-          <el-input ref="nameInput" v-model="name" maxlength="80" :placeholder="$t('library.namePlaceholder')" @keyup.enter="save(false)" />
-        </el-form-item>
-      </el-form>
+      <ui-form label-position="top" @submit.prevent>
+        <ui-form-item :label="$t('library.name')">
+          <ui-input ref="nameInput" v-model="name" maxlength="80" :placeholder="$t('library.namePlaceholder')" @keyup.enter="save(false)" />
+        </ui-form-item>
+      </ui-form>
       <div class="build-library-save-hint">{{ $t("library.saveHint") }}</div>
       <template #footer>
-        <el-button @click="dialogVisible = false">{{ $t("library.cancel") }}</el-button>
-        <el-button v-if="existingRecord" :disabled="saving" @click="save(true)">{{ $t("library.saveAsNew") }}</el-button>
-        <el-button type="primary" :loading="saving" @click="save(false)">
+        <ui-button @click="dialogVisible = false">{{ $t("library.cancel") }}</ui-button>
+        <ui-button v-if="existingRecord" :disabled="saving" @click="save(true)">{{ $t("library.saveAsNew") }}</ui-button>
+        <ui-button type="primary" :loading="saving" @click="save(false)">
           {{ existingRecord ? $t("library.update") : $t("library.save") }}
-        </el-button>
+        </ui-button>
       </template>
-    </el-dialog>
+    </ui-dialog>
   </div>
 </template>
 

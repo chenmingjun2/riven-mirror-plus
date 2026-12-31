@@ -1,14 +1,14 @@
 <template>
   <div class="ability-prop-value-editor">
-    <el-input-number class="value" v-model="bindValue" placeholder="请输入数值" :controls="false" />
-    <el-checkbox class="binded" v-model="binded">{{ binded ? "绑定到" : "绑定属性" }}</el-checkbox>
-    <el-select v-if="binded" class="bindto" v-model="bindto" placeholder="请选择">
-      <el-option :key="WP_TYPE" v-for="WP_TYPE in WP_TYPES" :label="$t(`prop.shortName.${WP_TYPE}`)" :value="WP_TYPE" />
-    </el-select>
-    <el-checkbox class="has-min-value" v-model="hasMinValue">下限</el-checkbox>
-    <el-input-number v-if="hasMinValue" class="min-value" v-model="minValue" placeholder="请输入数值" :controls="false" />
-    <el-checkbox class="has-max-value" v-model="hasMaxValue">上限</el-checkbox>
-    <el-input-number v-if="hasMaxValue" class="max-value" v-model="maxValue" placeholder="请输入数值" :controls="false" />
+    <ui-input-number class="value" v-model="bindValue" placeholder="请输入数值" :controls="false" />
+    <ui-checkbox class="binded" v-model="binded">{{ binded ? "绑定到" : "绑定属性" }}</ui-checkbox>
+    <ui-select v-if="binded" class="bindto" v-model="bindto" placeholder="请选择">
+      <ui-option :key="WP_TYPE" v-for="WP_TYPE in WP_TYPES" :label="$t(`prop.shortName.${WP_TYPE}`)" :value="WP_TYPE" />
+    </ui-select>
+    <ui-checkbox class="has-min-value" v-model="hasMinValue">下限</ui-checkbox>
+    <ui-input-number v-if="hasMinValue" class="min-value" v-model="minValue" placeholder="请输入数值" :controls="false" />
+    <ui-checkbox class="has-max-value" v-model="hasMaxValue">上限</ui-checkbox>
+    <ui-input-number v-if="hasMaxValue" class="max-value" v-model="maxValue" placeholder="请输入数值" :controls="false" />
   </div>
 </template>
 <script lang="ts">

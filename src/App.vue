@@ -1,5 +1,6 @@
 <template>
-  <el-container id="app" :class="{ fullpage: isFullPage, nosidebar: isIndexPage }">
+  <ui-container id="app" class="is-vertical" :class="{ fullpage: isFullPage, nosidebar: isIndexPage }">
+  <a-config-provider :locale="antLocale" :theme="antTheme">
     <header class="main-header" v-if="!isFullPage">
       <router-link to="/" custom v-slot="{ navigate }">
         <div class="site-logo" @click="navigate">
@@ -16,36 +17,36 @@
       </button>
     </header>
     <!-- 移动端弹出菜单 -->
-    <transition name="el-zoom-in-top">
+    <transition name="menu-fade">
       <div class="app-nav-menu hidden-sm-and-up" v-if="menuOpen" @click="menuOpen = false" tabindex="0">
         <router-link v-for="link in links" :key="link.title" :to="link.path" custom v-slot="{ navigate, isActive, isExactActive }">
           <div class="menu-item" :class="{ 'router-link-active': link.exact ? isExactActive : isActive }" @click="navigate">
-            <WfIcon :type="link.icon"></WfIcon>
+            <component :is="link.icon" />
             <span class="app-nav-title">{{ $t(link.title) }}</span>
           </div>
         </router-link>
       </div>
     </transition>
-    <el-container class="body-container">
+    <ui-container class="body-container">
       <!-- 桌面端侧边菜单 -->
-      <el-aside width="60px" class="pc-aside hidden-xs-only" v-if="!isIndexPage">
+      <ui-aside width="60px" class="pc-aside hidden-xs-only" v-if="!isIndexPage">
         <div class="aside-nav-menu">
-          <el-tooltip v-for="link in links" :key="link.title" :content="$t(link.title)" placement="right" :enterable="false">
+          <ui-tooltip v-for="link in links" :key="link.title" :content="$t(link.title)" placement="right" :enterable="false">
             <router-link :to="link.path" custom v-slot="{ navigate, isActive, isExactActive }">
-              <div class="menu-item" :class="{ 'router-link-active': link.exact ? isExactActive : isActive }" @click="navigate">
-                <WfIcon :type="link.icon"></WfIcon>
+              <div class="menu-item" :class="{ 'router-link-active': link.exact ? isExactActive : isActive }" :aria-label="$t(link.title)" @click="navigate">
+                <component :is="link.icon" />
               </div>
             </router-link>
-          </el-tooltip>
+          </ui-tooltip>
         </div>
-      </el-aside>
+      </ui-aside>
       <main class="main-container" @click="menuOpen = false">
         <router-view v-slot="{ Component }">
           <keep-alive>
             <component :is="Component" />
           </keep-alive>
         </router-view>
-        <el-dialog class="update-dialog" :title="$t('update.title')" v-model="updateMessageVisible" :before-close="readUpdate">
+        <ui-dialog class="update-dialog" :title="$t('update.title')" v-model="updateMessageVisible" :before-close="readUpdate">
           <div class="update-item" :key="i" v-for="(v, i) in updateLogs">
             <div class="title">{{ v.version }}</div>
             <div class="date">{{ $d(new Date(v.date), "short") }}</div>
@@ -53,13 +54,14 @@
           </div>
           <template #footer>
             <span class="dialog-footer">
-              <el-button size="small" type="primary" @click="readUpdate">{{ $t("update.confirm") }}</el-button>
+              <ui-button size="small" type="primary" @click="readUpdate">{{ $t("update.confirm") }}</ui-button>
             </span>
           </template>
-        </el-dialog>
+        </ui-dialog>
       </main>
-    </el-container>
-  </el-container>
+    </ui-container>
+  </a-config-provider>
+  </ui-container>
 </template>
 
 <script lang="ts">
@@ -72,6 +74,11 @@ import { i18n } from "@/i18n";
 import markdown from "markdown-it";
 import { magic, version, updateLogs } from "@/version";
 import localStorage from "universal-localstorage";
+import { theme } from "ant-design-vue";
+import { AimOutlined, CalendarOutlined, CreditCardOutlined, CustomerServiceOutlined, FolderOpenOutlined, GlobalOutlined, SettingOutlined, TeamOutlined } from "@ant-design/icons-vue";
+import zhCN from "ant-design-vue/es/locale/zh_CN";
+import zhTW from "ant-design-vue/es/locale/zh_TW";
+import enUS from "ant-design-vue/es/locale/en_US";
 import "./less/app.less";
 
 const md = markdown();
@@ -86,6 +93,24 @@ class App extends Vue {
   }
   get bigScreen(): boolean {
     return this.$store.getters.bigScreen;
+  }
+  get antLocale() {
+    const locale = i18n.locale || "en";
+    if (/^zh[-_](tw|hk|mo|hant)/i.test(locale)) return zhTW;
+    if (/^zh/i.test(locale)) return zhCN;
+    return enUS;
+  }
+  get antTheme() {
+    return {
+      algorithm: this.invert ? theme.darkAlgorithm : theme.defaultAlgorithm,
+      token: {
+        colorPrimary: "#6d5ef8",
+        colorInfo: "#6d5ef8",
+        borderRadius: 10,
+        wireframe: false,
+        fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif",
+      },
+    };
   }
 
   @Watch("invert")
@@ -121,17 +146,14 @@ class App extends Vue {
   get links() {
     return [
       // { title: "app.login", path: "/login", icon: "fingerprint" },
-      { title: "navigate.index", path: "/alerts", icon: "world", exact: true },
-      { title: "navigate.riven", path: "/riven", icon: "motion" },
-      { title: "navigate.rivenLibrary", path: "/rivens", icon: "copy" },
-      { title: "navigate.weapon", path: "/weapon", icon: "extension" },
-      { title: "navigate.warframe", path: "/warframe", icon: "people" },
-      { title: "navigate.buildLibrary", path: "/builds", icon: "stats" },
-      { title: "navigate.simulator", path: "/sim", icon: "renew" },
-      { title: "navigate.huangli", path: "/huangli", icon: "date" },
-      { title: "navigate.shawzin", path: "/music", icon: "shawzin" },
-      { title: "navigate.palette", path: "/palette", icon: "palette" },
-      { title: "navigate.setting", path: "/setting", icon: "settings" },
+      { title: "navigate.index", path: "/alerts", icon: GlobalOutlined, exact: true },
+      { title: "navigate.rivenLibrary", path: "/rivens", icon: CreditCardOutlined },
+      { title: "navigate.weapon", path: "/weapon", icon: AimOutlined },
+      { title: "navigate.warframe", path: "/warframe", icon: TeamOutlined },
+      { title: "navigate.buildLibrary", path: "/builds", icon: FolderOpenOutlined },
+      { title: "navigate.huangli", path: "/huangli", icon: CalendarOutlined },
+      { title: "navigate.shawzin", path: "/music", icon: CustomerServiceOutlined },
+      { title: "navigate.setting", path: "/setting", icon: SettingOutlined },
     ].filter(v => v.title !== "navigate.huangli" || i18n.locale !== "en");
   }
   renderMD(text: string) {

@@ -2,7 +2,6 @@ import { camelCase, cloneDeep, maxBy, max, compact, sampleSize, round, sample, s
 import { randomNormalDistribution, strSimilarity } from "./util";
 import { base62, debase62 } from "./lib/base62";
 import { Polarity, RivenProperty, RivenDatabase, RivenPropertyDataBase, NormalMod, MainTag, WeaponDatabase, RivenTypes, Weapon } from "./codex";
-import { HH } from "@/var";
 import { i18n } from "@/i18n";
 
 /**
@@ -472,13 +471,6 @@ A段位12023
   }
   set qrCodeBase64V1(value) {
     this.qrCodeV1 = atob(value);
-  }
-  /** 网址形式的二维码 */
-  get qrCodeURL() {
-    return `https://${HH}/riven/` + this.qrCodeBase64;
-  }
-  set qrCodeURL(value) {
-    this.qrCodeBase64 = value.replace(`https://${HH}/riven/`, "");
   }
   /** 返回完整的modText */
   get modText() {

@@ -1,7 +1,7 @@
 <template>
   <div class="warframe-selector">
-    <el-tabs class="warframe-tabs" v-model="classType">
-      <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id" lazy>
+    <ui-tabs class="warframe-tabs" v-model="classType">
+      <ui-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id" lazy>
         <template #label
           ><span class="warframe-tablabel">{{ $t(`warframeselector.${tab.name}`) }}</span></template
         >
@@ -12,8 +12,8 @@
             </div>
           </div>
         </div>
-      </el-tab-pane>
-      <el-tab-pane name="Companion" lazy>
+      </ui-tab-pane>
+      <ui-tab-pane name="Companion" lazy>
         <template #label
           ><span class="warframe-tablabel">{{ $t(`warframeselector.companion`) }}</span></template
         >
@@ -24,14 +24,14 @@
             </div>
           </div>
         </div>
-      </el-tab-pane>
-      <el-tab-pane name="MOA" lazy>
+      </ui-tab-pane>
+      <ui-tab-pane name="MOA" lazy>
         <template #label
           ><span class="warframe-tablabel">{{ $t("moa.title") }}</span></template
         >
         <MoaBuilder @finish="newMOA" />
-      </el-tab-pane>
-    </el-tabs>
+      </ui-tab-pane>
+    </ui-tabs>
     <SelectorVariantDialog v-model="variantDialogVisible" :title="variantDialogTitle" :items="variantDialogItems" @select="onVariantSelected" />
   </div>
 </template>
@@ -171,7 +171,7 @@ export default toNative(WarframeSelector);
   transition: 0.3s;
 }
 .warframe-item:hover {
-  background: #6199ff;
+  background: var(--theme_main);
   color: white;
   box-shadow: 0 0 0 4px #a8c7ff80;
   border-color: transparent;

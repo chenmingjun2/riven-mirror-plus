@@ -108,6 +108,12 @@ export abstract class BaseBuildEditor extends Vue {
   get isArmorDamageModel() {
     return !!this.selectDamageModel;
   }
+  /** 切换武器自身条件特效；重新结算当前配装。 */
+  setWeaponEffectActive(active: boolean) {
+    if (this.build.weaponEffectActive === active) return;
+    this.build.weaponEffectActive = active;
+    this.refleshMods();
+  }
   dialogVisible = false;
   buffDialogVisible = false;
   levelSetting = false;

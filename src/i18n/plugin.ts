@@ -2,6 +2,7 @@ import { createI18n } from "vue-i18n";
 import type { VueI18n } from "vue-i18n";
 import { merge } from "lodash-es";
 import localStorage from "universal-localstorage";
+import { Translator } from "@/warframe/translate";
 
 import lang_en from "./lang/en.json";
 
@@ -123,5 +124,6 @@ export async function changeLocale(locale: string) {
     }
     default:
   }
+  Translator.reload();
   document.title = global.t("title.main").toString();
 }

@@ -104,7 +104,7 @@ export default defineConfig(({ command, mode }) => ({
     },
   },
   define: {
-    // element-plus / vue-i18n 会读这些标志
+    // vue-i18n 会读这些标志
     __VUE_I18N_FULL_INSTALL__: true,
     __VUE_I18N_LEGACY_API__: true,
     __INTLIFY_PROD_DEVTOOLS__: false,
@@ -123,7 +123,7 @@ export default defineConfig(({ command, mode }) => ({
         // Vite 8（rolldown）只接受函数形式的 manualChunks，对象形式已在 Rollup 4+ 废弃
         manualChunks(id) {
           if (id.includes("node_modules")) {
-            if (id.includes("element-plus")) return "element";
+            if (id.includes("ant-design-vue") || id.includes("@ant-design/icons-vue")) return "antd";
             if (id.includes("echarts")) return "echarts";
             if (id.includes("@tonejs/midi") || id.includes("node_modules/tone/")) return "tone";
             if (id.includes("vue-router") || id.includes("vuex") || id.includes("vue-i18n") || id.includes("/vue/") || id.includes("@vue/")) return "vendor";

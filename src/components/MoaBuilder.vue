@@ -1,15 +1,15 @@
 <template>
   <div class="modularbuilder moa">
-    <el-steps :active="part" finish-status="success">
-      <el-step :title="$t('moa.selectModel')"></el-step>
-      <el-step :title="$t('moa.selectCore')"></el-step>
-      <el-step :title="$t('moa.selectGyro')"></el-step>
-      <el-step :title="$t('moa.selectBracket')"></el-step>
-    </el-steps>
+    <ui-steps :active="part" finish-status="success">
+      <ui-step :title="$t('moa.selectModel')"></ui-step>
+      <ui-step :title="$t('moa.selectCore')"></ui-step>
+      <ui-step :title="$t('moa.selectGyro')"></ui-step>
+      <ui-step :title="$t('moa.selectBracket')"></ui-step>
+    </ui-steps>
     <!-- 型号 -->
     <div class="partlist" v-if="part === 0">
       <div class="part-box" v-for="item in modelList" :key="item.name">
-        <el-radio class="part" :model-value="model as any" @update:model-value="model = $event as any" :label="item as any" border>
+        <ui-radio class="part" :model-value="model as any" @update:model-value="model = $event as any" :label="item as any" border>
           <div class="snapshot">
             <img :src="`/img/${item.id}.m.png`" :alt="item.name" width="100%" />
           </div>
@@ -19,13 +19,13 @@
           <div class="prop">
             <span v-for="mod in item.mods" :key="mod">{{ translateMod(mod) }}</span>
           </div>
-        </el-radio>
+        </ui-radio>
       </div>
     </div>
     <!-- 核心 -->
     <div class="partlist" v-if="part === 1">
       <div class="part-box" v-for="item in coreList" :key="item.name">
-        <el-radio class="part" :model-value="core as any" @update:model-value="core = $event as any" :label="item as any" border>
+        <ui-radio class="part" :model-value="core as any" @update:model-value="core = $event as any" :label="item as any" border>
           <div class="snapshot">
             <img :src="`/img/${item.id}.m.png`" :alt="item.name" width="100%" />
           </div>
@@ -37,13 +37,13 @@
             <span>{{ renderProp(item.shield) }} {{ $t(`modular.shield`) }}</span>
             <span>{{ renderProp(item.armor) }} {{ $t(`modular.armor`) }}</span>
           </div>
-        </el-radio>
+        </ui-radio>
       </div>
     </div>
     <!-- 握柄部 -->
     <div class="partlist" v-if="part === 2">
       <div class="part-box" v-for="item in gyroList" :key="item.name">
-        <el-radio class="part" :model-value="gyro as any" @update:model-value="gyro = $event as any" :label="item as any" border>
+        <ui-radio class="part" :model-value="gyro as any" @update:model-value="gyro = $event as any" :label="item as any" border>
           <div class="snapshot">
             <img :src="`/img/${item.id}.m.png`" :alt="item.name" width="100%" />
           </div>
@@ -55,13 +55,13 @@
             <span>{{ renderProp(item.shield) }} {{ $t(`modular.shield`) }}</span>
             <span>{{ renderProp(item.armor) }} {{ $t(`modular.armor`) }}</span>
           </div>
-        </el-radio>
+        </ui-radio>
       </div>
     </div>
     <!-- 环接部 -->
     <div class="partlist" v-if="part === 3">
       <div class="part-box" v-for="item in bracketList" :key="item.name">
-        <el-radio class="part" :model-value="bracket as any" @update:model-value="bracket = $event as any" :label="item as any" border>
+        <ui-radio class="part" :model-value="bracket as any" @update:model-value="bracket = $event as any" :label="item as any" border>
           <div class="snapshot">
             <img :src="`/img/${item.id}.m.png`" :alt="item.name" width="100%" />
           </div>
@@ -73,7 +73,7 @@
               <WfIcon v-for="(pol, i) in item.polarities.split('')" :key="i" :type="pol" />
             </span>
           </div>
-        </el-radio>
+        </ui-radio>
       </div>
     </div>
     <!-- 部件 -->
@@ -103,12 +103,12 @@
       <!--
  -->
     </div>
-    <el-button class="stepctl" :disabled="part === 0" @click="part = part > 0 ? part - 1 : 0">{{ $t("modular.lastStep") }}</el-button>
-    <el-button
+    <ui-button class="stepctl" :disabled="part === 0" @click="part = part > 0 ? part - 1 : 0">{{ $t("modular.lastStep") }}</ui-button>
+    <ui-button
       class="stepctl"
       :disabled="(part === 0 && !model) || (part === 1 && !core) || (part === 2 && !gyro) || (part === 3 && !bracket)"
       @click="part = part < 3 ? part + 1 : (finish(), 3)"
-      >{{ part === 3 ? $t("modular.finish") : $t("modular.nextStep") }}</el-button
+      >{{ part === 3 ? $t("modular.finish") : $t("modular.nextStep") }}</ui-button
     >
   </div>
 </template>

@@ -2,18 +2,18 @@
   <div class="visual-skill-editor">
     <div class="op">
       <div class="title">操作</div>
-      <el-button type="primary" size="small" @click="saveAll">全部导出</el-button>
-      <el-button type="primary" size="small" style="margin-right:8px" @click="save">导出当前战甲</el-button>
+      <ui-button type="primary" size="small" @click="saveAll">全部导出</ui-button>
+      <ui-button type="primary" size="small" style="margin-right:8px" @click="save">导出当前战甲</ui-button>
       <router-link :to="`/warframe/${wfClass}`">
-        <el-button size="small" style="margin-right:8px" @click="apply">试用</el-button>
+        <ui-button size="small" style="margin-right:8px" @click="apply">试用</ui-button>
       </router-link>
-      <el-checkbox v-model="saveRaw">RAW格式</el-checkbox>
+      <ui-checkbox v-model="saveRaw">RAW格式</ui-checkbox>
     </div>
     <div class="warframe-list">
       <div class="title">选择战甲</div>
-      <el-radio-group v-model="wfClass" size="small">
-        <el-radio class="wfid" :key="id" v-for="id in wfClasses" :label="id" border />
-      </el-radio-group>
+      <ui-radio-group v-model="wfClass" size="small">
+        <ui-radio class="wfid" :key="id" v-for="id in wfClasses" :label="id" border />
+      </ui-radio-group>
     </div>
     <div class="skill-list">
       <div class="skill-box" :key="skill.id" v-for="skill in showSkills">
@@ -121,14 +121,14 @@ export default toNative(VisualSkillEditor);
 }
 .skill-list {
   .skill-box {
-    border: 1px solid #dcdfe6;
+    border: 1px solid var(--theme_border);
     margin-top: 14px;
     padding: 8px;
     border-radius: 4px;
     background: #fff;
     transition: border-color 0.4s;
     &:hover {
-      border-color: #6199ff;
+      border-color: var(--theme_main);
     }
   }
 }

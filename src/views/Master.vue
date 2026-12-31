@@ -13,7 +13,7 @@
       <div class="master-stat">
         <div class="progress">
           答题进度: <span>第{{ showIndex + 1 }} / {{ questions.length }}</span> 题
-          <el-progress :percentage="progress" />
+          <ui-progress :percentage="progress" />
         </div>
         <div class="time" v-if="started">此题答题时间剩余: {{ time }}秒</div>
       </div>
@@ -26,25 +26,25 @@
               {{ questions[showIndex].text }}
             </div>
             <div class="options">
-              <el-radio-group v-model="answers[showIndex]" v-if="questions[showIndex].type === 2">
-                <el-radio :label="1">正确</el-radio>
-                <el-radio :label="0">错误</el-radio>
-              </el-radio-group>
-              <el-checkbox-group v-model="answers[showIndex]" v-else-if="questions[showIndex].type === 1">
-                <el-checkbox :label="i" v-for="(o, i) in questions[showIndex].options" :key="i">{{ o }}</el-checkbox>
-              </el-checkbox-group>
-              <el-radio-group v-model="answers[showIndex]" v-else>
-                <el-radio :label="i" v-for="(o, i) in questions[showIndex].options" :key="i">{{ o }}</el-radio>
-              </el-radio-group>
+              <ui-radio-group v-model="answers[showIndex]" v-if="questions[showIndex].type === 2">
+                <ui-radio :label="1">正确</ui-radio>
+                <ui-radio :label="0">错误</ui-radio>
+              </ui-radio-group>
+              <ui-checkbox-group v-model="answers[showIndex]" v-else-if="questions[showIndex].type === 1">
+                <ui-checkbox :label="i" v-for="(o, i) in questions[showIndex].options" :key="i">{{ o }}</ui-checkbox>
+              </ui-checkbox-group>
+              <ui-radio-group v-model="answers[showIndex]" v-else>
+                <ui-radio :label="i" v-for="(o, i) in questions[showIndex].options" :key="i">{{ o }}</ui-radio>
+              </ui-radio-group>
             </div>
           </div>
         </div>
         <div class="steps">
           <div class="step next" v-if="hasNext">
-            <el-button type="primary" @click="nextQuestion">下一题</el-button>
+            <ui-button type="primary" @click="nextQuestion">下一题</ui-button>
           </div>
           <div class="step finish" v-else>
-            <el-button type="primary" @click="nextQuestion">提交</el-button>
+            <ui-button type="primary" @click="nextQuestion">提交</ui-button>
           </div>
         </div>
       </div>

@@ -36,7 +36,6 @@ export * from "./weapon";
 export * from "./zaw";
 export * from "./riven";
 export * from "./mod";
-export * from "./palette";
 export * from "./buff";
 export * from "./kitgun";
 export * from "./amp";

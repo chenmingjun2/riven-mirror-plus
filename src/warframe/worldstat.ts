@@ -31,6 +31,11 @@ export interface WarframeStat {
   kuva: Kuva[];
   arbitration: Arbitration;
   twitter: Twitter[];
+  archonHunt?: any;
+  vaultTrader?: VoidTrader;
+  zarimanCycle?: any;
+  duviriCycle?: any;
+  voidTraders?: VoidTrader[];
 }
 
 export interface SentientOutpost {
@@ -68,6 +73,7 @@ export interface Arbitration {
   node_type: string;
   archwing: boolean;
   sharkwing: boolean;
+  expired?: boolean;
 }
 
 export interface Nightwave {
@@ -317,6 +323,15 @@ export interface Invasion {
   completed: boolean;
   eta: string;
   rewardTypes: string[];
+  /** 新接口字段：双方阵营与奖励 */
+  attacker?: InvasionSide;
+  defender?: InvasionSide;
+}
+
+export interface InvasionSide {
+  faction: string;
+  factionKey?: string;
+  reward: Reward;
 }
 
 export interface InvasionReward {
@@ -357,6 +372,10 @@ export interface Fissure {
   expiry: string;
   expired: boolean;
   eta: string;
+  /** 钢铁之路裂缝（API 的 isHard 标记） */
+  isHard?: boolean;
+  /** 九重天虚空风暴 */
+  isStorm?: boolean;
 }
 
 export interface SyndicateMission {
@@ -420,6 +439,15 @@ export interface Job {
   enemyLevels: number[]; // [10,30]
   standingStages: number[];
   rewardPool: string[];
+  minMR?: number;
+  expiry?: string;
+  rewardPoolDrops?: { item: string; rarity?: string; chance?: number; count?: number }[];
+}
+
+export interface BountyBoard {
+  key: string;
+  expiry: string;
+  jobs: Job[];
 }
 
 export interface Sortie {
@@ -582,14 +610,43 @@ export class WorldStat {
    * @param node 节点
    */
   nodeTranslate(node: string) {
+    // 新版本 API 对部分节点直接返回内部 ID（如 TauNode151），没有括号可拆分
+    if (!node.includes(" (")) return this.nodeNameTranslate(node);
     return node.replace(/(.+) \((.+)\)/, (_, a, b) => `${this.nodeNameTranslate(a)} | ${Translator.getLocText(b)}`);
   }
 
   nodeNameTranslate(node: string) {
+    // 优先使用完整节点的翻译（如 Orcus Relay），避免先替换 Relay 后缀后失效
+    const exact = Translator.getLocText(node);
+    if (exact.toLowerCase() !== node.toLowerCase()) return exact;
     node = node.replace(/Relay$/, Translator.getLocText("Relay"));
     const tranlate = Translator.getLocText(node);
     if (node.startsWith("War") || tranlate.toLowerCase() === node.toLowerCase()) return node;
     else return tranlate;
+  }
+  /**
+   * 生成奖励摘要。新版 worldstate API 不再提供 itemString / asString，
+   * 需要根据 countedItems 与 credits 自行拼接。
+   */
+  private rewardItemString(reward: Reward): string {
+    if (!reward) return "";
+    if (reward.itemString) return reward.itemString;
+    const parts: string[] = [];
+    for (const item of reward.countedItems || []) {
+      const count = item?.count ?? item?.counted ?? 1;
+      const type = item?.type || item?.item || "";
+      if (type) parts.push(`${count} × ${type}`);
+    }
+    const credits = Number(reward.credits) || 0;
+    if (credits > 0) parts.push(`${credits.toLocaleString()} ${Translator.getLocText("Credits")}`);
+    return parts.join("、");
+  }
+  private normalizeReward(reward: Reward): Reward {
+    if (!reward) {
+      return { itemString: "-", items: [], countedItems: [], credits: 0, asString: "", thumbnail: "", color: 0 };
+    }
+    if (!reward.itemString) reward.itemString = this.rewardItemString(reward);
+    return reward;
   }
   /**
    * 突击信息
@@ -640,16 +697,40 @@ export class WorldStat {
    */
   get alerts() {
     if (!this.data || !this.data.alerts) return [];
-    return this.deepTranslate(this.data.alerts.filter(v => !this.filterType.includes(v.rewardTypes[0])));
+    return this.deepTranslate(this.data.alerts.filter(v => !this.filterType.includes(v.rewardTypes[0]))).map(v => {
+      if (v.mission) v.mission.reward = this.normalizeReward(v.mission.reward);
+      return v;
+    });
   }
 
   filterMission = ["Mobile Defense"];
+  /** 世界状态里 Tau 节点的 isHard 与游戏内显示不一致（游戏内归在普通裂缝）。 */
+  private isTauFissure(v: Fissure) {
+    return /^TauNode/i.test(v.node || "");
+  }
   /**
    * 裂缝信息
+   * 普通裂缝（不含钢铁之路）；Tau 节点即使被 API 标成 isHard 也归在普通裂缝。
    */
   get fissures() {
     if (!this.data) return [];
-    return this.deepTranslate(this.data.fissures.filter(v => !this.filterMission.includes(v.missionType)).sort((a, b) => a.tierNum - b.tierNum));
+    return this.deepTranslate(
+      this.data.fissures
+        .filter(v => !this.filterMission.includes(v.missionType) && (!v.isHard || this.isTauFissure(v)))
+        .sort((a, b) => a.tierNum - b.tierNum)
+    );
+  }
+
+  /**
+   * 钢铁之路裂缝
+   */
+  get steelFissures() {
+    if (!this.data) return [];
+    return this.deepTranslate(
+      this.data.fissures
+        .filter(v => !this.filterMission.includes(v.missionType) && v.isHard && !this.isTauFissure(v))
+        .sort((a, b) => a.tierNum - b.tierNum)
+    );
   }
 
   /**
@@ -657,9 +738,12 @@ export class WorldStat {
    */
   get news() {
     if (!this.data) return [];
+    const locale = i18n.locale || "en";
+    const language = /^zh[-_](tw|hk|mo|hant)/i.test(locale) ? "tc" : locale.substr(0, 2);
     return reverse(
       this.deepTranslate(this.data.news.filter(v => v.translations.en)).map(v => {
-        if (v.translations[i18n.locale.substr(0, 2)]) v.message = v.translations[i18n.locale.substr(0, 2)];
+        const localized = v.translations[language];
+        if (localized && localized !== v.translations.en) v.message = localized;
         return v;
       })
     );
@@ -668,9 +752,12 @@ export class WorldStat {
   /** 事件 */
   get event() {
     if (!this.data) return [];
+    const locale = i18n.locale || "en";
+    const language = /^zh[-_](tw|hk|mo|hant)/i.test(locale) ? "tc" : locale.substr(0, 2);
     return reverse(
       this.deepTranslate(this.data.news.filter(v => v.translations.en)).map(v => {
-        if (v.translations[i18n.locale.substr(0, 2)]) v.message = v.translations[i18n.locale.substr(0, 2)];
+        const localized = v.translations[language];
+        if (localized && localized !== v.translations.en) v.message = localized;
         return v;
       })
     );
@@ -682,7 +769,18 @@ export class WorldStat {
    */
   get invasions() {
     if (!this.data) return [];
-    return this.deepTranslate(this.data.invasions.filter(v => !v.completed && !v.rewardTypes.every(k => this.filterInvasion.includes(k))));
+    return this.deepTranslate(this.data.invasions.filter(v => !v.completed && !v.rewardTypes.every(k => this.filterInvasion.includes(k)))).map(v => {
+      // 兼容旧版 attackerReward / attackingFaction 与新版 attacker.reward / attacker.faction
+      const attacker = v.attacker || ({ faction: v.attackingFaction, reward: v.attackerReward } as any);
+      const defender = v.defender || ({ faction: v.defendingFaction, reward: v.defenderReward } as any);
+      return {
+        ...v,
+        attackingFaction: attacker.faction,
+        defendingFaction: defender.faction,
+        attackerReward: this.normalizeReward(attacker.reward),
+        defenderReward: this.normalizeReward(defender.reward),
+      };
+    }) as any;
   }
 
   /**
@@ -788,5 +886,50 @@ export class WorldStat {
    */
   get cambionCycle() {
     return this.data.cambionCycle;
+  }
+
+  get earthCycle() {
+    return this.data?.earthCycle;
+  }
+
+  get zarimanCycle() {
+    return this.data?.zarimanCycle;
+  }
+
+  get duviriCycle() {
+    return this.data?.duviriCycle;
+  }
+
+  /** 当前有任务的世界状态赏金面板（Tau 星系也会返回空任务面板）。 */
+  get bountyBoards(): BountyBoard[] {
+    if (!this.data) return [];
+    const keys = ["Ostrons", "Solaris United", "NightcapJournalSyndicate", "Entrati", "The Holdfasts", "Cavia", "The Hex", "TauFornaxSyndicate"];
+    return keys
+      .map(key => {
+        const data = this.data.syndicateMissions.find(v => v.syndicateKey === key);
+        if (!data) return null;
+        return {
+          key,
+          expiry: data.expiry,
+          jobs: this.deepTranslate(data.jobs || []),
+        } as BountyBoard;
+      })
+      .filter(Boolean) as BountyBoard[];
+  }
+
+  get archonHunt(): any {
+    if (!this.data?.archonHunt) return null;
+    return this.deepTranslate(this.data.archonHunt);
+  }
+
+  get steelPath(): any {
+    if (!this.data?.steelPath) return null;
+    return this.deepTranslate(this.data.steelPath);
+  }
+
+  get vaultTrader(): any {
+    if (!this.data?.vaultTrader) return null;
+    const data = this.data.vaultTrader;
+    return this.deepTranslate(data);
   }
 }

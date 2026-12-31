@@ -1,6 +1,6 @@
 <template>
-  <el-row class="price-box">
-    <el-col :xs="24" :md="8" v-for="price in prices" :key="price.name" class="price-view" :class="[price.name]">
+  <ui-row class="price-box">
+    <ui-col :xs="24" :md="8" v-for="price in prices" :key="price.name" class="price-view" :class="[price.name]">
       <div class="price avg">
         <div class="header">
           {{ price.name === "veliedPrice" ? $t(`weaponselector.${weapon.modText.toLowerCase()}`) : $t(weapon.baseId) }} {{ $t(`riven.${price.name}`) }}
@@ -24,8 +24,8 @@
         <div class="value">{{ formatPrice(price.pop) }}</div>
         <div class="title" v-t="'riven.pop'"></div>
       </div>
-    </el-col>
-  </el-row>
+    </ui-col>
+  </ui-row>
 </template>
 
 <script lang="ts">

@@ -17,6 +17,11 @@ class I18nProxy {
     this._i18n = _i18n;
     Translator.reload();
   }
+  /** 读取当前（或指定）语言的原始语言包对象，用于按命名空间访问词典 */
+  getMessages(locale?: string): Record<string, any> {
+    if (!this._i18n) return {};
+    return this._i18n.getLocaleMessage(locale || (this._i18n.locale as string)) as Record<string, any>;
+  }
 
   t(key: string, ...value: any) {
     if (this._i18n) return (this._i18n.t as any)(key, ...value) as string;

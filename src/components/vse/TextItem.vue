@@ -1,6 +1,6 @@
 <template>
   <CommonItem :bind="bind" :keyName="keyName" :defaultValue="''" :required="required">
-    <el-input v-model="bind[keyName]" placeholder="请输入描述"></el-input>
+    <ui-input v-model="bind[keyName]" placeholder="请输入描述"></ui-input>
   </CommonItem>
 </template>
 <script lang="ts">

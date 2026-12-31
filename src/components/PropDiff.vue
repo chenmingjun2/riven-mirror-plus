@@ -1,20 +1,20 @@
 <template>
   <div @click="handleClick">
-    <el-row :gutter="4" class="prop-diff">
-      <el-col :span="8" class="title">
+    <ui-row :gutter="4" class="prop-diff">
+      <ui-col :span="8" class="title">
         <WfIcon v-if="icon" :type="icon"></WfIcon>
         {{name}}
-      </el-col>
-      <el-col :span="7" class="diff diff-ori" :class="activeClass">
+      </ui-col>
+      <ui-col :span="7" class="diff diff-ori" :class="activeClass">
         {{displayValue(ori)}}
-      </el-col>
+      </ui-col>
       <template v-if="Num(percent ? ori * 100 : ori, preci) !== Num(percent ? val * 100 : val, preci)">
-        <el-col :span="2" class="diff-arrow" :class="activeClass"><i class="el-icon-arrow-right"></i></el-col>
-        <el-col :span="7" class="diff diff-val" :class="activeClass">
+        <ui-col :span="2" class="diff-arrow" :class="activeClass"><ArrowRightOutlined /></ui-col>
+        <ui-col :span="7" class="diff diff-val" :class="activeClass">
           {{displayValue(val)}}
-        </el-col>
+        </ui-col>
       </template>
-    </el-row>
+    </ui-row>
   </div>
 </template>
 <script lang="ts">

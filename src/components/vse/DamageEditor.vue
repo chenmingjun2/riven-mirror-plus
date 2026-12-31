@@ -1,20 +1,20 @@
 <template>
   <div class="damage-editor">
     <div class="damage-item" :key="index" v-for="(dmg, index) in dmgs">
-      <el-select class="damage-type" v-model="dmgs[index][0]" placeholder="请选择">
-        <el-option
+      <ui-select class="damage-type" v-model="dmgs[index][0]" placeholder="请选择">
+        <ui-option
           :key="DT_TYPE" v-for="DT_TYPE in DT_TYPES"
           :label="$t(`elements.${DT_TYPE}`)"
           :value="DT_TYPE">
           <WfIcon :type="DT_TYPE.toLowerCase()" />
           <span>{{ $t(`elements.${DT_TYPE}`) }}</span>
-        </el-option>
-      </el-select>
+        </ui-option>
+      </ui-select>
       <AbilityPropValueEditor v-model="dmgs[index][1]" />
-      <el-button type="danger" circle @click="dmgs.splice(index, 1)"><i class="el-icon-delete"></i></el-button>
+      <ui-button type="danger" circle @click="dmgs.splice(index, 1)"><DeleteOutlined /></ui-button>
     </div>
     <div class="new-damage-item">
-      <el-button type="primary" @click="addnewdamage"><i class="el-icon-plus"></i>添加新伤害类型</el-button>
+      <ui-button type="primary" @click="addnewdamage"><PlusOutlined />添加新伤害类型</ui-button>
     </div>
   </div>
 </template>

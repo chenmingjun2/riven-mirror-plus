@@ -1,7 +1,7 @@
 <template>
-  <el-tooltip effect="dark" :content="content" placement="top">
-    <i class="el-icon-question"></i>
-  </el-tooltip>
+  <ui-tooltip effect="dark" :content="content" placement="top">
+    <QuestionCircleOutlined />
+  </ui-tooltip>
 </template>
 <script lang="ts">
 import { Vue, Component, Prop, toNative } from "vue-facing-decorator";

@@ -1,22 +1,22 @@
 <template>
-  <el-card v-if="data" class="enhance-card incarnon-panel" shadow="never">
+  <ui-card v-if="data" class="enhance-card incarnon-panel" shadow="never">
     <div class="enhance-compact">
       <div class="enhance-compact-head">
         <div class="enhance-compact-title">
           <span>{{ $t("build.incarnon") }}</span>
-          <el-tag size="small" :type="data.genesis ? 'warning' : 'success'">
+          <ui-tag size="small" :type="data.genesis ? 'warning' : 'success'">
             {{ data.genesis ? $t("build.incarnonGenesis") : $t("build.incarnonInnate") }}
-          </el-tag>
+          </ui-tag>
         </div>
-        <el-button size="small" type="primary" @click="openDialog">{{ $t("build.incarnonChoose") }}</el-button>
+        <ui-button size="small" type="primary" @click="openDialog">{{ $t("build.incarnonChoose") }}</ui-button>
       </div>
       <div v-if="selectedOptions.length" class="enhance-chips">
-        <el-tag v-for="opt in selectedOptions" :key="opt.id" size="small" effect="plain" class="enhance-chip">{{ optionName(opt) }}</el-tag>
+        <ui-tag v-for="opt in selectedOptions" :key="opt.id" size="small" effect="plain" class="enhance-chip">{{ optionName(opt) }}</ui-tag>
       </div>
       <div v-else class="enhance-tip compact">{{ $t("build.incarnonEmpty") }}</div>
     </div>
 
-    <el-dialog v-model="visible" :title="`${data.name} · ${$t('build.incarnon')}`" width="760px" top="6vh" append-to-body class="enhance-dialog">
+    <ui-dialog v-model="visible" :title="`${data.name} · ${$t('build.incarnon')}`" width="760px" top="6vh" append-to-body class="enhance-dialog">
       <div class="enhance-dialog-tip">{{ $t("build.incarnonTip") }}</div>
       <div v-for="tier in data.tiers" :key="tier.tier" class="incarnon-tier">
         <div class="incarnon-tier-title">{{ $t("build.incarnonTier", [tier.tier]) }}</div>
@@ -41,10 +41,10 @@
         </div>
       </div>
       <template #footer>
-        <el-button @click="visible = false">{{ $t("build.close") }}</el-button>
+        <ui-button @click="visible = false">{{ $t("build.close") }}</ui-button>
       </template>
-    </el-dialog>
-  </el-card>
+    </ui-dialog>
+  </ui-card>
 </template>
 
 <script lang="ts">

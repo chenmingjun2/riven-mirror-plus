@@ -1,5 +1,13 @@
 import { i18n } from "../i18n";
 
+function formatTime(sec: number) {
+  let min = ~~(sec / 60);
+  let hou = ~~(min / 60);
+  min = min % 60;
+  sec = sec % 60;
+  return `${hou < 10 ? "0" + hou : hou}:${min < 10 ? "0" + min : min}:${sec < 10 ? "0" + sec : sec}`;
+}
+
 export class EarthTime {
   /** 现在到夜晚的秒数 */
   static get secords() { return ~~(28800 - (Date.now() / 1e3 - 14400) % 28800); }
@@ -115,5 +123,102 @@ export class CambionTime extends CetusTime{
   /** 返回 Fass/Vome */
   static get phaseText() {
         return this.isDay ? i18n.t("time.fass").toString() : i18n.t("time.vome").toString();
+  }
+}
+
+/**
+ * 扎里曼循环：Grineer / Corpus 占领，每 150 分钟（9000 秒）结束一次。
+ * API 返回当前状态的结束时间，使用该时间校准，避免本地时钟漂移。
+ */
+export class ZarimanTime {
+  static period = 9000;
+  static fullCycle = 18e6;
+  static stateMaximum = 9e6;
+  static corpusEpoch = 16551828e5;
+  static anchorExpiry = 0;
+  static anchorIsCorpus = false;
+  static calibration(dateString: string, isCorpus: boolean) {
+    this.anchorExpiry = Date.parse(dateString);
+    this.anchorIsCorpus = isCorpus;
+  }
+  /** 自校准时间点后已经跨过的状态次数（含到达结束时间的那次切换） */
+  private static get flips() {
+    if (!this.anchorExpiry) return 0;
+    const now = Date.now();
+    if (now < this.anchorExpiry) return 0;
+    return Math.floor((now - this.anchorExpiry) / (this.period * 1000)) + 1;
+  }
+  /** API 尚未返回时的本地公式（与 warframe-worldstate-parser 一致） */
+  private static get epochInfo() {
+    const delta = ((Date.now() - this.corpusEpoch) % this.fullCycle + this.fullCycle) % this.fullCycle;
+    const remaining = this.fullCycle - delta;
+    const isCorpus = remaining > this.stateMaximum;
+    return {
+      isCorpus,
+      secords: Math.ceil((isCorpus ? remaining - this.stateMaximum : remaining) / 1000),
+    };
+  }
+  static get isCorpus() {
+    if (!this.anchorExpiry) return this.epochInfo.isCorpus;
+    return this.anchorIsCorpus !== (this.flips % 2 === 1);
+  }
+  static get secords() {
+    if (!this.anchorExpiry) return this.epochInfo.secords;
+    const now = Date.now();
+    if (now < this.anchorExpiry) return Math.ceil((this.anchorExpiry - now) / 1000);
+    return Math.ceil((this.period * 1000 - ((now - this.anchorExpiry) % (this.period * 1000))) / 1000);
+  }
+  static get text() {
+    return formatTime(this.secords);
+  }
+  static get phaseText() {
+    return i18n.t(this.isCorpus ? "time.corpus" : "time.grineer").toString();
+  }
+}
+
+/**
+ * 双衍王境复眠螺旋：每 2 小时轮换一次，顺序为
+ * 悲伤 → 恐惧 → 喜悦 → 愤怒 → 嫉妒。
+ */
+export class DuviriTime {
+  static stateTime = 7200;
+  static states = ["sorrow", "fear", "joy", "anger", "envy"];
+  static anchorExpiry = 0;
+  static anchorStateIndex = 0;
+  static calibration(dateString: string, state: string) {
+    this.anchorExpiry = Date.parse(dateString);
+    const index = this.states.indexOf((state || "").toLowerCase());
+    this.anchorStateIndex = index >= 0 ? index : 0;
+  }
+  private static get epochInfo() {
+    const cycle = this.stateTime * this.states.length;
+    const nowSec = Math.floor(Date.now() / 1e3);
+    const cycleDelta = ((nowSec - 52) % cycle + cycle) % cycle;
+    return {
+      index: Math.floor(cycleDelta / this.stateTime),
+      secords: this.stateTime - (cycleDelta % this.stateTime),
+    };
+  }
+  static get stateIndex() {
+    if (!this.anchorExpiry) return this.epochInfo.index;
+    const now = Date.now();
+    if (now < this.anchorExpiry) return this.anchorStateIndex;
+    const steps = Math.floor((now - this.anchorExpiry) / (this.stateTime * 1000)) + 1;
+    return (this.anchorStateIndex + steps) % this.states.length;
+  }
+  static get state() {
+    return this.states[this.stateIndex];
+  }
+  static get secords() {
+    if (!this.anchorExpiry) return this.epochInfo.secords;
+    const now = Date.now();
+    if (now < this.anchorExpiry) return Math.ceil((this.anchorExpiry - now) / 1000);
+    return Math.ceil((this.stateTime * 1000 - ((now - this.anchorExpiry) % (this.stateTime * 1000))) / 1000);
+  }
+  static get text() {
+    return formatTime(this.secords);
+  }
+  static get phaseText() {
+    return i18n.t("time." + this.state).toString();
   }
 }

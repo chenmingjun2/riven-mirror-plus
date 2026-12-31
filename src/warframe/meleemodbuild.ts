@@ -54,6 +54,8 @@ export class MeleeModBuild extends ModBuild {
   private _heavyBaseDamageMul = 0;
   /** 仅对下一次重击生效的暴击率加成（近战憎恶） */
   private _heavyCritChanceMul = 0;
+  /** 近战刃影（Melee Duplicate）的第二次攻击触发几率；只对基础暴击（黄暴）生效 */
+  private _duplicateOnBaseCritChance = 0;
   private _windUpMul = 0;
   /** 震地伤害独立乘区：Seismic Wave、Nira's Set、裂罅震地词条、震地类 Buff，按合计%增加。 */
   private _slamDamageMul = 0;
@@ -185,18 +187,6 @@ export class MeleeModBuild extends ModBuild {
     if (niraMeleeMods) this._slamDamageMul += niraMeleeMods * 150;
   }
 
-  /**
-   * 生成伤害时间线
-   *
-   * @param {number} [timeLimit=10]
-   * @returns {EnemyTimelineState[]} 敌人时间线
-   * @memberof GunModBuild
-   */
-  getTimeline(timeLimit = 10) {
-    // TODO
-    return [];
-  }
-
   // ### 计算属性 ###
 
   /** 范围 */
@@ -316,6 +306,10 @@ export class MeleeModBuild extends ModBuild {
   protected applyArcaneEffect(e: any, stacks: number) {
     if (e.kind === "heavy_crit_per_input") {
       if (stacks) this._heavyCritChanceMul += (e.rankMax ?? e.value ?? 0) * stacks * 100;
+      return;
+    }
+    if (e.kind === "duplicate_on_base_crit") {
+      if (stacks) this._duplicateOnBaseCritChance = e.rankMax ?? e.rank0 ?? 0;
       return;
     }
     super.applyArcaneEffect(e, stacks);
@@ -560,7 +554,12 @@ export class MeleeModBuild extends ModBuild {
    * @param s 偷袭倍率 [=0]
    */
   calcCritDamage(m: number, n: number, p = 0, v = 2, s = 0) {
-    return super.calcCritDamage(m, n, p, v) + s;
+    const base = super.calcCritDamage(m, n, p, v) + s;
+    if (!this._duplicateOnBaseCritChance) return base;
+    // 刃影只复制基础暴击（1 级黄暴）。第二次伤害重新判定暴击层级，
+    // 其期望倍率与普通攻击相同：1 + c × (d - 1)。因此这里把黄暴概率乘在基础期望上。
+    const yellowChance = m < 1 ? Math.max(0, m) : m < 2 ? 2 - m : 0;
+    return base * (1 + this._duplicateOnBaseCritChance * yellowChance);
   }
 
   /** [overwrite] 检测当前MOD是否可用 */
@@ -597,6 +596,7 @@ export class MeleeModBuild extends ModBuild {
     this._extraStatusCount = 0;
     this._heavyBaseDamageMul = 0;
     this._heavyCritChanceMul = 0;
+    this._duplicateOnBaseCritChance = 0;
     this._windUpMul = 0;
     this._slamDamageMul = 0;
   }

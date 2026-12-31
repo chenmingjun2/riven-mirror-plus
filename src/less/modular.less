@@ -12,7 +12,7 @@
     font-size: 0.9em;
   }
 
-  .el-steps.el-steps--horizontal {
+  .ant-steps {
     margin: 8px 16px;
   }
 
@@ -50,12 +50,12 @@
         }
       }
 
-      &.is-checked .name {
+      &.ant-radio-wrapper-checked .name {
         color: @theme_main;
       }
 
-      &.is-checked .type,
-      &.is-checked .prop {
+      &.ant-radio-wrapper-checked .type,
+      &.ant-radio-wrapper-checked .prop {
         color: @theme_leaf;
       }
     }
@@ -64,7 +64,7 @@
       height: auto;
     }
 
-    .el-radio__label {
+    .el-radio > span:last-child {
       padding: 0;
     }
 

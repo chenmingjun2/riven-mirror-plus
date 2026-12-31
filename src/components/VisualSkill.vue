@@ -8,26 +8,26 @@
       <a :href="wikiaURL" target="_blank" rel="noopener noreferrer">{{ id }}</a>
     </div>
     <div class="common">
-      <el-form label-width="60px" size="small">
-        <el-form-item :label="$t('ability.base')">
-          <el-checkbox v-model="oneHand" :label="$t('ability.oneHand')" />
-        </el-form-item>
-        <el-form-item :label="$t('ability.type')">
-          <el-checkbox-group v-model="tags">
-            <el-checkbox :label="$t('ability.types.damage')"></el-checkbox>
-            <el-checkbox :label="$t('ability.types.buffDebuff')"></el-checkbox>
-            <el-checkbox :label="$t('ability.types.mobility')"></el-checkbox>
-            <el-checkbox :label="$t('ability.types.perception')"></el-checkbox>
-            <el-checkbox :label="$t('ability.types.control')"></el-checkbox>
-            <el-checkbox :label="$t('ability.types.summon')"></el-checkbox>
-          </el-checkbox-group>
-        </el-form-item>
-      </el-form>
+      <ui-form label-width="60px" size="small">
+        <ui-form-item :label="$t('ability.base')">
+          <ui-checkbox v-model="oneHand" :label="$t('ability.oneHand')" />
+        </ui-form-item>
+        <ui-form-item :label="$t('ability.type')">
+          <ui-checkbox-group v-model="tags">
+            <ui-checkbox :label="$t('ability.types.damage')"></ui-checkbox>
+            <ui-checkbox :label="$t('ability.types.buffDebuff')"></ui-checkbox>
+            <ui-checkbox :label="$t('ability.types.mobility')"></ui-checkbox>
+            <ui-checkbox :label="$t('ability.types.perception')"></ui-checkbox>
+            <ui-checkbox :label="$t('ability.types.control')"></ui-checkbox>
+            <ui-checkbox :label="$t('ability.types.summon')"></ui-checkbox>
+          </ui-checkbox-group>
+        </ui-form-item>
+      </ui-form>
     </div>
     <div class="props">
       <!-- damage -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasDamage" :label="$t('ability.effects.damage')" />
-      <el-form v-if="hasDamage" class="prop damage" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasDamage" :label="$t('ability.effects.damage')" />
+      <ui-form v-if="hasDamage" class="prop damage" label-width="80px" size="small">
         <DamageItem :bind="damage" keyName="damage" required />
         <DamageItem :bind="damage" keyName="rangeDamage" />
         <NumberItem :bind="damage" keyName="duration" />
@@ -38,16 +38,16 @@
         <NumberItem :bind="damage" keyName="distance" />
         <NumberItem :bind="damage" keyName="prjSpeed" />
         <CommonItem :bind="damage" keyName="affectBy" :defaultValue="0">
-          <el-select v-model="damage.affectBy" placeholder="请选择">
-            <el-option label="主武器" :value="0" />
-            <el-option label="副武器" :value="1" />
-            <el-option label="近战" :value="2" />
-          </el-select>
+          <ui-select v-model="damage.affectBy" placeholder="请选择">
+            <ui-option label="主武器" :value="0" />
+            <ui-option label="副武器" :value="1" />
+            <ui-option label="近战" :value="2" />
+          </ui-select>
         </CommonItem>
-      </el-form>
+      </ui-form>
       <!-- buff -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasBuff" :label="$t('ability.effects.buff')" />
-      <el-form v-if="hasBuff" class="prop buff" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasBuff" :label="$t('ability.effects.buff')" />
+      <ui-form v-if="hasBuff" class="prop buff" label-width="80px" size="small">
         <TargetItem :bind="buff" keyName="target" />
         <TextItem :bind="buff" keyName="desc" />
         <EffectItem :bind="buff" keyName="effect" />
@@ -55,10 +55,10 @@
         <NumberItem :bind="buff" keyName="angel" />
         <NumberItem :bind="buff" keyName="range" />
         <NumberItem :bind="buff" keyName="distance" />
-      </el-form>
+      </ui-form>
       <!-- debuff -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasDebuff" :label="$t('ability.effects.debuff')" />
-      <el-form v-if="hasDebuff" class="prop debuff" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasDebuff" :label="$t('ability.effects.debuff')" />
+      <ui-form v-if="hasDebuff" class="prop debuff" label-width="80px" size="small">
         <TargetItem :bind="debuff" keyName="target" />
         <TextItem :bind="debuff" keyName="desc" />
         <EffectItem :bind="debuff" keyName="effect" />
@@ -66,63 +66,63 @@
         <NumberItem :bind="debuff" keyName="angel" />
         <NumberItem :bind="debuff" keyName="range" />
         <NumberItem :bind="debuff" keyName="distance" />
-      </el-form>
+      </ui-form>
       <!-- summon -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasSummon" :label="$t('ability.effects.summon')" />
-      <el-form v-if="hasSummon" class="prop summon" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasSummon" :label="$t('ability.effects.summon')" />
+      <ui-form v-if="hasSummon" class="prop summon" label-width="80px" size="small">
         <NumberItem :bind="summon" keyName="health" />
         <NumberItem :bind="summon" keyName="duration" />
         <NumberItem :bind="summon" keyName="distance" />
         <NumberItem :bind="summon" keyName="range" />
         <DamageItem :bind="summon" keyName="damage" />
         <DamageItem :bind="summon" keyName="rangeDamage" />
-      </el-form>
+      </ui-form>
       <!-- damageReduce -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasDamageReduce" :label="$t('ability.effects.damageReduce')" />
-      <el-form v-if="hasDamageReduce" class="prop damageReduce" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasDamageReduce" :label="$t('ability.effects.damageReduce')" />
+      <ui-form v-if="hasDamageReduce" class="prop damageReduce" label-width="80px" size="small">
         <NumberItem :bind="damageReduce" keyName="durability" />
         <NumberItem :bind="damageReduce" keyName="rate" />
         <NumberItem :bind="damageReduce" keyName="times" />
         <TargetItem :bind="damageReduce" keyName="target" />
-      </el-form>
+      </ui-form>
       <!-- control -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasControl" :label="$t('ability.effects.control')" />
-      <el-form v-if="hasControl" class="prop control" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasControl" :label="$t('ability.effects.control')" />
+      <ui-form v-if="hasControl" class="prop control" label-width="80px" size="small">
         <NumberItem :bind="control" keyName="duration" />
         <NumberItem :bind="control" keyName="angel" />
         <NumberItem :bind="control" keyName="range" />
         <NumberItem :bind="control" keyName="distance" />
-      </el-form>
+      </ui-form>
       <!-- special -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasSpecial" :label="$t('ability.effects.special')" />
-      <el-form v-if="hasSpecial" class="prop special" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasSpecial" :label="$t('ability.effects.special')" />
+      <ui-form v-if="hasSpecial" class="prop special" label-width="80px" size="small">
         <div class="special-list" v-for="(_, i) in special" :key="i">
           <TextItem :bind="special[i]" keyName="desc" required />
           <NumberItem :bind="special[i]" keyName="val" />
-          <el-button size="small" style="margin-bottom: 8px" class="" type="danger" @click="special.splice(i, 1)"
-            ><i class="el-icon-delete"></i>删除效果</el-button
+          <ui-button size="small" style="margin-bottom: 8px" class="" type="danger" @click="special.splice(i, 1)"
+            ><DeleteOutlined />删除效果</ui-button
           >
         </div>
-        <el-button size="small" style="margin-bottom: 8px" type="primary" @click="special.push({ desc: '' })"><i class="el-icon-edit"></i>新增效果</el-button>
-      </el-form>
+        <ui-button size="small" style="margin-bottom: 8px" type="primary" @click="special.push({ desc: '' })"><EditOutlined />新增效果</ui-button>
+      </ui-form>
       <!-- move -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasMove" :label="$t('ability.effects.move')" />
-      <el-form v-if="hasMove" class="prop move" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasMove" :label="$t('ability.effects.move')" />
+      <ui-form v-if="hasMove" class="prop move" label-width="80px" size="small">
         <CommonItem :bind="move" keyName="directive" defaultValue="0">
-          <el-select v-model="move.directive" placeholder="请选择">
-            <el-option label="非指向性" value="0" />
-            <el-option label="非强制指向" value="1" />
-            <el-option label="强制指向" value="2" />
-          </el-select>
+          <ui-select v-model="move.directive" placeholder="请选择">
+            <ui-option label="非指向性" value="0" />
+            <ui-option label="非强制指向" value="1" />
+            <ui-option label="强制指向" value="2" />
+          </ui-select>
         </CommonItem>
         <NumberItem :bind="move" keyName="distance" required />
-      </el-form>
+      </ui-form>
       <!-- exaltedWeapon -->
-      <el-checkbox border size="large" class="prop-header" v-model="hasExaltedWeapon" :label="$t('ability.effects.exaltedWeapon')" />
-      <el-form v-if="hasExaltedWeapon" class="prop exaltedWeapon" label-width="80px" size="small">
+      <ui-checkbox border size="large" class="prop-header" v-model="hasExaltedWeapon" :label="$t('ability.effects.exaltedWeapon')" />
+      <ui-form v-if="hasExaltedWeapon" class="prop exaltedWeapon" label-width="80px" size="small">
         <TextItem :bind="exaltedWeapon" keyName="weaponName" required />
         <EffectItem :bind="exaltedWeapon" keyName="effect" />
-      </el-form>
+      </ui-form>
     </div>
   </div>
 </template>

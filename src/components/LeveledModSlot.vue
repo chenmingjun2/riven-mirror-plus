@@ -16,7 +16,7 @@
       <div class="mod-title">
         <div class="mod-polarity" :class="costClass"><WfIcon :type="mod.polarity" />{{ cost }}</div>
         <div class="mod-name" @click="$emit('change')">{{ mod.name }}</div>
-        <div class="mod-level"><el-input-number size="small" @change="$emit('level')" v-model="mod.level" :min="0" :max="mod.maxLevel"></el-input-number></div>
+        <div class="mod-level"><ui-input-number size="small" @change="$emit('level')" v-model="mod.level" :min="0" :max="mod.maxLevel"></ui-input-number></div>
       </div>
       <div class="mod-detail" @click.stop="$emit('remove')">
         <div class="mod-stat">
@@ -25,14 +25,14 @@
         </div>
         <div class="mod-action">
           <button type="button" class="mod-slot-remove">
-            <i class="el-icon-close"></i>
+            <CloseOutlined />
           </button>
         </div>
       </div>
     </template>
     <template v-else>
       <WfIcon v-if="polarization" class="icon-plus-btn" :type="polarization" />
-      <i v-else class="icon-plus-btn el-icon-plus"></i>
+      <PlusOutlined class="icon-plus-btn" v-else />
     </template>
   </div>
 </template>

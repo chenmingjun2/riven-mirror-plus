@@ -1,7 +1,7 @@
 <template>
   <draggable class="block mod-slot-grid" v-model="dragItems" item-key="key" :animation="250" handle=".mod-title">
     <template #item="{ element, index }">
-      <el-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
+      <ui-col class="list-complete-item" :span="bigScreen ? 12 : 24" :sm="12" :md="12" :lg="6">
         <component
           :is="levelSetting ? 'LeveledModSlot' : 'ModSlot'"
           @level="$emit('level')"
@@ -11,7 +11,7 @@
           :build="build"
           :polarization="build.polarizations[index]"
         />
-      </el-col>
+      </ui-col>
     </template>
   </draggable>
 </template>

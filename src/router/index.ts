@@ -26,9 +26,6 @@ export function createRouter() {
       // 动态加载
       { path: "/info/:id", name: "Info", component: () => import("@/views/Info.vue"), props: true },
       { path: "/alerts", name: "Alerts", component: () => import("@/views/Alerts.vue") },
-      { path: "/riven", name: "Mod", component: () => import("@/views/Mod.vue") },
-      { path: "/riven-v1/:source", name: "ModRedirect", component: () => import("@/views/ModRedirect.vue"), props: true },
-      { path: "/riven/:source", name: "ModWithSource", component: () => import("@/views/Mod.vue"), props: true },
       { path: "/builds", name: "BuildLibrary", component: () => import("@/views/BuildLibrary.vue") },
       { path: "/rivens", name: "RivenLibrary", component: () => import("@/views/RivenLibrary.vue") },
       { path: "/warframe", name: "WarframeSelector", component: () => import("@/components/WarframeSelector.vue") },
@@ -37,14 +34,12 @@ export function createRouter() {
       { path: "/companion/:id", name: "CompanionEditor", component: () => import("@/views/build/CompanionBuildEditor.vue") },
       { path: "/companion/:id/:code", name: "CompanionEditorWithCode", component: () => import("@/views/build/CompanionBuildEditor.vue") },
       { path: "/setting", name: "Setting", component: () => import("@/views/Setting.vue") },
-      { path: "/sim", name: "Simulator", component: () => import("@/views/Simulator.vue") },
       { path: "/weapon", name: "WeaponSelector", component: () => import("@/components/WeaponSelector.vue") },
       { path: "/weapon/:id", name: "BuildEditor", component: () => import("@/views/BuildEditor.vue") },
       { path: "/weapon/:id/m/:mode", name: "BuildEditorMode", component: () => import("@/views/BuildEditor.vue") },
       { path: "/weapon/:id/:code", name: "BuildEditorWithCode", component: () => import("@/views/BuildEditor.vue") },
       { path: "/weapon/:id/m/:mode/:code", name: "BuildEditorWithCodeMode", component: () => import("@/views/BuildEditor.vue") },
       { path: "/huangli", name: "Huangli", component: () => import("@/views/Huangli.vue") },
-      { path: "/palette", name: "Palette", component: () => import("@/views/Palette.vue") },
       { path: "/debug", name: "Debug", component: () => import("@/views/Debug.vue") },
       // Vue Router 4+ 的 catch-all 写法
       { path: "/:pathMatch(.*)*", name: "Error", component: ErrorPage },
@@ -66,14 +61,8 @@ export function createRouter() {
       case "Setting":
         document.title = i18n.t("title.sub", [i18n.t("navigate.setting")]);
         break;
-      case "Palette":
-        document.title = i18n.t("title.sub", [i18n.t("navigate.palette")]);
-        break;
       case "Huangli":
         document.title = i18n.t("title.sub", [i18n.t("navigate.huangli")]);
-        break;
-      case "Simulator":
-        document.title = i18n.t("title.sub", [i18n.t("navigate.simulator")]);
         break;
       case "WarframeSelector":
         document.title = i18n.t("title.sub", [i18n.t("navigate.warframe")]);
@@ -92,10 +81,6 @@ export function createRouter() {
       case "BuildEditor":
       case "BuildEditorWithCode":
         // 交给组件处理
-        break;
-      case "Mod":
-      case "ModWithSource":
-        document.title = i18n.t("title.sub", [i18n.t("navigate.riven")]);
         break;
       case "BuildLibrary":
         document.title = i18n.t("title.sub", [i18n.t("navigate.buildLibrary")]);

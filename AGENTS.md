@@ -18,7 +18,7 @@
 | 类组件 | `vue-facing-decorator`（不是 vue-property-decorator） |
 | 构建 | Vite + `@vitejs/plugin-vue` + `@vitejs/plugin-vue-jsx` |
 | 语言 | TypeScript（`strict: false`，legacy 装饰器） |
-| UI 库 | Element Plus（全量注册） |
+| UI 库 | Ant Design Vue 4 + `@ant-design/icons-vue`（模板使用 `src/ui` 兼容层的 `ui-*` 组件） |
 | 状态 | Vuex 4 |
 | 路由 | Vue Router（history 模式） |
 | i18n | vue-i18n（**legacy 模式**，模板里用 `$t` / `$d`） |
@@ -77,7 +77,8 @@ src/
 ├── i18n/                lang/*.json + plugin.ts（动态加载语言包）
 ├── search/              全局搜索 + 拼音首字母匹配
 ├── service/             外部服务（HMT 统计、wiki 抓取、user API）
-├── less/                全局样式，ele/ 下是 Element 主题覆写
+├── ui/index.ts          Ant Design Vue 兼容组件层（注册 ui-* 通用组件）
+├── less/                全局样式；ui.less 是兼容层基础样式与主题变量桥接
 ├── main.ts              应用装配入口
 └── background.ts        Electron 主进程
 
@@ -133,13 +134,16 @@ import proto from "../../../data/src/proto/weapon.proto"; // -> protobufjs Root�
 
 `.proto` 由 `vite.config.ts` 里的 `protoPlugin()` 在编译期内联源码、运行时 `protobuf.parse()`，产出的默认导出可直接 `proto.Weapons.decode(...)`。
 
-### 5.5 Element Plus 注意点
+### 5.5 UI 组件（Ant Design Vue + ui-* 兼容层）
 
-- `el-dialog` 用 `v-model`（不是 `:visible.sync`）。
-- 具名插槽用 `<template #footer>`（不是 `slot="footer"`）。
-- `el-radio` / `el-option` 的选项值用 `value`（不是 `label`）。
-- 文字按钮是 `link`（不是 `type="text"`）。
-- `this.$message` / `this.$confirm` / `this.$notify` 仍可用（全量安装注册了 globalProperties）。
+- 业务模板统一使用 `ui-*` 全局组件（`src/ui/index.ts` 注册，基于 Ant Design Vue 4）；不要新增 `el-*` 标签或重新引入 Element 依赖。
+- 个别页面直接使用 Ant 组件（`a-config-provider` / `a-form` / `a-dropdown` / `a-auto-complete`），新代码涉及这几个组件时可直接用 Ant 写法。
+- `ui-dialog` 用 `v-model` 控制显隐，具名插槽沿用 `<template #footer>` 风格；`@opened` / `@closed` 映射到 Ant Modal 的打开/关闭回调。
+- `ui-radio` / `ui-option` 的选项值用 `value`；`ui-button` 等保留 Element 风格的 `type` / `size` 写法。
+- `this.$message` / `this.$confirm` / `this.$notify` 由 `src/main.ts` 里的 Ant `message` / `Modal.confirm` / `notification` shim 提供。
+- 兼容层渲染时会保留 `el-*` 根 class（如 `.el-card`、`.el-tabs`）供历史 Less 样式使用，这只是 CSS 类名，与 Element Plus 无关。
+- 图标使用 `@ant-design/icons-vue` 组件（如 `<SearchOutlined />`），不再使用 `el-icon-*` 字体图标。
+- 主题色（靛紫 `#6d5ef8`）在 `src/less/common.less` 的 CSS 变量与 `src/App.vue` 的 Ant token 中同时维护，改色时两处一起改。
 
 ### 5.6 代码风格
 
@@ -174,6 +178,8 @@ Warframe Wiki (fandom)  ─┼─> data/ bun run fetch ─> data/tmp/*.json
 - `data/dist/weaponmode.json` → 覆盖合并 `en/zh-Hans/zh-Hant` 的 `weaponmode` 块（`default` 保留各语言现有译法）。
 - 语言文件由脚本生成：`JSON.stringify(,2)` 展开格式 + CRLF，工具保持原文件换行，不做 prettier 重排。
 - 常规流程：`cd data && bun run build`（若抓到了新武器名）→ `bun run sync:i18n`。不要在语言文件里手写新 mode 翻译（会被覆盖）。
+
+**赏金奖励**：`/alerts` 中 Ostrons / Solaris United / Entrati 的奖励来自世界状态接口的 `rewardPoolDrops`；扎里曼、科维兽、六人组来自 `oracle.browse.wf`（只有节点与目标），深矿是静态常驻任务，三者奖励由 `bun run sync:bounty` 从 WFCD warframe-drop-data 提取到 `src/warframe/codex/bountyrewards.data.ts`（生成文件，不要手改）。该脚本默认在线下载，网络受限时把 `all.json` 路径作为参数传入或设置 `BOUNTY_DROP_DATA`。
 
 **fetch 机制**：`data/src/fetch.ts` 双通道——先试普通 HTTP raw（居民网络最快），失败的用 **Bun.WebView 无头浏览器**（Windows 走 Chrome）过 Cloudflare 挑战再抓；WebView 每次运行用独立 profile（避免残留 Chrome 锁），navigate/evaluate 都带超时防挂死。判定成败按 **body 内容**而非 HTTP 状态码（fandom 概率性 403 但 body 可能是真实数据）。`Module:Weapons/data` 是分发器，真实武器数据在 `Module:Weapons/data/{primary,secondary,melee,archwing,companion,railjack,modular,misc}` 8 个分区里，`build.ts` 的 `wikia-Weapons.json` case 会合并它们。灰机（huijiwiki）对数据中心 IP 有 Cloudflare「Under Attack Mode」全站拦截（`api.php` 也 403），抓不到时 `zh-Hans` 保持旧值、构建照样通过（应用不 import 这些文件）；`Data:DictCY.tab` 已 404，`zh-CY.json` 不再更新。
 

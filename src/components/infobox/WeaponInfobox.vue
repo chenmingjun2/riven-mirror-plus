@@ -7,14 +7,14 @@
         </div>
       </div>
       <div class="traits">
-        <el-tooltip :key="trait" v-for="trait in weapon.traits" :content="trait" placement="bottom" :enterable="false">
+        <ui-tooltip :key="trait" v-for="trait in weapon.traits" :content="trait" placement="bottom" :enterable="false">
           <WfIcon :type="trait" />
-        </el-tooltip>
+        </ui-tooltip>
       </div>
     </div>
     <div class="props">
-      <el-tabs value="0" stretch>
-        <el-tab-pane  class="mode" :label="mode.locName" :name="mid+''" :key="mid" v-for="(mode, mid) in weapon.modes">
+      <ui-tabs value="0" stretch>
+        <ui-tab-pane  class="mode" :label="mode.locName" :name="mid+''" :key="mid" v-for="(mode, mid) in weapon.modes">
           <div class="prop damage">
             <div class="title">{{$t('build.damage')}}</div>
             <div class="value">
@@ -44,8 +44,8 @@
             <div class="title">{{$t('build.ratio')}}</div>
             <div class="value">{{weapon.starText}} {{weapon.disposition}}</div>
           </div>
-        </el-tab-pane>
-      </el-tabs>
+        </ui-tab-pane>
+      </ui-tabs>
     </div>
   </div>
 </template>
@@ -170,7 +170,7 @@ export default toNative(WeaponInfobox);
     // 模式tab页
     .mode {
       padding: 0 2px;
-      .el-tabs__nav {
+      .ant-tabs-nav-list {
         width: 100%;
         display: flex;
       }

@@ -1,7 +1,7 @@
 <template>
-  <el-row>
-    <el-col>
-      <el-card class="setting">
+  <ui-row>
+    <ui-col>
+      <ui-card class="setting">
         <template #header
           ><span>{{ $t("setting.lang") }}</span></template
         >
@@ -12,10 +12,10 @@
           <span class="lang" @click="setlang('zh-TW')">繁體中文</span>
           <span class="lang" @click="setlang('zh-CY')">国服中文</span>
         </div>
-      </el-card>
-    </el-col>
-    <el-col>
-      <el-card class="setting">
+      </ui-card>
+    </ui-col>
+    <ui-col>
+      <ui-card class="setting">
         <template #header
           ><span>{{ $t("setting.bugreport") }}</span></template
         >
@@ -25,10 +25,10 @@
           |
           <a class="link-btn" href="https://github.com/pa001024/riven-mirror/issues/new/choose" target="_blank" rel="noopener">GitHub</a>
         </div>
-      </el-card>
-    </el-col>
-    <el-col>
-      <el-card class="setting">
+      </ui-card>
+    </ui-col>
+    <ui-col>
+      <ui-card class="setting">
         <template #header
           ><span>{{ $t("setting.ui") }}</span></template
         >
@@ -40,12 +40,12 @@
             </div>
             <div class="padding"></div>
             <div class="content">
-              <el-radio-group class="will-invert" v-model="platform" size="small">
-                <el-radio-button label="pc">{{ $t("setting.pc") }}</el-radio-button>
-                <el-radio-button label="ps4">{{ $t("setting.ps4") }}</el-radio-button>
-                <el-radio-button label="xb1">{{ $t("setting.xb1") }}</el-radio-button>
-                <el-radio-button label="swi">{{ $t("setting.swi") }}</el-radio-button>
-              </el-radio-group>
+              <ui-radio-group class="will-invert" v-model="platform" size="small">
+                <ui-radio-button label="pc">{{ $t("setting.pc") }}</ui-radio-button>
+                <ui-radio-button label="ps4">{{ $t("setting.ps4") }}</ui-radio-button>
+                <ui-radio-button label="xb1">{{ $t("setting.xb1") }}</ui-radio-button>
+                <ui-radio-button label="swi">{{ $t("setting.swi") }}</ui-radio-button>
+              </ui-radio-group>
             </div>
           </div>
           <!-- 夜间设置 -->
@@ -55,7 +55,7 @@
             </div>
             <div class="padding"></div>
             <div class="content">
-              <el-switch size="small" v-model="nightMode" />
+              <ui-switch size="small" v-model="nightMode" />
             </div>
           </div>
           <!-- 大屏模式 -->
@@ -66,7 +66,7 @@
             </div>
             <div class="padding"></div>
             <div class="content">
-              <el-switch size="small" v-model="bigScreen" />
+              <ui-switch size="small" v-model="bigScreen" />
             </div>
           </div>
           <!-- 紫卡编辑器 -->
@@ -77,7 +77,7 @@
             </div>
             <div class="padding"></div>
             <div class="content">
-              <el-switch size="small" v-model="legacyRivenEditor" />
+              <ui-switch size="small" v-model="legacyRivenEditor" />
             </div>
           </div>
           <!-- 爆发采样大小 -->
@@ -88,12 +88,12 @@
             </div>
             <div class="padding"></div>
             <div class="content">
-              <el-radio-group class="will-invert" v-model="burstSampleSize" size="small">
-                <el-radio-button :label="0"></el-radio-button>
-                <el-radio-button :label="0.5"></el-radio-button>
-                <el-radio-button :label="1"></el-radio-button>
-                <el-radio-button :label="2"></el-radio-button>
-              </el-radio-group>
+              <ui-radio-group class="will-invert" v-model="burstSampleSize" size="small">
+                <ui-radio-button :label="0"></ui-radio-button>
+                <ui-radio-button :label="0.5"></ui-radio-button>
+                <ui-radio-button :label="1"></ui-radio-button>
+                <ui-radio-button :label="2"></ui-radio-button>
+              </ui-radio-group>
             </div>
           </div>
           <!-- 配置缓存 -->
@@ -103,13 +103,13 @@
             </div>
             <div class="padding"></div>
             <div class="content">
-              <el-button type="danger" size="small" @click="handleClearBuilds">{{ $t("setting.clear") }}</el-button>
+              <ui-button type="danger" size="small" @click="handleClearBuilds">{{ $t("setting.clear") }}</ui-button>
             </div>
           </div>
         </div>
-      </el-card>
-    </el-col>
-  </el-row>
+      </ui-card>
+    </ui-col>
+  </ui-row>
 </template>
 <script lang="ts">
 import { Vue, Component, toNative } from "vue-facing-decorator";

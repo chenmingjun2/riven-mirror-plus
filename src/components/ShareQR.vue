@@ -1,5 +1,5 @@
 <template>
-  <el-popover placement="bottom" trigger="click">
+  <ui-popover placement="bottom" trigger="click">
     <CopyText :text="url" size="small" style="margin-bottom: 8px;"/>
     <div style="text-align:center;">
       <qrcode :value="url" :options="{ size: 150, foreground: '#333' }"></qrcode>
@@ -7,8 +7,8 @@
     <div style="text-align:center;">
       {{$t("riven.sharetip")}}
     </div>
-    <template #reference><i class="el-icon-share share-icon"></i></template>
-  </el-popover>
+    <template #reference><ShareAltOutlined class="share-icon" /></template>
+  </ui-popover>
 </template>
 <script lang="ts">
 import { Vue, Component, Prop, toNative } from "vue-facing-decorator";

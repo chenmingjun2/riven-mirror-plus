@@ -1,6 +1,6 @@
 <template>
-  <el-tabs class="buff-tabs" v-model="selectTab">
-    <el-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id">
+  <ui-tabs class="buff-tabs" v-model="selectTab">
+    <ui-tab-pane v-for="tab in tabs" :key="tab.id" :name="tab.id">
       <template #label
         ><span class="buff-tablabel">{{ tab.name }}</span></template
       >
@@ -11,8 +11,8 @@
           </div>
         </div>
       </div>
-    </el-tab-pane>
-  </el-tabs>
+    </ui-tab-pane>
+  </ui-tabs>
 </template>
 
 <script lang="ts">
@@ -99,7 +99,7 @@ export default toNative(BuffSelector);
   transition: 0.3s;
 }
 .buff-item:hover {
-  background: #6199ff;
+  background: var(--theme_main);
   color: white;
   box-shadow: 0 0 0 4px #a8c7ff80;
   border-color: transparent;

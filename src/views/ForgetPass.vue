@@ -1,16 +1,16 @@
 <template>
   <div class="login-container">
     <div class="login-bg"></div>
-    <el-form :rules="rules" ref="loginForm" :model="user" class="login-box">
-      <el-form-item prop="login">
-        <el-input :placeholder="$t('app.loginHint')" type="email" v-model="user.login">
+    <a-form :rules="rules" :model="user" class="login-box" @finish="onSubmit" @finish-failed="onFinishFailed">
+      <a-form-item name="login">
+        <ui-input :placeholder="$t('app.loginHint')" type="email" v-model="user.login">
           <template #prefix><WfIcon type="mail" class="input-icon"/></template>
-        </el-input>
-      </el-form-item>
-      <el-form-item>
+        </ui-input>
+      </a-form-item>
+      <a-form-item>
         <input type="submit" class="block btn-login" :value="$t('app.sendreset')">
-      </el-form-item>
-    </el-form>
+      </a-form-item>
+    </a-form>
   </div>
 </template>
 <script lang="ts">
@@ -40,34 +40,17 @@ class ForgetPass extends Vue  {
     }
 
   }
-  mounted() {
-    if (this.$refs.loginForm)
-      (this.$refs.loginForm as any).$el.onsubmit = this.onSubmit
+  onSubmit() {
+    this.resetpassword(this.user);
   }
-
-  onSubmit(e: MouseEvent) {
-    e.preventDefault();
-    if (this.$refs.loginForm) {
-      (this.$refs.loginForm as any).validate((valid) => {
-        if (valid) {
-          this.resetpassword(this.user);
-        } else {
-          animate(".login-box", {
-            keyframes: [
-              { translateX: -8 },
-              { translateX: 8 },
-              { translateX: 0 },
-            ],
-            loop: 5,
-            duration: 40,
-            alternate: true,
-            ease: "inOutSine"
-          })
-          // console.error('error submit', this.user);
-        }
-      });
-      return false;
-    }
+  onFinishFailed() {
+    animate(".login-box", {
+      keyframes: [{ translateX: -8 }, { translateX: 8 }, { translateX: 0 }],
+      loop: 5,
+      duration: 40,
+      alternate: true,
+      ease: "inOutSine",
+    });
   }
 }
 
