@@ -31,50 +31,15 @@
       </div>
     </ui-card>
 
-    <ui-card class="enhance-card modular-section-card" shadow="never">
-      <div class="modular-section-head">
-        <div class="modular-section-title">
-          {{ L.specialTitle }}
-          <ui-tag size="small" round>{{ build.specialArcane ? 1 : 0 }} / 1</ui-tag>
-        </div>
-        <span class="modular-gain-rule">{{ L.specialSlotHint }}</span>
-      </div>
-      <div class="modular-arcane-card" :class="{ filled: !!build.specialArcane }" @click="openArcane">
-        <template v-if="build.specialArcane">
-          <div class="modular-arcane-head">
-            <div class="modular-arcane-name">
-              {{ arcaneName(build.specialArcane) }}
-              <span class="modular-family-badge" :class="build.specialArcane.family">{{ familyLabel(build.specialArcane.family) }}</span>
-              <span class="modular-model-badge" :class="build.specialArcane.modeling">{{ modelingLabel(build.specialArcane.modeling) }}</span>
-            </div>
-            <ui-button size="small" type="danger" text @click.stop="clearArcane">{{ L.remove }}</ui-button>
-          </div>
-          <div class="modular-arcane-desc">{{ arcaneDesc(build.specialArcane) }}</div>
-          <div class="modular-arcane-note">{{ zh ? build.specialArcane.noteZh : build.specialArcane.noteEn }}</div>
-          <div class="modular-arcane-actions">
-            <span class="modular-arcane-record">{{ L.specialRecord }}</span>
-            <ui-button size="small" type="primary" plain @click.stop="openArcane">{{ L.changeArcane }}</ui-button>
-          </div>
-        </template>
-        <template v-else>
-          <div class="modular-arcane-empty">
-            <div class="modular-slot-plus">+</div>
-            <div>{{ L.selectArcane }}</div>
-            <div class="modular-slot-number">{{ kind === "kitgun" ? L.familyPaxResidual : L.familyExodia }}</div>
-          </div>
-        </template>
-      </div>
-    </ui-card>
-
     <ui-dialog v-model="dialogVisible" :title="dialogTitle" width="900px" top="5vh" append-to-body class="modular-picker-dialog">
       <div class="modular-dialog-toolbar">
         <ui-input v-model="query" clearable size="small" :placeholder="L.searchPlaceholder" class="modular-search" />
         <ui-button-group size="small">
-          <ui-button v-if="dialogKind === 'part'" :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ L.sortGain }}</ui-button>
+          <ui-button :type="sortBy === 'gain' ? 'primary' : ''" @click="sortBy = 'gain'">{{ L.sortGain }}</ui-button>
           <ui-button :type="sortBy === 'name' ? 'primary' : ''" @click="sortBy = 'name'">{{ L.sortName }}</ui-button>
         </ui-button-group>
       </div>
-      <div class="modular-dialog-tip">{{ dialogKind === "part" ? L.partCompareMeta : L.specialDialogTip }}</div>
+      <div class="modular-dialog-tip">{{ L.partCompareMeta }}</div>
       <div v-if="dialogRows.length" class="modular-choice-list">
         <div
           v-for="row in dialogRows"
@@ -86,13 +51,11 @@
           <div class="modular-choice-head">
             <div class="modular-choice-title">
               <span class="modular-choice-name">{{ row.name }}</span>
-              <span v-if="row.badge" class="modular-family-badge" :class="row.family">{{ row.badge }}</span>
               <span v-if="row.modeling" class="modular-model-badge" :class="row.modeling">{{ modelingLabel(row.modeling) }}</span>
-              <ui-tag v-if="row.conditional" size="small" type="warning" effect="plain">{{ L.conditionalTag }}</ui-tag>
               <ui-tag v-if="row.active" size="small" type="success" effect="plain">{{ L.current }}</ui-tag>
             </div>
-            <ui-tag v-if="dialogKind === 'part' && row.crossMode" size="small" type="warning" effect="plain">{{ L.modeSwitchTag }}</ui-tag>
-            <span v-else-if="dialogKind === 'part'" class="modular-choice-gain" :class="{ zero: Math.abs(row.gain) <= 0.00005, negative: row.gain < -0.00005 }">
+            <ui-tag v-if="row.crossMode" size="small" type="warning" effect="plain">{{ L.modeSwitchTag }}</ui-tag>
+            <span v-else class="modular-choice-gain" :class="{ zero: Math.abs(row.gain) <= 0.00005, negative: row.gain < -0.00005 }">
               {{ formatGain(row.gain) }}
             </span>
           </div>
@@ -103,7 +66,6 @@
       </div>
       <div v-else class="enhance-tip">{{ L.noResult }}</div>
       <template #footer>
-        <ui-button v-if="dialogHasCurrent" type="danger" plain @click="removeDialogSlot">{{ L.removeCurrent }}</ui-button>
         <ui-button @click="dialogVisible = false">{{ L.close }}</ui-button>
       </template>
     </ui-dialog>
@@ -123,13 +85,10 @@ import {
   ZawGrip,
   ZawLinks,
   ZawStrike,
-  ModularArcaneData,
-  ModularArcaneFamily,
   ModelingStatus,
 } from "@/warframe/codex";
 import { i18n } from "@/i18n";
 
-type DialogKind = "part" | "arcane";
 interface PartCard {
   kind: ModularPartKind;
   role: string;
@@ -141,9 +100,6 @@ interface DialogRow {
   name: string;
   desc: string;
   gain: number;
-  badge?: string;
-  family?: ModularArcaneFamily;
-  conditional?: boolean;
   meta?: string;
   active?: boolean;
   disabled?: boolean;
@@ -154,7 +110,7 @@ interface DialogRow {
 
 const TEXT = {
   "zh-Hans": {
-    note: "部件可随时更换并实时重算，点击部件可查看按收益排序的候选。组合枪的握把决定主武器/副武器，两种形态的 MOD 卡池不同；ZAW 始终为近战。普通武器赋能槽与专属赋能槽同时存在。",
+    note: "部件可随时更换并实时重算，点击部件可查看按收益排序的候选。组合枪的握把决定主武器/副武器，两种形态的 MOD 卡池不同；ZAW 始终为近战。普通赋能与专属赋能都在「赋能与灵化」中配置。",
     partsTitle: "组合武器部件 · 实时调整",
     gainRule: "+x% = 相对当前整套配卡换上该部件后的伤害变化",
     kitgunMode: "组装方式",
@@ -179,19 +135,7 @@ const TEXT = {
     pickLinks: "选择环接部",
     partCompareMeta: "收益以当前整套配卡为基准；当前已选部件为 0%",
     partRuleNote: "部件基础属性按 Warframe Wiki 满级数据；MOD 卡池跟随当前主/副武器形态",
-    specialTitle: "专属赋能",
-    specialSlotHint: "独立于普通主/副/近战赋能槽",
-    selectArcane: "选择专属赋能",
-    changeArcane: "更换",
-    remove: "移除",
-    removeCurrent: "清空当前槽位",
     close: "关闭",
-    specialRecord: "不伪造静态收益；按触发条件保留配装记录",
-    specialDialogTip: "专属赋能的触发/击杀条件与额外机制暂不计入静态伤害面板，选择后会完整保存到配卡与分享链接。",
-    familyPax: "Pax",
-    familyResidual: "Residual",
-    familyExodia: "Exodia",
-    familyPaxResidual: "Pax / Residual",
     modeled: "已建模",
     conditional: "条件触发",
     unmodeled: "仅记录",
@@ -204,7 +148,7 @@ const TEXT = {
     ruleSource: "规则来源",
   },
   "zh-Hant": {
-    note: "部件可隨時更換並即時重算，點擊部件可查看按收益排序的候選。組合槍的握把決定主武器/副武器，兩種形態的 MOD 卡池不同；ZAW 始終為近戰。普通武器賦能槽與專屬賦能槽同時存在。",
+    note: "部件可隨時更換並即時重算，點擊部件可查看按收益排序的候選。組合槍的握把決定主武器/副武器，兩種形態的 MOD 卡池不同；ZAW 始終為近戰。普通賦能與專屬賦能都在「賦能與靈化」中配置。",
     partsTitle: "組合武器部件 · 即時調整",
     gainRule: "+x% = 相對於目前整套配卡換上該部件後的傷害變化",
     kitgunMode: "組裝方式",
@@ -229,19 +173,7 @@ const TEXT = {
     pickLinks: "選擇環接部",
     partCompareMeta: "收益以目前整套配卡為基準；目前裝備部件為 0%",
     partRuleNote: "部件基礎屬性按 Warframe Wiki 滿級資料；MOD 卡池跟隨目前主/副武器形態",
-    specialTitle: "專屬賦能",
-    specialSlotHint: "獨立於普通主/副/近戰賦能槽",
-    selectArcane: "選擇專屬賦能",
-    changeArcane: "更換",
-    remove: "移除",
-    removeCurrent: "清空目前槽位",
     close: "關閉",
-    specialRecord: "不偽造靜態收益；按觸發條件保留配裝記錄",
-    specialDialogTip: "專屬賦能的觸發/擊殺條件與額外機制暫不計入靜態傷害面板，選擇後會完整儲存到配卡與分享連結。",
-    familyPax: "Pax",
-    familyResidual: "Residual",
-    familyExodia: "Exodia",
-    familyPaxResidual: "Pax / Residual",
     modeled: "已建模",
     conditional: "條件觸發",
     unmodeled: "僅記錄",
@@ -254,7 +186,7 @@ const TEXT = {
     ruleSource: "規則來源",
   },
   en: {
-    note: "Parts can be swapped at any time with immediate recalculation; click a part to compare candidates sorted by gain. A Kitgun Grip decides Primary or Secondary, and the two forms use different MOD pools; Zaws are always melee. Regular weapon Arcanes and the dedicated special Arcane slot coexist.",
+    note: "Parts can be swapped at any time with immediate recalculation; click a part to compare candidates sorted by gain. A Kitgun Grip decides Primary or Secondary, and the two forms use different MOD pools; Zaws are always melee. Regular and dedicated Arcanes are both configured in Enhancements & Incarnon.",
     partsTitle: "Modular parts · live tuning",
     gainRule: "+x% = damage change versus the current loadout when this part is equipped",
     kitgunMode: "Assembly mode",
@@ -279,20 +211,7 @@ const TEXT = {
     pickLinks: "Select Links",
     partCompareMeta: "Gain is measured against the current loadout; the equipped part shows 0%",
     partRuleNote: "Base part stats follow the max-rank Warframe Wiki data; the MOD pool follows the current Primary/Secondary form",
-    specialTitle: "Dedicated Arcane",
-    specialSlotHint: "Separate from the regular Primary/Secondary/Melee Arcane slot",
-    selectArcane: "Select dedicated Arcane",
-    changeArcane: "Change",
-    remove: "Remove",
-    removeCurrent: "Clear this slot",
     close: "Close",
-    specialRecord: "No invented static gain; kept as a conditional loadout record",
-    specialDialogTip:
-      "Trigger/kill conditions and extra mechanics of dedicated Arcanes are not part of the static damage panel; the selection is saved in the build and share link.",
-    familyPax: "Pax",
-    familyResidual: "Residual",
-    familyExodia: "Exodia",
-    familyPaxResidual: "Pax / Residual",
     modeled: "Modeled",
     conditional: "Conditional",
     unmodeled: "Record only",
@@ -311,7 +230,6 @@ class ModularWeaponLoadoutPanel extends Vue {
   @Prop() build: KitgunModBuild | ZawModBuild;
 
   dialogVisible = false;
-  dialogKind: DialogKind = "part";
   partKind: ModularPartKind = "chamber";
   query = "";
   sortBy: "gain" | "name" = "gain";
@@ -483,15 +401,6 @@ class ModularWeaponLoadoutPanel extends Vue {
     this.$emit("mode-change");
   }
 
-  arcaneName(data: ModularArcaneData) {
-    return i18n.te(data.nameKey) ? i18n.t(data.nameKey) : data.name;
-  }
-  arcaneDesc(data: ModularArcaneData) {
-    return this.zh ? data.descriptionZh : data.descriptionEn;
-  }
-  familyLabel(family: ModularArcaneFamily) {
-    return family === "pax" ? this.L.familyPax : family === "residual" ? this.L.familyResidual : this.L.familyExodia;
-  }
   modelingLabel(status: ModelingStatus) {
     return status === "modeled" ? this.L.modeled : status === "conditional" ? this.L.conditional : this.L.unmodeled;
   }
@@ -501,7 +410,6 @@ class ModularWeaponLoadoutPanel extends Vue {
   }
 
   get dialogTitle() {
-    if (this.dialogKind === "arcane") return this.L.specialTitle;
     const map: Record<ModularPartKind, string> = {
       chamber: this.L.pickChamber,
       grip: this.kind === "kitgun" ? this.L.pickGrip : this.L.pickZawGrip,
@@ -513,98 +421,55 @@ class ModularWeaponLoadoutPanel extends Vue {
   }
   get dialogRows(): DialogRow[] {
     const q = this.query.trim().toLowerCase();
-    let rows: DialogRow[] = [];
-    if (this.dialogKind === "part") {
-      const current = this.currentPart(this.partKind);
-      const currentId = String(current?.index ?? current?.idx ?? "");
-      rows = this.partChoices(this.partKind).map(part => {
-        const id = String(part.index ?? part.idx);
-        const wantedGripType = this.kitgunMode === "primary" ? "Primary" : "Secondary";
-        const crossMode = this.dialogKind === "part" && this.kind === "kitgun" && this.partKind === "grip" && part.type !== wantedGripType;
-        return {
-          id,
-          name: this.partName(part),
-          desc: this.partSummary(this.partKind, part),
-          gain: crossMode ? 0 : (this.dialogGainMap[id] ?? 0),
-          active: currentId === id,
-          crossMode,
-          modeling: "modeled" as ModelingStatus,
-          meta: crossMode ? this.L.modeResetHint : this.L.partCompareMeta,
-          source: `Warframe Wiki · ${part.name}`,
-        };
-      });
-    } else {
-      rows = this.build.specialArcaneChoices.map(data => ({
-        id: data.id,
-        name: this.arcaneName(data),
-        desc: this.arcaneDesc(data),
-        gain: 0,
-        badge: this.familyLabel(data.family),
-        family: data.family,
-        conditional: data.modeling === "conditional",
-        modeling: data.modeling,
-        meta: this.zh ? data.noteZh : data.noteEn,
-        active: this.build.specialArcane?.id === data.id,
-        source: `Warframe Wiki · ${data.name}`,
-      }));
-    }
-    if (q) rows = rows.filter(row => row.name.toLowerCase().includes(q) || row.desc.toLowerCase().includes(q) || (row.badge || "").toLowerCase().includes(q));
+    const current = this.currentPart(this.partKind);
+    const currentId = String(current?.index ?? current?.idx ?? "");
+    let rows = this.partChoices(this.partKind).map(part => {
+      const id = String(part.index ?? part.idx);
+      const wantedGripType = this.kitgunMode === "primary" ? "Primary" : "Secondary";
+      const crossMode = this.kind === "kitgun" && this.partKind === "grip" && part.type !== wantedGripType;
+      return {
+        id,
+        name: this.partName(part),
+        desc: this.partSummary(this.partKind, part),
+        gain: crossMode ? 0 : (this.dialogGainMap[id] ?? 0),
+        active: currentId === id,
+        crossMode,
+        modeling: "modeled" as ModelingStatus,
+        meta: crossMode ? this.L.modeResetHint : this.L.partCompareMeta,
+        source: `Warframe Wiki · ${part.name}`,
+      };
+    });
+    if (q) rows = rows.filter(row => row.name.toLowerCase().includes(q) || row.desc.toLowerCase().includes(q));
     if (this.sortBy === "name") rows.sort((a, b) => a.name.localeCompare(b.name));
     else {
       rows.sort((a, b) => Number(!!a.crossMode) - Number(!!b.crossMode) || b.gain - a.gain || Number(b.active || false) - Number(a.active || false));
     }
     return rows;
   }
-  get dialogHasCurrent() {
-    return this.dialogKind === "arcane" && !!this.build.specialArcane;
-  }
-
   refreshBenefits() {
     const map: Record<string, number> = {};
-    if (this.dialogKind === "part") {
-      for (const part of this.partChoices(this.partKind)) {
-        const id = String(part.index ?? part.idx);
-        map[id] = (this.build as any).testPart(this.partKind, id);
-      }
+    for (const part of this.partChoices(this.partKind)) {
+      const id = String(part.index ?? part.idx);
+      map[id] = (this.build as any).testPart(this.partKind, id);
     }
     this.dialogGainMap = map;
   }
   openPart(kind: ModularPartKind) {
-    this.dialogKind = "part";
     this.partKind = kind;
-    this.openDialog();
-  }
-  openArcane() {
-    this.dialogKind = "arcane";
     this.openDialog();
   }
   openDialog() {
     this.query = "";
-    this.sortBy = this.dialogKind === "part" ? "gain" : "name";
+    this.sortBy = "gain";
     this.refreshBenefits();
     this.dialogVisible = true;
   }
   chooseDialogRow(row: DialogRow) {
     if (row.disabled) return;
-    if (this.dialogKind === "part") {
-      this.build.setPart(this.partKind as any, row.id);
-      this.dialogVisible = false;
-      // 换到另一形态的握把时，同时通知外层页签配置清空 MOD 与普通赋能。
-      this.$emit(row.crossMode ? "mode-change" : "change");
-      return;
-    }
-    this.build.setSpecialArcane(row.id);
+    this.build.setPart(this.partKind as any, row.id);
     this.dialogVisible = false;
-    this.$emit("change");
-  }
-  removeDialogSlot() {
-    this.build.setSpecialArcane("");
-    this.dialogVisible = false;
-    this.$emit("change");
-  }
-  clearArcane() {
-    this.build.setSpecialArcane("");
-    this.$emit("change");
+    // 换到另一形态的握把时，同时通知外层页签配置清空 MOD 与普通赋能。
+    this.$emit(row.crossMode ? "mode-change" : "change");
   }
 }
 
@@ -712,117 +577,6 @@ export default toNative(ModularWeaponLoadoutPanel);
     font-size: 11px;
     color: var(--el-color-primary);
     margin-top: 7px;
-  }
-  .modular-arcane-card {
-    padding: 11px 12px;
-    border: 1px solid var(--el-border-color);
-    border-radius: 8px;
-    background: var(--el-fill-color-lighter);
-    cursor: pointer;
-    min-width: 0;
-    transition:
-      border-color 0.2s,
-      box-shadow 0.2s,
-      transform 0.2s;
-    &:hover {
-      border-color: var(--el-color-primary);
-      transform: translateY(-1px);
-      box-shadow: var(--el-box-shadow-light);
-    }
-    &.filled {
-      border-color: var(--el-color-primary-light-5);
-      background: linear-gradient(135deg, var(--el-color-primary-light-9), var(--el-bg-color));
-    }
-  }
-  .modular-arcane-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-  .modular-arcane-name {
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-  .modular-arcane-desc {
-    font-size: 12px;
-    color: var(--el-text-color-secondary);
-    line-height: 1.5;
-    white-space: pre-line;
-  }
-  .modular-arcane-note {
-    margin-top: 5px;
-    font-size: 11px;
-    color: var(--el-text-color-placeholder);
-    line-height: 1.45;
-  }
-  .modular-arcane-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-  .modular-arcane-record {
-    font-size: 11px;
-    color: var(--el-color-primary);
-  }
-  .modular-arcane-empty {
-    min-height: 86px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    color: var(--el-text-color-secondary);
-    text-align: center;
-  }
-  .modular-slot-plus {
-    font-size: 26px;
-    line-height: 1;
-    font-weight: 300;
-    color: var(--el-color-primary);
-  }
-  .modular-slot-number {
-    font-size: 11px;
-    color: var(--el-text-color-placeholder);
-  }
-  .modular-family-badge {
-    font-size: 11px;
-    line-height: 18px;
-    padding: 0 6px;
-    border-radius: 9px;
-    border: 1px solid currentColor;
-    color: var(--el-color-primary);
-    white-space: nowrap;
-    &.residual {
-      color: var(--el-color-warning);
-    }
-    &.exodia {
-      color: #c2664a;
-    }
-  }
-  .modular-model-badge {
-    font-size: 10px;
-    line-height: 17px;
-    padding: 0 5px;
-    border-radius: 8px;
-    border: 1px solid currentColor;
-    white-space: nowrap;
-    &.modeled {
-      color: var(--el-color-success);
-    }
-    &.conditional {
-      color: var(--el-color-warning);
-    }
-    &.unmodeled {
-      color: var(--el-text-color-secondary);
-    }
   }
 }
 

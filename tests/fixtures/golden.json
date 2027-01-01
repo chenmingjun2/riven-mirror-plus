@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "updated": "2026-12-31",
+  "dataSnapshot": "data@5dab291",
+  "appBaseline": "83521fe",
+  "notes": "Golden evidence corpus. sourceType uses measured/wiki/export/implementation (combinations with +). No measured cases exist yet; do not relabel wiki/export derivations as measured. expected values are literals checked by tests/warframe/golden-rules.test.ts; tolerance is an absolute tolerance.",
+  "cases": [
+    {
+      "id": "armor-curve",
+      "title": "护甲 ≤2700：减伤 90%×√(护甲/2700)，300 护甲时承伤 0.7",
+      "sourceType": "wiki+implementation",
+      "source": ["https://wiki.warframe.com/w/Armor", "src/warframe/engine/mitigation.ts (armorDamageReduction / armorDamageMultiplier)"],
+      "boundary": "纯函数，只接受净护甲。不包含敌人等级缩放、扒皮/腐蚀、护盾、Overguard、DoT 或目标血量；2700 附近由 armor-overcap 单独覆盖。",
+      "kind": "armor",
+      "input": { "armor": [0, 300, 1000, 2700] },
+      "expected": {
+        "multiplier": [1, 0.7, 0.4522774424948338, 0.1],
+        "reduction": [0, 0.3, 0.5477225575051662, 0.9]
+      },
+      "tolerance": 1e-9
+    },
+    {
+      "id": "armor-overcap",
+      "title": "护甲 >2700：改用 护甲/(护甲+300)，2700 不是减伤上限",
+      "sourceType": "wiki+implementation",
+      "source": ["https://wiki.warframe.com/w/Armor", "src/warframe/engine/mitigation.ts (ARMOR_CAP = 2700)"],
+      "boundary": "只验证两段曲线在 2700 处的衔接与超上限段；不模拟敌人护甲上限、等级缩放、扒皮、腐蚀或护盾。",
+      "kind": "armor",
+      "input": { "armor": [2701, 3000, 10000] },
+      "expected": {
+        "multiplier": [0.09996667777407531, 0.09090909090909094, 0.029126213592232997],
+        "reduction": [0.9000333222259247, 0.9090909090909091, 0.970873786407767]
+      },
+      "tolerance": 1e-9
+    },
+    {
+      "id": "viral-health-stacks",
+      "title": "病毒异常对生命：1 层 ×2，之后每层 +0.25，10 层封顶 ×4.25",
+      "sourceType": "wiki+implementation",
+      "source": ["https://wiki.warframe.com/w/Damage/Viral_Damage", "src/warframe/engine/mitigation.ts (viralHealthDamageMultiplier)"],
+      "boundary": "只验证对生命的易伤倍率。不作用于护盾/Overguard；不模拟 6 秒逐层到期与刷新；层数由调用方显式给出，>10 层按 10 层处理。",
+      "kind": "viral",
+      "input": { "stacks": [0, 1, 2, 5, 10, 15] },
+      "expected": { "multiplier": [1, 2, 2.25, 3, 4.25, 4.25] },
+      "tolerance": 1e-9
+    },
+    {
+      "id": "soma-pointstrike-vitalsense",
+      "title": "Soma + 满级定点射击/致命一击：暴击率 75%、暴击倍率 6.6、单发期望 62.4",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Point_Strike",
+        "https://wiki.warframe.com/w/Vital_Sense",
+        "https://wiki.warframe.com/w/Critical_Hit",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "仅普通命中（headShotChance=0），无紫卡/赋能/灵化/元素/派系/状态/护甲。Soma 基础 12 伤害、30% 暴击、×3.0；Point Strike +150% 暴击率与 Vital Sense +120% 暴击伤害均为满级、同类加算。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Point Strike", "Vital Sense"] },
+      "expected": {
+        "fields": {
+          "critChance": 0.7500000298023224,
+          "critMul": 6.6000000000000005,
+          "critDamageMul": 5.200000166893005,
+          "totalDamage": 62.400002002716064
+        }
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "soma-crit-over-100",
+      "title": "Soma 暴击率超过 100%：按平均暴击层级计算，135% 时暴击区 ×8.56",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Critical_Delay",
+        "https://wiki.warframe.com/w/Point_Strike",
+        "https://wiki.warframe.com/w/Vital_Sense",
+        "https://wiki.warframe.com/w/Critical_Hit",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "Point Strike +150% 与 Critical Delay +200% 暴击率加算 → 30%×4.5=135%；Vital Sense 后暴击倍率 3×2.2=6.6；期望暴击区 1+1.35×(6.6-1)=8.56。不输出整数暴击层级分布，不模拟 Critical Delay 的 -20% 射速对耗时的影响；headShotChance=0，无其他条件。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Point Strike", "Critical Delay", "Vital Sense"] },
+      "expected": {
+        "fields": {
+          "critChance": 1.3500000536441803,
+          "critMul": 6.6000000000000005,
+          "critDamageMul": 8.56000030040741,
+          "totalDamage": 102.72000360488892
+        }
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "soma-serration-split-heat",
+      "title": "Soma 真实配卡：膛线 + 分裂膛室 + 地狱火 → 面板 114.798，期望总伤 183.6768",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Serration",
+        "https://wiki.warframe.com/w/Split_Chamber",
+        "https://wiki.warframe.com/w/Hellfire",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "Soma 基础 12 伤害（1.2 冲击 / 4.8 穿刺 / 6 切割）；Serration +165% 基伤、Split Chamber +90% 多重、Hellfire +90% 火焰，均按数据表满级；无紫卡/赋能/灵化/派系/护甲/状态。totalDamage 含基础 30% 暴击期望 ×1.6，不含 DoT；火焰为独立元素。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Serration", "Split Chamber", "Hellfire"] },
+      "expected": {
+        "fields": {
+          "panelDamage": 114.798,
+          "totalDamage": 183.67680273699762,
+          "critDamageMul": 1.600000023841858
+        },
+        "damageByType": {
+          "Heat": 54.378,
+          "Impact": 6.042,
+          "Puncture": 24.168,
+          "Slash": 30.21
+        }
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "soma-element-combination",
+      "title": "Soma 元素合成：感染弹匣 + 低温弹匣合成病毒，地狱火保持独立火焰",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Infected_Clip",
+        "https://wiki.warframe.com/w/Cryo_Rounds",
+        "https://wiki.warframe.com/w/Hellfire",
+        "https://wiki.warframe.com/w/Damage",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "Infected Clip +90% 毒素与 Cryo Rounds +90% 冰冻合成 Viral，Hellfire +90% 火焰保持独立；按当前 MOD 应用顺序配对。无多重/暴击 MOD/紫卡/赋能/灵化/状态/派系/护甲；totalDamage 含基础 30% 暴击期望 ×1.6。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Infected Clip", "Cryo Rounds", "Hellfire"] },
+      "expected": {
+        "fields": {
+          "panelDamage": 44.400000000000006,
+          "totalDamage": 71.0400010585785
+        },
+        "damageByType": {
+          "Viral": 21.6,
+          "Heat": 10.8,
+          "Impact": 1.2,
+          "Puncture": 4.8,
+          "Slash": 6
+        }
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "soma-status-mods",
+      "title": "Soma 触发配卡：恶性力量 + 高压电流各 +60% → 触发率 7%×2.2=15.4%",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Malignant_Force",
+        "https://wiki.warframe.com/w/High_Voltage",
+        "https://wiki.warframe.com/w/Status_Chance",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "Soma 基础触发 7%；Malignant Force 与 High Voltage 各 +60% 触发率，同类加算后与基础相乘；无多重射击/紫卡/灵化/赋能。验证的是每投射物触发率，不是逐弹片抽样，也不含状态覆盖率与 DoT 时间线。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Malignant Force", "High Voltage"] },
+      "expected": {
+        "fields": {
+          "procChanceMul": 2.2,
+          "realProcChance": 0.15400000065565111,
+          "procChance": 0.15400000065565111
+        }
+      },
+      "tolerance": 0.000001
+    },
+    {
+      "id": "soma-multishot-status",
+      "title": "多重射击与触发：1.9 投射物时“单次开火至少触发一次”≈20.203%，不是 11.2%×1.9",
+      "sourceType": "wiki+export+implementation",
+      "source": [
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Split_Chamber",
+        "https://wiki.warframe.com/w/Malignant_Force",
+        "https://wiki.warframe.com/w/Status_Chance",
+        "src/warframe/modbuild.ts (procChance)",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "基础触发 7%×1.6=11.2%；Split Chamber +90% 多重 → 1.9 投射物；单次开火至少一次触发 = 1-(1-0.112)^1.9≈0.2020（per-projectile 触发率与 per-hit 触发率不同）。不模拟逐弹片抽样、触发类型分布或状态叠层时间。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Split Chamber", "Malignant Force"] },
+      "expected": {
+        "fields": {
+          "realProcChance": 0.11200000047683717,
+          "pellets": 1.9,
+          "procChance": 0.20203354551426123,
+          "procChancePerHit": 0.34871540529838774
+        }
+      },
+      "tolerance": 0.000001
+    },
+    {
+      "id": "soma-hunter-munitions",
+      "title": "Soma 75% 暴击 + 猎人战备：暴击额外切割期望 0.225，总平均触发数 0.295",
+      "sourceType": "wiki+export+implementation",
+      "source": [
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Hunter_Munitions",
+        "https://wiki.warframe.com/w/Point_Strike",
+        "src/warframe/modbuild.ts (averageProcCountPerHit)",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "Point Strike 后暴击率 75%；Hunter Munitions 满级：暴击时 30% 几率造成切割，额外触发期望 0.75×0.3=0.225，叠加在常规切割触发权重上。只算期望，不保证每发切割；不含 DoT 逐跳/敌人护甲，也不含 time-to-kill。headShotChance=0。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Point Strike", "Hunter Munitions"] },
+      "expected": {
+        "fields": {
+          "critChance": 0.7500000298023224,
+          "averageProcCountPerHit": 0.29500000923871994
+        },
+        "extraProcChance": { "Slash": 0.22500000894069672 }
+      },
+      "tolerance": 0.000001
+    },
+    {
+      "id": "soma-viral-10-stacks",
+      "title": "Soma 病毒配卡 + 目标 10 层病毒：生命易伤 ×4.25，期望总伤 301.9200",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Damage/Viral_Damage",
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Infected_Clip",
+        "https://wiki.warframe.com/w/Cryo_Rounds",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "目标身上 10 层病毒由外部来源/手动层数给出，显式开启 useElementalBonus；面板必须带 Viral 伤害才生效。只作用于生命（不作用于护盾/Overguard），不模拟 6 秒衰减或逐层计时；基础总伤见 soma-element-combination，无其他状态/紫卡/赋能。",
+      "kind": "gun",
+      "input": {
+        "weapon": "Soma",
+        "mods": ["Infected Clip", "Cryo Rounds", "Hellfire"],
+        "options": { "useElementalBonus": true, "viralStacks": 10 }
+      },
+      "expected": {
+        "fields": {
+          "viralDamageMul": 4.25,
+          "panelDamage": 44.400000000000006,
+          "totalDamage": 301.92000449895863
+        }
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "soma-cold-10-stacks",
+      "title": "Soma 冰冻 10 层（非 AoE）：暴击伤害 +1.0，暴击倍率 3→4，期望总伤 43.3200",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Damage/Cold_Damage",
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Cryo_Rounds",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "Soma 普通射击为非 AoE；目标已冻结（10 层冰缓，由外部/手动层数给出），显式开启 useElementalBonus。10 层 +1.0 暴击伤害与 MOD 加算；1–9 层按 +0.10…+0.50（此条未覆盖）。不模拟冻结/减速时长；AoE 模式不享受该加成。",
+      "kind": "gun",
+      "input": {
+        "weapon": "Soma",
+        "mods": ["Cryo Rounds"],
+        "options": { "useElementalBonus": true, "coldStacks": 10 }
+      },
+      "expected": {
+        "fields": {
+          "coldCritDamageBonus": 1,
+          "critMul": 4,
+          "critDamageMul": 1.9000000357627869,
+          "totalDamage": 43.32000081539154
+        }
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "soma-bane-of-grineer",
+      "title": "Soma 对 Grineer 直伤：Bane of Grineer +30% 为独立乘区（面板 31.8 → 总伤 66.144）",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Bane_of_Grineer",
+        "https://wiki.warframe.com/w/Soma",
+        "https://wiki.warframe.com/w/Serration",
+        "data/dist/mods.json"
+      ],
+      "boundary": "仅直伤。Bane of Grineer 按当前数据表为满级 +30%；enemyDmgType='G' 为显式派系输入，不对应具体敌人或敌人等级。不验证派系对 DoT 的二次加成（由其他触发结算处理）、目标血量、击杀或换弹。",
+      "kind": "gun",
+      "input": { "weapon": "Soma", "mods": ["Serration", "Bane of Grineer"], "enemyDmgType": "G" },
+      "expected": {
+        "fields": {
+          "enemyDmgMul": 1.3,
+          "panelDamage": 31.799999999999997,
+          "totalDamage": 66.14400098562241
+        }
+      },
+      "tolerance": 0.001
+    },
+    {
+      "id": "lex-cascadia-flare-40",
+      "title": "Lex + 瀑流·耀炎 40 层：基伤 +480% 与基伤加算，面板 130→754，期望总伤 904.8000",
+      "sourceType": "wiki+export+implementation",
+      "source": [
+        "https://wiki.warframe.com/w/Cascadia_Flare",
+        "https://wiki.warframe.com/w/Lex",
+        "data/dist/arcanes.json",
+        "data/dist/weapons.data",
+        "src/warframe/modbuild.ts (applyArcaneEffect / applyGrant)"
+      ],
+      "boundary": "Lex 副手基础 130 单发、20% 暴击、×2.0；Cascadia Flare 每层 +12% 基础伤害、40 层 +480%，与基伤加算（不是独立总伤乘区）。层数由用户手动给出，不验证火焰来源（任意火焰可叠层）或 10 秒衰减；无 MOD/紫卡/灵化/状态/护甲。",
+      "kind": "gun",
+      "input": { "weapon": "Lex", "mods": [], "arcane": "cascadia_flare", "arcaneStacks": 40 },
+      "expected": {
+        "fields": {
+          "baseDamageMul": 5.8,
+          "panelDamage": 754,
+          "totalDamage": 904.8000022470951
+        }
+      },
+      "tolerance": 0.001
+    },
+    {
+      "id": "dual-toxocyst-frenzy",
+      "title": "毒囊双枪「疯狂」：手动开启后射速 ×2.5、毒素 +100%、无限弹药，期望总伤 157.5",
+      "sourceType": "wiki+export+implementation",
+      "source": [
+        "https://wiki.warframe.com/w/Dual_Toxocyst",
+        "src/warframe/codex/weaponpassives.data.ts",
+        "src/warframe/gunmodbuild.ts",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "手动开启 weaponEffectActive（满效果开关），不是自动识别爆头/击杀；普通射击形态；未装 MOD/紫卡/灵化/赋能。射速 ×2.5、毒素 +100% 按基础伤害折算 75、无限弹药（ammoCost=0）、后坐力 ×0.25。不模拟触发条件、弹药消耗/换弹时间线、毒素与元素 MOD 的合并（另测）。",
+      "kind": "gun",
+      "input": { "weapon": "Dual Toxocyst", "mods": [], "weaponEffectActive": true },
+      "expected": {
+        "fields": {
+          "fireRate": 2.5,
+          "effectFireRateMul": 2.5,
+          "ammoCost": 0,
+          "totalDamage": 157.5000001117587
+        },
+        "damageByType": {
+          "Toxin": 75,
+          "Impact": 7.5,
+          "Puncture": 60,
+          "Slash": 7.5
+        }
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "id": "lesion-pressure-point-fury",
+      "title": "Lesion + 压迫点 + 狂暴：面板 521.4、攻速 1.3/s、期望平砍 599.61、DPS 779.493",
+      "sourceType": "wiki+export",
+      "source": [
+        "https://wiki.warframe.com/w/Lesion",
+        "https://wiki.warframe.com/w/Pressure_Point",
+        "https://wiki.warframe.com/w/Fury",
+        "https://wiki.warframe.com/w/Melee",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "Lesion 基础 237 伤害、15% 暴击、×2.0、攻速 1.0/s；Pressure Point +120% 基伤、Fury +30% 攻速，均按数据表满级。连击 0、无架势/紫卡/赋能/灵化/状态/CO/目标/镀层；Lesion 武器被动保持关闭（无毒素）。",
+      "kind": "melee",
+      "input": { "weapon": "Lesion", "mods": ["Pressure Point", "Fury"] },
+      "expected": {
+        "fields": {
+          "fireRate": 1.3,
+          "panelDamage": 521.4000000000001,
+          "critDamageMul": 1.1500000059604645,
+          "normalDamage": 599.6100031077863,
+          "normalDamagePS": 779.4930040401222
+        }
+      },
+      "tolerance": 0.001
+    },
+    {
+      "id": "lesion-slam-falloff",
+      "title": "Lesion 震地衰减只取端点：普通震地边缘 ×0.5、重击震地边缘 ×0.7",
+      "sourceType": "wiki+export+implementation",
+      "source": [
+        "https://wiki.warframe.com/w/Slam_Attack",
+        "https://wiki.warframe.com/w/Lesion",
+        "src/warframe/meleemodbuild.ts (slamFalloffEndMul / slamDamageMin)",
+        "data/dist/weapons.data"
+      ],
+      "boundary": "只取震地模式 falloff[2] 的端点倍率：普通震地边缘 = 中心 ×0.5，重击震地边缘 = 中心 ×0.7；不计算半径、中间距离插值、多目标、遮挡或自伤。中心值来自独立震地模式构建（保留全部 MOD/加成）；此条无 MOD/连击/状态/目标。",
+      "kind": "melee",
+      "input": { "weapon": "Lesion", "mods": [] },
+      "expected": {
+        "fields": {
+          "slamFalloffEndMul": 0.5,
+          "heavySlamFalloffEndMul": 0.699999988079071,
+          "slamDamage": 545.1000028252602,
+          "slamDamageMin": 272.5500014126301,
+          "heavySlamDamage": 817.6500042378902,
+          "heavySlamDamageMin": 572.3549932193756
+        }
+      },
+      "tolerance": 0.001
+    },
+    {
+      "id": "enemy-armor-slash",
+      "title": "300 护甲目标：100 切割直伤变为 70，切割异常按真实伤害仍为 100",
+      "sourceType": "wiki+implementation",
+      "source": [
+        "https://wiki.warframe.com/w/Armor",
+        "https://wiki.warframe.com/w/Slash_Damage",
+        "src/warframe/codex/enemy.ts (SimpleDamageModel.mapDamage / mapProcDamage)",
+        "src/warframe/engine/mitigation.ts"
+      ],
+      "boundary": "SimpleDamageModel 只含 300 净护甲 + Tenno 派系（无抗性/特殊 ignoreProc）；不包含目标血量、护盾、DoT 跳数、扒皮、护盾门或夜灵等特殊目标。切割异常无视护甲是按类型特判；其他 DoT 不走此结论。",
+      "kind": "enemyModel",
+      "input": { "armor": 300, "damages": [["Slash", 100]] },
+      "expected": {
+        "damage": { "Slash": 70 },
+        "procDamage": { "Slash": 100 }
+      },
+      "tolerance": 1e-9
+    },
+    {
+      "id": "enemy-shield-overflow",
+      "title": "护盾溢出：毒素 30 绕过 100 盾，冲击 150 击破护盾后仅 50 溢出到生命",
+      "sourceType": "wiki+implementation",
+      "source": [
+        "https://wiki.warframe.com/w/Shield",
+        "https://wiki.warframe.com/w/Damage/Toxin_Damage",
+        "src/warframe/codex/enemy.ts (Enemy.applyDmg)",
+        "tests/warframe/enemy-mechanics.test.ts"
+      ],
+      "boundary": "手动构造 Enemy（Tenno、1 级、1000 生命、100 护盾、0 护甲），按 hits 数组顺序结算。不模拟护盾回复、护盾门、护盾类型差异、Overshields/Overguard、抗性或时间线；不构成完整护盾战斗模型。",
+      "kind": "enemyShield",
+      "input": {
+        "health": 1000,
+        "shield": 100,
+        "hits": [
+          ["Toxin", 30],
+          ["Impact", 150]
+        ]
+      },
+      "expected": { "health": 920, "shield": 0 },
+      "tolerance": 1e-9
+    }
+  ]
+}

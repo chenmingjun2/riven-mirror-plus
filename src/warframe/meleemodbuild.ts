@@ -299,7 +299,9 @@ export class MeleeModBuild extends ModBuild {
   /** [overwrite] 近战憎恶只给下一次重击加暴击率，且与 True Steel 等暴击率 MOD 加算 */
   protected applyArcaneEffect(e: any, stacks: number) {
     if (e.kind === "heavy_crit_per_input") {
-      if (stacks) this._heavyCritChanceMul += (e.rankMax ?? e.value ?? 0) * stacks * 100;
+      // heavyCritChance 把 _heavyCritChanceMul 当作百分比倍率（与 critChanceMul 同一单位），
+      // 这里不能再乘 100，否则 10 层 Melee Animosity 会被放大 100 倍。
+      if (stacks) this._heavyCritChanceMul += (e.rankMax ?? e.value ?? 0) * stacks;
       return;
     }
     if (e.kind === "duplicate_on_base_crit") {

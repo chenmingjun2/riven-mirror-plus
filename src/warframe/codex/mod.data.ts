@@ -344,7 +344,7 @@ const data = [
   ],
   ["2E", "Aerial Ace", [["onKill"], ["Refresh Double Jump up to 6x while Airborne."]], Rifle, "=", "r", 4],
   ["2F", "Bane of Orokin", [["od", 5]], Rifle, "r", "c", 4],
-  ["2G", "Bane of The Murmur", [["x1.3 Damage to Murmur"]], Rifle, "r", "c", 4],
+  ["2G", "Bane of The Murmur", [["mur", 5]], Rifle, "r", "c", 4],
   ["2H", "Bhisaj-Bal", [["Restore 300 Health for every 3 Status effects."], ["2", 15]], "Paris Prime", "=", "r", 2],
   ["2I", "Biotic Rounds", [["On Weak Point KIll:"], ["+150% Viral and Magnetic Damage and Status Chance of 15s"]], "AX-52", "r", "r", 2],
   [
@@ -395,7 +395,6 @@ const data = [
     "Cautious Shot",
     [
       ["sb", -10],
-      ["oad", -5],
     ],
     "Launcher",
     "r",
@@ -876,7 +875,7 @@ const data = [
     3,
   ],
   ["62", "Cleanse Orokin", [["od", 5]], Shotgun, "r", "c", 4],
-  ["63", "Cleanse The Murmur", [["x1.3 Damage to Murmur"]], Shotgun, "r", "c", 4],
+  ["63", "Cleanse The Murmur", [["mur", 5]], Shotgun, "r", "c", 4],
   [
     "64",
     "Clip Delegation",
@@ -1258,7 +1257,7 @@ const data = [
   ["AE", "Energizing Shot", [["Shoot Energy Orbs to obtain them with +110% extra effect."]], Secondary, "r", "r", 0, 10],
   ["AF", "Eximus Advantage", [["Headshots on Eximus enemies increase Secondary Damage by +600% for 10 secs."]], "Zylok", "r", "r", 2],
   ["AG", "Expel Orokin", [["od", 5]], Secondary, "r", "c", 4],
-  ["AH", "Expel The Murmur", [["x1.3 Damage to Murmur"]], Secondary, "r", "c", 4],
+  ["AH", "Expel The Murmur", [["mur", 5]], Secondary, "r", "c", 4],
   ["AI", "Hemorrhage", [["Impact Status Effects have 35% chance to apply a  Slash Status Effect (x2 when Fire Rate is below 2.5)"]], Secondary, "r", "r", 10],
   ["AJ", "Magnetic Might", [["+60% Magnetic"], ["1", 10]], Secondary, "r", "r", 4, 3],
   [
@@ -1791,7 +1790,7 @@ const data = [
   ["E2", "Sepsis Claws", [["6", 30], ["2", 30], ["Converts all elemental damage from these claws to Toxin damage"]], "Claws", "r", "r", 4, 10],
   ["E3", "Shocking Claws", [["7", 30], ["2", 30], ["Converts all elemental damage from these claws to Electricity damage"]], "Claws", "r", "r", 4, 10],
   ["E4", "Smite Orokin", [["od", 5]], Melee, "r", "c", 4],
-  ["E5", "Smite The Murmur", [["x1.3 Damage to Murmur"]], Melee, "r", "c", 4],
+  ["E5", "Smite The Murmur", [["mur", 5]], Melee, "r", "c", 4],
   [
     "E6",
     "Volatile Quick Return",

@@ -272,6 +272,7 @@
                   @update:arcane="arcaneChange"
                   @update:stacks="arcaneStacksChange"
                 />
+                <ModularSpecialArcanePanel v-if="hasSpecialArcane" :build="build" @change="zawLoadoutChange" />
               </div>
             </div>
             <ui-row v-if="weapon.supportsStance" type="flex" class="mod-slot-container weapon-stance-slot autozoom" :gutter="12">
@@ -428,6 +429,7 @@ import ModSlotList from "@/components/ModSlotList.vue";
 import IncarnonPanel from "@/components/IncarnonPanel.vue";
 import ArcanePanel from "@/components/ArcanePanel.vue";
 import ModularWeaponLoadoutPanel from "@/components/ModularWeaponLoadoutPanel.vue";
+import ModularSpecialArcanePanel from "@/components/ModularSpecialArcanePanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
 import { ModBuild, ProgenitorElementList } from "@/warframe/modbuild";
 import { NormalMod, Weapon, Codex, IncarnonDatabase, getArcanesForWeapon } from "@/warframe/codex";
@@ -459,6 +461,7 @@ declare interface BuildSelectorTab {
     IncarnonPanel,
     ArcanePanel,
     ModularWeaponLoadoutPanel,
+    ModularSpecialArcanePanel,
   },
 })
 class MeleeBuildEditor extends BaseBuildEditor {
@@ -480,8 +483,11 @@ class MeleeBuildEditor extends BaseBuildEditor {
   get hasArcanePrimary() {
     return getArcanesForWeapon(this.weapon).length > 0;
   }
+  get hasSpecialArcane() {
+    return !!this.weapon?.isZaw;
+  }
   get hasEnhancements() {
-    return this.hasIncarnonData || this.hasArcanePrimary;
+    return this.hasIncarnonData || this.hasArcanePrimary || this.hasSpecialArcane;
   }
 
   get headShotChance() {

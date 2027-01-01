@@ -16,7 +16,15 @@
             <ui-input-number size="small" :model-value="stacks" :min="0" :max="maxStacks" @change="onStacksChange" />
             <span>/ {{ maxStacks }}</span>
           </div>
-          <span class="arcane-gain">{{ $t("build.arcaneGain", [formatGain(currentBenefit)]) }}</span>
+          <span
+            v-if="currentSupport.status !== 'modeled' || currentSupport.assumed"
+            class="arcane-model-tag"
+            :class="[`is-${currentSupport.status}`, { 'is-assumed': currentSupport.assumed }]"
+            :title="supportTitle(currentSupport)"
+          >
+            {{ supportLabel(currentSupport) }}
+          </span>
+          <span class="arcane-gain" :title="gainTitle(arcane, currentBenefit)">{{ $t("build.arcaneGain", [formatGainFor(currentSupport.status, currentBenefit)]) }}</span>
         </div>
       </template>
       <div v-else class="enhance-tip compact">{{ $t("build.arcaneEmpty") }}</div>
@@ -40,10 +48,17 @@
         >
           <div class="arcane-choice-head">
             <span class="arcane-choice-name">{{ arcaneName(row.item) }}</span>
-            <span class="arcane-gain">{{ formatGain(row.benefit) }}</span>
+            <span class="arcane-gain" :title="gainTitle(row.item, row.benefit)">{{ formatGainFor(supportOf(row.item).status, row.benefit) }}</span>
           </div>
           <div class="arcane-choice-desc">{{ arcaneDesc(row.item) }}</div>
           <div v-if="getMaxStacks(row.item) > 1" class="arcane-choice-meta">{{ $t("build.arcaneStacks") }} 0 - {{ getMaxStacks(row.item) }}</div>
+          <div
+            v-if="supportOf(row.item).status !== 'modeled' || supportOf(row.item).assumed"
+            class="arcane-choice-warning"
+            :title="supportTitle(supportOf(row.item))"
+          >
+            {{ supportLabel(supportOf(row.item)) }}
+          </div>
         </div>
       </div>
       <div v-else class="enhance-tip">{{ $t("build.arcaneNoResult") }}</div>
@@ -60,6 +75,7 @@ import { Vue, Component, Prop, toNative } from "vue-facing-decorator";
 import { Weapon, WeaponArcaneData, getArcanesForWeapon, getArcaneMaxStacks } from "@/warframe/codex";
 import type { ArcaneSlot } from "@/warframe/codex/arcane";
 import { ModBuild } from "@/warframe/modbuild";
+import { getArcaneSupport, type ArcaneModelingStatus, type ArcaneSupport } from "@/warframe/engine/arcaneSupport";
 import { i18n } from "@/i18n";
 
 interface ArcaneRow {
@@ -91,6 +107,9 @@ class ArcanePanel extends Vue {
   get currentBenefit() {
     if (!this.arcane || !this.build) return 0;
     return this.build.testArcane(this.arcane, this.stacks, this.slot || "primary");
+  }
+  get currentSupport() {
+    return this.arcane ? getArcaneSupport(this.arcane) : { status: "modeled" as ArcaneModelingStatus, unsupported: [], assumed: false };
   }
   get list(): ArcaneRow[] {
     const q = this.query.trim().toLowerCase();
@@ -129,6 +148,31 @@ class ArcanePanel extends Vue {
   formatGain(value: number) {
     const n = +(value * 100).toFixed(1);
     return (n > 0 ? "+" : "") + n + "%";
+  }
+  formatGainFor(status: ArcaneModelingStatus, value: number) {
+    return status === "unmodeled" ? "—" : this.formatGain(value);
+  }
+  supportOf(item: WeaponArcaneData) {
+    return getArcaneSupport(item);
+  }
+  supportLabel(support: ArcaneSupport) {
+    if (support.status === "unmodeled") return this.$t("build.arcaneUnmodeled") as string;
+    if (support.status === "partial") return this.$t("build.arcanePartial") as string;
+    if (support.assumed) return this.$t("build.arcaneAssumed") as string;
+    return "";
+  }
+  supportTitle(support: ArcaneSupport) {
+    const tips: string[] = [];
+    if (support.status !== "modeled") tips.push(this.$t("build.arcaneUnmodeledTip") as string);
+    if (support.assumed) tips.push(this.$t("build.arcaneAssumedTip") as string);
+    return tips.join(" ");
+  }
+  gainTitle(item: WeaponArcaneData, value: number) {
+    if (Math.abs(value || 0) > 1e-12) return "";
+    const support = item ? getArcaneSupport(item) : this.currentSupport;
+    if (support.status !== "modeled") return this.$t("build.arcaneUnmodeledTip") as string;
+    if (support.assumed) return this.$t("build.arcaneAssumedTip") as string;
+    return this.$t("build.arcaneGainZeroTip") as string;
   }
   selectArcane(item: WeaponArcaneData) {
     this.$emit("update:arcane", item.id);
@@ -177,6 +221,23 @@ export default toNative(ArcanePanel);
     font-weight: 600;
     font-size: 12px;
     white-space: nowrap;
+  }
+  .arcane-model-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border: 1px solid var(--el-color-warning-light-5, #f5dab1);
+    border-radius: 3px;
+    background: var(--el-color-warning-light-9, #fdf6ec);
+    color: var(--el-color-warning-dark-2, #b88230);
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: nowrap;
+    &.is-unmodeled {
+      border-color: var(--el-color-danger-light-5, #fab6b6);
+      background: var(--el-color-danger-light-9, #fef0f0);
+      color: var(--el-color-danger-dark-2, #c45656);
+    }
   }
 }
 
@@ -239,6 +300,11 @@ export default toNative(ArcanePanel);
       margin-top: 4px;
       font-size: 11px;
       color: var(--el-text-color-placeholder);
+    }
+    .arcane-choice-warning {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--el-color-warning-dark-2, #b88230);
     }
   }
 }

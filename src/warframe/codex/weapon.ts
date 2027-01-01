@@ -5,6 +5,7 @@ import Axios from "axios";
 import { encode as b64encode, decode as b64decode } from "base64-arraybuffer";
 // build from riven-mirror-data
 import data from "../../../data/dist/weapons.data";
+import rawDataManifest from "../../../data/dist/manifest.json";
 import proto from "../../../data/src/proto/weapon.proto";
 import { strSimilarity } from "../util";
 import { RivenDatabase, KitgunChamberData, ZawStrikeData } from ".";
@@ -21,6 +22,59 @@ export enum MainTag {
   "Arch-Melee",
   Amp,
 }
+
+/**
+ * 官方导出漏标 Exalted、但游戏内属于显赫武器的条目。
+ * Arquebex 与 Ironbride 分别是 Necramech 的显赫 Archwing 武器。
+ */
+const EXALTED_WEAPON_NAME_OVERRIDES = new Set(["Arquebex", "Ironbride"]);
+/** 无法进入瞄准状态的武器；Arquebex 是 Necramech 的显赫 Archgun，没有瞄准（ADS）。 */
+const NO_AIM_WEAPON_NAMES = new Set(["Arquebex"]);
+/**
+ * 官方数据虽记录了弹匣数量（Balefire Charger / Prime 为 1，Lizzie 为 275），
+ * 但实际无限弹药且没有换弹循环的显赫枪械；不参与持续伤害对比。
+ * 0 弹匣枪械由 hasMagazine 自动识别。
+ */
+const NO_MAGAZINE_CYCLE_WEAPON_BASE_NAMES = new Set(["Balefire Charger", "Lizzie"]);
+/**
+ * 数据导出中仍被拆成独立顶层条目的同家族武器。
+ * 加载时补并回基础武器的 variants，让选择器只显示一个基础条目、通过变体弹窗切换。
+ * 主要覆盖显赫刀剑/利爪家族、Venari、同伴 Prime，以及数据解析器尚未归并的 Tenet / Coda / Mk1。
+ */
+const VARIANT_BASE_ALIASES: Record<string, string> = {
+  "Exalted Prime Blade": "Exalted Blade",
+  "Exalted Umbra Blade": "Exalted Blade",
+  "Garuda Prime Talons": "Garuda Talons",
+  "Valkyr Prime Talons": "Valkyr Talons",
+  "Venari Prime Claws": "Venari Claws",
+  "Tenet Arca Plasmor": "Arca Plasmor",
+  "Tenet Cycron": "Cycron",
+  "Tenet Detron": "Detron",
+  "Tenet Ferrox": "Ferrox",
+  "Tenet Flux Rifle": "Flux Rifle",
+  "Tenet Glaxion": "Glaxion",
+  "Tenet Plinx": "Plinx",
+  "Tenet Quanta": "Quanta",
+  "Tenet Tetra": "Tetra",
+  "Coda Bubonico": "Bubonico",
+  "Coda Catabolyst": "Catabolyst",
+  "Coda Caustacyst": "Caustacyst",
+  "Coda Hema": "Hema",
+  "Coda Hirudo": "Hirudo",
+  "Coda Mire": "Mire",
+  "Coda Pathocyst": "Pathocyst",
+  "Coda Pox": "Pox",
+  "Coda Sporothrix": "Sporothrix",
+  "Coda Synapse": "Synapse",
+  "Coda Tysis": "Tysis",
+  "Mk1-Bo": "Bo",
+  "Mk1-Braton": "Braton",
+  "Mk1-Furax": "Furax",
+  "Mk1-Furis": "Furis",
+  "Mk1-Kunai": "Kunai",
+  "Mk1-Paris": "Paris",
+  "Mk1-Strun": "Strun",
+};
 
 export class WeaponTag {
   private _set: Set<string>;
@@ -169,6 +223,8 @@ export class Weapon {
     if (base) {
       this.base = base.name;
     }
+    // 无弹匣 / 无换弹循环的枪械（如 Arquebex、Balefire Charger）清掉数据中残留的装填时间。
+    if (this.tags && this.isGun && !this.hasMagazineCycle) this.reload = 0;
     // this.disposition = RivenDatabase.getRatio(this.name) || 0;
   }
   /** proto名 */
@@ -235,6 +291,24 @@ export class Weapon {
     return this.mod !== MainTag.Melee && this.mod !== MainTag.Zaw && this.mod !== MainTag["Arch-Melee"];
   }
   /**
+   * 是否具有弹匣 / 装填循环。
+   * 0 弹匣枪械（Arquebex、Glory、Noctua、Regulators、Grimoire 等）没有弹匣容量与装填概念，
+   * 不展示这些属性，也不参与持续伤害对比；模式自带独立弹匣的武器（如灵化形态）仍按有弹匣处理。
+   */
+  get hasMagazine() {
+    if (!this.isGun) return false;
+    return this.magazine > 0 || !!this.modes?.some(mode => (mode.magazine || 0) > 0);
+  }
+  /**
+   * 默认形态是否具有弹匣 / 装填循环。
+   * 0 弹匣枪械和无限弹药的显赫枪械（Balefire Charger / Prime）为 false；
+   * 灵化形态使用独立充能弹匣，不进入换弹循环，由 WeaponBuildMode.hasMagazineCycle 覆盖。
+   */
+  get hasMagazineCycle() {
+    if (!this.isGun || !this.hasMagazine) return false;
+    return !NO_MAGAZINE_CYCLE_WEAPON_BASE_NAMES.has(this.baseName);
+  }
+  /**
    * 所有攻击模式是否都是半自动。
    * Wiki 只把根节点 Trigger 写在主模式上，数据构建时已补全到各模式；
    * 灵化、点射、充能、连发等任一模式不满足，就不能装备 SEMI_AUTO 类 MOD。
@@ -278,7 +352,7 @@ export class Weapon {
   }
   /** 是否是Exalted */
   get isExalted() {
-    return this.tags.has("Exalted");
+    return this.tags.has("Exalted") || EXALTED_WEAPON_NAME_OVERRIDES.has(this.name);
   }
   /** 是否为野兽利爪（Kavat / Kubrow / Vulpaphyla / Predasite / Helminth / Venari） */
   get isBeastClaw() {
@@ -300,9 +374,9 @@ export class Weapon {
   get supportsExilus() {
     return !this.isAmp && !this.isExalted && !this.isVirtual && !this.isCompanionWeapon;
   }
-  /** 是否可装备裂罅：机械/Hound 同伴武器有同伴武器裂罅，野兽利爪暂未加入裂罅系统 */
+  /** 是否可装备裂罅：机械/Hound 同伴武器有同伴武器裂罅；野兽利爪、显赫/技能武器不支持裂罅 */
   get supportsRiven() {
-    return !this.isBeastClaw;
+    return !this.isBeastClaw && !this.isExalted && !this.isVirtual;
   }
   /** 可装备的武器赋能槽（Exalted 武器跟随其主/副/近战分类） */
   get arcaneSlot(): ArcaneSlot | null {
@@ -324,12 +398,18 @@ export class Weapon {
   get isArchgun() {
     return this.mod === MainTag["Arch-Gun"];
   }
-  /** 可装备的武器赋能槽；Archgun 同时拥有主武器、副武器两个赋能槽 */
+  /** 可装备的武器赋能槽；普通 Archgun 同时拥有主武器、副武器两个赋能槽 */
   get arcaneSlots(): ArcaneSlot[] {
     if (this.isCompanionWeapon) return [];
-    if (this.isArchgun) return ["primary", "secondary"];
+    // Necramech 显赫 Archgun（Arquebex）不开放赋能槽。
+    if (this.isArchgun) return this.isExalted ? [] : ["primary", "secondary"];
     const slot = this.arcaneSlot;
     return slot ? [slot] : [];
+  }
+
+  /** 是否能进入瞄准状态；Arquebex 不能瞄准，依赖“瞄准时”的效果不结算。 */
+  get canAim() {
+    return !NO_AIM_WEAPON_NAMES.has(this.name);
   }
 
   /** 获取武器对应紫卡属性范围 */
@@ -400,6 +480,20 @@ export class WeaponBuildMode implements CoreWeaponMode {
   }
   get magazine() {
     return this.nativeMagazine || this.weapon.magazine;
+  }
+  /** 当前形态是否具有弹匣 / 装填循环 */
+  get hasMagazine() {
+    return this.weapon.isGun && this.magazine > 0;
+  }
+  /** 当前形态是否为灵化形态（含灵化形态的范围 / 衍生攻击） */
+  get isIncarnonForm() {
+    const mode = this.weapon.modes?.[this.mode];
+    return /incarnon|灵化/i.test(`${mode?.name || ""} ${mode?.locName || ""}`);
+  }
+  /** 当前形态是否具有弹匣 / 装填循环；灵化形态的独立充能弹匣没有换弹循环 */
+  get hasMagazineCycle() {
+    if (!this.hasMagazine || this.isIncarnonForm || this.nativeMagazine) return false;
+    return this.weapon.hasMagazineCycle;
   }
   get maxAmmo() {
     return this.weapon.maxAmmo;
@@ -537,6 +631,219 @@ export class WeaponBuildMode implements CoreWeaponMode {
   }
 }
 
+export const WEAPON_DATA_MANIFEST_FORMAT = "riven-mirror-data-manifest";
+/** 旧版固定缓存键；现在只按 weapons.data 的 sha256 建键，旧键会被清理且不再读取 */
+export const LEGACY_WEAPON_DATA_CACHE_KEY = "weapons.data";
+export const WEAPON_DATA_CACHE_PREFIX = "weapons.data:";
+export const WEAPON_DATA_FALLBACK_URL = "https://api.riven.im/data/weapons.data";
+
+export interface WeaponDataManifestFile {
+  sha256: string;
+  bytes?: number;
+}
+
+export interface WeaponDataManifestSource {
+  id?: string;
+  label: string | { en: string; zh?: string };
+}
+
+export interface WeaponDataManifest {
+  format: string;
+  version: number;
+  generatedAt?: string;
+  dataVersion?: string;
+  integrity?: string;
+  fileCount?: number;
+  files?: Record<string, WeaponDataManifestFile>;
+  counts?: Record<string, number>;
+  sources?: WeaponDataManifestSource[];
+  warnings?: string[];
+}
+
+export interface WeaponDataStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+  /** 可选：localStorage 原生支持；用于清理旧 hash 的缓存。测试存储可不实现 */
+  readonly length?: number;
+  key?(index: number): string | null;
+}
+
+export interface WeaponDataLoadOptions {
+  /** 默认真实 manifest；测试可注入 */
+  manifest?: unknown;
+  /** 默认本地构建资产 URL（import 自 weapons.data） */
+  assetUrl?: string;
+  /** 默认全局 localStorage；传 null 可禁用缓存 */
+  storage?: WeaponDataStorage | null;
+  /** 默认 Axios.get；测试可注入 */
+  get?: (url: string, config: { responseType: "arraybuffer" }) => Promise<{ data: any }>;
+  /** 默认 protobuf 解码；测试可注入 */
+  decode?: (bytes: Uint8Array) => ProtoWeapon[];
+}
+
+export interface WeaponDataLoadResult {
+  weapons: ProtoWeapon[];
+  source: "network" | "cache";
+  /** 缓存诊断：hit=命中当前 hash 键；miss=无缓存；corrupt=内容/解码损坏；skipped=无可用 hash 或存储 */
+  cache: "hit" | "miss" | "corrupt" | "skipped";
+  cacheKey: string | null;
+  dataHash: string | null;
+  diagnostics: string[];
+}
+
+const loadedDataManifest = rawDataManifest as unknown as WeaponDataManifest;
+
+/** 从 manifest 读取 weapons.data 的 sha256；不合法时返回 null（此时缓存禁用） */
+export function getWeaponDataHash(manifest: unknown): string | null {
+  const entry = (manifest as any)?.files?.["weapons.data"];
+  const hash = typeof entry === "string" ? entry : entry?.sha256;
+  return typeof hash === "string" && /^[a-f0-9]{64}$/i.test(hash) ? hash.toLowerCase() : null;
+}
+
+/** 缓存键：weapons.data:<weapons.data sha256> */
+export function getWeaponDataCacheKey(hash?: string | null): string | null {
+  return typeof hash === "string" && hash ? `${WEAPON_DATA_CACHE_PREFIX}${hash}` : null;
+}
+
+/** 供 UI 展示的 manifest；格式不符或缺少 weapons.data hash 时返回 null */
+export function getWeaponDataManifest(): WeaponDataManifest | null {
+  if (!loadedDataManifest || loadedDataManifest.format !== WEAPON_DATA_MANIFEST_FORMAT || !getWeaponDataHash(loadedDataManifest)) return null;
+  return loadedDataManifest;
+}
+
+const errorMessageOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+function defaultWeaponDataStorage(): WeaponDataStorage | null {
+  try {
+    return typeof localStorage !== "undefined" ? localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+function toUint8Array(value: unknown): Uint8Array {
+  if (value instanceof Uint8Array) return value;
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  throw new Error(`unexpected response type: ${Object.prototype.toString.call(value)}`);
+}
+
+function safelyRemove(storage: WeaponDataStorage, key: string) {
+  try {
+    storage.removeItem(key);
+  } catch {}
+}
+
+function decodeWeaponData(bytes: Uint8Array, decode?: (bytes: Uint8Array) => ProtoWeapon[]): ProtoWeapon[] {
+  const weapons = decode ? decode(bytes) : (proto.Weapons.toObject(proto.Weapons.decode(bytes)).weapons as ProtoWeapon[]);
+  // 空数组通常意味着缓存内容损坏/响应异常（正常武器数据远不止 0 条），按损坏处理
+  if (!Array.isArray(weapons) || !weapons.length) throw new Error("decoded weapons.data is empty");
+  return weapons;
+}
+
+/**
+ * 加载 weapons.data：优先网络（本地构建资产 URL，CDN 兜底）；网络失败时只允许使用
+ * `weapons.data:<当前 weapons.data sha256>` 命中的缓存。旧固定键 `weapons.data` 会被清理，
+ * 其他 hash 下的旧缓存也会被清理且不会被读取。失败时抛出包含当前 hash 与诊断信息的 Error，不静默复用旧数据。
+ */
+export async function loadWeaponData(options: WeaponDataLoadOptions = {}): Promise<WeaponDataLoadResult> {
+  const manifest = options.manifest !== undefined ? options.manifest : loadedDataManifest;
+  const dataHash = getWeaponDataHash(manifest);
+  const cacheKey = getWeaponDataCacheKey(dataHash);
+  const storage = options.storage !== undefined ? options.storage : defaultWeaponDataStorage();
+  const diagnostics: string[] = [];
+  let cacheState: WeaponDataLoadResult["cache"] = dataHash ? (storage ? "miss" : "skipped") : "skipped";
+
+  if (storage) {
+    try {
+      if (storage.getItem(LEGACY_WEAPON_DATA_CACHE_KEY) != null) {
+        storage.removeItem(LEGACY_WEAPON_DATA_CACHE_KEY);
+        diagnostics.push(`legacy-cache-removed: 已清理旧版固定键 "${LEGACY_WEAPON_DATA_CACHE_KEY}"，旧缓存不会复用`);
+      }
+    } catch (e) {
+      diagnostics.push(`legacy-cache-cleanup-failed: ${errorMessageOf(e)}`);
+    }
+  }
+  if (!dataHash) diagnostics.push("manifest-missing-hash: manifest 中没有合法的 weapons.data sha256，缓存已禁用");
+
+  // 清理其它 hash 下的旧缓存（只保留当前 hash 键；不支持枚举的存储跳过）
+  if (storage && cacheKey && typeof storage.key === "function") {
+    try {
+      const staleKeys: string[] = [];
+      const length = storage.length ?? 0;
+      for (let i = 0; i < length; i++) {
+        const key = storage.key(i);
+        if (key && key.startsWith(WEAPON_DATA_CACHE_PREFIX) && key !== cacheKey) staleKeys.push(key);
+      }
+      for (const key of staleKeys) {
+        storage.removeItem(key);
+        diagnostics.push(`stale-cache-removed: 清理旧 hash 缓存 ${key}`);
+      }
+    } catch (e) {
+      diagnostics.push(`stale-cache-cleanup-failed: ${errorMessageOf(e)}`);
+    }
+  }
+
+  let cachedBytes: Uint8Array | null = null;
+  if (cacheKey && storage) {
+    try {
+      const raw = storage.getItem(cacheKey);
+      if (raw) {
+        try {
+          cachedBytes = new Uint8Array(b64decode(raw));
+          cacheState = "hit";
+        } catch (e) {
+          cacheState = "corrupt";
+          diagnostics.push(`cache-corrupt: ${cacheKey} 无法解码（${errorMessageOf(e)}），已删除`);
+          safelyRemove(storage, cacheKey);
+        }
+      }
+    } catch (e) {
+      diagnostics.push(`cache-read-failed: ${cacheKey}: ${errorMessageOf(e)}`);
+    }
+  }
+
+  let networkError: unknown = null;
+  try {
+    const get = options.get ?? ((url, config) => Axios.get(url, config));
+    const url = options.assetUrl ?? data ?? WEAPON_DATA_FALLBACK_URL;
+    const response = await get(url, { responseType: "arraybuffer" });
+    const bytes = toUint8Array(response.data);
+    if (!bytes.byteLength) throw new Error("empty response");
+    const weapons = decodeWeaponData(bytes, options.decode);
+    if (cacheKey && storage) {
+      try {
+        storage.setItem(cacheKey, b64encode(bytes.slice().buffer as ArrayBuffer));
+      } catch (e) {
+        diagnostics.push(`cache-write-failed: ${cacheKey}: ${errorMessageOf(e)}`);
+      }
+    }
+    return { weapons, source: "network", cache: cacheState, cacheKey, dataHash, diagnostics };
+  } catch (e) {
+    networkError = e;
+    diagnostics.push(`network-failed: ${errorMessageOf(e)}`);
+  }
+
+  if (cachedBytes) {
+    try {
+      const weapons = decodeWeaponData(cachedBytes, options.decode);
+      diagnostics.push(`cache-fallback: 网络加载失败，使用 hash 匹配的缓存 ${cacheKey}`);
+      return { weapons, source: "cache", cache: "hit", cacheKey, dataHash, diagnostics };
+    } catch (e) {
+      cacheState = "corrupt";
+      diagnostics.push(`cache-corrupt: ${cacheKey} 内容无法解码（${errorMessageOf(e)}），已删除`);
+      if (cacheKey && storage) safelyRemove(storage, cacheKey);
+    }
+  }
+
+  throw new Error(
+    `武器数据加载失败：当前 weapons.data sha256=${dataHash ?? "unknown"}，未找到可用网络响应或 hash 匹配的本地缓存（旧版/不匹配缓存不会被使用）。网络错误：${errorMessageOf(
+      networkError
+    )}；诊断：${diagnostics.join(" | ")}`
+  );
+}
+
 /** split variants format to normal format */
 export class WeaponDatabase {
   static weapons: Weapon[];
@@ -545,20 +852,10 @@ export class WeaponDatabase {
   static variantsMap = new Map<string, Weapon[]>();
 
   static async loadDataOnline() {
-    // 缓存
-    const cache = localStorage.getItem("weapons.data");
-    let bin: ArrayBuffer;
-    if (cache) {
-      bin = b64decode(cache);
-    }
-    try {
-      const rst = await Axios.get(data || "https://api.riven.im/data/weapons.data", { responseType: "arraybuffer" });
-      bin = rst.data;
-      localStorage.setItem("weapons.data", b64encode(bin));
-    } catch {}
-    const msg = proto.Weapons.decode(new Uint8Array(bin));
-    const decoded = proto.Weapons.toObject(msg);
-    this.load(decoded.weapons as ProtoWeapon[]);
+    const result = await loadWeaponData();
+    for (const message of result.diagnostics) console.warn("[weapon-data]", message);
+    this.load(result.weapons);
+    return result;
   }
   static load(weapons: ProtoWeapon[]) {
     const extraDispositionTable = [
@@ -595,6 +892,17 @@ export class WeaponDatabase {
       this.protos.push(p);
       this.variantsMap.set(p.name, [p]);
     });
+    const weaponByName = new Map(rst.map(weapon => [weapon.name, weapon]));
+    for (const [variantName, baseName] of Object.entries(VARIANT_BASE_ALIASES)) {
+      const base = weaponByName.get(baseName);
+      const variant = weaponByName.get(variantName);
+      if (!base || !variant || base === variant) continue;
+      const merged = this.variantsMap.get(baseName) || [base];
+      if (merged.includes(variant)) continue;
+      variant.base = base.name;
+      this.variantsMap.set(baseName, [...merged, variant]);
+      this.protos = this.protos.filter(weapon => weapon !== variant);
+    }
     // 按倾向性排序
     this.protos.sort((a, b) => b.disposition - a.disposition);
     rst.forEach(weapon => {

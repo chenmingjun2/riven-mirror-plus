@@ -179,6 +179,69 @@ export const NoneZawLinksData: ZawLinks = {
   status: 0,
 };
 
+export interface ZawGripBenefit {
+  /** 未计握柄时，击打部与环接部组成的伤害（已按单/双手修正并取整）。 */
+  baseDamage: number;
+  /** 握柄对最终伤害的净增量（已含单/双手修正与取整）。 */
+  damageAdd: number;
+  /** 成品攻速（每秒攻击次数）。 */
+  attackSpeed: number;
+  /** 收益系数 = 成品伤害 × 成品攻速。 */
+  coefficient: number;
+}
+
+/** 环接部收益系数与握柄使用同一结构。 */
+export type ZawLinkBenefit = ZawGripBenefit;
+
+function zawPartBenefit(
+  strike: ZawStrike,
+  grip: ZawGrip,
+  links: ZawLinks | null | undefined,
+  baseRaw: number,
+  addedRaw: number
+): ZawGripBenefit {
+  const modify = grip.twoHand ? strike.twoHand : strike.oneHand;
+  const baseDamage = Math.round(baseRaw * modify.dmg);
+  const totalDamage = Math.round((baseRaw + addedRaw) * modify.dmg);
+  const attackSpeed = (60 + strike.speed + grip.speed + (links?.speed || 0)) / 60;
+  return {
+    baseDamage,
+    damageAdd: totalDamage - baseDamage,
+    attackSpeed,
+    coefficient: totalDamage * attackSpeed,
+  };
+}
+
+/**
+ * Zaw 握柄的简化收益系数。
+ * 与选项卡片展示一致：使用当前击打部、握柄、环接部算出的成品伤害与攻速相乘。
+ */
+export function zawGripBenefit(strike: ZawStrike, grip: ZawGrip, links?: ZawLinks | null): ZawGripBenefit {
+  if (!strike || !grip) return { baseDamage: 0, damageAdd: 0, attackSpeed: 0, coefficient: 0 };
+  return zawPartBenefit(strike, grip, links, 224 + strike.dmg + (links?.dmg || 0), grip.dmg);
+}
+
+/**
+ * Zaw 环接部的简化收益系数。
+ * 在当前击打部 + 握柄的基础上替换为该环接部，使用成品伤害 × 成品攻速。
+ */
+export function zawLinkBenefit(strike: ZawStrike, grip: ZawGrip, links: ZawLinks | null | undefined): ZawLinkBenefit {
+  if (!strike || !grip || !links) return { baseDamage: 0, damageAdd: 0, attackSpeed: 0, coefficient: 0 };
+  return zawPartBenefit(strike, grip, links, 224 + strike.dmg + grip.dmg, links.dmg);
+}
+
+/**
+ * 击打部与握柄都选定后，按当前组装下的环接部收益系数从大到小排序。
+ * 未选全时保持原始顺序；系数相同时保持原顺序。
+ */
+export function sortZawLinksByBenefit(strike: ZawStrike, grip: ZawGrip, links: ZawLinks[]): ZawLinks[] {
+  if (!strike || !grip) return links.slice();
+  return links
+    .map((link, index) => ({ link, index, coefficient: zawLinkBenefit(strike, grip, link).coefficient }))
+    .sort((a, b) => b.coefficient - a.coefficient || a.index - b.index)
+    .map(item => item.link);
+}
+
 const getName = (url: string) => {
   let parts = url.split("-");
   const strike = ZawStrikeData.find(v => v.idx === parts[1]);

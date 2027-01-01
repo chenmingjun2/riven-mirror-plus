@@ -8,7 +8,7 @@
 
 核心价值不在 UI，而在 `src/warframe/` 下那套**游戏伤害数学模型**：识别玄卡词条、计算加成、穷举最优 MOD 组合、模拟对敌伤害曲线。UI 只是这套模型的展示层。
 
-改动业务逻辑前请先理解 `src/warframe/modbuild.ts` 与 `src/warframe/codex/`，不要凭直觉改公式。
+改动业务逻辑前请先理解 `src/warframe/modbuild.ts` 与 `src/warframe/codex/`，不要凭直觉改公式。来源优先级、字段权威与 golden 要求见 [docs/RULES.md](./docs/RULES.md)；已知未建模 / 近似项见 [docs/UNMODELLED.md](./docs/UNMODELLED.md)。
 
 ## 2. 技术栈
 
@@ -24,33 +24,38 @@
 | i18n | vue-i18n（**legacy 模式**，模板里用 `$t` / `$d`） |
 | 样式 | Less |
 | 图表 | ECharts 6（按需 `use()` 注册） |
-| 桌面端 | Electron + electron-builder（`vite-plugin-electron`） |
-| PWA | `vite-plugin-pwa`（injectManifest，自定义 `sw.js`） |
+| 桌面端 | Electron + electron-builder（主进程由独立的 `vite.electron.config.ts` 构建） |
+| PWA | `vite-plugin-pwa`（`generateSW`，workbox 配置见 `vite.config.ts`） |
 
 ## 3. 命令
 
 包管理器是 **bun**（锁文件 `bun.lock`），不要用 npm/yarn：
 
 ```bash
-bun install          # 装依赖（含 data 子模块请先 git submodule update --init）
-bun run dev          # 开发服务器
-bun run build        # 生产构建 -> dist/
-bun run type-check   # vue-tsc 类型检查（构建不做类型检查，改完请手动跑）
-bun run electron:dev # Electron 开发
-bun run electron:build
+bun install            # 装依赖（含 data 子模块请先 git submodule update --init）
+bun run dev            # 开发服务器
+bun run build          # 生产构建 -> dist/
+bun run type-check     # vue-tsc 类型检查（构建不做类型检查，改完请手动跑）
+bun test               # Bun 测试（tests/）
+bun run electron:build # 渲染进程 + 主进程 + electron-builder 打包
+bun run electron:start # 运行已构建产物（需先构建）
 ```
 
-数据子模块（`data/`，独立 git 仓库 `riven-mirror-data`，同样用 bun）：
+其余脚本以 `package.json` 为准：`bun run si`（同步 i18n）、`bun run sync:worldstate`、`bun run sync:bounty`、`bun run format`、`bun run preview`。
+
+数据子模块（`data/`，`.gitmodules` 指向同仓库的 `data` 分支，同样用 bun）：
 
 ```bash
 cd data
 bun install
-bun run fetch      # 从 DE 官方 API + Wiki 抓原始数据 -> tmp/（需要外网）
+bun run fetch      # 从官方 Wiki + DE Public Export + 社区补充抓原始数据 -> tmp/（需要外网）
 bun run build      # 生成 dist/*.json 与 dist/weapons.data（protobuf 二进制）
 bun run build:all  # clean + fetch + build
 ```
 
 注意：`data` 的 `build` 在缺少 `tmp/` 抓取数据时会跳过依赖原始数据的步骤（STEP2/STEP3），只重新编码 protobuf。
+
+CI 是 `.github/workflows/ci.yml`（push / PR）：checkout 含 `data` 子模块，`bun install --frozen-lockfile` 后依次执行 `bun run type-check`、`bun test`、`bun run build`。旧 `.circleci/`（Node 14 + yarn）已删除，不要恢复第二套 CI。
 
 ## 4. 目录地图
 
@@ -65,13 +70,12 @@ src/
 │   ├── gunmodbuild.ts / meleemodbuild.ts / warframebuild.ts / companionbuild.ts
 │   │                    各类型配装的具体实现
 │   ├── rivenmod.ts      ★ 裂罅 MOD 解析 / 评分 / 生成
-│   ├── status.ts        异常状态（触发/叠层）
+│   ├── status.ts        异常状态持续时间表（叠层/期望在 modbuild 与 codex/enemy）
 │   ├── translate.ts     游戏术语本地化（Translator）
 │   └── worldstat.ts     世界状态（警报/裂缝）
-├── components/          通用组件（33 个）+ vse/（技能编辑器子组件）
+├── components/          通用组件 + vse/（技能编辑器子组件）
 ├── views/               页面级组件
 │   ├── build/           配装编辑器（BaseBuildEditor.ts 是共享基类）
-│   ├── buildview/       配装只读展示
 │   └── music/           Shawzin 乐器编辑器（Tone.js）
 ├── store/               Vuex：modules/{mod,user,theme,build}.ts（class 形式的 Module）
 ├── i18n/                lang/*.json + plugin.ts（动态加载语言包）
@@ -149,39 +153,40 @@ import proto from "../../../data/src/proto/weapon.proto"; // -> protobufjs Root�
 
 Prettier：`printWidth: 160`、双引号、分号、`arrowParens: "avoid"`。缩进 2 空格，LF，UTF-8。
 
-改完代码跑 `npx prettier --write <file>`，不要手动对齐。
+改完代码用 `bun x prettier --write <file>` 格式化目标文件，不要手动对齐；`bun run format` 会格式化 `src/` 全量文件，慎用（见第 7 节）。
 
 ## 6. 数据流
 
 ```
-DE 官方 MobileExport API ─┐
-Warframe Wiki (fandom)  ─┼─> data/ bun run fetch ─> data/tmp/*.json
-灰机 Wiki（中文词条）    ─┘
+官方 WARFRAME Wiki Lua 模块（wiki.warframe.com）─┐
+DE Public Export（content.warframe.com，中/英） ─┼─> data/ bun run fetch ─> data/tmp/*
+社区补充（wfsim 赋能/灵化、export-plus 裂罅词条）─┤
+灰机 UserDict（仅中文译名）─────────────────────┘
                               │
                               ├─ bun run build ─> data/dist/weapons.data (protobuf)
-                              │                   data/dist/{mods,weapons,disposition,zh-*}.json
+                              │                   data/dist/{mods,weapons,arcanes,incarnon,warframes,zh-*}.json
                               ▼
         src/warframe/codex/weapon.ts  WeaponDatabase.loadDataOnline()
-                              │  本地构建资产 URL 优先，CDN 兜底，再回落 localStorage 缓存
+                              │  本地构建资产 URL 优先，备用地址兜底，再回落按 sha256 命中的 localStorage 缓存
                               ▼
                      Weapon / NormalMod 等领域对象
                               ▼
                   ModBuild 子类（配装计算）→ 视图层
 ```
 
-**注意**：`weapons.data` 走「本地构建资产 URL → CDN → localStorage」三通道，CDN（`api.riven.im`）已失效（返回域名停靠页或网络失败），实际正常路径是本地资产。改数据格式必须同步改 `weapon.proto` 与 `weapon.i.ts`。
+**注意**：数据源、字段权威与数据/规则边界以 [data/README.md](./data/README.md) 的 “Current pipeline” 和 [docs/RULES.md](./docs/RULES.md) 为准。`weapons.data` 走「本地构建资产 URL → 备用地址 `api.riven.im/data/weapons.data` → 按 sha256 命中的 localStorage 缓存」；备用地址当前不可用，实际正常路径是本地资产。改数据格式必须同步改 `weapon.proto` 与 `weapon.i.ts`。
 
-**weaponmode 翻译**：`data/src/build.ts` 的 `wikia-Weapons.json` case 会额外导出 `data/dist/weaponmode.json`——从武器数据收集全部 mode 名（lodash `camelCase` 生成 key，与应用 `weapon.ts:129` / `kitgun.ts:296` 的 locKey 完全一致），英文取自数据原始 mode 名，中文查 `data/src/patch/weaponmode.json`（按 lodash key 维护），缺失回退英文。
+**weaponmode 翻译**：`data/src/build.ts` 的 `wikia-Weapons.json` case 会额外导出 `data/dist/weaponmode.json`——从武器数据收集全部 mode 名（lodash `camelCase` 生成 key，与应用 `weapon.ts` / `kitgun.ts` 的 locKey 一致），英文取自数据原始 mode 名，中文查 `data/src/patch/weaponmode.json`（按 lodash key 维护），缺失回退英文。
 
-**翻译同步工具 `scripts/sync-i18n.ts`**（`bun run sync:i18n`，幂等）：把 `data/dist/` 的中文翻译同步进 `src/i18n/lang/*.json`——
+**翻译同步工具 `tools/sync-i18n.ts`**（`bun run si`，幂等；`bun run si --hant` 同时补繁体）：把 `data/dist/` 的中文翻译同步进 `src/i18n/lang/*.json`——
 - `data/dist/zh-Hans.json`（应用 messages 快照 + 灰机新增武器名）→ 只**补缺失**进 `zh-Hans.json` 的 `messages` 块（应用 messages 是维护基准，已有值不覆盖；`--hant` 时同样补进 `zh-Hant.json`，简转繁）；
 - `data/dist/weaponmode.json` → 覆盖合并 `en/zh-Hans/zh-Hant` 的 `weaponmode` 块（`default` 保留各语言现有译法）。
 - 语言文件由脚本生成：`JSON.stringify(,2)` 展开格式 + CRLF，工具保持原文件换行，不做 prettier 重排。
-- 常规流程：`cd data && bun run build`（若抓到了新武器名）→ `bun run sync:i18n`。不要在语言文件里手写新 mode 翻译（会被覆盖）。
+- 常规流程：`cd data && bun run build`（若抓到了新武器名）→ `bun run si`。不要在语言文件里手写新 mode 翻译（会被覆盖）。
 
 **赏金奖励**：`/alerts` 中 Ostrons / Solaris United / Entrati 的奖励来自世界状态接口的 `rewardPoolDrops`；扎里曼、科维兽、六人组来自 `oracle.browse.wf`（只有节点与目标），深矿是静态常驻任务，三者奖励由 `bun run sync:bounty` 从 WFCD warframe-drop-data 提取到 `src/warframe/codex/bountyrewards.data.ts`（生成文件，不要手改）。该脚本默认在线下载，网络受限时把 `all.json` 路径作为参数传入或设置 `BOUNTY_DROP_DATA`。
 
-**fetch 机制**：`data/src/fetch.ts` 双通道——先试普通 HTTP raw（居民网络最快），失败的用 **Bun.WebView 无头浏览器**（Windows 走 Chrome）过 Cloudflare 挑战再抓；WebView 每次运行用独立 profile（避免残留 Chrome 锁），navigate/evaluate 都带超时防挂死。判定成败按 **body 内容**而非 HTTP 状态码（fandom 概率性 403 但 body 可能是真实数据）。`Module:Weapons/data` 是分发器，真实武器数据在 `Module:Weapons/data/{primary,secondary,melee,archwing,companion,railjack,modular,misc}` 8 个分区里，`build.ts` 的 `wikia-Weapons.json` case 会合并它们。灰机（huijiwiki）对数据中心 IP 有 Cloudflare「Under Attack Mode」全站拦截（`api.php` 也 403），抓不到时 `zh-Hans` 保持旧值、构建照样通过（应用不 import 这些文件）；`Data:DictCY.tab` 已 404，`zh-CY.json` 不再更新。
+**fetch 机制**：`data/src/fetch.ts` 的下载通道是「普通 HTTP → 外部无头浏览器（Chrome/Edge/Chromium，可用 `CHROME_PATH` / `BUN_CHROME_PATH` 指定）→ Bun.WebView」，用于通过 Cloudflare 挑战；判定成败按 **body 内容**而非 HTTP 状态码。官方 Wiki 域是 `wiki.warframe.com`（旧 fandom 已废弃）；`Module:Weapons/data` 是分发器，真实武器数据在 `Module:Weapons/data/{primary,secondary,melee,archwing,companion,railjack,modular,misc}` 8 个分区里，`build.ts` 的 `wikia-Weapons.json` case 会合并它们。灰机（huijiwiki）仅提供 UserDict 中文译名，抓不到时回退 `data/src/patch/huiji-UserDict.json` 快照、构建照样通过。`data/src/patch/` 下的手工修正/快照优先级高于自动生成结果，fetch 失败时由 `build.ts` 回退；改动这些文件前先看 [data/src/patch/README.md](./data/src/patch/README.md)。
 
 ## 6.1 静态图片 / 音频资源（本地化，不走 OSS）
 
@@ -207,26 +212,19 @@ public/instruments/<inst>/<note>.mp3 乐器采样（piano / shawzin / lotus）
   `kitgunChamber|kitgunGrip|kitgunLoader`、`zawStrike|zawGrip|zawLink`
 - Zaw 环接部第二处替换：`name.replace(/II/g, "2")`（`Jai II` → `zawLinkJai2`）
 
-配套脚本（新增/刷新/校验资源时用）：
-
-```bash
-bun scripts/download-oss-assets.mjs   # 从原 OSS 重新拉取全部资源到 public/
-bun scripts/verify-local-assets.mjs   # 从 src 数据表独立推导文件名，比对 public/ 是否齐
-```
-
-`verify-local-assets.mjs` 是防回归的关键：它不读模板，而是**从 `amp.ts`/`moa.ts`/`kitgun.ts`/`zaw.ts` 的 name 字段重新推导**期望文件名，因此能抓住拼接规则写错的情况。改动 builder 模板的 URL 规则后请同步更新它。
+仓库当前**不包含**独立的资源下载/校验脚本（`scripts/` 已被 `.gitignore` 忽略，`download-oss-assets.mjs` / `verify-local-assets.mjs` 均不存在）；资源已随 `public/` 提交。新增或重命名资源时，按上表规则从数据表推导文件名，并手工核对 `public/` 是否齐全。
 
 ## 7. 常见坑
 
 1. **`data/` 是 git submodule**，clone 后要 `git submodule update --init --recursive`，否则 `src/warframe/codex/weapon.ts` 的 import 直接挂。
-2. **`data/` 的 fetch 依赖外网**（`content.warframe.com`、`warframe.fandom.com`、`warframe.huijiwiki.com`）。抓取失败先确认网络，别急着改代码。
+2. **`data/` 的 fetch 依赖外网**（`wiki.warframe.com`、`content.warframe.com`、`warframe.huijiwiki.com`、`github.com`）。抓取失败先确认网络，别急着改代码；`data/src/patch/` 是抓取失败时的快照兜底。
 3. **`*.data.ts` 文件动辄上千行**，全文读取很烧 context，用 Grep 定位再局部 Read。
 4. **两个 HTML 入口**：`index.html`（国际）与 `index.cn.html`（国服），改 meta / 统计脚本要同时改。
 5. **类型检查不在构建链上**。`bun run build` 不做类型检查，光构建通过不代表类型没问题，改完跑 `bun run type-check`。
 6. **`strict: false`**，大量隐式 any。不要为了"修类型"顺手打开 strict，会炸出上千个错误。
 7. **Node 内置模块会被 Vite externalize**：像 `sha.js` 这类 CJS 依赖在顶层 `require('buffer')`，浏览器里得到空 stub 导致 `Buffer.from` 直接崩，模块图求值失败、应用永远停在 loading 转圈（连 console 错误都不一定打出来）。已在 `vite.config.ts` 里 alias `buffer: "buffer/"` + `define: { global: "globalThis" }` 修掉。新加依赖若仍 import `fs`/`buffer`/`path` 等内置模块，启动时若报 "has been externalized" 警告要按同样思路处理（装对应 polyfill 或换浏览器版实现）。
 8. **`bun run build` 通过 ≠ 应用能跑**。构建不做类型检查（见第 5 条），也不验证运行时挂载。迁移类改动后建议用 `bun run dev` + 无头浏览器（Bun.WebView）实际加载页面确认 `#app` 不再停留在 `cssloading`。
-9. **模板里的表达式写错，构建一样通过**。Vite 不校验模板内的 JS 表达式/变量是否存在。批量改 `<img :src="...">` 这类字符串模板时，若残留未定义变量（如 `${base}`），`bun run build` 照样成功，但运行时 URL 会变成 `undefinedimg/...`、图片静默全挂。**改完必须 grep 复查模板 + 实跑资源 URL**（见 6.1 的 `verify-local-assets.mjs`）。
+9. **模板里的表达式写错，构建一样通过**。Vite 不校验模板内的 JS 表达式/变量是否存在。批量改 `<img :src="...">` 这类字符串模板时，若残留未定义变量（如 `${base}`），`bun run build` 照样成功，但运行时 URL 会变成 `undefinedimg/...`、图片静默全挂。**改完必须 grep 复查模板 + 按 6.1 的命名规则实跑资源 URL**。
 10. **本机 shell 的 `sed` 匹配不了含 `${...}` 的模式**（`${base}`、`\${base}`、`[$]{base}` 全部不生效，而单独匹配 `img` 正常，疑似 Bash 包装层对 `${}` 做了处理）。**批量文本替换改用 Python 脚本**（`io.open(path, newline="")` 保持原换行），别跟 sed 较劲。
 11. **别对从未格式化过的文件跑 prettier**。部分老组件（如 `MiniClock.vue`）历史上没走过 prettier，直接 `prettier --write` 会引入上百行无关 churn（`{{$t()}}` → `{{ $t() }}`、加尾逗号等）。这类文件只手工改目标行；仅对已是 prettier 风格的文件跑格式化。
 
@@ -235,7 +233,7 @@ bun scripts/verify-local-assets.mjs   # 从 src 数据表独立推导文件名�
 | 想做的事 | 该动哪里 |
 | --- | --- |
 | 加/改武器、MOD、战甲数据 | `data/`（子模块）或 `src/warframe/codex/*.data.ts` |
-| 改配装算法、伤害公式 | `src/warframe/modbuild.ts` 及其子类 |
+| 改配装算法、伤害公式 | `src/warframe/modbuild.ts` 及其子类；同步补 `tests/warframe/golden-rules.test.ts` 的 golden 与 `docs/RULES.md` / `docs/UNMODELLED.md`（按需） |
 | 改裂罅识别 / 评分 | `src/warframe/rivenmod.ts` |
 | 加页面 | `src/views/` + `src/router/index.ts` |
 | 加翻译 | `src/i18n/lang/*.json`（四个文件都要加） |

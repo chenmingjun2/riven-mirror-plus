@@ -33,6 +33,7 @@ export class Codex {
 
 export * from "./enemy";
 export * from "./weapon";
+export * from "./weaponGroups";
 export * from "./zaw";
 export * from "./riven";
 export * from "./mod";

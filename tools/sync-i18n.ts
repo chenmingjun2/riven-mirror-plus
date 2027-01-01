@@ -2,8 +2,8 @@
  * 从 data/dist/ 同步中文翻译到 src/i18n/lang/
  *
  * 用法：
- *   bun run sync:i18n            # 同步 zh-Hans.json(武器/MOD 中文名) + weaponmode.json(武器模式)
- *   bun run sync:i18n --hant     # 额外把 messages 简转繁补入 zh-Hant（只补缺失，不覆盖现有繁体）
+ *   bun run si                   # 同步 zh-Hans.json(武器/MOD 中文名) + weaponmode.json(武器模式)
+ *   bun run si --hant            # 额外把 messages 简转繁补入 zh-Hant（只补缺失，不覆盖现有繁体）
  *
  * 数据流：
  *   data/ bun run build

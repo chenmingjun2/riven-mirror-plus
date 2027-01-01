@@ -42,7 +42,7 @@
                 </template>
               </ui-row>
               <PropDiff v-if="isChargeAmp" :name="zhLabel ? '能量上限' : 'Energy Capacity'" :ori="ampEnergyCapacityBase" :val="build.magazineSize"></PropDiff>
-              <PropDiff v-else :name="$t('build.magazine')" :ori="mode.magazine" :val="build.magazineSize"></PropDiff>
+              <PropDiff v-else-if="hasMagazine" :name="$t('build.magazine')" :ori="mode.magazine" :val="build.magazineSize"></PropDiff>
               <PropDiff :name="$t('build.prjSpeed')" v-if="mode.prjSpeed" :ori="mode.prjSpeed" :val="build.prjSpeed" subfix=" m/s" :preci="1"></PropDiff>
               <PropDiff :name="$t('build.rangeLimit')" v-if="mode.range" :ori="mode.range" :val="build.rangeLimit" subfix=" m" :preci="1"></PropDiff>
               <PropDiff :name="$t('build.fireRate')" :ori="mode.fireRate / 60" :val="build.fireRate" :preci="3"></PropDiff>
@@ -67,7 +67,14 @@
                 <PropDiff :name="zhLabel ? '充能延迟' : 'Charge Delay'" :ori="ampChargeDelayBase" :val="ampChargeDelayValue" subfix="s" :preci="2" negative></PropDiff>
                 <PropDiff :name="zhLabel ? '充能速率' : 'Charge Rate'" :ori="ampChargeRateBase" :val="ampChargeRateValue" subfix=" /s" :preci="1"></PropDiff>
               </template>
-              <PropDiff v-else-if="!isIncarnonForm" :name="$t('build.reload')" :ori="mode.reload" :val="build.reloadTime" :preci="2" negative></PropDiff>
+              <PropDiff
+                v-else-if="hasMagazineCycle"
+                :name="$t('build.reload')"
+                :ori="mode.reload"
+                :val="build.reloadTime"
+                :preci="2"
+                negative
+              ></PropDiff>
               <PropDiff data-v-step="1" :name="$t('build.status')" :ori="build.oriRealProcChance" :val="build.realProcChance" percent></PropDiff>
               <!-- 伤害模型 -->
               <ui-row :gutter="4" class="prop-diff model-selector">
@@ -121,7 +128,7 @@
                 @click="changeMode(1)"
               ></PropDiff>
               <PropDiff
-                v-if="!isIncarnonForm"
+                v-if="hasMagazineCycle"
                 :name="$t('build.sustainedDamage')"
                 :ori="build.oriSustainedDamage"
                 :val="build.sustainedDamage"
@@ -146,7 +153,7 @@
                 @click="changeMode(5)"
               ></PropDiff>
               <PropDiff
-                v-if="!isIncarnonForm"
+                v-if="hasMagazineCycle"
                 :name="$t('build.weakPointSustainedDamage')"
                 :ori="build.oriWeakPointSustainedDamage"
                 :val="build.weakPointSustainedDamage"
@@ -316,6 +323,7 @@
                   @update:arcane="secondaryArcaneChange"
                   @update:stacks="secondaryArcaneStacksChange"
                 />
+                <ModularSpecialArcanePanel v-if="hasSpecialArcane" :build="build" @change="kitgunLoadoutChange" />
               </div>
             </div>
             <!-- MOD区域 -->
@@ -467,9 +475,10 @@ import IncarnonPanel from "@/components/IncarnonPanel.vue";
 import ArcanePanel from "@/components/ArcanePanel.vue";
 import AmpLoadoutPanel from "@/components/AmpLoadoutPanel.vue";
 import ModularWeaponLoadoutPanel from "@/components/ModularWeaponLoadoutPanel.vue";
+import ModularSpecialArcanePanel from "@/components/ModularSpecialArcanePanel.vue";
 import { BaseBuildEditor } from "./BaseBuildEditor";
 import { Weapon, Codex, WeaponBuildMode, IncarnonDatabase, getArcanesForWeapon } from "@/warframe/codex";
-import { GunModBuild, GunCompareMode } from "@/warframe/gunmodbuild";
+import { GunModBuild, defaultGunCompareMode, resolveGunCompareMode } from "@/warframe/gunmodbuild";
 import { AmpModBuild } from "@/warframe/ampbuild";
 import { KitgunModBuild } from "@/warframe/modularbuild";
 import { ProgenitorElementList } from "@/warframe/modbuild";
@@ -494,6 +503,7 @@ import "@/less/builder.less";
     ArcanePanel,
     AmpLoadoutPanel,
     ModularWeaponLoadoutPanel,
+    ModularSpecialArcanePanel,
   },
 })
 class GunBuildEditor extends BaseBuildEditor {
@@ -502,8 +512,13 @@ class GunBuildEditor extends BaseBuildEditor {
   get build() {
     return this.currentTab.build as GunModBuild;
   }
-  get isIncarnonForm() {
-    return this.build?.isIncarnonForm;
+  /** 无弹匣枪械不展示弹匣容量、装填与持续伤害。 */
+  get hasMagazine() {
+    return this.build?.hasMagazine ?? this.weapon?.hasMagazine ?? false;
+  }
+  /** 无弹匣 / 无换弹循环形态（灵化形态、Balefire Charger 等）不展示装填与持续伤害。 */
+  get hasMagazineCycle() {
+    return this.build?.hasMagazineCycle ?? this.weapon?.hasMagazineCycle ?? false;
   }
   get hasIncarnonData() {
     return !!IncarnonDatabase.get(this.weapon?.name);
@@ -514,8 +529,11 @@ class GunBuildEditor extends BaseBuildEditor {
   get hasArcaneSecondary() {
     return !!this.weapon?.isArchgun && getArcanesForWeapon(this.weapon, "secondary").length > 0;
   }
+  get hasSpecialArcane() {
+    return !!this.weapon?.isKitgun;
+  }
   get hasEnhancements() {
-    return !this.weapon?.isAmp && (this.hasIncarnonData || this.hasArcanePrimary || this.hasArcaneSecondary);
+    return !this.weapon?.isAmp && (this.hasIncarnonData || this.hasArcanePrimary || this.hasArcaneSecondary || this.hasSpecialArcane);
   }
 
   get headShotChance() {
@@ -576,12 +594,7 @@ class GunBuildEditor extends BaseBuildEditor {
   }
 
   get defalutMode() {
-    let gun = this.weapon;
-    if (gun.tags.has("Sniper") && gun.magazine <= 2) return GunCompareMode.FirstAmmoDamage;
-    if (gun.magazine / (gun.tags.has("Secondary") ? gun.defaultMode.fireRate * 1.6 : gun.defaultMode.fireRate) < gun.reload * 1.8)
-      return GunCompareMode.SustainedDamage;
-    if (gun.defaultMode.fireRate > 2) return GunCompareMode.BurstDamage;
-    return GunCompareMode.TotalDamage;
+    return defaultGunCompareMode(this.weapon);
   }
 
   newBuild(weapon: Weapon) {
@@ -595,7 +608,7 @@ class GunBuildEditor extends BaseBuildEditor {
     if (this.modeIndex) {
       b.modeIndex = this.modeIndex;
     }
-    this.applyIncarnonCompareFallback(b);
+    this.applyCompareModeFallback(b);
     b.calcMods();
     return b;
   }
@@ -618,11 +631,10 @@ class GunBuildEditor extends BaseBuildEditor {
     this.currentTab.build.arcaneStacks = 0;
     this.kitgunLoadoutChange();
   }
-  /** 灵化形态下持续类伤害不适用，若当前选中持续类指标则切到对应爆发指标 */
-  applyIncarnonCompareFallback(build: GunModBuild) {
-    if (!build?.isIncarnonForm) return;
-    if (build.compareMode === GunCompareMode.SustainedDamage) build.compareMode = GunCompareMode.BurstDamage;
-    else if (build.compareMode === GunCompareMode.WeakPointSustainedDamage) build.compareMode = GunCompareMode.WeakPointBurstDamage;
+  /** 灵化形态或无换弹循环武器下持续类伤害不适用，若当前选中持续类指标则切到对应爆发指标 */
+  applyCompareModeFallback(build: GunModBuild) {
+    if (!build) return;
+    build.compareMode = resolveGunCompareMode(build.compareMode, build.hasMagazineCycle);
   }
   // === 事件处理 ===
   optionChange() {
@@ -642,7 +654,7 @@ class GunBuildEditor extends BaseBuildEditor {
     this.replaceState();
   }
   modeIndexChange() {
-    this.applyIncarnonCompareFallback(this.build);
+    this.applyCompareModeFallback(this.build);
     // 灵化词条的基础属性可能随形态变化，切换模式后必须重新套用
     this.build.calcMods();
     super.modeIndexChange();

@@ -275,6 +275,7 @@ export const CommonPropertyDataBase: { [key: string]: CommonProperty } = [
   { id: "sd", dmg: true }, // 触发伤害
   { id: "tsd", dmg: true }, // 毒素异常状态伤害
   { id: "smd", dmg: true }, // 对Sentient伤害 Damage to Sentients
+  { id: "mur", dmg: true }, // 对Murmur/低语者伤害
   { id: "dmg", dmg: true }, // 伤害
   { id: "cwh", dmg: true }, // 爆头暴击率
   { id: "rse", dmg: true, nopercent: true }, // Weapon Range for 4s on Status Effect

@@ -18,6 +18,7 @@ import { RivenMod } from "@/warframe/rivenmod";
 import localStorage from "universal-localstorage";
 import { i18n } from "@/i18n";
 import { BuildRecord, getBuild, listBuildsByTarget } from "@/service/library";
+import { decodeBuildCode, summarizeBuildCodeWarnings } from "@/warframe/engine/buildCodec";
 
 declare interface BuildSelectorTab {
   title: string;
@@ -201,13 +202,25 @@ export abstract class BaseBuildEditor extends Vue {
   }
   /** 将分享码载入目标页签，并同步页签自身保存的展示字段。 */
   private applyCodeToTab(tab: BuildSelectorTab, code: string, modeIndex?: number) {
-    if (!code) return;
-    if (typeof modeIndex === "number") tab.build.modeIndex = modeIndex;
+    if (!code) return true;
+    // codec 在临时副本上解码，失败时 tab.build 保持原配装；未知 token 以 warning 返回。
+    let result: ReturnType<typeof decodeBuildCode>;
     try {
-      tab.build.miniCode = code;
+      result = decodeBuildCode(tab.build, code, { modeIndex });
     } catch (error) {
+      // codec 自身已捕获常规异常；这里兜底，确保任何失败都不会只留在 console。
       console.error("[build] failed to load build code", error);
-      return;
+      this.$message.error(`分享码载入失败：${error instanceof Error ? error.message : String(error)}`);
+      return false;
+    }
+    if (!result.ok) {
+      console.error("[build] failed to load build code", result.error);
+      this.$message.error(`分享码载入失败：${result.error}`);
+      return false;
+    }
+    if (result.warnings.length) {
+      console.warn("[build] build code loaded with warnings", result.warnings);
+      this.$message.warning(`分享码已载入，但有 ${result.warnings.length} 项内容被忽略：${summarizeBuildCodeWarnings(result.warnings)}`);
     }
     let { mods, buffs } = tab.build;
     while (mods.length < 8) mods.push(null);
@@ -222,6 +235,7 @@ export abstract class BaseBuildEditor extends Vue {
     tab.secondaryArcaneStacks = tab.build.secondaryArcaneStacks;
     tab.incarnon = { ...(tab.build.incarnon || {}) };
     if (mods.some(v => v && v.level != v.maxLevel)) this.levelSetting = true;
+    return true;
   }
   private renumberDrafts() {
     let index = 0;
@@ -357,11 +371,16 @@ export abstract class BaseBuildEditor extends Vue {
         return;
       }
       let draft = this.tabs.find(item => item.isNew);
-      if (!draft) {
+      const created = !draft;
+      if (created) {
         draft = this.newDraftTab(this.routeModeIndex ?? 0);
-        this.insertDraftTab(draft);
       }
-      this.applyCodeToTab(draft, routeCode, this.routeModeIndex);
+      if (!this.applyCodeToTab(draft, routeCode, this.routeModeIndex)) {
+        // 载入失败：不插入/不激活新草稿，当前配装与页签保持原样。
+        if (missingRecord) this.replaceState();
+        return;
+      }
+      if (created) this.insertDraftTab(draft);
       this.activateTab(draft);
       if (missingRecord) this.replaceState();
       return;

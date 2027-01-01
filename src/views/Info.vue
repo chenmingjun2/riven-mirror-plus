@@ -56,12 +56,30 @@
         </div>
       </div>
     </div>
+    <footer v-if="dataMeta" class="data-meta">
+      <div class="data-meta-row">
+        <span>
+          <span class="data-meta-label">{{ dataMeta.zh ? "数据版本" : "Data version" }}</span>
+          v{{ dataMeta.schemaVersion }} · {{ dataMeta.dataVersion }}
+        </span>
+        <span :title="dataMeta.generatedAt">
+          <span class="data-meta-label">{{ dataMeta.zh ? "生成日期" : "Generated" }}</span>
+          {{ dataMeta.generatedDate }}
+        </span>
+        <span :title="dataMeta.hashFull">
+          <span class="data-meta-label">{{ dataMeta.zh ? "武器 Hash" : "Weapons hash" }}</span>
+          <code class="data-meta-mono">{{ dataMeta.hashShort }}</code>
+        </span>
+      </div>
+      <div class="data-meta-row">{{ dataMeta.countsText }}</div>
+      <div v-if="dataMeta.sourceText" class="data-meta-row">{{ dataMeta.sourceText }}</div>
+    </footer>
   </ui-container>
 </template>
 <script lang="ts">
 import { Vue, Component, Watch, Prop, toNative } from "vue-facing-decorator";
 import { i18n } from "@/i18n";
-import { Zaw, Kitgun, Amp, RivenDatabase, Weapon, WeaponDatabase } from "@/warframe/codex";
+import { Zaw, Kitgun, Amp, RivenDatabase, Weapon, WeaponDatabase, getWeaponDataManifest } from "@/warframe/codex";
 import WeaponInfobox from "@/components/infobox/WeaponInfobox.vue";
 import RivenPriceView from "@/components/RivenPriceView.vue";
 import { RivenMod } from "../warframe/rivenmod";
@@ -102,6 +120,31 @@ class WeaponInfo extends Vue {
   }
 
   activeTab = "data";
+
+  get dataMeta() {
+    const manifest = getWeaponDataManifest();
+    if (!manifest) return null;
+    const zh = !!this.$t("zh");
+    const counts = manifest.counts || {};
+    const num = (key: string) => Number(counts[key] || 0);
+    const weaponsHash = manifest.files?.["weapons.data"]?.sha256 || "";
+    const sourceLabels = (manifest.sources || [])
+      .map(source => (typeof source.label === "string" ? source.label : zh ? source.label.zh || source.label.en : source.label.en))
+      .filter(Boolean);
+    return {
+      zh,
+      schemaVersion: manifest.version,
+      dataVersion: manifest.dataVersion || (manifest.integrity || "").slice(0, 12) || "-",
+      generatedDate: (manifest.generatedAt || "").slice(0, 10) || "-",
+      generatedAt: manifest.generatedAt || "",
+      hashShort: weaponsHash.slice(0, 12) || "-",
+      hashFull: weaponsHash,
+      countsText: zh
+        ? `${num("weapons")} 把武器（+${num("weaponVariants")} 变体） · ${num("warframes")} 个战甲 · ${num("mods")} 个 MOD · ${num("arcanes")} 个赋能 · ${num("incarnon")} 条灵化`
+        : `${num("weapons")} weapons (+${num("weaponVariants")} variants) · ${num("warframes")} warframes · ${num("mods")} mods · ${num("arcanes")} arcanes · ${num("incarnon")} incarnon`,
+      sourceText: sourceLabels.length ? (zh ? `数据来源：${sourceLabels.join(" / ")}` : `Sources: ${sourceLabels.join(" / ")}`) : "",
+    };
+  }
 
   get weapon() {
     if (this.id !== this._lastid) this.reload();
@@ -205,6 +248,29 @@ export default toNative(WeaponInfo);
     font-weight: 600;
     padding: 12px 8px 8px;
     margin-bottom: 8px;
+  }
+  .data-meta {
+    margin: 8px;
+    padding: 10px 14px;
+    border: 1px solid @theme_border;
+    border-radius: 8px;
+    background: @theme_mainback;
+    color: @text_main;
+    font-size: 12px;
+    line-height: 1.7;
+    opacity: 0.85;
+    .data-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+    .data-meta-label {
+      color: @text_darker;
+      margin-right: 4px;
+    }
+    .data-meta-mono {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
   }
 }
 // 紫卡

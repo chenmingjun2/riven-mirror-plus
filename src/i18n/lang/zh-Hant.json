@@ -8,7 +8,6 @@
     "music": "{0} 編曲"
   },
   "messages": {
-    "impossible": "Impossible",
     "primedContinuity": "持久力Prime",
     "transientFortitude": "瞬時堅毅",
     "vitality": "生命力",
@@ -5052,6 +5051,7 @@
       "e1": "{0} 總暴擊傷害",
       "i0": "{0} 基礎暴擊率",
       "smd": "{0} 對Sentient傷害",
+      "mur": "{0} 對低語者傷害",
       "dmg": "{0} 傷害",
       "cwh": "{0} 爆頭暴擊率",
       "erd": "{0} 輻射傷害",
@@ -5655,6 +5655,7 @@
       "sd": "觸發傷害",
       "i0": "加法暴擊",
       "smd": "S系傷害",
+      "mur": "低語者傷害",
       "dmg": "傷害",
       "cwh": "爆頭暴擊率",
       "erd": "輻射傷害",
@@ -6402,6 +6403,12 @@
     "arcaneSearch": "搜尋賦能",
     "arcaneRemove": "卸下",
     "arcaneGain": "總收益：{0}",
+    "arcanePartial": "部分建模",
+    "arcaneUnmodeled": "未建模",
+    "arcaneGainZeroTip": "當前傷害指標下沒有收益；它可能是功能效果、未滿足的條件，或需要切換對比指標。",
+    "arcaneUnmodeledTip": "該賦能包含靜態面板尚未覆蓋的效果，收益只計算已建模部分。",
+    "arcaneAssumed": "條件假設",
+    "arcaneAssumedTip": "觸發或條件效果按目前層數或預設已啟用的假設計算，引擎不會驗證目前武器是否實際觸發。",
     "arcaneSortGain": "按收益排序",
     "arcaneSortName": "按名稱排序",
     "arcaneNoResult": "沒有匹配的賦能",
@@ -6662,6 +6669,7 @@
   },
   "weaponselector": {
     "notfound": "暫無該武器資料",
+    "primary": "主武器",
     "rifle": "步槍",
     "shotgun": "霰彈槍",
     "secondary": "手槍",
@@ -6670,7 +6678,13 @@
     "kitgun": "組合槍",
     "modular": "組合武器",
     "companionWeapon": "同伴武器",
-    "archwing": "ARCHWING"
+    "archwing": "ARCHWING",
+    "groups": {
+      "incarnon": "靈化",
+      "explosive": "爆炸類",
+      "claws": "利爪類",
+      "other": "其他"
+    }
   },
   "warframeselector": {
     "notfound": "暫無該戰甲資料",
@@ -6737,6 +6751,7 @@
     "activeFilterCount": "已啟用 {0} 項篩選",
     "gain": "收益",
     "noGain": "無提升",
+    "noCurrentGain": "當前指標無收益",
     "onlyPositive": "僅顯示正收益",
     "onlyFit": "當前極化可容納",
     "allOption": "全部",
@@ -7594,6 +7609,10 @@
     "gunblade": "槍刃",
     "claws": "雙爪",
     "twoHandedNikana": "雙手侍刃",
+    "heavyScythe": "重型鐮刀",
+    "assaultSaw": "突擊鋸",
+    "bayonet": "刺刀",
+    "dualNikanas": "雙侍刃",
     "continuous": "射線",
     "atmosphere": "大氣層",
     "dps": "輸出",

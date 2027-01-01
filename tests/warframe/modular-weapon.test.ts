@@ -266,6 +266,77 @@ describe("ZAW 实时部件与特殊赋能", () => {
     }
   });
 
+  test("握柄收益系数按成品伤害 × 攻速计算", () => {
+    const strike = runtime.ZawStrikeData.find((item: any) => item.name === "Balla");
+    const peye = runtime.ZawGripData.find((item: any) => item.name === "Peye");
+    const korb = runtime.ZawGripData.find((item: any) => item.name === "Korb");
+    const jai = runtime.ZawLinksData.find((item: any) => item.name === "Jai");
+
+    const peyeBenefit = runtime.zawGripBenefit(strike, peye, null);
+    expect(peyeBenefit.baseDamage).toBe(224);
+    expect(peyeBenefit.damageAdd).toBe(-4);
+    expect(peyeBenefit.attackSpeed).toBeCloseTo((60 + strike.speed) / 60, 8);
+    expect(peyeBenefit.coefficient).toBeCloseTo(220 * ((60 + strike.speed) / 60), 8);
+
+    // 环接部会同时进入当前伤害与攻速。
+    const korbBenefit = runtime.zawGripBenefit(strike, korb, jai);
+    const korbDamage = Math.round(224 + strike.dmg + korb.dmg + jai.dmg);
+    const korbSpeed = (60 + strike.speed + korb.speed + jai.speed) / 60;
+    expect(korbBenefit.baseDamage).toBe(224 + strike.dmg + jai.dmg);
+    expect(korbBenefit.damageAdd).toBe(korb.dmg);
+    expect(korbBenefit.attackSpeed).toBeCloseTo(korbSpeed, 8);
+    expect(korbBenefit.coefficient).toBeCloseTo(korbDamage * korbSpeed, 8);
+
+    // 双手瘟疫击打部有姿态伤害修正，握柄净增量按最终伤害取整后回推。
+    const keewar = runtime.ZawStrikeData.find((item: any) => item.name === "Plague Keewar");
+    const shtung = runtime.ZawGripData.find((item: any) => item.name === "Shtung");
+    const keewarBenefit = runtime.zawGripBenefit(keewar, shtung, null);
+    expect(keewarBenefit.baseDamage + keewarBenefit.damageAdd).toBe(Math.round((224 + keewar.dmg + shtung.dmg) * keewar.twoHand.dmg));
+    expect(keewarBenefit.coefficient).toBeCloseTo((keewarBenefit.baseDamage + keewarBenefit.damageAdd) * keewarBenefit.attackSpeed, 8);
+  });
+
+  test("环接部收益系数按当前击打部 + 握柄 + 该环接部计算", () => {
+    const strike = runtime.ZawStrikeData.find((item: any) => item.name === "Balla");
+    const korb = runtime.ZawGripData.find((item: any) => item.name === "Korb");
+    const jai = runtime.ZawLinksData.find((item: any) => item.name === "Jai");
+
+    const linkBenefit = runtime.zawLinkBenefit(strike, korb, jai);
+    expect(linkBenefit.baseDamage).toBe(224 + strike.dmg + korb.dmg);
+    expect(linkBenefit.damageAdd).toBe(jai.dmg);
+    expect(linkBenefit.attackSpeed).toBeCloseTo((60 + strike.speed + korb.speed + jai.speed) / 60, 8);
+    expect(linkBenefit.coefficient).toBeCloseTo((linkBenefit.baseDamage + linkBenefit.damageAdd) * linkBenefit.attackSpeed, 8);
+    // 同一套组装的握柄与环接部收益系数最终应一致。
+    expect(linkBenefit.coefficient).toBeCloseTo(runtime.zawGripBenefit(strike, korb, jai).coefficient, 8);
+
+    // 双手瘟疫击打部：环接部净增量同样要经过姿态伤害修正与取整。
+    const keewar = runtime.ZawStrikeData.find((item: any) => item.name === "Plague Keewar");
+    const shtung = runtime.ZawGripData.find((item: any) => item.name === "Shtung");
+    const keewarLink = runtime.zawLinkBenefit(keewar, shtung, jai);
+    expect(keewarLink.baseDamage + keewarLink.damageAdd).toBe(Math.round((224 + keewar.dmg + shtung.dmg + jai.dmg) * keewar.twoHand.dmg));
+    expect(keewarLink.coefficient).toBeCloseTo((keewarLink.baseDamage + keewarLink.damageAdd) * keewarLink.attackSpeed, 8);
+
+    expect(runtime.zawLinkBenefit(strike, null, jai)).toEqual({ baseDamage: 0, damageAdd: 0, attackSpeed: 0, coefficient: 0 });
+  });
+
+  test("选定击打部与握柄后，环接部按收益系数从大到小排序", () => {
+    const strike = runtime.ZawStrikeData.find((item: any) => item.name === "Balla");
+    const peye = runtime.ZawGripData.find((item: any) => item.name === "Peye");
+    const original = runtime.ZawLinksData;
+    const sorted = runtime.sortZawLinksByBenefit(strike, peye, original);
+    const coefficients = sorted.map((link: any) => runtime.zawLinkBenefit(strike, peye, link).coefficient);
+
+    expect(sorted).toHaveLength(original.length);
+    expect(new Set(sorted.map((link: any) => link.idx))).toEqual(new Set(original.map((link: any) => link.idx)));
+    for (let i = 1; i < coefficients.length; i++) {
+      expect(coefficients[i - 1]).toBeGreaterThanOrEqual(coefficients[i]);
+    }
+    expect(coefficients[0]).toBeCloseTo(Math.max(...original.map((link: any) => runtime.zawLinkBenefit(strike, peye, link).coefficient)), 8);
+
+    // 未选全时保持原始顺序。
+    expect(runtime.sortZawLinksByBenefit(strike, null, original).map((link: any) => link.idx)).toEqual(original.map((link: any) => link.idx));
+    expect(runtime.sortZawLinksByBenefit(null, peye, original).map((link: any) => link.idx)).toEqual(original.map((link: any) => link.idx));
+  });
+
   test("ZAW 专属赋能只接受 Exodia，并能随配卡链接往返", () => {
     const { weapon, build } = makeZaw();
     expect(build.specialArcaneChoices.length).toBe(8);

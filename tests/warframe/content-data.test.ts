@@ -13,7 +13,9 @@ describe("最新内容数据接入", () => {
   });
 
   test("同伴武器与普通武器变体一起进入武器数据库", () => {
-    expect(runtime.WeaponDatabase.weapons.length).toBeGreaterThanOrEqual(741);
+    expect(runtime.WeaponDatabase.weapons.length).toBeGreaterThanOrEqual(740);
+    // 早期用于验证 100% 触发几率的测试武器不属于正式武器库。
+    expect(runtime.WeaponDatabase.getWeaponByName("Impossible")).toBeUndefined();
     const companionWeapons = runtime.WeaponDatabase.weapons.filter((weapon: any) => weapon.tags.has("Robotic Weapon"));
     expect(companionWeapons.length).toBeGreaterThanOrEqual(21);
     expect(companionWeapons.map((weapon: any) => weapon.name)).toContain("Artax");

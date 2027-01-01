@@ -2,84 +2,75 @@
 
 <p align="center">
   <a href="https://riven-im.vercel.app"><img alt="Website" src="https://img.shields.io/website/https/riven-im.vercel.app"></a>
-  <a href="https://circleci.com/gh/pa001024/riven-mirror/tree/dev"><img src="https://img.shields.io/circleci/project/github/pa001024/riven-mirror/dev.svg" alt="Build Status"></a>
+  <a href="https://github.com/chenmingjun2/riven-mirror-plus/actions/workflows/ci.yml"><img src="https://github.com/chenmingjun2/riven-mirror-plus/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <br>
-  <a href="https://www.npmjs.com/"><img src="https://img.shields.io/david/pa001024/riven-mirror" alt="Dependencies"></a>
-  <a href="https://github.com/pa001024/riven-mirror"><img src="https://img.shields.io/github/license/pa001024/riven-mirror" alt="License"></a>
+  <a href="https://github.com/chenmingjun2/riven-mirror-plus"><img src="https://img.shields.io/github/license/chenmingjun2/riven-mirror-plus" alt="License"></a>
   <a href="https://discord.gg/m8pGvfP"><img src="https://img.shields.io/badge/chat-on%20discord-7289da.svg" alt="Chat"></a>
-  <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/pa001024/riven-mirror">
-  <a href="https://greenkeeper.io/"><img src="https://badges.greenkeeper.io/pa001024/riven-mirror.svg" alt="Chat"></a>
+  <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/chenmingjun2/riven-mirror-plus">
 </p>
 
-> 此项目意为创建一个裂罅MOD的快捷鉴别工具
+> Warframe 裂罅 MOD（Riven Mod）分析与配装计算器。
 
-> 本项目目前处于ALPHA阶段 很多功能不完善请注意
+当前版本 **2.0.0**，以 Web / PWA 为主，另提供 Electron 桌面构建。大多数数值是**明确假设下的期望值**，不是逐帧战斗模拟；引用结果前请阅读 [docs/UNMODELLED.md](./docs/UNMODELLED.md)。
 
-## 项目介绍
+## 文档
 
-详见WIKI: [A测公式帖](https://gitee.com/pa001024/riven-mirror/wikis/A测公式贴)
-
-## 近期 TODO-LIST
-
-- [ ] 账号
+- [docs/RULES.md](./docs/RULES.md)：来源优先级、字段权威、数据与规则分离、golden 证据要求。
+- [docs/UNMODELLED.md](./docs/UNMODELLED.md)：已知未建模、近似与需上下文的机制。
+- [AGENTS.md](./AGENTS.md)：贡献者 / coding agent 的仓库说明（命令、架构、约定）。
+- [data/README.md](./data/README.md)：数据源、抓取流程与构建产物。
 
 ## 特性
 
-- 输入
-  - [x] MOD截图识别
-    - [x] 英文识别
-  - [x] 文本输入
-  - [x] 手动选择属性
-  - [x] 随机Roll
-  - ~~[x] 二维码~~
-- 编辑
-  - [x] 自主选卡
-  - [x] 统一加成
-- 输出
-  - [ ] 多方案比较
-  - [x] 派系伤害模拟
-  - [x] 自动配卡
-  - [x] 基准值评分
-- [x] 武器配装
-  - [x] 触发计算
-  - [x] 派系计算
-  - [x] 幻影装置
-  - [x] 概率计算
+- **裂罅 MOD**：文本解析、手动编辑词条、随机 Roll、本地裂罅库。
+- **配装计算**：主武器 / 副武器 / 近战 / 组合枪 / Zaw / 增幅器 / 战甲 / 同伴。
+- **规则**：MOD、赋能、灵化、武器条件特效；期望面板伤害、暴击、触发、元素组合与多种对比模式。
+- **其他工具**：警报 / 世界状态、Shawzin 编辑器、分享码与配装库。
+- **平台**：Web / PWA（离线缓存）与 Electron；中英文界面。
 
 ## 架构
-目前转ssr中
 
-目标架构:
-
-本地缓存数据 在首次加载时读入IndexedDB 之后可直接调用IndexedDB进行读写操作
-
-需要注意同步问题 每次版本更新之后更换hash或者tag以重新下载数据
-
-进入某页面之后需按默认自动填充缺失
-
-武器架构
-
-分层结构:
-
-族(Rubico)->体(Rubico Prime)->模(3X Scope)->伤(Direct)->敌(Coprus Elite)
-
-分别存为RivenDB WeaponDB WeaponMode(自动生成) WeaponDamage(自动生成) EnemyDB
-
-加载过程分为网络过程和本地过程 离线自动降级
-
+- **前端**：Vue 3 + TypeScript + Vite，UI 为 Ant Design Vue 4（`src/ui` 兼容层）；Vuex 4、Vue Router、vue-i18n（legacy）。
+- **计算核心**：`src/warframe/` 纯 TS，不依赖 Vue；配装基类在 `src/warframe/modbuild.ts`，数据类与静态表在 `src/warframe/codex/`。
+- **数据管线**：`data/` 是 git submodule。`bun run fetch` 抓官方 Wiki、DE Public Export 与社区补充数据到 `data/tmp/`，`bun run build` 生成 `data/dist/`（`weapons.data` protobuf + JSON）。
+- **运行时数据**：`src/warframe/codex/weapon.ts` 优先加载本地构建资产，失败时回退备用地址，再回落到按 `weapons.data` 内容哈希命中的 localStorage 缓存；备用地址 `api.riven.im` 当前不可用。
+- **规则文档**：计算假设、来源与未建模项见 `docs/`，对应测试见 `tests/warframe/golden-rules.test.ts`。
 
 ## 贡献
 
-没什么要求，直接提交MR即可。
+Fork 后创建分支并提交 PR 即可。提交前请运行：
 
-本地编译设置下镜像：
 ```bash
-yarn config set ELECTRON_MIRROR http://npm.taobao.org/mirrors/electron/
-yarn config set ELECTRON_BUILDER_BINARIES_MIRROR https://npm.taobao.org/mirrors/electron-builder-binaries/
+bun run type-check
+bun test
+bun run build
 ```
 
+改动公式、条件或数据源时，请同步补/更新 [tests/warframe/golden-rules.test.ts](./tests/warframe/golden-rules.test.ts) 的 golden（写明来源类型与边界），并按需更新 [docs/RULES.md](./docs/RULES.md) 与 [docs/UNMODELLED.md](./docs/UNMODELLED.md)。不要手改生成数据，数据约定见 [data/README.md](./data/README.md)。
 
-## change log
+本地开发：
+
+```bash
+git clone --recurse-submodules https://github.com/chenmingjun2/riven-mirror-plus.git
+cd riven-mirror-plus
+bun install
+bun run dev
+```
+
+要求 Bun（锁文件 `bun.lock`，CI 固定 1.5.0）与 Node.js `>= 20.19.0`（Vite / Electron 工具链，CI 使用 Node 22）。Electron 使用 `bun run electron:build` 构建、`bun run electron:start` 运行；其余脚本以 [package.json](./package.json) 为准。
+
+
+## 更新记录
+
+### 2.0.0
+
+- 迁移到 Vue 3 + TypeScript + Vite + Ant Design Vue 4；包管理器改为 bun（`bun.lock`），CI 改为 GitHub Actions。
+- Electron 主进程改由独立的 `vite.electron.config.ts` 构建；新增 CI、规则文档与 golden 证据测试。
+- 规则来源与精度约定见 [docs/RULES.md](./docs/RULES.md)，已知未建模边界见 [docs/UNMODELLED.md](./docs/UNMODELLED.md)。
+
+### 1.x 历史记录
+
+> 以下为旧版本（1.x）累积的变更记录，保留作历史参考；其中提到的部分界面、功能、路径与命令已不存在。
 
 1.6.0
 - [新] 搜索工具 (可搜索中英文武器/MOD/战甲名字)

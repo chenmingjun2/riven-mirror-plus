@@ -26,6 +26,8 @@ export interface WeaponArcaneData {
   rarity: string;
   maxRank: number;
   internalName?: string;
+  /** wfsim 的武器要求（如 akimbo = 仅双持手枪）；由 getArcanesForWeapon 消费。 */
+  requires?: string;
   equipClasses?: string[];
   description: string;
   /** 官方中文描述（max rank 文本，用于中文界面） */
@@ -52,6 +54,8 @@ export const getArcanesForWeapon = (weapon: Weapon, slot?: ArcaneSlot) => {
     if (slot && a.slot !== slot) return false;
     // Pax / Residual 是组合枪额外的专属赋能槽，不应混入普通副武器赋能池。
     if (ModularArcaneIdSet.has(a.id)) return false;
+    if (a.requires === "akimbo" && !weapon.tags.has("Dual Pistols")) return false;
+    if (a.requires && a.requires !== "akimbo") return false;
     if (!a.equipClasses?.length) return true;
     return a.equipClasses.some(c => {
       if (c === "bow") return weapon.tags.has("Bow") && !weapon.tags.has("Crossbow");

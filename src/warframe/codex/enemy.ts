@@ -155,6 +155,12 @@ export function enemyFactionDamageCode(faction: EnemyFaction): string {
     case EnemyFaction.Sentient:
     case EnemyFaction.FornaxDrowners:
       return "S";
+    case EnemyFaction.TheMurmur:
+      return "mur";
+    case EnemyFaction.Scaldra:
+      return "?";
+    case EnemyFaction.Techrot:
+      return "~";
     default:
       return " ";
   }

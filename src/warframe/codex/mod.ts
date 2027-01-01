@@ -396,6 +396,16 @@ const normalizeModProps = (props: any[], maxLevel: number) =>
         // 官方导出中部分新 MOD 的弱点伤害仍是每级文案（Focus Fire 等），转为可计算的 Y 属性
         return [["Y", +weakPointDamage[1]]];
       }
+      const murmurMul = prop[0].match(/^x(\d+(?:\.\d+)?)\s+Damage to Murmur$/i);
+      if (murmurMul) {
+        // 社区导出补充的 Primed Murmur 卡仍保留每级倍率写法（x1.05 = 每级 +5%）。
+        return [["mur", +(((+murmurMul[1]) - 1) * 100).toFixed(4)]];
+      }
+      const shockCoils = prop[0].match(/^Adds \+(\d+(?:\.\d+)?)% Electric damage,\s*(.*)$/i);
+      if (shockCoils) {
+        // Prototype Shock Coils：把无条件电伤转成可计算的元素属性；额外异常触发未建模，不计入该静态面板。
+        return [["7", +(+shockCoils[1] / (maxLevel + 1)).toFixed(4)]];
+      }
     }
     return [prop];
   });

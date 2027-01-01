@@ -8,7 +8,6 @@
     "music": "{0} Edit"
   },
   "messages": {
-    "impossible": "Impossible",
     "exodiaBrave": "Exodia Brave",
     "exodiaValor": "Exodia Valor",
     "exodiaMight": "Exodia Might",
@@ -1029,6 +1028,7 @@
       "e1": "{0} MORE Crit Damage",
       "i0": "{0} flat Crit Chance",
       "smd": "{0} Damage to Sentient",
+      "mur": "{0} Damage to Murmur",
       "dmg": "{0} Damage",
       "cwh": "{0} flat Crit Chance when Headshot",
       "erd": "{0} Radiation Damage",
@@ -1301,6 +1301,7 @@
       "e1": "Final Crit Damage",
       "i0": "Crit Chance ADD",
       "smd": "Sentient Damage",
+      "mur": "Murmur Damage",
       "dmg": "Damage",
       "cwh": "Headshot Crit Chance",
       "erd": "Radiation Damage",
@@ -1709,6 +1710,12 @@
     "arcaneSearch": "Search arcanes",
     "arcaneRemove": "Remove",
     "arcaneGain": "Total gain: {0}",
+    "arcanePartial": "Partially modeled",
+    "arcaneUnmodeled": "Not modeled",
+    "arcaneGainZeroTip": "No gain on the current damage metric. It may be a utility effect, an unmet condition, or require a different comparison metric.",
+    "arcaneUnmodeledTip": "This arcane contains effects not covered by the static damage panel; the gain only includes modeled effects.",
+    "arcaneAssumed": "Conditional assumption",
+    "arcaneAssumedTip": "Triggered or conditional effects use the selected stack count or are assumed active; the engine does not verify that the current weapon triggers them.",
     "arcaneSortGain": "Sort by gain",
     "arcaneSortName": "Sort by name",
     "arcaneNoResult": "No matching arcanes",
@@ -1872,6 +1879,7 @@
   },
   "weaponselector": {
     "notfound": "Can not find special weapon",
+    "primary": "PRIMARY",
     "rifle": "RIFLE",
     "shotgun": "SHOTGUN",
     "secondary": "PISTOL",
@@ -1880,7 +1888,13 @@
     "kitgun": "KITGUN",
     "modular": "MODULAR",
     "companionWeapon": "COMPANION WEAPONS",
-    "archwing": "ARCHWING"
+    "archwing": "ARCHWING",
+    "groups": {
+      "incarnon": "INCARNON",
+      "explosive": "EXPLOSIVE",
+      "claws": "CLAWS",
+      "other": "OTHER"
+    }
   },
   "warframeselector": {
     "notfound": "Can not find special warframe",
@@ -1945,6 +1959,7 @@
     "activeFilterCount": "{0} filters active",
     "gain": "Gain",
     "noGain": "No increase",
+    "noCurrentGain": "No gain on current metric",
     "onlyPositive": "Only positive gain",
     "onlyFit": "Fits current polarities",
     "allOption": "All",
@@ -2787,6 +2802,10 @@
     "gunblade": "Gunblade",
     "claws": "Claws",
     "twoHandedNikana": "Two-Handed Nikana",
+    "heavyScythe": "Heavy Scythe",
+    "assaultSaw": "Assault Saw",
+    "bayonet": "Bayonet",
+    "dualNikanas": "Dual Nikanas",
     "continuous": "Continuous",
     "dps": "DPS",
     "tactics": "Tactics",

@@ -26,6 +26,27 @@ export enum GunCompareMode {
   WeakPointBurstDamage, // 弱点爆发伤害
   WeakPointSustainedDamage, // 弱点持续伤害
 }
+
+/** 默认对比指标：没有弹匣 / 装填循环的形态不选持续伤害。 */
+export function defaultGunCompareMode(weapon: Weapon): GunCompareMode {
+  if (!weapon) return GunCompareMode.TotalDamage;
+  const mode = weapon.defaultMode;
+  if (weapon.tags.has("Sniper") && weapon.magazine <= 2) return GunCompareMode.FirstAmmoDamage;
+  if (mode.hasMagazineCycle && weapon.magazine / (weapon.tags.has("Secondary") ? mode.fireRate * 1.6 : mode.fireRate) < weapon.reload * 1.8) {
+    return GunCompareMode.SustainedDamage;
+  }
+  if (mode.fireRate > 2) return GunCompareMode.BurstDamage;
+  return GunCompareMode.TotalDamage;
+}
+
+/** 当前形态不支持持续类指标（灵化形态 / 无弹匣武器）时，把持续指标回退为对应爆发指标。 */
+export function resolveGunCompareMode(compareMode: number, sustainedAvailable: boolean): number {
+  if (sustainedAvailable) return compareMode;
+  if (compareMode === GunCompareMode.SustainedDamage) return GunCompareMode.BurstDamage;
+  if (compareMode === GunCompareMode.WeakPointSustainedDamage) return GunCompareMode.WeakPointBurstDamage;
+  return compareMode;
+}
+
 export interface GunModBuildOptions {
   compareMode?: GunCompareMode;
   useAcolyteMods?: boolean;
@@ -62,6 +83,8 @@ export class GunModBuild extends ModBuild {
   private _punchThrough = 0;
   private _critLevelUpChance = 0;
   private _firstAmmoMul = 100;
+  /** Synth Charge 的末发独立乘区（100 = ×1）；只在满足弹匣条件时进入平均伤害。 */
+  private _lastAmmoMul = 100;
   private _slashWhenCrit = 0;
   private _rangeLimitAdd = 0;
   private _damagePerStatus = 0;
@@ -119,6 +142,10 @@ export class GunModBuild extends ModBuild {
   get firstAmmoMul() {
     return this._firstAmmoMul / 100;
   }
+  /** 末发伤害倍率（Synth Charge）。 */
+  get lastAmmoMul() {
+    return this._lastAmmoMul / 100;
+  }
   /** 猎人 战备 */
   get slashWhenCrit() {
     return this._slashWhenCrit / 100;
@@ -150,6 +177,13 @@ export class GunModBuild extends ModBuild {
   }
   get shotsPerMagazine() {
     return this.getShotsPerMagazine(this.magazineSize);
+  }
+  /** 赋能/弹药效率 grant 写入与 MOD 相同的 75% 封顶字段。 */
+  protected addAmmoEfficiency(value: number) {
+    this._ammoEfficiency = hAccSum(this._ammoEfficiency, value);
+  }
+  protected getArcaneMagazineSize() {
+    return this.magazineSize;
   }
   /** 距离限制 */
   get rangeLimit() {
@@ -281,6 +315,14 @@ export class GunModBuild extends ModBuild {
   get baseMagazineSize() {
     return this.mode.nativeMagazine || this.weapon.magazine;
   }
+  /** 当前形态是否具有弹匣 / 装填循环；无弹匣武器不展示弹匣、装填与持续伤害。 */
+  get hasMagazine() {
+    return this.mode.hasMagazine;
+  }
+  /** 当前形态是否具有弹匣 / 装填循环；灵化形态与无弹匣 / 无限弹药武器不展示装填和持续伤害。 */
+  get hasMagazineCycle() {
+    return this.mode.hasMagazineCycle;
+  }
   /** 弹夹容量 */
   get magazineSize() {
     // 灵化等独立形态的弹匣是固定的，不受弹匣 MOD / 灵化弹匣词条影响
@@ -364,8 +406,7 @@ export class GunModBuild extends ModBuild {
   }
   /** 当前选择的是否为灵化形态（含灵化形态的衍生攻击） */
   get isIncarnonForm() {
-    const mode = this.mode;
-    return /incarnon|灵化/i.test(`${mode?.name || ""} ${mode?.locName || ""}`);
+    return this.mode?.isIncarnonForm ?? false;
   }
   /**
    * 冰冻异常提供的暴击伤害倍率加值（Wiki）：
@@ -442,7 +483,7 @@ export class GunModBuild extends ModBuild {
   }
   /** 弱点持续伤害（假设每发都命中弱点） */
   get weakPointSustainedDamage() {
-    return hAccMul(hAccMul(this.weakPointDamage, this.sustainedfirstAmmoMul), this.sustainedFireRate);
+    return hAccMul(hAccMul(hAccMul(this.weakPointDamage, this.sustainedfirstAmmoMul), this.sustainedLastAmmoMul), this.sustainedFireRate);
   }
   /** 原始弱点暴击区增幅倍率 */
   get oriWeakPointCritDamageMul() {
@@ -516,6 +557,14 @@ export class GunModBuild extends ModBuild {
   get sustainedfirstAmmoMul() {
     return 1 + (this.firstAmmoMul - 1) / this.magazineSize;
   }
+  /**
+   * 末发增幅在弹匣内的平均值。Synth Charge 要求弹匣 ≥ 6、非连续武器、非灵化形态；
+   * 这些条件目前由静态面板直接判断，不进入时间线。
+   */
+  get sustainedLastAmmoMul() {
+    if (this.baseMagazineSize < 6 || this.isLaser || this.isIncarnonFormMode()) return 1;
+    return 1 + (this.lastAmmoMul - 1) / this.magazineSize;
+  }
   /** 所有伤害(首发) */
   get totalDmgFirst() {
     return this.baseDmg.map(([i, v]) => [i, (v * this.firstAmmoDamage) / this.extraDmgMul] as [string, number]).filter(v => v[1] > 0) as [string, number][];
@@ -526,7 +575,7 @@ export class GunModBuild extends ModBuild {
   }
   /** 计算首发的总伤害 */
   get totalDamageAvg() {
-    return hAccMul(this.totalDamage, this.sustainedfirstAmmoMul);
+    return hAccMul(hAccMul(this.totalDamage, this.sustainedfirstAmmoMul), this.sustainedLastAmmoMul);
   }
 
   /** 爆发伤害 */
@@ -658,6 +707,7 @@ export class GunModBuild extends ModBuild {
     this._effectRecoilMul = 100;
     this._critLevelUpChance = 0;
     this._firstAmmoMul = 100;
+    this._lastAmmoMul = 100;
     this._slashWhenCrit = 0;
     this._damagePerStatus = 0;
     this._extraStatusCount = 0;
@@ -783,8 +833,14 @@ export class GunModBuild extends ModBuild {
       case "fsb":
         /* 第一发子弹伤害加成 firstAmmoMul */ this._firstAmmoMul = hAccSum(this._firstAmmoMul, pValue);
         break;
+      case "lsb":
+        /* 末发子弹伤害（Synth Charge） */ this._lastAmmoMul = hAccSum(this._lastAmmoMul, pValue);
+        break;
       case "ae":
         /* 弹药效率（百分比，多个来源加算，75 封顶） */ this._ammoEfficiency = hAccSum(this._ammoEfficiency, pValue);
+        break;
+      case "q":
+        /* 裂罅弹药效率（百分比，与赋能/其他来源加算，75 封顶） */ this.addAmmoEfficiency(pValue);
         break;
       case "eed":
         /* 电击伤害 */ this.mode.prjSpeed

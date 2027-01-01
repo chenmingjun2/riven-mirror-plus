@@ -101,19 +101,27 @@
               <div class="name">{{ partName(item) }}</div>
               <div class="type">{{ zawGripType(item) }}</div>
               <div class="prop">{{ zawGripSummary(item) }}</div>
+              <div v-if="strike" class="benefit">
+                <div class="benefit-value">{{ L.benefitCoefficient }} {{ formatZawGripBenefitCoefficient(item) }}</div>
+                <div class="benefit-formula">{{ formatZawGripBenefitFormula(item) }}</div>
+              </div>
             </ui-radio>
           </div>
         </div>
 
         <div class="parthead">{{ $t("zaw.selectLinks") }}</div>
         <div class="partlist">
-          <div class="part-box" v-for="item in linksList" :key="item.name">
+          <div class="part-box" v-for="item in zawLinksList" :key="item.name">
             <ui-radio class="part" :model-value="links as any" @update:model-value="links = $event as any" :value="item as any" border>
               <div class="snapshot">
                 <img :src="`/img/zawLink${item.name.replace(/II/g, '2').replace(/ /g, '')}.m.png`" :alt="item.name" width="100%" />
               </div>
               <div class="name">{{ partName(item) }}</div>
               <div class="prop">{{ zawLinksSummary(item) }}</div>
+              <div v-if="strike && zawGrip" class="benefit">
+                <div class="benefit-value">{{ L.benefitCoefficient }} {{ formatZawLinkBenefitCoefficient(item) }}</div>
+                <div class="benefit-formula">{{ formatZawLinkBenefitFormula(item) }}</div>
+              </div>
             </ui-radio>
           </div>
         </div>
@@ -190,9 +198,14 @@ import {
   KitgunLoaderData,
   Zaw,
   ZawGrip,
+  ZawGripBenefit,
   ZawGripData,
+  zawGripBenefit,
+  ZawLinkBenefit,
   ZawLinks,
   ZawLinksData,
+  zawLinkBenefit,
+  sortZawLinksByBenefit,
   ZawStrike,
   ZawStrikeData,
   Weapon,
@@ -327,6 +340,21 @@ class ModularWeaponBuilder extends Vue {
     if (!this.chamber) return result;
     for (const grip of this.kitgunGripListAll) result[grip.index] = kitgunGripBenefit(this.chamber, grip);
     return result;
+  }
+  get zawGripBenefits(): Record<string, ZawGripBenefit> {
+    const result: Record<string, ZawGripBenefit> = {};
+    if (!this.strike) return result;
+    for (const grip of this.zawGripList) result[grip.idx] = zawGripBenefit(this.strike, grip, this.links);
+    return result;
+  }
+  get zawLinkBenefits(): Record<string, ZawLinkBenefit> {
+    const result: Record<string, ZawLinkBenefit> = {};
+    if (!this.strike || !this.zawGrip) return result;
+    for (const link of this.linksList) result[link.idx] = zawLinkBenefit(this.strike, this.zawGrip, link);
+    return result;
+  }
+  get zawLinksList() {
+    return sortZawLinksByBenefit(this.strike, this.zawGrip, this.linksList);
   }
   /** 成品主/副武器由握把决定；未选握把时只作为枪膛预览的默认口径。 */
   get kitgunMode(): KitgunMode {
@@ -480,6 +508,24 @@ class ModularWeaponBuilder extends Vue {
     const damage = this.zawDamage(this.strike, grip, this.links);
     const speed = (60 + this.strike.speed + grip.speed + (this.links?.speed || 0)) / 60;
     return `${this.zh ? "伤害" : "Damage"} ${damage} · ${this.zh ? "攻速" : "Speed"} ${speed.toFixed(2)}`;
+  }
+  formatZawGripBenefitCoefficient(grip: ZawGrip) {
+    return (this.zawGripBenefits[grip.idx]?.coefficient ?? 0).toFixed(1);
+  }
+  formatZawGripBenefitFormula(grip: ZawGrip) {
+    const benefit = this.zawGripBenefits[grip.idx];
+    if (!benefit) return "";
+    const sign = benefit.damageAdd >= 0 ? "+" : "-";
+    return `(${benefit.baseDamage} ${sign} ${Math.abs(benefit.damageAdd)}) × ${benefit.attackSpeed.toFixed(2)}`;
+  }
+  formatZawLinkBenefitCoefficient(link: ZawLinks) {
+    return (this.zawLinkBenefits[link.idx]?.coefficient ?? 0).toFixed(1);
+  }
+  formatZawLinkBenefitFormula(link: ZawLinks) {
+    const benefit = this.zawLinkBenefits[link.idx];
+    if (!benefit) return "";
+    const sign = benefit.damageAdd >= 0 ? "+" : "-";
+    return `(${benefit.baseDamage} ${sign} ${Math.abs(benefit.damageAdd)}) × ${benefit.attackSpeed.toFixed(2)}`;
   }
   zawLinksSummary(link: ZawLinks) {
     const strike = this.strike;

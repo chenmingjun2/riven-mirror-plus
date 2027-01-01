@@ -45,8 +45,9 @@ class ModSlot extends Vue  {
   @Prop() polarization: string;
 
   get modValue() {
-    if (!this.build.modValue) return 0;
+    if (!this.build.modValue) return "";
     let mval = this.build.modValue(this.mod.id) * 100;
+    if (!Number.isFinite(mval) || Math.abs(mval) <= 1e-6) return "";
     let n = +mval.toFixed(1);
     return n < 0 ? n.toString() : "+" + n;
   }

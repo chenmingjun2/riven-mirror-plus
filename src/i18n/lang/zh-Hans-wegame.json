@@ -837,6 +837,12 @@
     "arcaneSearch": "搜索赋能",
     "arcaneRemove": "卸下",
     "arcaneGain": "总收益：{0}",
+    "arcanePartial": "部分建模",
+    "arcaneUnmodeled": "未建模",
+    "arcaneGainZeroTip": "当前伤害指标下没有收益；它可能是功能效果、未满足的条件，或需要切换对比指标。",
+    "arcaneUnmodeledTip": "该赋能包含静态面板尚未覆盖的效果，收益只计算已建模部分。",
+    "arcaneAssumed": "条件假设",
+    "arcaneAssumedTip": "触发或条件效果按当前层数或默认已启用的假设计算，引擎不会验证当前武器是否实际触发。",
     "arcaneSortGain": "按收益排序",
     "arcaneSortName": "按名称排序",
     "arcaneNoResult": "没有匹配的赋能",
@@ -892,6 +898,7 @@
       "@": "{0} 格挡角度",
       "&": "{0} 震地攻击伤害",
       "=": "{0} 对Orokin伤害",
+      "mur": "{0} 对低语者伤害",
       "?": "{0} 对Scaldra伤害",
       "~": "{0} 对Techrot伤害"
     },
@@ -920,6 +927,7 @@
       "@": "格挡角度",
       "&": "震地攻击伤害",
       "=": "对Orokin伤害",
+      "mur": "低语者伤害",
       "?": "对Scaldra伤害",
       "~": "对Techrot伤害"
     }
@@ -1149,5 +1157,20 @@
     "health": "生命值",
     "shield": "护盾",
     "armor": "护甲"
+  },
+  "weaponselector": {
+    "primary": "主武器",
+    "groups": {
+      "incarnon": "灵化",
+      "explosive": "爆炸类",
+      "claws": "利爪类",
+      "other": "其他"
+    }
+  },
+  "tags": {
+    "heavyScythe": "重型镰刀",
+    "assaultSaw": "突击锯",
+    "bayonet": "刺刀",
+    "dualNikanas": "双侍刃"
   }
 }

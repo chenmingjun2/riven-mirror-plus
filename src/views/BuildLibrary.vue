@@ -9,6 +9,8 @@
         <ui-button size="small" @click="goNew('weapon')">{{ $t("library.newWeapon") }}</ui-button>
         <ui-button size="small" @click="goNew('warframe')">{{ $t("library.newWarframe") }}</ui-button>
         <ui-button size="small" @click="goNew('companion')">{{ $t("library.newCompanion") }}</ui-button>
+        <ui-button size="small" @click="exportBuilds">{{ label("library.exportJson", "导出 JSON") }}</ui-button>
+        <ui-button size="small" @click="openImport">{{ label("library.importJson", "导入 JSON") }}</ui-button>
         <ui-button size="small" type="primary" plain @click="load">{{ $t("library.refresh") }}</ui-button>
       </div>
     </div>
@@ -50,20 +52,54 @@
         </div>
       </div>
     </div>
+
+    <ui-dialog
+      v-model="importVisible"
+      class="library-import-dialog"
+      :title="label('library.importJsonTitle', '导入配装 JSON')"
+      width="640px"
+      append-to-body
+      align-center
+      @closed="resetImport"
+    >
+      <div class="library-import-tip">
+        {{
+          label(
+            "library.importJsonTip",
+            "选择从本应用导出的配装 JSON 文件，或直接粘贴 JSON 文本。导入不会覆盖已有配装：重复项会跳过，相同 id 但内容不同的条目会另存为副本。"
+          )
+        }}
+      </div>
+      <div class="library-import-file">
+        <input ref="importFileInput" type="file" accept=".json,application/json" @change="onImportFileChange" />
+        <span v-if="importFileName" class="library-import-file-name">{{ importFileName }}</span>
+      </div>
+      <ui-input v-model="importText" type="textarea" :rows="10" :placeholder="label('library.importJsonPlaceholder', '在此粘贴导出的 JSON 文本')" />
+      <div v-if="importReport" class="library-import-report">{{ importReport }}</div>
+      <template #footer>
+        <ui-button @click="importVisible = false">{{ $t("library.cancel") }}</ui-button>
+        <ui-button type="primary" :loading="importing" :disabled="importing || !importText.trim()" @click="confirmImport">
+          {{ label("library.importJsonConfirm", "导入") }}
+        </ui-button>
+      </template>
+    </ui-dialog>
   </div>
 </template>
 
 <script lang="ts">
 import { Vue, Component, toNative } from "vue-facing-decorator";
 import { copyText } from "@/service/clipboard";
+import { i18n } from "@/i18n";
 import {
   BuildCategory,
   BuildRecord,
   BuildTargetType,
   deleteBuild,
   duplicateBuild,
+  exportBuildsJson,
   getBuildCategory,
   getTargetLabel,
+  importBuildsFromJson,
   listBuilds,
   updateBuild,
 } from "@/service/library";
@@ -80,6 +116,11 @@ class BuildLibrary extends Vue {
   records: BuildRow[] = [];
   query = "";
   categoryFilter = "all";
+  importVisible = false;
+  importing = false;
+  importText = "";
+  importFileName = "";
+  importReport = "";
 
   get rows() {
     const query = this.query.trim().toLowerCase();
@@ -118,6 +159,128 @@ class BuildLibrary extends Vue {
 
   formatTime(timestamp: number) {
     return new Date(timestamp).toLocaleString();
+  }
+
+  /** 新文案在语言包尚未补齐时回退到中文；读取 locale 让模板随语言切换更新。 */
+  label(key: string, fallback: string) {
+    void i18n.locale;
+    return i18n.te(key) ? i18n.t(key) : fallback;
+  }
+
+  exportFileName(now = new Date()) {
+    const pad = (value: number) => String(value).padStart(2, "0");
+    return `riven-mirror-builds-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.json`;
+  }
+
+  async exportBuilds() {
+    if (!this.records.length) {
+      this.$message.warning(this.label("library.exportEmpty", "配装库为空，没有可导出的配装"));
+      return;
+    }
+    try {
+      const text = await exportBuildsJson();
+      const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = this.exportFileName();
+      anchor.style.display = "none";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      this.$message.success(`${this.label("library.exportSuccess", "已导出配装")}：${this.records.length}`);
+    } catch (error) {
+      console.error("[library] failed to export builds", error);
+      this.$message.error(this.label("library.exportFailed", "导出失败"));
+    }
+  }
+
+  openImport() {
+    this.resetImport();
+    this.importVisible = true;
+  }
+
+  resetImport() {
+    this.importText = "";
+    this.importFileName = "";
+    this.importReport = "";
+    const input = this.$refs.importFileInput as HTMLInputElement;
+    if (input) input.value = "";
+  }
+
+  async onImportFileChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input?.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 10 * 1024 * 1024) {
+        this.$message.warning(this.label("library.importFileTooLarge", "文件过大（最多 10 MB）"));
+        this.importText = "";
+        this.importFileName = "";
+        input.value = "";
+        return;
+      }
+      this.importText = await file.text();
+      this.importFileName = file.name;
+      this.importReport = "";
+    } catch (error) {
+      console.error("[library] failed to read import file", error);
+      this.$message.error(this.label("library.importFileReadFailed", "读取文件失败"));
+    }
+  }
+
+  async confirmImport() {
+    if (this.importing) return;
+    const text = this.importText.trim();
+    if (!text) {
+      this.$message.warning(this.label("library.importEmptyInput", "请选择 JSON 文件或粘贴 JSON 文本"));
+      return;
+    }
+    this.importing = true;
+    this.importReport = "";
+    try {
+      const result = await importBuildsFromJson(text);
+      if (!result.ok) {
+        this.importReport = result.error || "";
+        this.$message.error(result.error || this.label("library.importFailed", "导入失败"));
+        return;
+      }
+      const counts: string[] = [];
+      if (result.added) counts.push(`${this.label("library.importAdded", "新增")} ${result.added}`);
+      if (result.copied) counts.push(`${this.label("library.importCopied", "副本")} ${result.copied}`);
+      if (result.skipped) counts.push(`${this.label("library.importSkipped", "跳过")} ${result.skipped}`);
+      if (result.invalid) counts.push(`${this.label("library.importInvalid", "无效")} ${result.invalid}`);
+      const summary = counts.length ? counts.join("，") : this.label("library.importNoEntries", "没有可导入的条目");
+      const lines: string[] = [];
+      for (const item of result.invalidItems.slice(0, 8)) {
+        lines.push(`#${item.index + 1} ${item.name || this.label("library.importUnnamed", "未命名")}：${item.reason}`);
+      }
+      for (const item of result.skippedItems.slice(0, 5)) {
+        lines.push(`#${item.index + 1} ${item.name || this.label("library.importUnnamed", "未命名")}：${item.reason}`);
+      }
+      if (result.invalidItems.length + result.skippedItems.length > lines.length) {
+        lines.push(this.label("library.importMoreIssues", "……尚有更多条目未展示"));
+      }
+      this.importReport = lines.join("\n");
+      if (result.added || result.copied) {
+        await this.load();
+        if (result.invalid) {
+          // 部分成功时保留对话框，展示无效条目的原因。
+          this.$message.warning(`${this.label("library.importPartial", "部分导入完成")}：${summary}`);
+        } else {
+          this.importVisible = false;
+          this.$message.success(`${this.label("library.importSuccess", "导入完成")}：${summary}`);
+        }
+      } else {
+        this.$message.warning(`${this.label("library.importNoChange", "没有导入新的配装")}：${summary}`);
+      }
+    } catch (error) {
+      console.error("[library] failed to import builds", error);
+      this.$message.error(this.label("library.importFailed", "导入失败"));
+    } finally {
+      this.importing = false;
+    }
   }
 
   goNew(type: BuildTargetType) {
@@ -226,4 +389,39 @@ export default toNative(BuildLibrary);
 <style lang="less">
 @import "../less/common.less";
 @import "../less/library.less";
+
+.library-import-tip {
+  margin-bottom: 12px;
+  color: @text_halfgrey;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.library-import-file {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: @text_grey;
+  font-size: 13px;
+}
+.library-import-file-name {
+  color: @text_halfgrey;
+  font-size: 12px;
+  word-break: break-all;
+}
+.library-import-report {
+  margin-top: 12px;
+  padding: 8px 10px;
+  max-height: 160px;
+  overflow: auto;
+  border: 1px solid @theme_border;
+  border-radius: 8px;
+  background: @theme_back;
+  color: @text_grey;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 </style>

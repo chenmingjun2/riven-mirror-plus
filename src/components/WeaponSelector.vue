@@ -6,12 +6,10 @@
           ><span class="weapon-tablabel">{{ $t(`weaponselector.${tab.name}`) }}</span></template
         >
         <div class="weapon-select">
-          <template v-for="(weapon, index) in tab.weapons" :key="weapon.name">
-            <div class="weapon-group-header" v-if="weapon.supportsRiven && (!tab.weapons[index - 1] || !tab.weapons[index - 1].supportsRiven || tab.weapons[index - 1].star != weapon.star)">
-              {{ weapon.starText }}
-            </div>
-            <div class="weapon-item-container">
-              <div class="weapon-item" @click="handleWeaponClick(weapon)">{{ weapon.locName }} <template v-if="weapon.supportsRiven">{{ weapon.disposition }}</template></div>
+          <template v-for="group in tab.groups" :key="group.id">
+            <div class="weapon-group-header">{{ $t(group.labelKey) }}</div>
+            <div class="weapon-item-container" v-for="weapon in group.weapons" :key="weapon.name">
+              <div class="weapon-item" @click="handleWeaponClick(weapon)">{{ weapon.locName }}</div>
             </div>
           </template>
         </div>
@@ -34,31 +32,33 @@
 </template>
 
 <script lang="ts">
-import { map } from "lodash-es";
 import { Vue, Component, toNative } from "vue-facing-decorator";
 import ModularWeaponBuilder from "@/components/ModularWeaponBuilder.vue";
 import AmpBuilder from "@/components/AmpBuilder.vue";
 import SelectorVariantDialog from "@/components/SelectorVariantDialog.vue";
-import { ModTypeTable, Amp, Weapon, WeaponDatabase } from "@/warframe/codex";
+import { Amp, Weapon, WeaponDatabase, WeaponGroup, WeaponTabKind, getWeaponTabWeapons, groupWeaponsByType } from "@/warframe/codex";
 
 declare interface WeaponSelectorTab {
   id: string;
   name: string;
-  weapons: Weapon[];
+  groups: WeaponGroup[];
 }
 
-const AllTabs = Object.assign({}, ModTypeTable, {
+const AllTabs = {
+  Primary: "primary",
+  Secondary: "secondary",
+  Melee: "melee",
+  Archwing: "archwing",
   COMPANION_WEAPON: "companionWeapon",
   MODULAR: "MODULAR",
   AMP: "AMP",
   KITGUN: "MODULAR",
   ZAW: "MODULAR",
-});
+};
 
 @Component({ components: { ModularWeaponBuilder, AmpBuilder, SelectorVariantDialog } })
 class WeaponSelector extends Vue {
-  // modType = "Rifle";
-  currentTab = "Rifle";
+  currentTab = "Primary";
   get modType() {
     return this.currentTab;
   }
@@ -69,8 +69,10 @@ class WeaponSelector extends Vue {
   }
   /** 兼容旧的 #KITGUN / #ZAW 入口，统一落到新的组合武器页签。 */
   normalizeTab(val: string) {
+    // 旧的步枪/霰弹枪入口合并到“主武器”页签，内部再按类型分组。
+    if (val === "Rifle" || val === "Shotgun") return "Primary";
     if (val === "KITGUN" || val === "ZAW") return "MODULAR";
-    return val in AllTabs ? val : "Rifle";
+    return val in AllTabs ? val : "Primary";
   }
   hashTab() {
     return location.hash && location.hash.split("#")[1].trim();
@@ -86,19 +88,18 @@ class WeaponSelector extends Vue {
     // location.hash 不是响应式数据，必须自己同步，否则页签点击后界面不会刷新
     this.currentTab = this.normalizeTab(this.hashTab());
     window.addEventListener("hashchange", this.onHashChange);
-    this.tabs = map(ModTypeTable, ({ name, include }, id) => ({
+    const tabKinds: { id: string; name: string; kind: WeaponTabKind }[] = [
+      { id: "Primary", name: "primary", kind: "primary" },
+      { id: "Secondary", name: "secondary", kind: "secondary" },
+      { id: "Melee", name: "melee", kind: "melee" },
+      { id: "Archwing", name: "archwing", kind: "archwing" },
+      { id: "COMPANION_WEAPON", name: "companionWeapon", kind: "companion" },
+    ];
+    this.tabs = tabKinds.map(({ id, name, kind }) => ({
       id,
       name,
-      // 筛选
-      weapons: WeaponDatabase.getProtosByMultiTags(include)
-        .filter(v => v.modes) // 给ZAW KITGUN加个链接
-        .sort((a, b) => b.disposition - a.disposition),
+      groups: groupWeaponsByType(kind, getWeaponTabWeapons(kind, WeaponDatabase.protos)),
     }));
-    this.tabs.push({
-      id: "COMPANION_WEAPON",
-      name: "companionWeapon",
-      weapons: WeaponDatabase.weapons.filter(weapon => weapon.isCompanionWeapon && weapon.modes).sort((a, b) => b.disposition - a.disposition),
-    });
   }
   activated() {
     this.currentTab = this.normalizeTab(this.hashTab());
@@ -112,7 +113,6 @@ class WeaponSelector extends Vue {
       this.variantDialogItems = weapon.variants.map(variant => ({
         id: variant.name,
         label: variant.displayName,
-        meta: variant.supportsRiven ? String(variant.disposition) : "",
       }));
       this.variantDialogVisible = true;
     } else {
@@ -178,8 +178,10 @@ export default toNative(WeaponSelector);
 }
 
 .weapon-group-header {
-  font-size: 1.6em;
-  margin: 0 12px;
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 14px 12px 2px;
   color: @theme_main;
 }
 </style>

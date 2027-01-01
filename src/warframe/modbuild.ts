@@ -69,6 +69,13 @@ const CLONE_SKIP_KEYS = new Set([
 ]);
 /** 标记已装 MOD 卸下收益已按当前配卡批量计算；calcMods 清空 _trialCache 时会一并失效。 */
 const MOD_VALUE_BATCH_KEY = "__modValueBatch";
+/** 派系伤害索引顺序：Grineer / Corpus / Infested / Orokin / Sentient / Murmur / Scaldra / Techrot。 */
+const ENEMY_DMG_CODES = ["G", "C", "I", "O", "S", "mur", "?", "~"];
+/**
+ * 仅“瞄准时”生效的属性：无法瞄准的武器（如 Arquebex）不结算这些效果。
+ * cd=瞄准双暴、da=正中红心、ck=瞄准抗击倒、m/aimm=瞄准移速。
+ */
+const AIM_ONLY_PROP_IDS = new Set(["cd", "da", "ck", "m", "aimm"]);
 
 /** 赤毒、信条、终幕武器可用的初始元素 */
 export type ProgenitorElement = "Heat" | "Cold" | "Toxin" | "Electricity" | "Impact" | "Magnetic" | "Radiation";
@@ -208,7 +215,7 @@ export abstract class ModBuild implements CommonBuild {
   /** 已装备的武器赋能；Archgun 可同时启用主武器、副武器两个槽位 */
   get equippedArcanes(): [WeaponArcaneData, number][] {
     const result: [WeaponArcaneData, number][] = [];
-    if (this.arcane) result.push([this.arcane, this.arcaneStacks]);
+    if (this.arcane && (!this.weapon || this.weapon.arcaneSlots?.includes(this.arcane.slot))) result.push([this.arcane, this.arcaneStacks]);
     if (this.secondaryArcane && this.weapon?.arcaneSlots?.includes("secondary")) result.push([this.secondaryArcane, this.secondaryArcaneStacks]);
     return result;
   }
@@ -253,7 +260,7 @@ export abstract class ModBuild implements CommonBuild {
   protected _procDurationExtra = 100;
   protected _procDamageMul = 100;
   protected _toxinStatusDamageMul = 100;
-  protected _enemyDmgMul = [100, 100, 100, 100, 100];
+  protected _enemyDmgMul = [100, 100, 100, 100, 100, 100, 100, 100];
   protected _fireRateMul = 100;
   /** 武器特效提供的攻速独立乘区（100 = ×1） */
   protected _effectFireRateMul = 100;
@@ -1440,13 +1447,13 @@ export abstract class ModBuild implements CommonBuild {
     return this._enemyDmgType;
   }
   set enemyDmgType(value) {
-    if (this._enemyDmgType !== value && (value === " " || "GCIOS".includes(value))) {
+    if (this._enemyDmgType !== value && (value === " " || ENEMY_DMG_CODES.includes(value))) {
       this._enemyDmgType = value;
     }
   }
   /** 歧视伤害类型索引 */
   get enemyDmgTypeIndex() {
-    return "GCIOS".indexOf(this._enemyDmgType);
+    return ENEMY_DMG_CODES.indexOf(this._enemyDmgType);
   }
 
   /**
@@ -1570,6 +1577,14 @@ export abstract class ModBuild implements CommonBuild {
     return this.procChanceMap.some(([name, chance]) => name.toLowerCase() === target && chance > 0);
   }
 
+  /** 弹药效率（百分比）的装备子类钩子；只有枪械会消费它。 */
+  protected addAmmoEfficiency(_value: number) {}
+
+  /** 赋能重装类效果所需的当前弹匣容量；非枪械返回 0。 */
+  protected getArcaneMagazineSize(): number {
+    return 0;
+  }
+
   /** 应用已装备的武器赋能（在 MOD / BUFF / 元素计算之后结算） */
   protected applyArcane() {
     for (const [data, rawStacks] of this.equippedArcanes) {
@@ -1619,6 +1634,34 @@ export abstract class ModBuild implements CommonBuild {
         this._baseDamageMul += (e.rankMax ?? e.value ?? 0) * activeStacks * 100;
         break;
       }
+      case "ammo_efficiency":
+        // Akimbo Slip Shot 等直接在静态面板中提供弹药效率；Akimbo 的滑行/飞身瞄准条件
+        // 在本引擎里按“已启用层数”假设生效，实际触发上下文由配装界面显示。
+        if (conditionalOk) this.addAmmoEfficiency((e.rankMax ?? e.value ?? 0) * 100);
+        break;
+      case "crit_damage_per_puncture_chance": {
+        // Melee Doughty：每 10% 穿刺触发几率提高暴击伤害；与枪械的绝对暴击伤害加值同一格。
+        const total = this.baseDmg.reduce((sum, [, value]) => sum + value, 0);
+        const puncture = this.baseDmg.find(([type]) => type === "Puncture")?.[1] || 0;
+        const procChance = this.realProcChance;
+        if (total > 0 && puncture > 0 && procChance > 0) {
+          const tiers = Math.min(50, (10 * procChance * puncture) / total);
+          this._critMulAdd += tiers * (e.rankMax ?? e.value ?? 0);
+        }
+        break;
+      }
+      case "plated_round": {
+        // Primary Plated Round：按满弹匣完成装填的假设计算一次固定基伤加成。
+        const magazine = this.getArcaneMagazineSize();
+        const perStack = Number(e.damage_per_stack) || 0;
+        const baselineClip = Number(e.baseline_clip) || 0;
+        const attenuation = Math.max(1e-9, Number(e.power_attenuation) || 2);
+        if (magazine > 0 && perStack > 0 && baselineClip > 0) {
+          const bonus = perStack * Math.pow(baselineClip * magazine, 1 / attenuation);
+          this._baseDamageMul += bonus * 100;
+        }
+        break;
+      }
       case "heavy_crit_per_input": {
         if (!stacks) break;
         this._critChanceMul += (e.rankMax ?? e.value ?? 0) * stacks * 100;
@@ -1657,6 +1700,9 @@ export abstract class ModBuild implements CommonBuild {
         break;
       case "fire_rate":
         this._fireRateMul += value * 100;
+        break;
+      case "ammo_efficiency":
+        this.addAmmoEfficiency(value * 100);
         break;
       case "headshot_damage":
         this._headShotMulMul += value * 100;
@@ -1786,7 +1832,7 @@ export abstract class ModBuild implements CommonBuild {
     this._procDurationMul = 100;
     this._procDamageMul = 100;
     this._toxinStatusDamageMul = 100;
-    this._enemyDmgMul = [100, 100, 100, 100, 100];
+    this._enemyDmgMul = [100, 100, 100, 100, 100, 100, 100, 100];
     this._headShotMulMul = 100;
     this._effectHeadshotMulMul = 100;
     this._fireRateMul = 100;
@@ -2593,6 +2639,7 @@ export abstract class ModBuild implements CommonBuild {
    * @param pValue 属性值
    */
   applyProp(mod: NormalMod, pName: string, pValue: number) {
+    if (this.weapon && !this.weapon.canAim && AIM_ONLY_PROP_IDS.has(pName)) return;
     let oriDmg: [string, number];
     switch (pName) {
       case "K": /* 近战伤害 baseDmg */
@@ -2653,6 +2700,15 @@ export abstract class ModBuild implements CommonBuild {
         break;
       case "smd":
         /* 对Sentient伤害 */ this._enemyDmgMul[4] = this._enemyDmgMul[4] + pValue;
+        break;
+      case "mur":
+        /* 对 Murmur 伤害 */ this._enemyDmgMul[5] = this._enemyDmgMul[5] + pValue;
+        break;
+      case "?":
+        /* 对 Scaldra 伤害 */ this._enemyDmgMul[6] = this._enemyDmgMul[6] + pValue;
+        break;
+      case "~":
+        /* 对 Techrot 伤害 */ this._enemyDmgMul[7] = this._enemyDmgMul[7] + pValue;
         break;
       case "hm":
         /* 爆头伤害 headShotMul */ this._headShotMulMul = this._headShotMulMul + pValue;

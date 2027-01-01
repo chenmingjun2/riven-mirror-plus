@@ -838,9 +838,7 @@ class ModSelector extends Vue {
   }
   get rivenAvailable() {
     const weapon = (this.build as any)?.weapon;
-    return (
-      !this.isWeaponExilus && !this.isWeaponStance && this.isWeaponBuild && !this.isCompanion && (this.isVirtual || !this.isExalted) && weapon?.supportsRiven !== false
-    );
+    return !this.isWeaponExilus && !this.isWeaponStance && this.isWeaponBuild && !this.isCompanion && weapon?.supportsRiven !== false;
   }
   get supportsGain() {
     const build: any = this.build;
@@ -1052,6 +1050,7 @@ class ModSelector extends Vue {
   formatGain(meta: { gain?: number | null }) {
     if (meta.gain == null || !Number.isFinite(meta.gain)) return "…";
     if (meta.gain <= -1) return this.$t("modselector.noGain") as string;
+    if (Math.abs(meta.gain) <= 1e-12) return this.$t("modselector.noCurrentGain") as string;
     const percent = meta.gain * 100;
     return `${percent > 0 ? "+" : ""}${percent.toFixed(1)}%`;
   }
@@ -1066,8 +1065,8 @@ class ModSelector extends Vue {
   }
   gainClass(meta: { gain?: number | null }) {
     if (meta.gain == null || !Number.isFinite(meta.gain)) return "is-pending";
-    if (meta.gain > 0) return "is-positive";
-    if (meta.gain > -1) return "is-negative";
+    if (meta.gain > 1e-12) return "is-positive";
+    if (meta.gain < -1e-12) return "is-negative";
     return "is-none";
   }
   compareMods(a: ModMeta, b: ModMeta) {
