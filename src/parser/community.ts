@@ -173,6 +173,7 @@ export const convertArcanes = async (): Promise<any[] | null> => {
           rarity: y.rarity,
           maxRank: y.max_rank ?? 5,
           internalName: y.internal_name,
+          requires: y.requires,
           equipClasses: y.equip_classes,
           description: y.description || "",
           descriptionZh,

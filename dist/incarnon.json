@@ -51,7 +51,7 @@
             "descriptionZh": "基础伤害增加+150，打破护盾时：格挡时有+300%连击数几率，持续11秒",
             "effects": [
               { "kind": "flat_base_damage", "value": 150 },
-              { "kind": "out_of_scope" }
+              { "kind": "break_block_combo", "value": 3, "duration": 11 }
             ]
           }
         ]
@@ -423,7 +423,7 @@
             "descriptionZh": "基础伤害增加+24 打破护盾时：基础伤害增加+30，持续8s",
             "effects": [
               { "kind": "flat_base_damage", "value": 24 },
-              { "kind": "out_of_scope" }
+              { "kind": "shield_break_damage", "value": 30, "duration": 8 }
             ]
           }
         ]
@@ -2084,8 +2084,14 @@
             "descriptionZh": "基础伤害增加 +20。每消耗50能量: 基础伤害增加 +10，持续10秒，最高可叠加至4x",
             "effects": [
               { "kind": "flat_base_damage", "value": 20 },
-              { "kind": "out_of_scope" },
-              { "kind": "unmodelled_stacks_up_to_x" }
+              {
+                "kind": "energy_damage",
+                "value": 10,
+                "energy": 50,
+                "duration": 10,
+                "max_stacks": 4,
+                "decay": "lose_one_and_reset"
+              }
             ]
           }
         ]
@@ -2130,7 +2136,14 @@
             "nameZh": "人人有份",
             "description": "+75% Ammo Efficiency when 6 enemies are within 6 m.",
             "descriptionZh": "6米内至少有6名敌人时+75%弹药效率。",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [
+              {
+                "kind": "crowd_efficiency",
+                "value": 0.75,
+                "radius_m": 6,
+                "min_targets": 6
+              }
+            ]
           },
           {
             "id": "bronco_commodores_fortune",
@@ -2201,8 +2214,14 @@
             "descriptionZh": "基础伤害增加 +16。每消耗50能量: 基础伤害增加 +9，持续10秒，最高可叠加至4x",
             "effects": [
               { "kind": "flat_base_damage", "value": 16 },
-              { "kind": "out_of_scope" },
-              { "kind": "unmodelled_stacks_up_to_x" }
+              {
+                "kind": "energy_damage",
+                "value": 9,
+                "energy": 50,
+                "duration": 10,
+                "max_stacks": 4,
+                "decay": "lose_one_and_reset"
+              }
             ]
           }
         ]
@@ -2247,7 +2266,14 @@
             "nameZh": "人人有份",
             "description": "+75% Ammo Efficiency when 6 enemies are within 6 m.",
             "descriptionZh": "6米内至少有6名敌人时+75%弹药效率。",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [
+              {
+                "kind": "crowd_efficiency",
+                "value": 0.75,
+                "radius_m": 6,
+                "min_targets": 6
+              }
+            ]
           },
           {
             "id": "bronco_prime_commodores_fortune",
@@ -2573,7 +2599,7 @@
             "descriptionZh": "基础伤害增加+120。战甲护盾耗尽时：基础伤害增加+80，持续8秒。",
             "effects": [
               { "kind": "flat_base_damage", "value": 120 },
-              { "kind": "out_of_scope" }
+              { "kind": "shield_break_damage", "value": 80, "duration": 8 }
             ]
           }
         ]
@@ -2673,7 +2699,7 @@
             "descriptionZh": "基础伤害增加+10 护盾/超宏防护破裂时：x3暴击伤害，持续6秒",
             "effects": [
               { "kind": "flat_base_damage", "value": 10 },
-              { "kind": "out_of_scope" }
+              { "kind": "break_crit", "value": 3, "duration": 6 }
             ]
           },
           {
@@ -3836,7 +3862,14 @@
             "nameZh": "毒性寄生虫",
             "description": "On killing an enemy with 3+ Toxin Stacks: +33 Heal Regen/s for 9s.",
             "descriptionZh": "击杀受3层以上毒素异常影响的敌人时：每秒生命回复+33，持续9s",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [
+              {
+                "kind": "toxin_kill_regen",
+                "min_stacks": 3,
+                "rate": 33,
+                "duration": 9
+              }
+            ]
           },
           {
             "id": "dual_ichor_universal_readiness",
@@ -3844,7 +3877,7 @@
             "nameZh": "寰宇备战",
             "description": "Collecting ammo grants 5 Melee Combo counter.",
             "descriptionZh": "拾取弹药时获得5近战连击数",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [{ "kind": "pickup_combo", "value": 5 }]
           }
         ]
       }
@@ -4623,8 +4656,14 @@
             "descriptionZh": "基础伤害增加+6 每消耗50能量：基础伤害增加+5，持续10s，至多叠加至4x",
             "effects": [
               { "kind": "flat_base_damage", "value": 6 },
-              { "kind": "out_of_scope" },
-              { "kind": "unmodelled_stacks_up_to_x" }
+              {
+                "kind": "energy_damage",
+                "value": 5,
+                "energy": 50,
+                "duration": 10,
+                "max_stacks": 4,
+                "decay": "per_stack_expiry"
+              }
             ]
           }
         ]
@@ -4751,7 +4790,7 @@
             "descriptionZh": "基础伤害增加+10 护盾被打破时：基础伤害增加+13，持续8s。",
             "effects": [
               { "kind": "flat_base_damage", "value": 10 },
-              { "kind": "out_of_scope" }
+              { "kind": "shield_break_damage", "value": 13, "duration": 8 }
             ]
           }
         ]
@@ -4881,7 +4920,7 @@
             "descriptionZh": "基础伤害增加+5 护盾被打破时：基础伤害增加+8，持续8s。",
             "effects": [
               { "kind": "flat_base_damage", "value": 5 },
-              { "kind": "out_of_scope" }
+              { "kind": "shield_break_damage", "value": 8, "duration": 8 }
             ]
           }
         ]
@@ -5093,7 +5132,7 @@
               { "kind": "melee_range_bonus_m", "value": 3 },
               { "kind": "fire_rate_bonus", "value": 0.4 },
               { "kind": "aim_glide_projectile" },
-              { "kind": "out_of_scope" }
+              { "kind": "finisher_resilience", "value": 0.1, "max_stacks": 4 }
             ]
           }
         ]
@@ -5222,7 +5261,7 @@
             "nameZh": "震悚残暴",
             "description": "On Finisher: Stun aware enemies in a 10m Radius",
             "descriptionZh": "处决攻击时:眩晕10米范围内的敌人",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [{ "kind": "finisher_stun", "radius_m": 10 }]
           },
           {
             "id": "innodem_armed_inspiration",
@@ -5230,7 +5269,7 @@
             "nameZh": "武装激发",
             "description": "Collecting ammo grants 5 Melee Combo counter",
             "descriptionZh": "收集弹药可获得5近战连击数",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [{ "kind": "pickup_combo", "value": 5 }]
           }
         ]
       }
@@ -6366,7 +6405,7 @@
             "descriptionZh": "基础伤害增加+80 战甲护盾被耗尽时，基础伤害增加+80，持续8秒。",
             "effects": [
               { "kind": "flat_base_damage", "value": 80 },
-              { "kind": "out_of_scope" }
+              { "kind": "shield_break_damage", "value": 80, "duration": 8 }
             ]
           },
           {
@@ -6508,7 +6547,7 @@
             "descriptionZh": "基础伤害增加+20 战甲护盾被耗尽时，基础伤害增加+80，持续8秒。",
             "effects": [
               { "kind": "flat_base_damage", "value": 20 },
-              { "kind": "out_of_scope" }
+              { "kind": "shield_break_damage", "value": 80, "duration": 8 }
             ]
           },
           {
@@ -8432,7 +8471,9 @@
             "nameZh": "猎人重装",
             "description": "On Kill: 10% chance to replenish 10 Ammo.",
             "descriptionZh": "击杀时：10%回复10弹药",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [
+              { "kind": "reserve_on_kill", "chance": 0.1, "value": 10 }
+            ]
           }
         ]
       },
@@ -9146,7 +9187,7 @@
             "nameZh": "寰宇备战",
             "description": "Collecting ammo grants 5 Melee Combo counter.",
             "descriptionZh": "收集弹药可获得5近战连击数",
-            "effects": [{ "kind": "out_of_scope" }]
+            "effects": [{ "kind": "pickup_combo", "value": 5 }]
           }
         ]
       }
@@ -9333,7 +9374,7 @@
             "descriptionZh": "基础伤害增加+5 护盾被打破时：基础伤害增加+8，持续8s。",
             "effects": [
               { "kind": "flat_base_damage", "value": 5 },
-              { "kind": "out_of_scope" }
+              { "kind": "shield_break_damage", "value": 8, "duration": 8 }
             ]
           }
         ]
@@ -10789,7 +10830,7 @@
             "descriptionZh": "基础伤害增加+10，触发切割异常击杀时：+100过载护盾",
             "effects": [
               { "kind": "flat_base_damage", "value": 10 },
-              { "kind": "out_of_scope" }
+              { "kind": "slash_kill_shields", "value": 100 }
             ]
           }
         ]
@@ -10913,7 +10954,7 @@
             "descriptionZh": "基础伤害增加+10，触发切割异常击杀时：+100过载护盾",
             "effects": [
               { "kind": "flat_base_damage", "value": 10 },
-              { "kind": "out_of_scope" }
+              { "kind": "slash_kill_shields", "value": 100 }
             ]
           }
         ]
@@ -11890,8 +11931,14 @@
             "descriptionZh": "基础伤害增加+6 每消耗50能量：基础伤害增加+5，持续10s，至多叠加至4x",
             "effects": [
               { "kind": "flat_base_damage", "value": 6 },
-              { "kind": "out_of_scope" },
-              { "kind": "unmodelled_stacks_up_to_x" }
+              {
+                "kind": "energy_damage",
+                "value": 5,
+                "energy": 50,
+                "duration": 10,
+                "max_stacks": 4,
+                "decay": "per_stack_expiry"
+              }
             ]
           }
         ]

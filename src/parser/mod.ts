@@ -91,6 +91,8 @@ const parseDescription = (desc: string[]) => {
         // DE 对 Sentient 伤害用倍率写法（x1.03 = +3%），转成可计算的百分比
         const sentientMul = dd.match(/^x(\d+(?:\.\d+)?)\s+Damage to Sentients$/i);
         if (sentientMul) return ["smd", +((+sentientMul[1] - 1) * 100).toFixed(4)];
+        const murmurMul = dd.match(/^x(\d+(?:\.\d+)?)\s+Damage to Murmur$/i);
+        if (murmurMul) return ["mur", +((+murmurMul[1] - 1) * 100).toFixed(4)];
         if (extPropMap[dd]) return [extPropMap[dd]];
         if (extRexProp[dd]) return extRexProp[dd];
         // 触发条件行（"On Kill:" 等），保留下来用作“非自动填充”标记

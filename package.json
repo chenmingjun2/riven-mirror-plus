@@ -11,6 +11,7 @@
 		"clean": "bun src/index.ts clean",
 		"build": "bun src/index.ts build",
 		"build:all": "bun src/index.ts clean && bun src/index.ts fetch && bun src/index.ts",
+		"manifest": "bun src/index.ts manifest",
 		"dev": "bun --watch src/index.ts dev"
 	},
 	"dependencies": {

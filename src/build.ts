@@ -9,9 +9,16 @@ import { convertCN } from "./parser/cn";
 import { convertArcanes, convertCompanions, convertIncarnon, convertRivenAdvanced, convertWarframes } from "./parser/community";
 import _ from "lodash";
 import chalk from "chalk";
+import { writeManifest } from "./manifest";
 
 const formatJSON = (src: any) => {
   return prettier.format(typeof src === "string" ? src : JSON.stringify(src), { parser: "json" });
+};
+
+// 本次构建过程中遇到的降级/回退，写入 dist/manifest.json 的 warnings 供诊断
+const buildWarnings: string[] = [];
+const addWarning = (message: string) => {
+  buildWarnings.push(message);
 };
 
 // 转换Lua到JSON格式
@@ -36,6 +43,7 @@ const convertLuaToJSON = async () => {
           } catch (e) {
             // 单个文件转换失败不影响其它文件
             console.log(chalk.yellow("[build] convert failed"), fn, (e as Error).message);
+            addWarning(`lua 转换失败 ${fn}: ${(e as Error).message}`);
           }
         })
     );
@@ -533,6 +541,8 @@ Vicious Approach`.split("\n")
                 ].filter(x => x != null)
               );
             }
+          } else {
+            addWarning("wikia-Mods.json 缺失：未更新 MOD 兼容/套装/额外数据，沿用 dist 中已有文件");
           }
           await fs.outputFile(TARGET_PREFIX + "mods-extra.json", await formatJSON(extraMods));
           const clawStanceRules = _.fromPairs(_.sortBy(Object.entries(clawStanceKinds).filter(([name]) => extraNames.has(name)), ([name]) => name));
@@ -689,9 +699,13 @@ const buildZhHansMessages = async () => {
     for (const p of [TMP_PREFIX + "huiji-UserDict.json", PATCH_PREFIX + "huiji-UserDict.json"]) {
       try {
         const j = JSON.parse(fs.readFileSync(p, "utf-8"));
-        if (j?.Text && Object.keys(j.Text).length > 100) return j.Text;
+        if (j?.Text && Object.keys(j.Text).length > 100) {
+          if (p.startsWith(PATCH_PREFIX)) addWarning("zh-Hans 灰机词典本轮 fetch 不可用，回退 src/patch/huiji-UserDict.json 快照");
+          return j.Text;
+        }
       } catch {}
     }
+    addWarning("zh-Hans 灰机词典不可用（tmp 与 patch 均无有效数据），仅使用 DE 中文导出与现有 messages");
     return {};
   })();
   const add = (en: string, zh: string) => {
@@ -793,41 +807,24 @@ const convertCommunityData = async () => {
       return null;
     }
   };
-  try {
-    const arcanes = (await convertArcanes()) || (await readPatch("arcanes.json"));
-    await write("arcanes.json", arcanes);
-  } catch (e) {
-    console.warn("[build] arcanes failed", (e as Error).message);
-    await write("arcanes.json", await readPatch("arcanes.json"));
-  }
-  try {
-    const incarnon = (await convertIncarnon()) || (await readPatch("incarnon.json"));
-    await write("incarnon.json", incarnon);
-  } catch (e) {
-    console.warn("[build] incarnon failed", (e as Error).message);
-    await write("incarnon.json", await readPatch("incarnon.json"));
-  }
-  try {
-    const companions = (await convertCompanions()) || (await readPatch("companions.json"));
-    await write("companions.json", companions);
-  } catch (e) {
-    console.warn("[build] companions failed", (e as Error).message);
-    await write("companions.json", await readPatch("companions.json"));
-  }
-  try {
-    const warframes = (await convertWarframes()) || (await readPatch("warframes.json"));
-    await write("warframes.json", warframes);
-  } catch (e) {
-    console.warn("[build] warframes failed", (e as Error).message);
-    await write("warframes.json", await readPatch("warframes.json"));
-  }
-  try {
-    const riven = (await convertRivenAdvanced()) || (await readPatch("riven-advanced.json"));
-    await write("riven-advanced.json", riven);
-  } catch (e) {
-    console.warn("[build] riven-advanced failed", (e as Error).message);
-    await write("riven-advanced.json", await readPatch("riven-advanced.json"));
-  }
+  /** 优先用本轮 fetch 的转换结果；失败/为空时回退 src/patch 快照，并把降级原因记入 manifest warnings */
+  const resolveCommunity = async (name: string, label: string, convert: () => Promise<any>) => {
+    try {
+      const data = await convert();
+      if (data != null) return data;
+      console.warn(`[build] ${label} empty, fallback to src/patch/${name}`);
+      addWarning(`${label}: 本轮转换无结果，回退 src/patch/${name} 快照`);
+    } catch (e) {
+      console.warn(`[build] ${label} failed`, (e as Error).message);
+      addWarning(`${label}: 转换失败（${(e as Error).message}），回退 src/patch/${name} 快照`);
+    }
+    return await readPatch(name);
+  };
+  await write("arcanes.json", await resolveCommunity("arcanes.json", "arcanes", convertArcanes));
+  await write("incarnon.json", await resolveCommunity("incarnon.json", "incarnon", convertIncarnon));
+  await write("companions.json", await resolveCommunity("companions.json", "companions", convertCompanions));
+  await write("warframes.json", await resolveCommunity("warframes.json", "warframes", convertWarframes));
+  await write("riven-advanced.json", await resolveCommunity("riven-advanced.json", "riven-advanced", convertRivenAdvanced));
 };
 
 const formatTS = async () => {
@@ -874,6 +871,10 @@ const convertProtoBuff = async () =>
   });
 
 export default async (fast = true) => {
+  buildWarnings.length = 0;
+  if (!fs.existsSync(TMP_PREFIX)) {
+    addWarning("tmp/ 不存在：跳过原始数据转换（STEP2/STEP3），沿用现有 dist 输入重新编码 protobuf；建议先运行 `bun run fetch`");
+  }
   if (fast && ["wikia-Warframes.json", "wikia-Weapons.json"].every(v => fs.existsSync(TMP_PREFIX + v))) {
     console.log(chalk.green("[build]"), "STEP1: convertLuaToJSON Skipped (use 'yarn clean' to rebuild)");
   } else {
@@ -889,5 +890,12 @@ export default async (fast = true) => {
   await convertCommunityData();
   console.log(chalk.green("[build]"), "STEP4: convertProtoBuff Start");
   await convertProtoBuff();
+  console.log(chalk.green("[build]"), "STEP5: write data manifest Start");
+  const manifest = await writeManifest({ warnings: buildWarnings });
+  console.log(
+    chalk.green("[build]"),
+    `manifest: ${manifest.fileCount} files, dataVersion=${manifest.dataVersion}, weapons.data sha256=${manifest.files["weapons.data"].sha256}`
+  );
+  if (buildWarnings.length) console.log(chalk.yellow("[build]"), `manifest warnings: ${buildWarnings.length}`);
   console.log(chalk.green("[build]"), "All Finished");
 };

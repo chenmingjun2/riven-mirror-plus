@@ -964,39 +964,12 @@
     3
   ],
   ["4Z", "Primed Ammo Chain", [["M", 15]], "Arch-Gun", "-", "l", 0, 10],
-  [
-    "4a",
-    "Primed Bane of The Murmur",
-    [["x1.05 Damage to Murmur"]],
-    "Rifle",
-    "r",
-    "l",
-    4,
-    10
-  ],
+  ["4a", "Primed Bane of The Murmur", [["mur", 5]], "Rifle", "r", "l", 4, 10],
   ["4b", "Primed Blunderbuss", [["0", 15]], "Shotgun", "r", "l", 6, 10],
-  [
-    "4c",
-    "Primed Cleanse The Murmur",
-    [["x1.05 Damage to Murmur"]],
-    "Shotgun",
-    "r",
-    "l",
-    4,
-    10
-  ],
+  ["4c", "Primed Cleanse The Murmur", [["mur", 5]], "Shotgun", "r", "l", 4, 10],
   ["4d", "Primed Counterbalance", [["Z", -7.7]], "Shotgun", "-", "l", 2, 10],
   ["4e", "Primed Electrified Barrel", [["7", 17]], "Arch-Gun", "-", "l", 4, 10],
-  [
-    "4f",
-    "Primed Expel The Murmur",
-    [["x1.05 Damage to Murmur"]],
-    "Secondary",
-    "r",
-    "l",
-    4,
-    10
-  ],
+  ["4f", "Primed Expel The Murmur", [["mur", 5]], "Secondary", "r", "l", 4, 10],
   [
     "4g",
     "Primed Fast Deflection",
@@ -1007,16 +980,7 @@
     6,
     10
   ],
-  [
-    "4h",
-    "Primed Smite The Murmur",
-    [["x1.05 Damage to Murmur"]],
-    "Melee",
-    "r",
-    "l",
-    4,
-    10
-  ],
+  ["4h", "Primed Smite The Murmur", [["mur", 5]], "Melee", "r", "l", 4, 10],
   ["4i", "Primed Stabilizer", [["Z", -7.7]], "Rifle", "-", "l", 2, 10],
   ["4j", "Primed Steady Hands", [["Z", -7.7]], "Secondary", "-", "l", 2, 10],
   ["4k", "Primed Streamline", [["x", 5]], "Warframe", "-", "l", 4, 10],

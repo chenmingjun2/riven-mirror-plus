@@ -178,7 +178,8 @@
 		"traits": ["Entrati"],
 		"disposition": 0,
 		"polarities": "r",
-		"reload": 3,
+		"reload": 0,
+		"magazine": 0,
 		"modes": [
 			{
 				"name": "Normal",
@@ -196,22 +197,6 @@
 				"damage": { "Heat": 3000, "Blast": 9000 },
 				"radius": 6,
 				"falloff": [0, 6, 0]
-			}
-		]
-	},
-	"Impossible": {
-		"name": "Impossible",
-		"tags": ["Melee", "Exalted", "Virtual"],
-		"traits": ["Tenno"],
-		"disposition": 0,
-		"stancePolarity": "o",
-		"modes": [
-			{
-				"damage": { "Puncture": 180, "Slash": 240, "Impact": 180 },
-				"fireRate": 600,
-				"critChance": 1,
-				"critMul": 3,
-				"procChance": 1
 			}
 		]
 	}

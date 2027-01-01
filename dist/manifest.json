@@ -1,0 +1,152 @@
+{
+  "format": "riven-mirror-data-manifest",
+  "version": 1,
+  "generatedAt": "2026-12-31T14:39:36.507Z",
+  "dataVersion": "349f79919212",
+  "integrity": "349f799192120b24cae369dbc54193fd5dbeca6ba95104c1a8e1a86ed5e4a4e5",
+  "fileCount": 20,
+  "files": {
+    "arcanes.json": {
+      "sha256": "c63cae13608ca017a41cce0ccf83de5316c8a33b77419945f421028cf082e88e",
+      "bytes": 42728
+    },
+    "companions.json": {
+      "sha256": "a6369503788157de2fa1f717e100152193ae757b32c22151bb9e2fa7c35fd4f6",
+      "bytes": 28449
+    },
+    "disposition.json": {
+      "sha256": "7efee2a76992d90d51c59965d04b094a093e9d937271fd7417004cfb67756a93",
+      "bytes": 18096
+    },
+    "incarnon.json": {
+      "sha256": "6d888dd799a08aef066795191f4163e46f63f1de30a1af54b76b04d8a4725953",
+      "bytes": 503968
+    },
+    "mods-compat-tags.json": {
+      "sha256": "d6b6c1fc2d200e08f23dcea0d56d63cfaa49b495d9bf74035d9aa75b906aeb33",
+      "bytes": 18818
+    },
+    "mods-compat.json": {
+      "sha256": "07441b8f128133b20b59ded42ff9e69efa4d023e6ea236f7b31ffd3f47046824",
+      "bytes": 3021
+    },
+    "mods-exilus.json": {
+      "sha256": "c171242998d473575e8002d75c456ac954835d99154cfdaabab3480cd57d9cfa",
+      "bytes": 3036
+    },
+    "mods-extra.json": {
+      "sha256": "88dc5b2962146e464f37d911b6148429e998c0e005251803d040db9637512542",
+      "bytes": 26981
+    },
+    "mods-incompatible.json": {
+      "sha256": "525b1c3cce826bf53788a64188435d54c6d1f5baca6e44a81988cc4bf0fd3d8e",
+      "bytes": 32168
+    },
+    "mods-sets.json": {
+      "sha256": "608ba4e5dfa491086611824b183be878e1db00c52f77d2b8d2fc045f26a57262",
+      "bytes": 7238
+    },
+    "mods-stances.json": {
+      "sha256": "94b1e1d0ea92bfff2ee94836d4081d5033bd91e1fc27ec98f693e6ba61128b38",
+      "bytes": 279
+    },
+    "mods.json": {
+      "sha256": "2d8a261b0d8a464ca7e6c1cd0f126e8b8dba282c17b86f5f60ff2443727db66b",
+      "bytes": 584366
+    },
+    "riven-advanced.json": {
+      "sha256": "a4ae5d4d4d1c660f815f9a313312b2f97e90bd862c8615e5bcf2d472140d9aba",
+      "bytes": 51042
+    },
+    "warframes.json": {
+      "sha256": "693309747ac3884ddc9aaf821edec6b18c1ce9cc111a60c8f59278fb08246ae8",
+      "bytes": 124176
+    },
+    "weaponmode.json": {
+      "sha256": "c211d0495cbb1d3fd620367752d97833860a9632cd8bb43a81ff22fa5762f07e",
+      "bytes": 19038
+    },
+    "weapons.data": {
+      "sha256": "aab9214b7f585a76ecd0b47be9a4bed89d6c7b1a6c78ce0407b8b189fabf4f2f",
+      "bytes": 167850
+    },
+    "weapons.json": {
+      "sha256": "10617c19974cdcc96543dc4c7fe07b446df7cc5e303abef135ea5264f8c535d0",
+      "bytes": 710969
+    },
+    "zh-CY.json": {
+      "sha256": "32c139c387aad8c2c5ebd758ecdf7876cc919e9ef11f0f94632015e9d971b8b4",
+      "bytes": 31793
+    },
+    "zh-Hans-mods.json": {
+      "sha256": "f67be5341b2d7fc75daa310101c0496dd60e121bfb3a3fc823c20d22d7f29cad",
+      "bytes": 50995
+    },
+    "zh-Hans.json": {
+      "sha256": "1ae95432df919c925979ff836e242cfec9dfdbb810d7151823d91cb073158093",
+      "bytes": 140598
+    }
+  },
+  "counts": {
+    "weapons": 504,
+    "weaponVariants": 218,
+    "weaponModes": 236,
+    "warframes": 127,
+    "archwings": 5,
+    "necramechs": 2,
+    "operators": 2,
+    "mods": 1542,
+    "modsExtra": 174,
+    "exilusMods": 153,
+    "arcanes": 59,
+    "incarnon": 97,
+    "companions": 42,
+    "rivenAdvanced": 7,
+    "disposition": 702
+  },
+  "sources": [
+    {
+      "id": "de-mobile-export",
+      "label": {
+        "en": "DE MobileExport API",
+        "zh": "DE 官方 MobileExport API"
+      }
+    },
+    {
+      "id": "warframe-wiki",
+      "label": {
+        "en": "Official WARFRAME Wiki",
+        "zh": "官方 WARFRAME Wiki"
+      }
+    },
+    {
+      "id": "huiji-wiki",
+      "label": {
+        "en": "Warframe Huiji Wiki",
+        "zh": "灰机 Wiki"
+      }
+    },
+    {
+      "id": "wfsim",
+      "label": {
+        "en": "WFSim data (arcanes / incarnon)",
+        "zh": "WFSim 数据（赋能 / 灵化）"
+      }
+    },
+    {
+      "id": "warframe-public-export-plus",
+      "label": {
+        "en": "warframe-public-export-plus (riven advanced traits)",
+        "zh": "warframe-public-export-plus（裂罅高级词条）"
+      }
+    },
+    {
+      "id": "riven-mirror-data",
+      "label": {
+        "en": "riven-mirror-data patch snapshots",
+        "zh": "riven-mirror-data 补丁快照"
+      }
+    }
+  ],
+  "warnings": []
+}

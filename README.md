@@ -6,17 +6,17 @@ Data source and build tools used by [Riven Mirror](https://github.com/pa001024/r
 
 ## Usage (使用)
 
-Using `yarn`:
+Using `bun`:
 
 ```bash
-yarn
-yarn fetch
-yarn build
+bun install
+bun run fetch
+bun run build
 ```
 
-## Refernce (参考)
+## Reference (参考)
 
-### DE Offical API List (官方 API)
+### DE Official API List (官方 API)
 
 #### Weapons (武器)
 
@@ -70,12 +70,12 @@ http://content.warframe.com/MobileExport/Manifest/ExportRelicArcane.json
 
 http://content.warframe.com/MobileExport/Manifest/ExportRegions.json
 
-### Wikia Resource (英文 WIKI 资源)
+### Official WARFRAME Wiki（英文 Wiki 资源）
 
-- 武器 https://warframe.fandom.com/wiki/Module:Weapons/data?action=raw
-- 战甲 https://warframe.fandom.com/wiki/Module:Warframes/data?action=raw
-- 技能 https://warframe.fandom.com/wiki/Module:Ability/data?action=raw
-- MOD https://warframe.fandom.com/wiki/Module:Mods/data?action=raw
+- 武器（8 个槽位分区）https://wiki.warframe.com/w/Module:Weapons/data?action=raw
+- 战甲 https://wiki.warframe.com/w/Module:Warframes/data?action=raw
+- 技能 https://wiki.warframe.com/w/Module:Ability/data?action=raw
+- MOD https://wiki.warframe.com/w/Module:Mods/data?action=raw
 
 ### Huiji Resource (中文 WIKI 资源)
 
